@@ -1,0 +1,28 @@
+<a mat-list-item (click)="onItemSelected(item)"
+   [ngClass]="{'active': item.route ? router.isActive(item.route, matchOptions): true, 'expanded': expanded}"
+   class="menu-list-item">
+  <div class="item" [ngStyle]="{'padding-left': depth + 'rem'}">
+    <ng-container *ngIf="item.pack==='aicros'; else materialIcons">
+      <mat-icon *ngIf="item.iconName"
+                class="routeIcon" [svgIcon]="item.iconName">
+      </mat-icon>
+    </ng-container>
+    <ng-template #materialIcons>
+      <mat-icon *ngIf="item.iconName" class="routeIcon">
+        {{item.iconName}}
+      </mat-icon>
+    </ng-template>
+    {{item.displayName}}
+    <span fxFlex *ngIf="item.children && item.children.length">
+    <span fxFlex></span>
+    <mat-icon [@indicatorRotate]="expanded ? 'expanded': 'collapsed'"
+              class="icon-expand">
+      expand_more
+    </mat-icon>
+    </span>
+  </div>
+</a>
+<div *ngIf="expanded">
+  <ai-menu-list-item *ngFor="let child of item.children" [item]="child" [depth]="depth+1">
+  </ai-menu-list-item>
+</div>

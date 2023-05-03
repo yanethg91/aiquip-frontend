@@ -1,0 +1,16 @@
+export enum AllowedOperation {
+  CONTAINS = 'contains',
+  NOT_CONTAINS = 'notcontains',
+  STARTS_WITH = 'startswith',
+  ENDS_WITH = 'endswith',
+  EQUALS_IGNORE_CASE = 'equalsignorecase',
+  EQUALS = '=',
+  DISTINCT = '<>',
+  MORE_THAN = '>',
+  MORE_THAN_OR_EQUAL = '>=',
+  LESS_THAN = '<',
+  LESS_THAN_OR_EQUAL = '<=',
+  IN = 'in',
+  NOT_IN = 'NOT_IN',
+  IS = 'IS',
+}
