@@ -105,5 +105,5 @@ export class PeopleComponent {
     this.dialogRef.close(false);
   }
 
-  /* Hacer un metodo que valide que el código solo contiene números */
+  /* Hacer un metodo que valide que el nombre y el cargo solo contienen letras */
 }
