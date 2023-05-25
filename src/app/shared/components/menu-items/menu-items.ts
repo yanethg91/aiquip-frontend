@@ -10,9 +10,36 @@ export class MenuItems {
       route: 'nomenclators',
       children: [
         {
-          displayName: 'Tipos de documentos',
+          displayName: 'Personas y cargos',
           iconName: '',
-          route: 'nomenclators/document-type',
+          route: 'nomenclators/people',
+        },
+        {
+          displayName: 'Equipos',
+          iconName: '',
+          route: 'nomenclators/equips',
+          children: [
+            {
+              displayName: 'Tipos de motor',
+              iconName: '',
+              route: 'nomenclators/equips/types-motor',
+            },
+            {
+              displayName: 'Situaciones actuales',
+              iconName: '',
+              route: 'nomenclators/equips/act-sit',
+            },
+            {
+              displayName: 'Estados técnicos',
+              iconName: '',
+              route: 'nomenclators/equips/tech-states',
+            },
+            {
+              displayName: 'Grupos de equipos',
+              iconName: '',
+              route: 'nomenclators/equips/eq-groups',
+            },
+          ],
         },
       ],
     },
