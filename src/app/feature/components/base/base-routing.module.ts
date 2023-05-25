@@ -7,7 +7,35 @@ const routes: Routes = [
     path: 'nomenclators',
     component: BaseComponent,
     children: [
-
+      {
+        path: 'people',
+        loadChildren: () =>
+          import('../people/people.module').then((m) => m.PeopleModule),
+      },
+      {
+        path: 'equips/types-motor',
+        loadChildren: () =>
+          import('../types-motor/types-motor.module').then(
+            (m) => m.TypesMotorModule
+          ),
+      },
+      {
+        path: 'equips/act-sit',
+        loadChildren: () =>
+          import('../act-sit/act-sit.module').then((m) => m.ActSitModule),
+      },
+      {
+        path: 'equips/tech-states',
+        loadChildren: () =>
+          import('../tech-states/tech-states.module').then(
+            (m) => m.TechStatesModule
+          ),
+      },
+      {
+        path: 'equips/eq-groups',
+        loadChildren: () =>
+          import('../eq-groups/eq-groups.module').then((m) => m.EqGroupsModule),
+      },
     ],
   },
   { path: '', redirectTo: 'nomenclators', pathMatch: 'full' },

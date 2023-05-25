@@ -1,0 +1,5 @@
+export interface IEqGroups {
+  readonly id: string;
+  readonly name: string;
+  readonly acronym: string;
+}

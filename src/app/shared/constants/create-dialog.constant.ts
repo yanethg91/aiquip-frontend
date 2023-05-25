@@ -1,5 +1,5 @@
-import { CreateDialogType } from '@shared/enums/create-dialog-type.enum';
+import { CrudDialogTypeEnum } from '@shared/enums/dialog.enum';
 import { addLabel, editLabel } from './labels.constant';
 
-export const getLabelCreateDialog = (type: CreateDialogType): string =>
-  type === CreateDialogType.CREATE ? addLabel : editLabel;
+export const getLabelCreateDialog = (type: CrudDialogTypeEnum): string =>
+  type === CrudDialogTypeEnum.CREATE ? addLabel : editLabel;

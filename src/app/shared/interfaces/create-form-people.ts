@@ -1,6 +1,6 @@
 import { FormControl } from '@angular/forms';
 
-export interface ICreateFormGroupPeople {
+export interface ICreateFormPeople {
   id: FormControl<string | null>;
   charge: FormControl<string | null>;
 }
