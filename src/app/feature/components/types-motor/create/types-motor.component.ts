@@ -1,3 +1,4 @@
+// @Autor:Gianni Martinez
 import { Component, Inject } from '@angular/core';
 import { TypesMotorService } from '../types-motor.service';
 import { CreateDialogData } from '@shared/interfaces/create-dialog-data.interface';
