@@ -1,3 +1,4 @@
+// @Autor:Gianni Martinez
 import { Component, ViewChild } from '@angular/core';
 import { DialogBasicComponent } from '@core/components/dialog-basic/dialog-basic.component';
 import { DataGridComponent } from '@shared/components/data-grid/component/data-grid.component';
