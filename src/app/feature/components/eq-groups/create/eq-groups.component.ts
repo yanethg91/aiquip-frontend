@@ -1,3 +1,4 @@
+// @Autor:Gianni Martinez
 import { Component, Inject } from '@angular/core';
 import { ICreateFormActSit } from '@shared/interfaces/create-form-act-sit';
 import { CreateDialogData } from '@shared/interfaces/create-dialog-data.interface';
