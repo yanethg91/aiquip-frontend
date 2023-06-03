@@ -1,3 +1,4 @@
+// @Autor:Gianni Martinez
 import {
   Component,
   EventEmitter,
@@ -14,8 +15,8 @@ import { DialogBasicComponent } from 'src/app/core/components/dialog-basic/dialo
 import { SnackBarService } from 'src/app/core/components/snack-bar/snack-bar.service';
 import { PeopleService } from '../people.service';
 import { IPeople } from '../interfaces/people.interface';
-import { PeopleComponent } from '../create/people.component';
 import { CrudDialogTypeEnum } from '@shared/enums/dialog.enum';
+import { PeopleComponent } from '../create/people.component';
 
 @Component({
   selector: 'ai-list-equipment',

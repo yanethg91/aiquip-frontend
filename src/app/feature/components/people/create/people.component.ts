@@ -1,3 +1,4 @@
+// @Autor:Gianni Martinez
 import { Component, Inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import {
@@ -25,7 +26,7 @@ import { PeopleService } from '../people.service';
 import { AiValidators } from '@shared/validators/ai-validators.class';
 import { CreateDialogData } from '@shared/interfaces/create-dialog-data.interface';
 // import { ITechnicalCommittees } from '../interfaces/technical-committees.interface';
-import { ICreateFormGroupPeople } from '@shared/interfaces/create-form-people';
+import { ICreateFormPeople } from '@shared/interfaces/create-form-people';
 import { TitleComponent } from '@shared/components/title/title.component';
 import { getLabelCreateDialog } from '@shared/constants/create-dialog.constant';
 import { CrudDialogTypeEnum } from '@shared/enums/dialog.enum';
@@ -52,7 +53,7 @@ import { FormMaxLengthEnum } from '@shared/enums/form-max-length.enum';
   ],
 })
 export class PeopleComponent {
-  createForm = new FormGroup<ICreateFormGroupPeople>({
+  createForm = new FormGroup<ICreateFormPeople>({
     id: new FormControl('', {
       validators: [
         Validators.required,
@@ -105,5 +106,5 @@ export class PeopleComponent {
     this.dialogRef.close(false);
   }
 
-  /* Hacer un metodo que valide que el nombre y el cargo solo contienen letras */
+  /* Hacer un metodo que valide que el código solo contiene números */
 }
