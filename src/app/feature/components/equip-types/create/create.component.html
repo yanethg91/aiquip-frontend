@@ -1,0 +1,58 @@
+<ai-title
+  mat-dialog-title
+  cdkDrag
+  cdkDragHandle
+  cdkDragRootElement=".cdk-overlay-pane"
+  class="title-dialog--drag"
+>
+  {{ labelTitle }} tipo de equipo
+</ai-title>
+
+<div mat-dialog-content>
+  <form
+    class="container form-container"
+    [formGroup]="createForm"
+    fxLayout="column"
+  >
+    <mat-form-field appearance="standard">
+      <mat-label class="required">Código:</mat-label>
+      <input matInput formControlName="code" type="text" [placeholder]="codeM49Msg"/>
+    </mat-form-field>
+
+    <mat-form-field appearance="standard">
+      <mat-label class="required">Nombre:</mat-label>
+      <input matInput formControlName="name" type="text" [placeholder]="nameMsg"/>
+    </mat-form-field>
+
+    <mat-form-field appearance="standard">
+      <mat-label class="required">Siglas:</mat-label>
+      <input matInput formControlName="initials" type="text" [placeholder]="codeIsoAlpha3Msg"/>
+    </mat-form-field>
+
+    <mat-form-field appearance="standard" class="type_input">
+      <mat-label>Grupo de equipos:</mat-label>
+      <!-- (selectionChange)="loadFormControl()" -->
+      <mat-select [formControl]="selectData" name="fdata" >
+        <mat-option *ngFor="let fdata of myEquipsGroups" [value]="fdata">
+          {{fdata}}
+        </mat-option>
+      </mat-select>
+    </mat-form-field>
+  </form>
+</div>
+
+<div mat-dialog-actions align="end">
+  <button mat-raised-button type="button" class="btn-width" (click)="cancel()">
+    Cancelar
+  </button>
+  <button
+    (click)="accept()"
+    class="left-space btn-width"
+    mat-raised-button
+    type="submit"
+    color="primary"
+    [disabled]="!createForm.valid"
+  >
+    Aceptar
+  </button>
+</div>
