@@ -37,6 +37,13 @@ const routes: Routes = [
         loadChildren: () =>
           import('../eq-groups/eq-groups.module').then((m) => m.EqGroupsModule),
       },
+      {
+        path: 'equips/equip-types',
+        loadChildren: () =>
+          import('../equip-types/equip-types.module').then(
+            (m) => m.EquipTypesModule
+          ),
+      },
     ],
   },
   { path: '', redirectTo: 'nomenclators', pathMatch: 'full' },

@@ -40,6 +40,11 @@ export class MenuItems {
               iconName: '',
               route: 'nomenclators/equips/eq-groups',
             },
+            {
+              displayName: 'Tipos de equipo',
+              iconName: '',
+              route: 'nomenclators/equips/equip-types',
+            },
           ],
         },
       ],
