@@ -45,6 +45,11 @@ export class MenuItems {
               iconName: '',
               route: 'nomenclators/equips/equip-types',
             },
+            {
+              displayName: 'Marcas',
+              iconName: '',
+              route: 'nomenclators/equips/brands',
+            },
           ],
         },
       ],

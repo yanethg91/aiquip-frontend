@@ -17,16 +17,25 @@
     <mat-form-field appearance="standard">
       <mat-label class="required">Código:</mat-label>
       <input matInput formControlName="code" type="text" appInputNumber [maxlength]="10" [placeholder]="codeMsg"/>
+      <mat-error *ngIf="this.createForm.controls['code'].hasError('required')">
+        {{inputRequeried}}
+      </mat-error>
     </mat-form-field>
 
     <mat-form-field appearance="standard">
       <mat-label class="required">Nombre:</mat-label>
       <input matInput formControlName="name" type="text" appInputOnlyLettersWithSpace [placeholder]="nameMsg"/>
+      <mat-error *ngIf="this.createForm.controls['name'].hasError('required')">
+        {{inputRequeried}}
+      </mat-error>
     </mat-form-field>
 
     <mat-form-field appearance="standard">
       <mat-label class="required">Siglas:</mat-label>
       <input matInput class="uppercase" formControlName="initials" type="text" appInputOnlyLetters [maxlength]="10" [placeholder]="initialsMsg"/>
+      <mat-error *ngIf="this.createForm.controls['initials'].hasError('required')">
+        {{inputRequeried}}
+      </mat-error>
     </mat-form-field>
 
     <mat-form-field appearance="standard" class="type_input">

@@ -44,6 +44,11 @@ const routes: Routes = [
             (m) => m.EquipTypesModule
           ),
       },
+      {
+        path: 'equips/brands',
+        loadChildren: () =>
+          import('../brands/brands.module').then((m) => m.BrandModule),
+      },
     ],
   },
   { path: '', redirectTo: 'nomenclators', pathMatch: 'full' },
