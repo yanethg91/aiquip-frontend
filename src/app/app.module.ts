@@ -9,6 +9,7 @@ import { CoreModule } from '@core/core.module';
 import { SnackBarService } from '@core/components/snack-bar/snack-bar.service';
 import { MatSnackBarModule } from '@angular/material/snack-bar';
 import { MatFormFieldModule } from '@angular/material/form-field';
+import { GraphQLModule } from './graphql.module';
 
 @NgModule({
   declarations: [AppComponent],
@@ -20,6 +21,7 @@ import { MatFormFieldModule } from '@angular/material/form-field';
     MatSnackBarModule,
     CoreModule,
     MatFormFieldModule,
+    GraphQLModule,
   ],
   providers: [SnackBarService],
 

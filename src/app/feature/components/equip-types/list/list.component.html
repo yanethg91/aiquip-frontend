@@ -10,7 +10,7 @@
   >
     Adicionar
   </button>
-  <button class="left-space btn-width" mat-raised-button color="primary"
+  <button class="left-space btn-width" mat-raised-button color="primary" [disabled]="!hasDataSelected"
     (click)="$event.stopPropagation(); deleteMany()">
     Eliminar
   </button>
@@ -30,7 +30,7 @@
           {{row.code}}
         </td>
       </ai-mat-column-table>
-      <ai-mat-column-table title="Nombre" matColumnDef="id" type="string" [sort]="true" minWidth="50px">
+      <ai-mat-column-table title="Nombre" matColumnDef="name" type="string" [sort]="true" minWidth="50px">
         <td mat-cell *matCellDef="let row" class="text-left">
           {{row.name}}
         </td>
@@ -42,9 +42,9 @@
         </td>
       </ai-mat-column-table>
 
-      <ai-mat-column-table title="Grupo de Equipo" matColumnDef="equipGroup" type="string" [sort]="true" minWidth="50px">
+      <ai-mat-column-table title="Grupo de Equipo" matColumnDef="equipmentGroup" type="string" [sort]="true" minWidth="50px">
         <td mat-cell *matCellDef="let row" class="text-left">
-          {{row.equipGroup}}
+          {{row.equipmentGroup.name}}
         </td>
       </ai-mat-column-table>
 
@@ -52,7 +52,7 @@
         <td mat-cell *matCellDef="let row" style="padding-right: 0">
           <div style="text-align: center">
             <div style="display: inline-flex">
-              <button (click)="$event.stopPropagation(); edit(row.id)"
+              <button (click)="$event.stopPropagation(); edit(row)"
                       mat-icon-button mat-button matTooltip="Editar" matTooltipPosition="above">
                 <mat-icon fontSet="material-icons-outlined">edit</mat-icon>
               </button>

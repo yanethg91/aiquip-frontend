@@ -17,6 +17,7 @@ import { CrudDialogTypeEnum } from '@shared/enums/dialog.enum';
 import { IEquipTypes } from '../interfaces/equip-types.interface';
 import { EquipTypesService } from '../equip-types.service';
 import { CreateComponent } from '../create/create.component';
+import { GlobalFormInputsMessage } from '@shared/enums/globals-form-messages.enum';
 
 @Component({
   selector: 'ai-list-equipment',
@@ -42,6 +43,13 @@ export class ListComponent {
   // emitSelectedValues(event: Array<unknown>) {
   //   this.emitter.emit(event);
   // }
+  get dataSelectId(): string[] {
+    return this.tabla?.selection.selected ?? [];
+  }
+
+  get hasDataSelected(): boolean {
+    return this.tabla?.selection.hasValue() ?? false;
+  }
 
   add(): void {
     console.log('openDialog button');
@@ -49,28 +57,34 @@ export class ListComponent {
       .open(CreateComponent, {
         disableClose: true,
         width: '800px',
+        data: {
+          createType: CrudDialogTypeEnum.CREATE,
+        },
       })
       .afterClosed()
       .subscribe((result: boolean) => {
+        this.tabla.reloadData();
         console.log(result);
       });
   }
 
-  edit(id: string): void {
-    console.log(id);
+  edit(row: any): void {
+    console.log('fila a editar', row);
     this.dialog
       .open(CreateComponent, {
         disableClose: true,
         width: '800px',
-        data: { createType: CrudDialogTypeEnum.EDIT },
+        data: { createType: CrudDialogTypeEnum.EDIT, obj: row },
       })
       .afterClosed()
       .subscribe((result: boolean) => {
+        this.tabla.reloadData();
         console.log(result);
       });
   }
 
   deleteMany() {
+    const ids = this.tabla.selection.selected;
     this.dialog
       .open(DialogBasicComponent, {
         data: {
@@ -80,7 +94,15 @@ export class ListComponent {
       .afterClosed()
       .subscribe((result: boolean) => {
         if (result) {
-          // this.snackBarService?.openSnackBar('Test Messange', 'Cerrar');
+          if (result) {
+            this.service.deleteEquipType(ids).subscribe(() => {
+              this.tabla.reloadData();
+              this.tabla.selection.clear();
+              this.snackBarService?.openSnackBar(
+                GlobalFormInputsMessage.DELETE_SUCCESSFUL
+              );
+            });
+          }
         }
       });
   }

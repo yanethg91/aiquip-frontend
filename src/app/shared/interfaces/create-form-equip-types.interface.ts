@@ -4,5 +4,5 @@ export interface ICreateFormEquipTypes {
   name: FormControl<string | null>;
   code: FormControl<string | null>;
   initials: FormControl<string | null>;
-  equipGroup: FormControl<string | null>;
+  equipmentGroup: FormControl<string | null>;
 }

@@ -15,17 +15,17 @@ const fakeData: IEqGroups[] = [
   {
     id: '1',
     name: 'Marítimo',
-    acronym: 'M',
+    initials: 'M',
   },
   {
     id: '2',
     name: 'Construcción',
-    acronym: 'C',
+    initials: 'C',
   },
   {
     id: '3',
     name: 'Transporte',
-    acronym: 'T',
+    initials: 'T',
   },
 ];
 

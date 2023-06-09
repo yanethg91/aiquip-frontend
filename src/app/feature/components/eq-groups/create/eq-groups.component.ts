@@ -65,7 +65,7 @@ export class EqGroupsComponent {
         AiValidators.noInitialSpaceValidator,
       ],
     }),
-    acronym: new FormControl('', {
+    initials: new FormControl('', {
       validators: [
         Validators.required,
         Validators.maxLength(FormMaxLengthEnum.MEDIUM_SIZE),
@@ -87,8 +87,8 @@ export class EqGroupsComponent {
     return this.createForm.value.id;
   }
 
-  get acronym() {
-    return this.createForm.value.acronym;
+  get initials() {
+    return this.createForm.value.initials;
   }
 
   get labelTitle(): string {
