@@ -8,5 +8,9 @@
 import { CrudDialogTypeEnum } from '@shared/enums/dialog.enum';
 
 export class CreateDialogData {
-  constructor(public id?: string, public createType?: CrudDialogTypeEnum) {}
+  constructor(
+    public id?: string,
+    public createType?: CrudDialogTypeEnum,
+    public obj?: any
+  ) {}
 }

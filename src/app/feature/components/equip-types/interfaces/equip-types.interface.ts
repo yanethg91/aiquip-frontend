@@ -4,5 +4,5 @@ export interface IEquipTypes {
   readonly name: string;
   readonly code: string;
   readonly initials: string;
-  readonly equipGroup: string;
+  readonly equipmentGroup: string;
 }

@@ -32,6 +32,9 @@ import { CrudDialogTypeEnum } from '@shared/enums/dialog.enum';
 import { FormMaxLengthEnum } from '@shared/enums/form-max-length.enum';
 import { MatSelectModule } from '@angular/material/select';
 import { GlobalFormInputsMessage } from '@shared/enums/globals-form-messages.enum';
+import { IEqGroups } from '@feature/components/eq-groups/interfaces/eq-groups.interface';
+import { SnackBarService } from '@core/components/snack-bar/snack-bar.service';
+import { AiDirectiveModule } from '@shared/directives/ai-directive.module';
 
 @Component({
   selector: 'ai-technical-committees-modal',
@@ -52,6 +55,7 @@ import { GlobalFormInputsMessage } from '@shared/enums/globals-form-messages.enu
     DragDropModule,
     TitleComponent,
     MatSelectModule,
+    AiDirectiveModule,
   ],
 })
 export class CreateComponent {
@@ -77,33 +81,44 @@ export class CreateComponent {
         AiValidators.noInitialSpaceValidator,
       ],
     }),
-    equipGroup: new FormControl('', {
-      validators: [
-        Validators.required,
-        Validators.maxLength(FormMaxLengthEnum.SMALL_SIZE),
-        AiValidators.noInitialSpaceValidator,
-      ],
+    equipmentGroup: new FormControl('', {
+      validators: [Validators.required],
     }),
   });
 
   // Mensajes para los inputs
-  codeM49Msg = GlobalFormInputsMessage.INPUT_CODE;
+  codeMsg = GlobalFormInputsMessage.INPUT_CODE;
   inputRequeried = GlobalFormInputsMessage.INPUT_REQUIERED;
   nameMsg = GlobalFormInputsMessage.INPUT_NAME;
-  codeIsoAlpha3Msg = GlobalFormInputsMessage.INPUT_CODEISOALPHA3;
+  initialsMsg = GlobalFormInputsMessage.INPUT_INITIALS;
 
-  myEquipsGroups: string[] = [];
+  myEquipsGroups: IEqGroups[] = [];
 
   selectData = new FormControl<string>('');
 
   constructor(
     private service: EquipTypesService,
     public dialogRef: MatDialogRef<CreateComponent>,
+    private snackBarService: SnackBarService,
     @Inject(MAT_DIALOG_DATA)
     public data: CreateDialogData
   ) {
-    console.log('Esta es la data:', data);
-    this.myEquipsGroups = service.equipsGroup;
+    service
+      .getEquipGroup({
+        skip: 0,
+        take: -1,
+      })
+      .subscribe((data) => (this.myEquipsGroups = data.items));
+    if (this.data.createType === 1) {
+      const idEquipGroup: string = this.data.obj.equipmentGroup.id;
+      this.createForm.setValue({
+        name: this.data.obj.name,
+        equipmentGroup: this.data.obj.equipmentGroup.id,
+        code: this.data.obj.code,
+        initials: this.data.obj.initials,
+      });
+      this.selectData.setValue(idEquipGroup);
+    }
   }
 
   get name() {
@@ -118,8 +133,8 @@ export class CreateComponent {
     return this.createForm.value.initials;
   }
 
-  get equipGroup() {
-    return this.createForm.value.equipGroup;
+  get equipmentGroup() {
+    return this.createForm.value.equipmentGroup;
   }
 
   get labelTitle(): string {
@@ -137,7 +152,59 @@ export class CreateComponent {
   }
 
   accept(): void {
-    //Todo: Hacer aquí la llamada a crear
-    this.dialogRef.close(false);
+    if (this.data.createType === 0) {
+      this.service
+        .createEquipType({
+          name: this.createForm.controls['name'].value!,
+          equipmentGroup: this.selectData.value ?? '',
+          code: this.createForm.controls['code'].value!,
+          initials: this.createForm.controls['initials'].value!.toUpperCase(),
+        })
+        .subscribe({
+          next: () => {
+            this.snackBarService?.openSnackBar(
+              GlobalFormInputsMessage.CREATE_SUCCESSFUL
+            );
+            this.dialogRef.close(false);
+          },
+          error: () => {
+            console.log('Entro aqui???');
+            this.snackBarService?.openSnackBar(
+              GlobalFormInputsMessage.CREATE_ERROR,
+              'error'
+            );
+          },
+        });
+    } else {
+      this.service
+        .updateEquipType({
+          id: this.data.obj.id,
+          name: this.createForm.controls['name'].value!,
+          equipmentGroup: this.selectData.value ?? '',
+          code: this.createForm.controls['code'].value!,
+          initials: this.createForm.controls['initials'].value!.toUpperCase(),
+        })
+        .subscribe({
+          next: () => {
+            this.snackBarService?.openSnackBar(
+              GlobalFormInputsMessage.CREATE_SUCCESSFUL
+            );
+            this.dialogRef.close(false);
+          },
+          error: () => {
+            console.log('Entro aqui???');
+            this.snackBarService?.openSnackBar(
+              GlobalFormInputsMessage.CREATE_ERROR,
+              'error'
+            );
+          },
+        });
+    }
+  }
+
+  loadFormControl(): void {
+    this.createForm.controls['equipmentGroup'].setValue(
+      this.selectData.value ?? ''
+    );
   }
 }

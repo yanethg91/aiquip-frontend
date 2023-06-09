@@ -16,25 +16,25 @@
   >
     <mat-form-field appearance="standard">
       <mat-label class="required">Código:</mat-label>
-      <input matInput formControlName="code" type="text" [placeholder]="codeM49Msg"/>
+      <input matInput formControlName="code" type="text" appInputNumber [maxlength]="10" [placeholder]="codeMsg"/>
     </mat-form-field>
 
     <mat-form-field appearance="standard">
       <mat-label class="required">Nombre:</mat-label>
-      <input matInput formControlName="name" type="text" [placeholder]="nameMsg"/>
+      <input matInput formControlName="name" type="text" appInputOnlyLettersWithSpace [placeholder]="nameMsg"/>
     </mat-form-field>
 
     <mat-form-field appearance="standard">
       <mat-label class="required">Siglas:</mat-label>
-      <input matInput formControlName="initials" type="text" [placeholder]="codeIsoAlpha3Msg"/>
+      <input matInput class="uppercase" formControlName="initials" type="text" appInputOnlyLetters [maxlength]="10" [placeholder]="initialsMsg"/>
     </mat-form-field>
 
     <mat-form-field appearance="standard" class="type_input">
       <mat-label>Grupo de equipos:</mat-label>
       <!-- (selectionChange)="loadFormControl()" -->
-      <mat-select [formControl]="selectData" name="fdata" >
-        <mat-option *ngFor="let fdata of myEquipsGroups" [value]="fdata">
-          {{fdata}}
+      <mat-select [formControl]="selectData" name="fdata" (selectionChange)="loadFormControl()">
+        <mat-option *ngFor="let fdata of myEquipsGroups" [value]="fdata.id">
+          {{fdata.name}}
         </mat-option>
       </mat-select>
     </mat-form-field>

@@ -12,13 +12,13 @@ export class SnackBarService {
 
   openSnackBar(
     message = '',
-    action: string,
+    severity: 'basic' | 'success' | 'info' | 'warning' | 'error' = 'success',
     config: MatSnackBarConfig<TextOnlySnackBar> = {
       duration: 3000,
       horizontalPosition: 'right',
       verticalPosition: 'top',
     },
-    severity: 'basic' | 'success' | 'info' | 'warning' | 'error' = 'success',
+    action = '',
     closeButton = false
   ): void {
     if (config) {
