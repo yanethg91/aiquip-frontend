@@ -47,6 +47,26 @@ export class BrandService implements IServeData<IBrand> {
     return this.getBrands(page);
   }
 
+  findOneResource(page: IPaginateDTO): Observable<IBrand | undefined> {
+    return this.apollo
+      .watchQuery({
+        query: GET_ALL_BRAND,
+        variables: {
+          page,
+        },
+      })
+      .valueChanges.pipe(
+        take(1),
+        map((data) => {
+          return (
+            data.data as {
+              getBrand: IPaginateOutDTO<IBrand>;
+            }
+          ).getBrand.items[0];
+        })
+      );
+  }
+
   getBrands(page: IPaginateDTO): Observable<IPaginateOutDTO<IBrand>> {
     return this.apollo
       .watchQuery<{ getBrand: IPaginateOutDTO<IBrand> }>({

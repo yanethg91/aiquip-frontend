@@ -15,6 +15,7 @@ import {
   CREATE_EQUIP_TYPES,
   GET_ALL_EQUIPMENT_GROUP,
   GET_ALL_EQUIPMENT_TYPE,
+  GET_ALL_EQUIPMENT_TYPE_WITHOUT_EQUIP_GROUP,
   REMOVE_EQUIP_TYPES,
   UPDATE_EQUIP_TYPES,
 } from './equip-types.queries';
@@ -74,6 +75,26 @@ export class EquipTypesService implements IServeData<IEquipTypes> {
       ],
     };
     return this.getEquipTypes(page);
+  }
+
+  findOneResource(page: IPaginateDTO): Observable<IEquipTypes | undefined> {
+    return this.apollo
+      .watchQuery({
+        query: GET_ALL_EQUIPMENT_TYPE_WITHOUT_EQUIP_GROUP,
+        variables: {
+          page,
+        },
+      })
+      .valueChanges.pipe(
+        take(1),
+        map((data) => {
+          return (
+            data.data as {
+              getEquipmentType: IPaginateOutDTO<IEquipTypes>;
+            }
+          ).getEquipmentType.items[0];
+        })
+      );
   }
 
   getEquipTypes(page: IPaginateDTO): Observable<IPaginateOutDTO<IEquipTypes>> {
