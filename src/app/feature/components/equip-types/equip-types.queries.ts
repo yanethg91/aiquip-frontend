@@ -1,5 +1,39 @@
 import { gql } from 'apollo-angular';
 
+export const GET_ALL_EQUIPMENT_TYPE = gql`
+  query getAllEquipmentType($page: PaginateDTO!) {
+    getEquipmentType(paginationDto: $page) {
+      count
+      items {
+        id
+        name
+        initials
+        code
+        equipmentGroup {
+          id
+          code
+          name
+          initials
+        }
+      }
+    }
+  }
+`;
+
+export const GET_ALL_EQUIPMENT_TYPE_WITHOUT_EQUIP_GROUP = gql`
+  query getAllEquipmentType($page: PaginateDTO!) {
+    getEquipmentType(paginationDto: $page) {
+      count
+      items {
+        id
+        name
+        initials
+        code
+      }
+    }
+  }
+`;
+
 export const CREATE_EQUIP_TYPES = gql`
   mutation createEquipmentType($input: CreateEquipmentTypeInput!) {
     createEquipmentType(createEquipmentType: $input) {
@@ -30,26 +64,6 @@ export const REMOVE_EQUIP_TYPES = gql`
 // mutation removeEquipmentType {
 //   removeEquipmentType(ids: ["6af4cf6f-481e-4e22-b369-61ae6050fc97"])
 // }
-
-export const GET_ALL_EQUIPMENT_TYPE = gql`
-  query getAllEquipmentType($page: PaginateDTO!) {
-    getEquipmentType(paginationDto: $page) {
-      count
-      items {
-        id
-        name
-        initials
-        code
-        equipmentGroup {
-          id
-          code
-          name
-          initials
-        }
-      }
-    }
-  }
-`;
 
 export const GET_ALL_EQUIPMENT_GROUP = gql`
   query getAllEquipmentGroup($page: PaginateDTO!) {

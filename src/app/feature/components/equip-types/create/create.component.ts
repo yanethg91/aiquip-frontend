@@ -35,6 +35,11 @@ import { GlobalFormInputsMessage } from '@shared/enums/globals-form-messages.enu
 import { IEqGroups } from '@feature/components/eq-groups/interfaces/eq-groups.interface';
 import { SnackBarService } from '@core/components/snack-bar/snack-bar.service';
 import { AiDirectiveModule } from '@shared/directives/ai-directive.module';
+import { FormValidationErrorNameEnum } from '@shared/enums/form-validation-error-name.enum';
+import {
+  createDialogIdFn,
+  createFindOneResourceFnEquipTypes,
+} from '@shared/functions';
 
 @Component({
   selector: 'ai-technical-committees-modal',
@@ -66,12 +71,26 @@ export class CreateComponent {
         Validators.maxLength(FormMaxLengthEnum.MEDIUM_SIZE),
         AiValidators.noInitialSpaceValidator,
       ],
+      asyncValidators: [
+        AiValidators.uniqFieldAsyncValidator(
+          'name',
+          createFindOneResourceFnEquipTypes(EquipTypesService),
+          createDialogIdFn()
+        ),
+      ],
     }),
     code: new FormControl('', {
       validators: [
         Validators.required,
         Validators.maxLength(FormMaxLengthEnum.SMALL_SIZE),
         AiValidators.noInitialSpaceValidator,
+      ],
+      asyncValidators: [
+        AiValidators.uniqFieldAsyncValidator(
+          'code',
+          createFindOneResourceFnEquipTypes(EquipTypesService),
+          createDialogIdFn()
+        ),
       ],
     }),
     initials: new FormControl('', {
@@ -87,10 +106,8 @@ export class CreateComponent {
   });
 
   // Mensajes para los inputs
-  codeMsg = GlobalFormInputsMessage.INPUT_CODE;
-  inputRequeried = GlobalFormInputsMessage.INPUT_REQUIERED;
-  nameMsg = GlobalFormInputsMessage.INPUT_NAME;
-  initialsMsg = GlobalFormInputsMessage.INPUT_INITIALS;
+  globalFormInputsMessage = GlobalFormInputsMessage;
+  formValidationErrorNameEnum = FormValidationErrorNameEnum;
 
   myEquipsGroups: IEqGroups[] = [];
 
