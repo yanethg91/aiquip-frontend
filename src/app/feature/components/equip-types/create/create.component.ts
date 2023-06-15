@@ -111,7 +111,9 @@ export class CreateComponent {
 
   myEquipsGroups: IEqGroups[] = [];
 
-  selectData = new FormControl<string>('');
+  selectData = new FormControl<string>('', {
+    validators: [Validators.required],
+  });
 
   constructor(
     private service: EquipTypesService,

@@ -51,6 +51,9 @@
           {{fdata.name}}
         </mat-option>
       </mat-select>
+      <mat-error *ngIf="this.createForm.controls['equipmentGroup'].hasError(formValidationErrorNameEnum.REQUIRED)">
+        {{globalFormInputsMessage.INPUT_REQUIERED}}
+      </mat-error>
     </mat-form-field>
   </form>
 </div>
