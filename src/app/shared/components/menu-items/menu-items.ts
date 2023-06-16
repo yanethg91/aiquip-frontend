@@ -50,6 +50,11 @@ export class MenuItems {
               iconName: '',
               route: 'nomenclators/equips/brands',
             },
+            {
+              displayName: 'Modelos',
+              iconName: '',
+              route: 'nomenclators/equips/models',
+            },
           ],
         },
       ],
