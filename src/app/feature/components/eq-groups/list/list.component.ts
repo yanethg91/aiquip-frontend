@@ -14,9 +14,9 @@ import { DataGridComponent } from 'src/app/shared/components/data-grid/component
 import { DialogBasicComponent } from 'src/app/core/components/dialog-basic/dialog-basic.component';
 import { SnackBarService } from 'src/app/core/components/snack-bar/snack-bar.service';
 import { CrudDialogTypeEnum } from '@shared/enums/dialog.enum';
-import { IEqGroups } from '../interfaces/eq-groups.interface';
-import { EqGroupsComponent } from '../create/eq-groups.component';
-import { EqGroupsService } from '../eq-groups.service';
+import { IEqGroups } from '../../eq-groups/interfaces/eq-groups.interface';
+import { EqGroupsComponent } from '../../eq-groups/create/eq-groups.component';
+import { EqGroupsService } from '../../eq-groups/eq-groups.service';
 
 @Component({
   selector: 'ai-list-equipment',

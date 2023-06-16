@@ -1,5 +1,6 @@
-// @Autor:Gianni Martinez
+// @Autor:Javier Aleaga García
 export interface IPeople {
   readonly id: string;
-  readonly charge: string;
+  readonly name: string;
+  readonly position: string;
 }

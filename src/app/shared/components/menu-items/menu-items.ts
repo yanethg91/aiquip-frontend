@@ -50,6 +50,16 @@ export class MenuItems {
               iconName: '',
               route: 'nomenclators/equips/brands',
             },
+            {
+              displayName: 'Modelos',
+              iconName: '',
+              route: 'nomenclators/equips/models',
+            },
+            {
+              displayName: 'Tipos de maquinaria',
+              iconName: '',
+              route: 'nomenclators/equips/machinery-type',
+            },
           ],
         },
       ],
