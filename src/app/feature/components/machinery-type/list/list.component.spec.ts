@@ -11,15 +11,13 @@ describe('ListComponent', () => {
     await TestBed.configureTestingModule({
       declarations: [ListComponent],
     }).compileComponents();
-  });
 
-  beforeEach(() => {
     fixture = TestBed.createComponent(ListComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });
 
-  it('should modal', () => {
+  it('should create', () => {
     expect(component).toBeTruthy();
   });
 });

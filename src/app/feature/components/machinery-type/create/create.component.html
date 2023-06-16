@@ -1,4 +1,3 @@
-<!-- @Autor:Gianni Martinez -->
 <ai-title
   mat-dialog-title
   cdkDrag
@@ -6,7 +5,7 @@
   cdkDragRootElement=".cdk-overlay-pane"
   class="title-dialog--drag"
 >
-  {{ labelTitle }} Personas y cargos
+  {{ labelTitle }} tipo de maquinaria
 </ai-title>
 
 <div mat-dialog-content>
@@ -15,14 +14,16 @@
     [formGroup]="createForm"
     fxLayout="column"
   >
-    <mat-form-field appearance="standard">
-      <mat-label class="required">Nombre:</mat-label>
-      <input matInput formControlName="id" type="text" />
-    </mat-form-field>
 
     <mat-form-field appearance="standard">
-      <mat-label class="required">Cargo:</mat-label>
-      <input matInput formControlName="chargue" type="text" class="uppercase" />
+      <mat-label class="required">Nombre:</mat-label>
+      <input matInput formControlName="name" type="text" appInputOnlyLettersWithSpace [placeholder]="globalFormInputsMessage.INPUT_NAME"/>
+      <mat-error *ngIf="this.createForm.controls['name'].hasError(formValidationErrorNameEnum.REQUIRED)">
+        {{globalFormInputsMessage.INPUT_REQUIERED}}
+      </mat-error>
+      <mat-error *ngIf="this.createForm.controls['name'].hasError(formValidationErrorNameEnum.FIELD_ALREADY_EXIST)">
+        {{globalFormInputsMessage.INPUT_FIELD_ALREADY_EXIST}}
+      </mat-error>
     </mat-form-field>
   </form>
 </div>

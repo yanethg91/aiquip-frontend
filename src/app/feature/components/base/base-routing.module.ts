@@ -56,6 +56,13 @@ const routes: Routes = [
             (m) => m.GestModelsModule
           ),
       },
+      {
+        path: 'equips/machinery-type',
+        loadChildren: () =>
+          import('../machinery-type/machinery-type.module').then(
+            (m) => m.MachineryTypeModule
+          ),
+      },
     ],
   },
   { path: '', redirectTo: 'nomenclators', pathMatch: 'full' },

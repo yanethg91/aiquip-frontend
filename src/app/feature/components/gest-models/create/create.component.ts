@@ -38,7 +38,7 @@ import { AiDirectiveModule } from '@shared/directives/ai-directive.module';
 import { FormValidationErrorNameEnum } from '@shared/enums/form-validation-error-name.enum';
 import {
   createDialogIdFn,
-  createFindOneResourceFnEquipTypes,
+  createFindOneResourceFnGestModels,
 } from '@shared/functions';
 import { ICreateFormGestModels } from '@shared/interfaces/create-form-gest-models.interface';
 import { IBrand } from '@feature/components/brands/interfaces/brands.interface';
@@ -73,13 +73,13 @@ export class CreateComponent {
         Validators.maxLength(FormMaxLengthEnum.MEDIUM_SIZE),
         AiValidators.noInitialSpaceValidator,
       ],
-      // asyncValidators: [
-      //   AiValidators.uniqFieldAsyncValidator(
-      //     'name',
-      //     createFindOneResourceFnEquipTypes(EquipTypesService),
-      //     createDialogIdFn()
-      //   ),
-      // ],
+      asyncValidators: [
+        AiValidators.uniqFieldAsyncValidator(
+          'name',
+          createFindOneResourceFnGestModels(GestModelsService),
+          createDialogIdFn()
+        ),
+      ],
     }),
     code: new FormControl('', {
       validators: [
@@ -87,13 +87,13 @@ export class CreateComponent {
         Validators.maxLength(FormMaxLengthEnum.SMALL_SIZE),
         AiValidators.noInitialSpaceValidator,
       ],
-      // asyncValidators: [
-      //   AiValidators.uniqFieldAsyncValidator(
-      //     'code',
-      //     createFindOneResourceFnEquipTypes(EquipTypesService),
-      //     createDialogIdFn()
-      //   ),
-      // ],
+      asyncValidators: [
+        AiValidators.uniqFieldAsyncValidator(
+          'code',
+          createFindOneResourceFnGestModels(GestModelsService),
+          createDialogIdFn()
+        ),
+      ],
     }),
     brand: new FormControl('', {
       validators: [Validators.required],
