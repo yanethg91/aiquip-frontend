@@ -1,11 +1,5 @@
 // @Autor:Gianni Martinez
-import {
-  Component,
-  EventEmitter,
-  Input,
-  Output,
-  ViewChild,
-} from '@angular/core';
+import { Component, ViewChild } from '@angular/core';
 import { Router } from '@angular/router';
 
 import { MatDialog } from '@angular/material/dialog';
@@ -25,8 +19,6 @@ import { GlobalFormInputsMessage } from '@shared/enums/globals-form-messages.enu
   styleUrls: ['./list.component.scss'],
 })
 export class ListComponent {
-  // @Output() emitter = new EventEmitter<Array<unknown>>();
-  // @Input() hideOptions = false;
   @ViewChild('tabla')
   tabla!: DataGridComponent<IPeople>;
 
@@ -39,10 +31,6 @@ export class ListComponent {
     public dialog: MatDialog
   ) {}
 
-  // @Output()
-  // emitSelectedValues(event: Array<unknown>) {
-  //   this.emitter.emit(event);
-  // }
   get dataSelectId(): string[] {
     return this.tabla?.selection.selected ?? [];
   }
@@ -52,7 +40,6 @@ export class ListComponent {
   }
 
   add(): void {
-    console.log('openDialog button');
     this.dialog
       .open(CreateComponent, {
         disableClose: true,
@@ -69,7 +56,6 @@ export class ListComponent {
   }
 
   edit(row: any): void {
-    console.log('fila a editar', row);
     this.dialog
       .open(CreateComponent, {
         disableClose: true,

@@ -61,10 +61,6 @@ export const REMOVE_EQUIP_TYPES = gql`
   }
 `;
 
-// mutation removeEquipmentType {
-//   removeEquipmentType(ids: ["6af4cf6f-481e-4e22-b369-61ae6050fc97"])
-// }
-
 export const GET_ALL_EQUIPMENT_GROUP = gql`
   query getAllEquipmentGroup($page: PaginateDTO!) {
     getEquipmentGroup(paginationDto: $page) {
@@ -78,97 +74,3 @@ export const GET_ALL_EQUIPMENT_GROUP = gql`
     }
   }
 `;
-
-// query getAllEquipmentGroup {
-//   getEquipmentGroup(paginationDto: {
-//     skip: 0,
-//     take: -1
-//   })  {
-//     items {
-//       id
-//       code
-//       name
-//       initials
-//     }
-//   }
-// }
-
-// query getAllEquipmentType {
-//   getEquipmentType(
-//     paginationDto: {
-//       skip: 0,
-//       take: -1,
-//       select: [{
-//         alias: "equipmentGroup",
-//         key: "equipmentType.equipmentGroup"
-//       }]
-//     }
-//   ) {
-//     items {
-//       id
-//       name
-//       initials
-//       code
-//       equipmentGroup {
-//         id
-//         code
-//         name
-//         initials
-//       }
-//     }
-//   }
-// }
-
-// mutation createEquipmentType {
-//   createEquipmentType(createEquipmentType: {
-//     equipmentGroup: "7cdccaac-9946-4e97-ac03-c9722ccd33a0",
-//     code: "12",
-//     initials: "ZZ",
-//     name: "ZA"
-//   }) {
-//     id
-//     name
-//     initials
-//     code
-//   }
-// }
-
-// query getAllEquipmentType {
-//   getEquipmentType(
-//     paginationDto: {
-//       skip: 0,
-//       take: -1,
-//       select: [{
-//         alias: "equipmentGroup",
-//         key: "equipmentType.equipmentGroup"
-//       }]
-//     }
-//   ) {
-//     items {
-//       id
-//       name
-//       initials
-//       code
-//       equipmentGroup {
-//         id
-//         code
-//         name
-//         initials
-//       }
-//     }
-//   }
-// }
-
-// mutation updateEquipmentType {
-//   updateEquipmentType(updateEquipmentType: {
-//     id: "6af4cf6f-481e-4e22-b369-61ae6050fc97",
-//     name: "ZAZ"
-//   }) {
-//     id,
-//     name
-//   }
-// }
-
-// mutation removeEquipmentType {
-//   removeEquipmentType(ids: ["6af4cf6f-481e-4e22-b369-61ae6050fc97"])
-// }

@@ -9,7 +9,7 @@ import {
   IPaginateDTO,
 } from '@shared/components/data-grid/component/interface';
 
-import { delay, map, of, take } from 'rxjs';
+import { map, take } from 'rxjs';
 import { IEquipTypes } from './interfaces/equip-types.interface';
 import {
   CREATE_EQUIP_TYPES,
@@ -24,30 +24,6 @@ import { SnackBarService } from '@core/components/snack-bar/snack-bar.service';
 import { IEqGroups } from '../eq-groups/interfaces/eq-groups.interface';
 import { IEquipTypeCreate } from './interfaces/equip-types-create.interface';
 import { IEquipTypesUpdate } from './interfaces/equip-types-update.interface';
-
-const fakeData: IEquipTypes[] = [
-  {
-    id: '1',
-    name: 'Equipo #1',
-    code: '1',
-    initials: 'D1',
-    equipmentGroup: 'Uno ahí',
-  },
-  {
-    id: '2',
-    name: 'Equipo #2',
-    code: '2',
-    initials: 'E2',
-    equipmentGroup: 'Uno allá',
-  },
-  {
-    id: '3',
-    name: 'Equipo #3',
-    code: '3',
-    initials: 'C3',
-    equipmentGroup: 'Uno aquí',
-  },
-];
 
 @Injectable()
 export class EquipTypesService implements IServeData<IEquipTypes> {
