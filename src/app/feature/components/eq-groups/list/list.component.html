@@ -1,16 +1,17 @@
 <!-- @Autor:Gianni Martinez -->
-<ai-title>Grupos de equipos</ai-title>
+<ai-title>Grupos de equipo</ai-title>
 
 <div class="buttons-row">
-  <button class="btn-width" mat-raised-button color="primary" (click)="add()">
-    Adicionar
-  </button>
   <button
-    class="left-space btn-width"
+    class="btn-width"
     mat-raised-button
     color="primary"
-    (click)="$event.stopPropagation(); deleteMany()"
+    (click)="add()"
   >
+    Adicionar
+  </button>
+  <button class="left-space btn-width" mat-raised-button color="primary" [disabled]="!hasDataSelected"
+    (click)="$event.stopPropagation(); deleteMany()">
     Eliminar
   </button>
 </div>
@@ -22,41 +23,40 @@
       [serviceData]="service"
       [verticalLine]="true"
     >
-      <!--  -->
       <ai-mat-select-footer-cell matColumnDef="select">
         <td mat-footer-cell *matFooterCellDef></td>
       </ai-mat-select-footer-cell>
-
       <ai-mat-column-table
         title="Código"
-        matColumnDef="id"
+        matColumnDef="code"
         type="string"
         [sort]="true"
         minWidth="50px"
+        defaultFilter="startswith"
       >
         <td mat-cell *matCellDef="let row" class="text-left">
-          {{ row.id }}
+          {{ row.code }}
         </td>
       </ai-mat-column-table>
-
       <ai-mat-column-table
         title="Nombre"
         matColumnDef="name"
         type="string"
         [sort]="true"
         minWidth="50px"
+        defaultFilter="startswith"
       >
         <td mat-cell *matCellDef="let row" class="text-left">
           {{ row.name }}
         </td>
       </ai-mat-column-table>
-
       <ai-mat-column-table
         title="Siglas"
         matColumnDef="initials"
         type="string"
         [sort]="true"
         minWidth="50px"
+        defaultFilter="startswith"
       >
         <td mat-cell *matCellDef="let row" class="text-left">
           {{ row.initials }}
@@ -67,13 +67,8 @@
         <td mat-cell *matCellDef="let row" style="padding-right: 0">
           <div style="text-align: center">
             <div style="display: inline-flex">
-              <button
-                (click)="$event.stopPropagation(); edit(row.id)"
-                mat-icon-button
-                mat-button
-                matTooltip="Editar"
-                matTooltipPosition="above"
-              >
+              <button (click)="$event.stopPropagation(); edit(row)"
+                      mat-icon-button mat-button matTooltip="Editar" matTooltipPosition="above">
                 <mat-icon fontSet="material-icons-outlined">edit</mat-icon>
               </button>
             </div>

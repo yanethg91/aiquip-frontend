@@ -1,4 +1,5 @@
 export * from './find-one-resource-service-equip-types.interface';
+export * from './find-one-resource-service-eq-groups.interface';
 export * from './find-one-resource-service-brand.interface';
 export * from './find-one-resource-service-gest-models.interface';
 export * from './find-one-resource-service-people.interface';

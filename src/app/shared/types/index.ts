@@ -1,3 +1,4 @@
+export * from './find-one-resource-eq-groups.type';
 export * from './find-one-resource-equip-types.type';
 export * from './find-one-resource-brand.type';
 export * from './find-one-resource-gest-models.type';

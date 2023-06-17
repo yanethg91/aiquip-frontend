@@ -1,11 +1,5 @@
-// @Autor:Gianni Martinez
-import {
-  Component,
-  EventEmitter,
-  Input,
-  Output,
-  ViewChild,
-} from '@angular/core';
+// @Autor:Javier Aleaga
+import { Component, ViewChild } from '@angular/core';
 import { Router } from '@angular/router';
 
 import { MatDialog } from '@angular/material/dialog';
@@ -14,9 +8,10 @@ import { DataGridComponent } from 'src/app/shared/components/data-grid/component
 import { DialogBasicComponent } from 'src/app/core/components/dialog-basic/dialog-basic.component';
 import { SnackBarService } from 'src/app/core/components/snack-bar/snack-bar.service';
 import { CrudDialogTypeEnum } from '@shared/enums/dialog.enum';
-import { IEqGroups } from '../../eq-groups/interfaces/eq-groups.interface';
-import { EqGroupsComponent } from '../../eq-groups/create/eq-groups.component';
-import { EqGroupsService } from '../../eq-groups/eq-groups.service';
+import { IEqGroups } from '../interfaces/eq-groups.interface';
+import { EqGroupsService } from '../eq-groups.service';
+import { CreateComponent } from '../create/create.component';
+import { GlobalFormInputsMessage } from '@shared/enums/globals-form-messages.enum';
 
 @Component({
   selector: 'ai-list-equipment',
@@ -24,8 +19,6 @@ import { EqGroupsService } from '../../eq-groups/eq-groups.service';
   styleUrls: ['./list.component.scss'],
 })
 export class ListComponent {
-  // @Output() emitter = new EventEmitter<Array<unknown>>();
-  // @Input() hideOptions = false;
   @ViewChild('tabla')
   tabla!: DataGridComponent<IEqGroups>;
 
@@ -38,39 +31,44 @@ export class ListComponent {
     public dialog: MatDialog
   ) {}
 
-  // @Output()
-  // emitSelectedValues(event: Array<unknown>) {
-  //   this.emitter.emit(event);
-  // }
+  get dataSelectId(): string[] {
+    return this.tabla?.selection.selected ?? [];
+  }
+
+  get hasDataSelected(): boolean {
+    return this.tabla?.selection.hasValue() ?? false;
+  }
 
   add(): void {
-    console.log('openDialog button');
     this.dialog
-      .open(EqGroupsComponent, {
+      .open(CreateComponent, {
         disableClose: true,
         width: '800px',
+        data: {
+          createType: CrudDialogTypeEnum.CREATE,
+        },
       })
       .afterClosed()
       .subscribe((result: boolean) => {
-        console.log(result);
+        this.tabla.reloadData();
       });
   }
 
-  edit(id: string): void {
-    console.log(id);
+  edit(row: any): void {
     this.dialog
-      .open(EqGroupsComponent, {
+      .open(CreateComponent, {
         disableClose: true,
         width: '800px',
-        data: { createType: CrudDialogTypeEnum.EDIT },
+        data: { createType: CrudDialogTypeEnum.EDIT, obj: row },
       })
       .afterClosed()
       .subscribe((result: boolean) => {
-        console.log(result);
+        this.tabla.reloadData();
       });
   }
 
   deleteMany() {
+    const ids = this.tabla.selection.selected;
     this.dialog
       .open(DialogBasicComponent, {
         data: {
@@ -80,7 +78,15 @@ export class ListComponent {
       .afterClosed()
       .subscribe((result: boolean) => {
         if (result) {
-          // this.snackBarService?.openSnackBar('Test Messange', 'Cerrar');
+          if (result) {
+            this.service.deleteEqGroups(ids).subscribe(() => {
+              this.tabla.reloadData();
+              this.tabla.selection.clear();
+              this.snackBarService?.openSnackBar(
+                GlobalFormInputsMessage.DELETE_SUCCESSFUL
+              );
+            });
+          }
         }
       });
   }
