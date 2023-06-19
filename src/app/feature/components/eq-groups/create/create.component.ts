@@ -169,7 +169,7 @@ export class CreateComponent {
           id: this.data.obj.id,
           code: this.createForm.controls['code'].value!,
           name: this.createForm.controls['name'].value!,
-          initials: this.createForm.controls['initials'].value!,
+          initials: this.createForm.controls['initials'].value!.toUpperCase(),
         })
         .subscribe({
           next: () => {
