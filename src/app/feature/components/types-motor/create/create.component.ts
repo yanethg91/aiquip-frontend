@@ -131,7 +131,7 @@ export class CreateComponent {
       this.service
         .createTypesMotor({
           name: this.createForm.controls['name'].value!,
-          initials: this.createForm.controls['initials'].value!,
+          initials: this.createForm.controls['initials'].value!.toUpperCase(),
         })
         .subscribe({
           next: () => {
