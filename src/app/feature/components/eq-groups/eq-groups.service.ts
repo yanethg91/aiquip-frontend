@@ -6,41 +6,109 @@ import {
   ISorting,
   IPaginateOutDTO,
   IServeData,
+  IPaginateDTO,
 } from '@shared/components/data-grid/component/interface';
 
-import { delay, of } from 'rxjs';
+import { map, take } from 'rxjs';
 import { IEqGroups } from './interfaces/eq-groups.interface';
-
-const fakeData: IEqGroups[] = [
-  {
-    id: '1',
-    name: 'Marítimo',
-    initials: 'M',
-  },
-  {
-    id: '2',
-    name: 'Construcción',
-    initials: 'C',
-  },
-  {
-    id: '3',
-    name: 'Transporte',
-    initials: 'T',
-  },
-];
+import {
+  CREATE_EQ_GROUPS,
+  GET_ALL_EQ_GROUPS,
+  REMOVE_EQ_GROUPS,
+  UPDATE_EQ_GROUPS,
+} from './eq-groups.queries';
+import { SnackBarService } from '@core/components/snack-bar/snack-bar.service';
+import { Apollo } from 'apollo-angular';
+import { IEqGroupsCreate } from './interfaces/eq-groups-create.interface';
+import { IEqGroupsUpdate } from './interfaces/eq-groups-update.interface';
 
 @Injectable()
 export class EqGroupsService implements IServeData<IEqGroups> {
+  constructor(
+    private apollo: Apollo,
+    private readonly snackBarService: SnackBarService
+  ) {}
+
   findAllPagination(
     skip?: number,
     take?: number | undefined,
-    sort?: ISorting | undefined,
-    dataFilter?: ISearchFilter[],
-    dataFilterAnd?: ISearchFilter[]
+    sortField?: ISorting | undefined,
+    searchFields?: ISearchFilter[],
+    orSearchFields?: ISearchFilter[]
   ): Observable<IPaginateOutDTO<IEqGroups>> {
-    return of({
-      count: 3,
-      items: fakeData,
-    }).pipe(delay(10));
+    const page: IPaginateDTO = {
+      skip,
+      take,
+      sortField,
+      searchFields,
+      orSearchFields,
+    };
+    return this.getEqGroups(page);
+  }
+
+  findOneResource(page: IPaginateDTO): Observable<IEqGroups | undefined> {
+    return this.apollo
+      .watchQuery({
+        query: GET_ALL_EQ_GROUPS,
+        variables: {
+          page,
+        },
+      })
+      .valueChanges.pipe(
+        take(1),
+        map((data) => {
+          return (
+            data.data as {
+              getEquipmentGroup: IPaginateOutDTO<IEqGroups>;
+            }
+          ).getEquipmentGroup.items[0];
+        })
+      );
+  }
+
+  getEqGroups(page: IPaginateDTO): Observable<IPaginateOutDTO<IEqGroups>> {
+    return this.apollo
+      .watchQuery<{ getEquipmentGroup: IPaginateOutDTO<IEqGroups> }>({
+        query: GET_ALL_EQ_GROUPS,
+        variables: {
+          page,
+        },
+      })
+      .valueChanges.pipe(
+        take(1),
+        map((data) => {
+          return data.data.getEquipmentGroup;
+        })
+      );
+  }
+
+  createEqGroups(eqGroup: IEqGroupsCreate): Observable<unknown> {
+    console.log('Este es el objeto', eqGroup);
+    return this.apollo.mutate({
+      mutation: CREATE_EQ_GROUPS,
+      variables: {
+        input: eqGroup,
+      },
+    });
+  }
+
+  updateEqGroups(eqGroup: IEqGroupsUpdate): Observable<unknown> {
+    console.log('Este es el objeto a actualizar', eqGroup);
+    return this.apollo.mutate({
+      mutation: UPDATE_EQ_GROUPS,
+      variables: {
+        input: eqGroup,
+      },
+    });
+  }
+
+  deleteEqGroups(eqGroupsIds: string[]) {
+    console.log('Estos son los ids a eliminar', eqGroupsIds);
+    return this.apollo.mutate({
+      mutation: REMOVE_EQ_GROUPS,
+      variables: {
+        ids: eqGroupsIds,
+      },
+    });
   }
 }

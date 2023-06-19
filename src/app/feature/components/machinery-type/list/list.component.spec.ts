@@ -1,18 +1,18 @@
 // @Autor:Gianni Martinez
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { EqGroupsComponent } from './eq-groups.component';
+import { ListComponent } from './list.component';
 
-describe('EqGroupsComponent', () => {
-  let component: EqGroupsComponent;
-  let fixture: ComponentFixture<EqGroupsComponent>;
+describe('ListComponent', () => {
+  let component: ListComponent;
+  let fixture: ComponentFixture<ListComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [EqGroupsComponent],
+      declarations: [ListComponent],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(EqGroupsComponent);
+    fixture = TestBed.createComponent(ListComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

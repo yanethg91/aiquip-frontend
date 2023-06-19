@@ -14,48 +14,16 @@ import { IGestModels } from './interfaces/gest-models.interface';
 import {
   CREATE_MODEL,
   GET_ALL_BRANDS,
-  // CREATE_EQUIP_TYPES,
-  // GET_ALL_EQUIPMENT_GROUP,
-  // GET_ALL_EQUIPMENT_TYPE,
-  // GET_ALL_EQUIPMENT_TYPE_WITHOUT_EQUIP_GROUP,
   GET_ALL_MODELS,
+  GET_ALL_MODELS_WITHOUT_BRAND,
   REMOVE_MODEL,
   UPDATE_MODEL,
-  // REMOVE_EQUIP_TYPES,
-  // UPDATE_EQUIP_TYPES,
 } from './gest-models.queries';
 import { Apollo } from 'apollo-angular';
 import { SnackBarService } from '@core/components/snack-bar/snack-bar.service';
 import { IBrand } from '../brands/interfaces/brands.interface';
 import { IGestModelsCreate } from './interfaces/gest-models-create.interface';
 import { IGestModelsUpdate } from './interfaces/gest-models-update.interface';
-// import { IEqGroups } from '../eq-groups/interfaces/eq-groups.interface';
-// import { IEquipTypeCreate } from './interfaces/gest-models-create.interface';
-// import { IEquipTypesUpdate } from './interfaces/gest-models-update.interface';
-
-// const fakeData: IGestModels[] = [
-//   {
-//     id: '1',
-//     name: 'Equipo #1',
-//     code: '1',
-//     initials: 'D1',
-//     equipmentGroup: 'Uno ahí',
-//   },
-//   {
-//     id: '2',
-//     name: 'Equipo #2',
-//     code: '2',
-//     initials: 'E2',
-//     equipmentGroup: 'Uno allá',
-//   },
-//   {
-//     id: '3',
-//     name: 'Equipo #3',
-//     code: '3',
-//     initials: 'C3',
-//     equipmentGroup: 'Uno aquí',
-//   },
-// ];
 
 @Injectable()
 export class GestModelsService implements IServeData<IGestModels> {
@@ -83,25 +51,25 @@ export class GestModelsService implements IServeData<IGestModels> {
     return this.getModesls(page);
   }
 
-  // findOneResource(page: IPaginateDTO): Observable<IEquipTypes | undefined> {
-  //   return this.apollo
-  //     .watchQuery({
-  //       query: GET_ALL_EQUIPMENT_TYPE_WITHOUT_EQUIP_GROUP,
-  //       variables: {
-  //         page,
-  //       },
-  //     })
-  //     .valueChanges.pipe(
-  //       take(1),
-  //       map((data) => {
-  //         return (
-  //           data.data as {
-  //             getEquipmentType: IPaginateOutDTO<IEquipTypes>;
-  //           }
-  //         ).getEquipmentType.items[0];
-  //       })
-  //     );
-  // }
+  findOneResource(page: IPaginateDTO): Observable<IGestModels | undefined> {
+    return this.apollo
+      .watchQuery({
+        query: GET_ALL_MODELS_WITHOUT_BRAND,
+        variables: {
+          page,
+        },
+      })
+      .valueChanges.pipe(
+        take(1),
+        map((data) => {
+          return (
+            data.data as {
+              getModel: IPaginateOutDTO<IGestModels>;
+            }
+          ).getModel.items[0];
+        })
+      );
+  }
 
   getModesls(page: IPaginateDTO): Observable<IPaginateOutDTO<IGestModels>> {
     return this.apollo

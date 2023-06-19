@@ -17,6 +17,19 @@ export const GET_ALL_MODELS = gql`
   }
 `;
 
+export const GET_ALL_MODELS_WITHOUT_BRAND = gql`
+  query getAllModel($page: PaginateDTO!) {
+    getModel(paginationDto: $page) {
+      count
+      items {
+        id
+        name
+        code
+      }
+    }
+  }
+`;
+
 export const GET_ALL_BRANDS = gql`
   query getAllBrand($page: PaginateDTO!) {
     getBrand(paginationDto: $page) {

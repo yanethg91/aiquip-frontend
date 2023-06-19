@@ -24,7 +24,6 @@ import { EquipTypesService } from '../equip-types.service';
 
 import { AiValidators } from '@shared/validators/ai-validators.class';
 import { CreateDialogData } from '@shared/interfaces/create-dialog-data.interface';
-// import { ITechnicalCommittees } from '../interfaces/technical-committees.interface';
 import { ICreateFormEquipTypes } from '@shared/interfaces/create-form-equip-types.interface';
 import { TitleComponent } from '@shared/components/title/title.component';
 import { getLabelCreateDialog } from '@shared/constants/create-dialog.constant';
@@ -122,7 +121,7 @@ export class CreateComponent {
     @Inject(MAT_DIALOG_DATA)
     public data: CreateDialogData
   ) {
-    service
+    this.service
       .getEquipGroup({
         skip: 0,
         take: -1,
