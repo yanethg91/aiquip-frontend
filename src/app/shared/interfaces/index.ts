@@ -5,6 +5,7 @@ export * from './find-one-resource-service-brand.interface';
 export * from './find-one-resource-service-gest-models.interface';
 export * from './find-one-resource-service-people.interface';
 export * from './find-one-resource-service-act-sit.interface';
+export * from './find-one-resource-service-tech-states.interface';
 export * from './create-dialog-data.interface';
 export * from './create-form-group';
 export * from './create-form-manage-documents';
