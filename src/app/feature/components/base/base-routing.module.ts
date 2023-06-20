@@ -70,6 +70,13 @@ const routes: Routes = [
             (m) => m.LowComponentsModule
           ),
       },
+      {
+        path: 'equips/state-low-components',
+        loadChildren: () =>
+          import('../state-low-components/state-low-components.module').then(
+            (m) => m.StateLowComponentsModule
+          ),
+      },
     ],
   },
   { path: '', redirectTo: 'nomenclators', pathMatch: 'full' },
