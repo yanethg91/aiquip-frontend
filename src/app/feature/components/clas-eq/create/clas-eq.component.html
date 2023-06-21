@@ -1,0 +1,74 @@
+<!-- @Autor:Gianni Martinez -->
+<ai-title
+  mat-dialog-title
+  cdkDrag
+  cdkDragHandle
+  cdkDragRootElement=".cdk-overlay-pane"
+  class="title-dialog--drag"
+>
+  {{ labelTitle }} Clasificadores de equipos
+</ai-title>
+
+<div mat-dialog-content>
+  <form
+    class="container form-container"
+    [formGroup]="createForm"
+    fxLayout="column"
+  >
+    <mat-form-field appearance="standard">
+      <mat-label class="required">Id:</mat-label>
+      <input matInput formControlName="id" type="text" />
+    </mat-form-field>
+
+    <mat-form-field appearance="standard">
+      <mat-label class="required">País:</mat-label>
+      <input matInput formControlName="country" type="text" class="uppercase" />
+    </mat-form-field>
+
+    <mat-form-field appearance="standard">
+      <mat-label class="required">Marca:</mat-label>
+      <input
+        matInput
+        formControlName="trademark"
+        type="text"
+        class="uppercase"
+      />
+    </mat-form-field>
+
+    <mat-form-field appearance="standard">
+      <mat-label class="required">Modelo:</mat-label>
+      <input matInput formControlName="model" type="text" class="uppercase" />
+    </mat-form-field>
+
+    <mat-form-field appearance="standard">
+      <mat-label class="required">Tipo de Equipo:</mat-label>
+      <input matInput formControlName="typeEq" type="text" class="uppercase" />
+    </mat-form-field>
+
+    <mat-form-field appearance="standard">
+      <mat-label class="required">Tipo de Maquinaria:</mat-label>
+      <input
+        matInput
+        formControlName="typeMachine"
+        type="text"
+        class="uppercase"
+      />
+    </mat-form-field>
+  </form>
+</div>
+
+<div mat-dialog-actions align="end">
+  <button mat-raised-button type="button" class="btn-width" (click)="cancel()">
+    Cancelar
+  </button>
+  <button
+    (click)="accept()"
+    class="left-space btn-width"
+    mat-raised-button
+    type="submit"
+    color="primary"
+    [disabled]="!createForm.valid"
+  >
+    Aceptar
+  </button>
+</div>
