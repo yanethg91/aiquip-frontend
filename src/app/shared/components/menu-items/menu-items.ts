@@ -40,6 +40,11 @@ export class MenuItems {
               iconName: '',
               route: 'nomenclators/equips/eq-groups',
             },
+            {
+              displayName: 'Clasificadores de equipos',
+              iconName: '',
+              route: 'nomenclators/equips/clas-eq',
+            },
           ],
         },
       ],
