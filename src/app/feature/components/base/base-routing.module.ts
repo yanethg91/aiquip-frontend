@@ -44,6 +44,17 @@ const routes: Routes = [
       },
     ],
   },
+  {
+    path: 'equipsGeneral',
+    component: BaseComponent,
+    children: [
+      {
+        path: 'inv-eq',
+        loadChildren: () =>
+          import('../inv-eq/inv-eq.module').then((m) => m.InvEqModule),
+      },
+    ],
+  },
   { path: '', redirectTo: 'nomenclators', pathMatch: 'full' },
 ];
 

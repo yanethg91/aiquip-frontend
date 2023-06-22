@@ -49,6 +49,18 @@ export class MenuItems {
         },
       ],
     },
+    {
+      displayName: 'Equipos',
+      iconName: 'grid_view',
+      route: 'equipsGeneral',
+      children: [
+        {
+          displayName: 'Inventario de equipos',
+          iconName: '',
+          route: 'equipsGeneral/inv-eq',
+        },
+      ],
+    },
   ];
 
   getMenuitem(): INavItem[] {
