@@ -1,12 +1,14 @@
 import { NgModule } from '@angular/core';
 import { InputNumberDirective } from './input-number.directive';
-import { InputOnlyLettersDirective } from './input-only-letters.directive';
-import { InputOnlyLettersWithSpaceDirective } from './input-only-letters-with-space.directive';
+import { InputAcronymDirective } from './input-acronym.directive';
+import { InputOnlyLettersWithSpaceDirective } from './input-only-letters.directivev2';
+import { InputNoEmojiDirective } from './input-no-emoji.directive';
 
 const directives = [
   InputNumberDirective,
-  InputOnlyLettersDirective,
+  InputAcronymDirective,
   InputOnlyLettersWithSpaceDirective,
+  InputNoEmojiDirective,
 ];
 
 @NgModule({

@@ -1,22 +1,13 @@
-<ai-title
-  mat-dialog-title
-  cdkDrag
-  cdkDragHandle
-  cdkDragRootElement=".cdk-overlay-pane"
-  class="title-dialog--drag"
->
+<ai-title mat-dialog-title cdkDrag cdkDragHandle cdkDragRootElement=".cdk-overlay-pane" class="title-dialog--drag">
   {{ labelTitle }} componente de baja
 </ai-title>
 
 <div mat-dialog-content>
-  <form
-    class="container form-container"
-    [formGroup]="createForm"
-    fxLayout="column"
-  >
+  <form class="container form-container" [formGroup]="createForm" fxLayout="column">
     <mat-form-field appearance="standard">
       <mat-label class="required">Nombre:</mat-label>
-      <input matInput formControlName="name" type="text" appInputOnlyLettersWithSpace [placeholder]="globalFormInputsMessage.INPUT_NAME" [maxlength]="100"/>
+      <input matInput formControlName="name" type="text" appInputOnlyLettersWithSpace
+        [placeholder]="globalFormInputsMessage.INPUT_NAME" [maxlength]="100" />
       <mat-error *ngIf="this.createForm.controls['name'].hasError(formValidationErrorNameEnum.REQUIRED)">
         {{globalFormInputsMessage.INPUT_REQUIERED}}
       </mat-error>
@@ -26,13 +17,15 @@
     </mat-form-field>
     <mat-form-field appearance="standard">
       <mat-label class="required">Descripción:</mat-label>
-      <input matInput formControlName="description" type="text" appInputOnlyLettersWithSpace [placeholder]="globalFormInputsMessage.INPUT_INITIALS_MEDIUM" [maxlength]="50"/>
+      <input matInput formControlName="description" type="text"
+        [placeholder]="globalFormInputsMessage.INPUT_DESCRIPTION" [maxlength]="50" />
       <mat-error *ngIf="this.createForm.controls['description'].hasError(formValidationErrorNameEnum.REQUIRED)">
         {{globalFormInputsMessage.INPUT_REQUIERED}}
       </mat-error>
-      <mat-error *ngIf="this.createForm.controls['description'].hasError(formValidationErrorNameEnum.FIELD_ALREADY_EXIST)">
+      <!-- <mat-error
+        *ngIf="this.createForm.controls['description'].hasError(formValidationErrorNameEnum.FIELD_ALREADY_EXIST)">
         {{globalFormInputsMessage.INPUT_FIELD_ALREADY_EXIST}}
-      </mat-error>
+      </mat-error> -->
     </mat-form-field>
   </form>
 </div>
@@ -41,14 +34,8 @@
   <button mat-raised-button type="button" class="btn-width" (click)="cancel()">
     Cancelar
   </button>
-  <button
-    (click)="accept()"
-    class="left-space btn-width"
-    mat-raised-button
-    type="submit"
-    color="primary"
-    [disabled]="!createForm.valid"
-  >
+  <button (click)="accept()" class="left-space btn-width" mat-raised-button type="submit" color="primary"
+    [disabled]="!createForm.valid">
     Aceptar
   </button>
 </div>

@@ -1,22 +1,14 @@
-<ai-title
-  mat-dialog-title
-  cdkDrag
-  cdkDragHandle
-  cdkDragRootElement=".cdk-overlay-pane"
-  class="title-dialog--drag"
->
+<ai-title mat-dialog-title cdkDrag cdkDragHandle cdkDragRootElement=".cdk-overlay-pane" class="title-dialog--drag">
   {{ labelTitle }} tipo de equipo
 </ai-title>
 
 <div mat-dialog-content>
-  <form
-    class="container form-container"
-    [formGroup]="createForm"
-    fxLayout="column"
-  >
+  <form class="container form-container" [formGroup]="createForm" fxLayout="column">
     <mat-form-field appearance="standard">
       <mat-label class="required">Código:</mat-label>
-      <input matInput formControlName="code" type="text" appInputNumber [maxlength]="10" [placeholder]="globalFormInputsMessage.INPUT_CODE"/>
+      <input matInput formControlName="code" type="text" appInputNoEmoji
+        [formControlDirective]="this.createForm.get('codeM49')" appInputNumber [maxlength]="10"
+        [placeholder]="globalFormInputsMessage.INPUT_CODE" />
       <mat-error *ngIf="this.createForm.controls['code'].hasError(formValidationErrorNameEnum.REQUIRED)">
         {{globalFormInputsMessage.INPUT_REQUIERED}}
       </mat-error>
@@ -27,7 +19,9 @@
 
     <mat-form-field appearance="standard">
       <mat-label class="required">Nombre:</mat-label>
-      <input matInput formControlName="name" type="text" appInputOnlyLettersWithSpace [placeholder]="globalFormInputsMessage.INPUT_NAME"/>
+      <input matInput formControlName="name" type="text" appInputNoEmoji [formControlDirective]="this.createForm.get('name')"
+      appInputOnlyLettersWithSpace
+        [placeholder]="globalFormInputsMessage.INPUT_NAME" />
       <mat-error *ngIf="this.createForm.controls['name'].hasError(formValidationErrorNameEnum.REQUIRED)">
         {{globalFormInputsMessage.INPUT_REQUIERED}}
       </mat-error>
@@ -38,7 +32,9 @@
 
     <mat-form-field appearance="standard">
       <mat-label class="required">Siglas:</mat-label>
-      <input matInput class="uppercase" formControlName="initials" type="text" appInputOnlyLetters [maxlength]="10" [placeholder]="globalFormInputsMessage.INPUT_INITIALS"/>
+      <input matInput formControlName="initials" type="text" appInputNoEmoji
+      [formControlDirective]="this.createForm.get('initials')" appInputAcronym [maxlength]="10"
+        [placeholder]="globalFormInputsMessage.INPUT_INITIALS" />
       <mat-error *ngIf="this.createForm.controls['initials'].hasError(formValidationErrorNameEnum.REQUIRED)">
         {{globalFormInputsMessage.INPUT_REQUIERED}}
       </mat-error>
@@ -62,14 +58,8 @@
   <button mat-raised-button type="button" class="btn-width" (click)="cancel()">
     Cancelar
   </button>
-  <button
-    (click)="accept()"
-    class="left-space btn-width"
-    mat-raised-button
-    type="submit"
-    color="primary"
-    [disabled]="!createForm.valid"
-  >
+  <button (click)="accept()" class="left-space btn-width" mat-raised-button type="submit" color="primary"
+    [disabled]="!createForm.valid">
     Aceptar
   </button>
 </div>
