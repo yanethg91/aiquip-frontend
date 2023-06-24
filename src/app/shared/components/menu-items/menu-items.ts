@@ -60,6 +60,16 @@ export class MenuItems {
               iconName: '',
               route: 'nomenclators/equips/machinery-type',
             },
+            {
+              displayName: 'Componentes de baja',
+              iconName: '',
+              route: 'nomenclators/equips/low-components',
+            },
+            {
+              displayName: 'Estado de componentes',
+              iconName: '',
+              route: 'nomenclators/equips/state-low-components',
+            },
           ],
         },
       ],

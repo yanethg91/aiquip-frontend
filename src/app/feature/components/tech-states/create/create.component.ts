@@ -37,7 +37,7 @@ import {
   createDialogIdFn,
   createFindOneResourceFnTechStates,
 } from '@shared/functions';
-import { ICreateFormTypesMotor } from '@shared/interfaces/create-form-types-motor.interface';
+import { ICreateFormTechStates } from '@shared/interfaces/create-form-tech-states';
 
 @Component({
   selector: 'ai-technical-committees-modal',
@@ -62,7 +62,7 @@ import { ICreateFormTypesMotor } from '@shared/interfaces/create-form-types-moto
   ],
 })
 export class CreateComponent {
-  createForm = new FormGroup<ICreateFormTypesMotor>({
+  createForm = new FormGroup<ICreateFormTechStates>({
     name: new FormControl('', {
       validators: [
         Validators.required,
