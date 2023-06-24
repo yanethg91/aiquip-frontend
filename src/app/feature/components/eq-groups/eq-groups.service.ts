@@ -43,6 +43,7 @@ export class EqGroupsService implements IServeData<IEqGroups> {
       searchFields,
       orSearchFields,
     };
+    console.log('looking for page', page);
     return this.getEqGroups(page);
   }
 

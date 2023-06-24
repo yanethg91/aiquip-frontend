@@ -1,4 +1,5 @@
-import { Directive, HostListener, Input } from '@angular/core';
+import { Directive, HostListener, Input, Optional } from '@angular/core';
+import { NgControl } from '@angular/forms';
 
 @Directive({
   selector: '[appInputNumber]',
@@ -20,6 +21,8 @@ export class InputNumberDirective {
 
   private _ultimateKey = '';
 
+  constructor(@Optional() private ngControl: NgControl) {}
+
   @HostListener('keydown', ['$event'])
   keyDownShiftN(event: KeyboardEvent): void {
     if (
@@ -29,6 +32,12 @@ export class InputNumberDirective {
     ) {
       this._ultimateKey = event.key;
     } else event.preventDefault();
+  }
+
+  @HostListener('input', ['$event'])
+  validar(event: Event) {
+    const eventTarget = event.target as HTMLInputElement;
+    this.ngControl.control?.setValue(eventTarget.value.replace(/[^0-9]/g, ''));
   }
 
   @HostListener('paste', ['$event'])

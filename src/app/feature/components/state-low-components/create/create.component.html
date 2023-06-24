@@ -1,22 +1,14 @@
-<ai-title
-  mat-dialog-title
-  cdkDrag
-  cdkDragHandle
-  cdkDragRootElement=".cdk-overlay-pane"
-  class="title-dialog--drag"
->
+<ai-title mat-dialog-title cdkDrag cdkDragHandle cdkDragRootElement=".cdk-overlay-pane" class="title-dialog--drag">
   {{ labelTitle }} estado de componente de baja
 </ai-title>
 
 <div mat-dialog-content>
-  <form
-    class="container form-container"
-    [formGroup]="createForm"
-    fxLayout="column"
-  >
+  <form class="container form-container" [formGroup]="createForm" fxLayout="column">
     <mat-form-field appearance="standard">
       <mat-label class="required">Nombre:</mat-label>
-      <input matInput formControlName="name" type="text" appInputOnlyLettersWithSpace [placeholder]="globalFormInputsMessage.INPUT_NAME" [maxlength]="100"/>
+      <input matInput formControlName="name" type="text" appInputNoEmoji
+        [formControlDirective]="this.createForm.get('name')" appInputOnlyLettersWithSpace
+        [placeholder]="globalFormInputsMessage.INPUT_NAME" [maxlength]="100" />
       <mat-error *ngIf="this.createForm.controls['name'].hasError(formValidationErrorNameEnum.REQUIRED)">
         {{globalFormInputsMessage.INPUT_REQUIERED}}
       </mat-error>
@@ -31,14 +23,8 @@
   <button mat-raised-button type="button" class="btn-width" (click)="cancel()">
     Cancelar
   </button>
-  <button
-    (click)="accept()"
-    class="left-space btn-width"
-    mat-raised-button
-    type="submit"
-    color="primary"
-    [disabled]="!createForm.valid"
-  >
+  <button (click)="accept()" class="left-space btn-width" mat-raised-button type="submit" color="primary"
+    [disabled]="!createForm.valid">
     Aceptar
   </button>
 </div>

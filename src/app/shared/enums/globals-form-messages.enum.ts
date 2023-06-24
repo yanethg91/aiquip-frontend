@@ -10,6 +10,7 @@ export enum GlobalFormInputsMessage {
   INPUT_INITIALS = 'Sólo letras mayúsculas hasta 10 caracteres.',
   INPUT_INITIALS_MEDIUM = 'Sólo admite letras hasta 50 caracteres.',
   INPUT_BRAND = 'Sólo letras hasta 100 caracteres.',
+  INPUT_DESCRIPTION = 'Sólo 255 caracteres.',
 
   CREATE_SUCCESSFUL = 'El elemento ha sido registrado satisfactoriamente.',
   CREATE_ERROR = 'Ocurrio un error al tratar de crear el archivo.',
