@@ -24,15 +24,12 @@ import { GestModelsService } from '../gest-models.service';
 
 import { AiValidators } from '@shared/validators/ai-validators.class';
 import { CreateDialogData } from '@shared/interfaces/create-dialog-data.interface';
-// import { ITechnicalCommittees } from '../interfaces/technical-committees.interface';
-import { ICreateFormEquipTypes } from '@shared/interfaces/create-form-equip-types.interface';
 import { TitleComponent } from '@shared/components/title/title.component';
 import { getLabelCreateDialog } from '@shared/constants/create-dialog.constant';
 import { CrudDialogTypeEnum } from '@shared/enums/dialog.enum';
 import { FormMaxLengthEnum } from '@shared/enums/form-max-length.enum';
 import { MatSelectModule } from '@angular/material/select';
 import { GlobalFormInputsMessage } from '@shared/enums/globals-form-messages.enum';
-import { IEqGroups } from '@feature/components/eq-groups/interfaces/eq-groups.interface';
 import { SnackBarService } from '@core/components/snack-bar/snack-bar.service';
 import { AiDirectiveModule } from '@shared/directives/ai-directive.module';
 import { FormValidationErrorNameEnum } from '@shared/enums/form-validation-error-name.enum';
@@ -42,13 +39,14 @@ import {
 } from '@shared/functions';
 import { ICreateFormGestModels } from '@shared/interfaces/create-form-gest-models.interface';
 import { IBrand } from '@feature/components/brands/interfaces/brands.interface';
+import { BrandService } from '@feature/components/brands/brands.service';
 
 @Component({
   selector: 'ai-technical-committees-modal',
   templateUrl: './create.component.html',
   styleUrls: ['./create.component.scss'],
   standalone: true,
-  providers: [GestModelsService],
+  providers: [GestModelsService, BrandService],
   imports: [
     CommonModule,
     FormsModule,
@@ -115,9 +113,10 @@ export class CreateComponent {
     public dialogRef: MatDialogRef<CreateComponent>,
     private snackBarService: SnackBarService,
     @Inject(MAT_DIALOG_DATA)
-    public data: CreateDialogData
+    public data: CreateDialogData,
+    public brandService: BrandService
   ) {
-    service
+    brandService
       .getBrands({
         skip: 0,
         take: -1,

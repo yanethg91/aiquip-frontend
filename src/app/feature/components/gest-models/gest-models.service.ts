@@ -9,7 +9,7 @@ import {
   IPaginateDTO,
 } from '@shared/components/data-grid/component/interface';
 
-import { delay, map, of, take } from 'rxjs';
+import { map, take } from 'rxjs';
 import { IGestModels } from './interfaces/gest-models.interface';
 import {
   CREATE_MODEL,
@@ -83,22 +83,6 @@ export class GestModelsService implements IServeData<IGestModels> {
         take(1),
         map((data) => {
           return data.data.getModel;
-        })
-      );
-  }
-
-  getBrands(page: IPaginateDTO): Observable<IPaginateOutDTO<IBrand>> {
-    return this.apollo
-      .watchQuery<{ getBrand: IPaginateOutDTO<IBrand> }>({
-        query: GET_ALL_BRANDS,
-        variables: {
-          page,
-        },
-      })
-      .valueChanges.pipe(
-        take(1),
-        map((data) => {
-          return data.data.getBrand;
         })
       );
   }

@@ -89,22 +89,6 @@ export class EquipTypesService implements IServeData<IEquipTypes> {
       );
   }
 
-  getEquipGroup(page: IPaginateDTO): Observable<IPaginateOutDTO<IEqGroups>> {
-    return this.apollo
-      .watchQuery<{ getEquipmentGroup: IPaginateOutDTO<IEqGroups> }>({
-        query: GET_ALL_EQUIPMENT_GROUP,
-        variables: {
-          page,
-        },
-      })
-      .valueChanges.pipe(
-        take(1),
-        map((data) => {
-          return data.data.getEquipmentGroup;
-        })
-      );
-  }
-
   createEquipType(equipType: IEquipTypeCreate): Observable<unknown> {
     console.log('Este es el objeto', equipType);
     return this.apollo.mutate({
