@@ -9,7 +9,7 @@ import {
   IPaginateDTO,
 } from '@shared/components/data-grid/component/interface';
 
-import { delay, map, of, take } from 'rxjs';
+import { map, take } from 'rxjs';
 
 import { Apollo } from 'apollo-angular';
 import { SnackBarService } from '@core/components/snack-bar/snack-bar.service';
@@ -25,7 +25,6 @@ import {
 
 @Injectable()
 export class PeopleService implements IServeData<IPeople> {
-  equipsGroup = ['Marítimo', 'Construcción', 'Transporte'];
   constructor(
     private apollo: Apollo,
     private readonly snackBarService: SnackBarService

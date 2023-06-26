@@ -39,13 +39,14 @@ import {
   createDialogIdFn,
   createFindOneResourceFnEquipTypes,
 } from '@shared/functions';
+import { EqGroupsService } from '@feature/components/eq-groups/eq-groups.service';
 
 @Component({
   selector: 'ai-technical-committees-modal',
   templateUrl: './create.component.html',
   styleUrls: ['./create.component.scss'],
   standalone: true,
-  providers: [EquipTypesService],
+  providers: [EquipTypesService, EqGroupsService],
   imports: [
     CommonModule,
     FormsModule,
@@ -119,10 +120,11 @@ export class CreateComponent {
     public dialogRef: MatDialogRef<CreateComponent>,
     private snackBarService: SnackBarService,
     @Inject(MAT_DIALOG_DATA)
-    public data: CreateDialogData
+    public data: CreateDialogData,
+    public equipGroupService: EqGroupsService
   ) {
-    this.service
-      .getEquipGroup({
+    this.equipGroupService
+      .getEqGroups({
         skip: 0,
         take: -1,
       })

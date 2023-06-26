@@ -43,7 +43,6 @@ export class EqGroupsService implements IServeData<IEqGroups> {
       searchFields,
       orSearchFields,
     };
-    console.log('looking for page', page);
     return this.getEqGroups(page);
   }
 
@@ -84,7 +83,6 @@ export class EqGroupsService implements IServeData<IEqGroups> {
   }
 
   createEqGroups(eqGroup: IEqGroupsCreate): Observable<unknown> {
-    console.log('Este es el objeto', eqGroup);
     return this.apollo.mutate({
       mutation: CREATE_EQ_GROUPS,
       variables: {
@@ -94,7 +92,6 @@ export class EqGroupsService implements IServeData<IEqGroups> {
   }
 
   updateEqGroups(eqGroup: IEqGroupsUpdate): Observable<unknown> {
-    console.log('Este es el objeto a actualizar', eqGroup);
     return this.apollo.mutate({
       mutation: UPDATE_EQ_GROUPS,
       variables: {
@@ -104,7 +101,6 @@ export class EqGroupsService implements IServeData<IEqGroups> {
   }
 
   deleteEqGroups(eqGroupsIds: string[]) {
-    console.log('Estos son los ids a eliminar', eqGroupsIds);
     return this.apollo.mutate({
       mutation: REMOVE_EQ_GROUPS,
       variables: {
