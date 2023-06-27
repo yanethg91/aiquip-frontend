@@ -1,17 +1,20 @@
 // @Autor:Gianni Martinez
 import { Component, ViewChild } from '@angular/core';
-import { DialogBasicComponent } from '@core/components/dialog-basic/dialog-basic.component';
-import { DataGridComponent } from '@shared/components/data-grid/component/data-grid.component';
-import { ITechStates } from '../interfaces/tech-states.interface';
 import { Router } from '@angular/router';
-import { SnackBarService } from '@core/components/snack-bar/snack-bar.service';
+
 import { MatDialog } from '@angular/material/dialog';
+
+import { DataGridComponent } from 'src/app/shared/components/data-grid/component/data-grid.component';
+import { DialogBasicComponent } from 'src/app/core/components/dialog-basic/dialog-basic.component';
+import { SnackBarService } from 'src/app/core/components/snack-bar/snack-bar.service';
 import { CrudDialogTypeEnum } from '@shared/enums/dialog.enum';
+import { ITechStates } from '../interfaces/tech-states.interface';
 import { TechStatesService } from '../tech-states.service';
-import { TechStatesComponent } from '../create/tech-states.component';
+import { CreateComponent } from '../create/create.component';
+import { GlobalFormInputsMessage } from '@shared/enums/globals-form-messages.enum';
 
 @Component({
-  selector: 'ai-list',
+  selector: 'ai-list-equipment',
   templateUrl: './list.component.html',
   styleUrls: ['./list.component.scss'],
 })
@@ -28,34 +31,48 @@ export class ListComponent {
     public dialog: MatDialog
   ) {}
 
+  get dataSelectId(): string[] {
+    return this.tabla?.selection.selected ?? [];
+  }
+
+  get hasDataSelected(): boolean {
+    return this.tabla?.selection.hasValue() ?? false;
+  }
+
   add(): void {
     console.log('openDialog button');
     this.dialog
-      .open(TechStatesComponent, {
+      .open(CreateComponent, {
         disableClose: true,
         width: '800px',
+        data: {
+          createType: CrudDialogTypeEnum.CREATE,
+        },
       })
       .afterClosed()
       .subscribe((result: boolean) => {
+        this.tabla.reloadData();
         console.log(result);
       });
   }
 
-  edit(id: string): void {
-    console.log(id);
+  edit(row: any): void {
+    console.log('fila a editar', row);
     this.dialog
-      .open(TechStatesComponent, {
+      .open(CreateComponent, {
         disableClose: true,
         width: '800px',
-        data: { createType: CrudDialogTypeEnum.EDIT },
+        data: { createType: CrudDialogTypeEnum.EDIT, obj: row },
       })
       .afterClosed()
       .subscribe((result: boolean) => {
+        this.tabla.reloadData();
         console.log(result);
       });
   }
 
   deleteMany() {
+    const ids = this.tabla.selection.selected;
     this.dialog
       .open(DialogBasicComponent, {
         data: {
@@ -65,7 +82,15 @@ export class ListComponent {
       .afterClosed()
       .subscribe((result: boolean) => {
         if (result) {
-          // this.snackBarService?.openSnackBar('Test Messange', 'Cerrar');
+          if (result) {
+            this.service.deleteTechincalState(ids).subscribe(() => {
+              this.tabla.reloadData();
+              this.tabla.selection.clear();
+              this.snackBarService?.openSnackBar(
+                GlobalFormInputsMessage.DELETE_SUCCESSFUL
+              );
+            });
+          }
         }
       });
   }
