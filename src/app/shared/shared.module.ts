@@ -1,8 +1,8 @@
 import { NgModule } from '@angular/core';
-
+import { AiDirectiveModule } from './directives/ai-directive.module';
 @NgModule({
   declarations: [],
-  imports: [],
-  exports: [],
+  imports: [AiDirectiveModule],
+  exports: [AiDirectiveModule],
 })
 export class SharedModule {}

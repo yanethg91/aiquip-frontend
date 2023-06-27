@@ -1,11 +1,5 @@
 // @Autor:Gianni Martinez
-import {
-  Component,
-  EventEmitter,
-  Input,
-  Output,
-  ViewChild,
-} from '@angular/core';
+import { Component, ViewChild } from '@angular/core';
 import { Router } from '@angular/router';
 
 import { MatDialog } from '@angular/material/dialog';
@@ -16,7 +10,8 @@ import { SnackBarService } from 'src/app/core/components/snack-bar/snack-bar.ser
 import { CrudDialogTypeEnum } from '@shared/enums/dialog.enum';
 import { ITypesMotor } from '../interfaces/types-motor.interface';
 import { TypesMotorService } from '../types-motor.service';
-import { TypesMotorComponent } from '../create/types-motor.component';
+import { CreateComponent } from '../create/create.component';
+import { GlobalFormInputsMessage } from '@shared/enums/globals-form-messages.enum';
 
 @Component({
   selector: 'ai-list-equipment',
@@ -24,8 +19,6 @@ import { TypesMotorComponent } from '../create/types-motor.component';
   styleUrls: ['./list.component.scss'],
 })
 export class ListComponent {
-  // @Output() emitter = new EventEmitter<Array<unknown>>();
-  // @Input() hideOptions = false;
   @ViewChild('tabla')
   tabla!: DataGridComponent<ITypesMotor>;
 
@@ -38,39 +31,48 @@ export class ListComponent {
     public dialog: MatDialog
   ) {}
 
-  // @Output()
-  // emitSelectedValues(event: Array<unknown>) {
-  //   this.emitter.emit(event);
-  // }
+  get dataSelectId(): string[] {
+    return this.tabla?.selection.selected ?? [];
+  }
+
+  get hasDataSelected(): boolean {
+    return this.tabla?.selection.hasValue() ?? false;
+  }
 
   add(): void {
     console.log('openDialog button');
     this.dialog
-      .open(TypesMotorComponent, {
+      .open(CreateComponent, {
         disableClose: true,
         width: '800px',
+        data: {
+          createType: CrudDialogTypeEnum.CREATE,
+        },
       })
       .afterClosed()
       .subscribe((result: boolean) => {
+        this.tabla.reloadData();
         console.log(result);
       });
   }
 
-  edit(id: string): void {
-    console.log(id);
+  edit(row: any): void {
+    console.log('fila a editar', row);
     this.dialog
-      .open(TypesMotorComponent, {
+      .open(CreateComponent, {
         disableClose: true,
         width: '800px',
-        data: { createType: CrudDialogTypeEnum.EDIT },
+        data: { createType: CrudDialogTypeEnum.EDIT, obj: row },
       })
       .afterClosed()
       .subscribe((result: boolean) => {
+        this.tabla.reloadData();
         console.log(result);
       });
   }
 
   deleteMany() {
+    const ids = this.tabla.selection.selected;
     this.dialog
       .open(DialogBasicComponent, {
         data: {
@@ -80,7 +82,15 @@ export class ListComponent {
       .afterClosed()
       .subscribe((result: boolean) => {
         if (result) {
-          // this.snackBarService?.openSnackBar('Test Messange', 'Cerrar');
+          if (result) {
+            this.service.deleteTypesMotor(ids).subscribe(() => {
+              this.tabla.reloadData();
+              this.tabla.selection.clear();
+              this.snackBarService?.openSnackBar(
+                GlobalFormInputsMessage.DELETE_SUCCESSFUL
+              );
+            });
+          }
         }
       });
   }

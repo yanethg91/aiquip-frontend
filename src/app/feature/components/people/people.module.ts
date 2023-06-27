@@ -1,9 +1,8 @@
 // @Autor:Gianni Martinez
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
-
 import { PeopleRoutingModule } from './people-routing.module';
-import { PeopleService } from '@feature/components/people/people.service';
+import { PeopleService } from './people.service';
 
 @NgModule({
   declarations: [],
