@@ -41,6 +41,11 @@ export class MenuItems {
               route: 'nomenclators/equips/eq-groups',
             },
             {
+              displayName: 'Clasificadores de equipos',
+              iconName: '',
+              route: 'nomenclators/equips/clas-eq',
+            },
+            {
               displayName: 'Tipos de equipo',
               iconName: '',
               route: 'nomenclators/equips/equip-types',
@@ -71,6 +76,18 @@ export class MenuItems {
               route: 'nomenclators/equips/state-low-components',
             },
           ],
+        },
+      ],
+    },
+    {
+      displayName: 'Equipos',
+      iconName: 'grid_view',
+      route: 'equipsGeneral',
+      children: [
+        {
+          displayName: 'Inventario de equipos',
+          iconName: '',
+          route: 'equipsGeneral/inv-eq',
         },
       ],
     },

@@ -38,6 +38,22 @@ const routes: Routes = [
           import('../eq-groups/eq-groups.module').then((m) => m.EqGroupsModule),
       },
       {
+        path: 'equips/clas-eq',
+        loadChildren: () =>
+          import('../clas-eq/clas-eq.module').then((m) => m.ClasEqModule),
+      },
+    ],
+  },
+  {
+    path: 'equipsGeneral',
+    component: BaseComponent,
+    children: [
+      {
+        path: 'inv-eq',
+        loadChildren: () =>
+          import('../inv-eq/inv-eq.module').then((m) => m.InvEqModule),
+      },
+      {
         path: 'equips/equip-types',
         loadChildren: () =>
           import('../equip-types/equip-types.module').then(

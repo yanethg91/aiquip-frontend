@@ -1,0 +1,79 @@
+<!-- @Autor:Gianni Martinez -->
+<ai-title
+  mat-dialog-title
+  cdkDrag
+  cdkDragHandle
+  cdkDragRootElement=".cdk-overlay-pane"
+  class="title-dialog--drag"
+>
+  {{ labelTitle }} Inventario de equipos
+</ai-title>
+
+<div mat-dialog-content>
+  <form
+    class="container form-container"
+    [formGroup]="createForm"
+    fxLayout="column"
+  >
+    <mat-form-field appearance="standard">
+      <mat-label class="required">No. inventario:</mat-label>
+      <input matInput formControlName="id" type="text" />
+    </mat-form-field>
+
+    <mat-form-field appearance="standard">
+      <mat-label class="required">Matrícula:</mat-label>
+      <input matInput formControlName="registration" type="text" class="uppercase" />
+    </mat-form-field>
+
+  <mat-form-field appearance="standard">
+    <mat-label class="required">Tipo de equipo:</mat-label>
+    <input matInput formControlName="typeEq" type="text" class="uppercase" />
+  </mat-form-field>
+
+<mat-form-field appearance="standard">
+    <mat-label class="required">Marca:</mat-label>
+    <input matInput formControlName="trademark" type="text" class="uppercase" />
+  </mat-form-field>
+
+<mat-form-field appearance="standard">
+    <mat-label class="required">Modelo:</mat-label>
+    <input matInput formControlName="model" type="text" class="uppercase" />
+  </mat-form-field>
+
+<mat-form-field appearance="standard">
+    <mat-label class="required">No. serie:</mat-label>
+    <input matInput formControlName="serial" type="text" class="uppercase" />
+  </mat-form-field>
+
+<mat-form-field appearance="standard">
+    <mat-label class="required">S. Actual:</mat-label>
+    <input matInput formControlName="actualSit" type="text" class="uppercase" />
+  </mat-form-field>
+
+<mat-form-field appearance="standard">
+    <mat-label class="required">Estado:</mat-label>
+    <input matInput formControlName="state" type="text" class="uppercase" />
+  </mat-form-field>
+
+<mat-form-field appearance="standard">
+    <mat-label class="required">Entidad:</mat-label>
+    <input matInput formControlName="entity" type="text" class="uppercase" />
+  </mat-form-field>
+</form>
+</div>
+
+<div mat-dialog-actions align="end">
+  <button mat-raised-button type="button" class="btn-width" (click)="cancel()">
+    Cancelar
+  </button>
+  <button
+    (click)="accept()"
+    class="left-space btn-width"
+    mat-raised-button
+    type="submit"
+    color="primary"
+    [disabled]="!createForm.valid"
+  >
+    Aceptar
+  </button>
+</div>
