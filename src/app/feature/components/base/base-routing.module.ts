@@ -44,6 +44,57 @@ const routes: Routes = [
       },
     ],
   },
+  {
+    path: 'equipsGeneral',
+    component: BaseComponent,
+    children: [
+      {
+        path: 'inv-eq',
+        loadChildren: () =>
+          import('../inv-eq/inv-eq.module').then((m) => m.InvEqModule),
+      },
+      {
+        path: 'equips/equip-types',
+        loadChildren: () =>
+          import('../equip-types/equip-types.module').then(
+            (m) => m.EquipTypesModule
+          ),
+      },
+      {
+        path: 'equips/brands',
+        loadChildren: () =>
+          import('../brands/brands.module').then((m) => m.BrandModule),
+      },
+      {
+        path: 'equips/models',
+        loadChildren: () =>
+          import('../gest-models/gest-models.module').then(
+            (m) => m.GestModelsModule
+          ),
+      },
+      {
+        path: 'equips/machinery-type',
+        loadChildren: () =>
+          import('../machinery-type/machinery-type.module').then(
+            (m) => m.MachineryTypeModule
+          ),
+      },
+      {
+        path: 'equips/low-components',
+        loadChildren: () =>
+          import('../low-components/low-components.module').then(
+            (m) => m.LowComponentsModule
+          ),
+      },
+      {
+        path: 'equips/state-low-components',
+        loadChildren: () =>
+          import('../state-low-components/state-low-components.module').then(
+            (m) => m.StateLowComponentsModule
+          ),
+      },
+    ],
+  },
   { path: '', redirectTo: 'nomenclators', pathMatch: 'full' },
 ];
 
