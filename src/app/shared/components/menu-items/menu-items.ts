@@ -45,7 +45,49 @@ export class MenuItems {
               iconName: '',
               route: 'nomenclators/equips/clas-eq',
             },
+            {
+              displayName: 'Tipos de equipo',
+              iconName: '',
+              route: 'nomenclators/equips/equip-types',
+            },
+            {
+              displayName: 'Marcas',
+              iconName: '',
+              route: 'nomenclators/equips/brands',
+            },
+            {
+              displayName: 'Modelos',
+              iconName: '',
+              route: 'nomenclators/equips/models',
+            },
+            {
+              displayName: 'Tipos de maquinaria',
+              iconName: '',
+              route: 'nomenclators/equips/machinery-type',
+            },
+            {
+              displayName: 'Componentes de baja',
+              iconName: '',
+              route: 'nomenclators/equips/low-components',
+            },
+            {
+              displayName: 'Estado de componentes',
+              iconName: '',
+              route: 'nomenclators/equips/state-low-components',
+            },
           ],
+        },
+      ],
+    },
+    {
+      displayName: 'Equipos',
+      iconName: 'grid_view',
+      route: 'equipsGeneral',
+      children: [
+        {
+          displayName: 'Inventario de equipos',
+          iconName: '',
+          route: 'equipsGeneral/inv-eq',
         },
       ],
     },
