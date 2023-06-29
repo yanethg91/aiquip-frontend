@@ -31,6 +31,17 @@ $light-theme-background-palette: (
   drop-bar-hover: #dcdcdc,
   drop-bar-resize: #dcdcdc,
   scrollbar: #dcdcdc,
+
+  menu-button: #757575,
+  menu-button-focus1: rgba(224, 224, 224, 0.8),
+  menu-button-focus2: #c33143,
+  menu-button-hover: rgb(245 245 245),
+  menu-button-active: rgb(245 245 245),
+  menu-button-led-activity: #c33143,
+
+  menu-button__pin-icon-hover: #d2d0d0,
+  menu-button__pin-icon-icon: #8f9bb3,
+
   basic: #edf1f7,
   success: #34b538,
   info: #0095ff,

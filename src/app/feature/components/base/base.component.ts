@@ -8,6 +8,8 @@ import {
 } from '@angular/core';
 import { MediaMatcher } from '@angular/cdk/layout';
 import { OverlayContainer } from '@angular/cdk/overlay';
+import { MatIconRegistry } from '@angular/material/icon';
+import { DomSanitizer } from '@angular/platform-browser';
 
 @Component({
   selector: 'ai-base',
@@ -24,11 +26,14 @@ export class BaseComponent implements OnDestroy, AfterContentChecked {
   constructor(
     media: MediaMatcher,
     public overlay: OverlayContainer,
-    private change: ChangeDetectorRef
+    private change: ChangeDetectorRef,
+    private matIconRegistry: MatIconRegistry,
+    private domSanitizer: DomSanitizer
   ) {
     this.mobileQuery = media.matchMedia('(min-width: 768px)');
     this._mobileQueryListener = () => change.detectChanges();
     this.mobileQuery.addEventListener('change', this._mobileQueryListener);
+    this.loadIcon();
   }
 
   ngAfterContentChecked(): void {
@@ -41,5 +46,16 @@ export class BaseComponent implements OnDestroy, AfterContentChecked {
 
   changeClassName(state: string): void {
     this.className = state;
+  }
+
+  loadIcon(): void {
+    this.iconRegistry('push_pin', 'assets/img/svg/push_pin_outline.svg');
+  }
+
+  iconRegistry(iconName: string, url: string): void {
+    this.matIconRegistry.addSvgIcon(
+      iconName,
+      this.domSanitizer.bypassSecurityTrustResourceUrl(url)
+    );
   }
 }

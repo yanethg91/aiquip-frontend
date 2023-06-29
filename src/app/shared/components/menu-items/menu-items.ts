@@ -8,7 +8,6 @@ export class MenuItems {
     {
       displayName: 'Nomencladores',
       iconName: 'grid_view',
-      route: 'nomenclators',
       children: [
         {
           displayName: 'Personas y cargos',
@@ -18,7 +17,6 @@ export class MenuItems {
         {
           displayName: 'Equipos',
           iconName: '',
-          route: 'nomenclators/equips',
           children: [
             {
               displayName: 'Tipos de motor',
@@ -48,32 +46,32 @@ export class MenuItems {
             {
               displayName: 'Tipos de equipo',
               iconName: '',
-              route: 'nomenclators/equips/equip-types',
+              route: 'equipsGeneral/equips/equip-types',
             },
             {
               displayName: 'Marcas',
               iconName: '',
-              route: 'nomenclators/equips/brands',
+              route: 'equipsGeneral/equips/brands',
             },
             {
               displayName: 'Modelos',
               iconName: '',
-              route: 'nomenclators/equips/models',
+              route: 'equipsGeneral/equips/models',
             },
             {
               displayName: 'Tipos de maquinaria',
               iconName: '',
-              route: 'nomenclators/equips/machinery-type',
+              route: 'equipsGeneral/equips/machinery-type',
             },
             {
               displayName: 'Componentes de baja',
               iconName: '',
-              route: 'nomenclators/equips/low-components',
+              route: 'equipsGeneral/equips/low-components',
             },
             {
               displayName: 'Estado de componentes',
               iconName: '',
-              route: 'nomenclators/equips/state-low-components',
+              route: 'equipsGeneral/equips/state-low-components',
             },
           ],
         },
@@ -82,7 +80,6 @@ export class MenuItems {
     {
       displayName: 'Equipos',
       iconName: 'grid_view',
-      route: 'equipsGeneral',
       children: [
         {
           displayName: 'Inventario de equipos',

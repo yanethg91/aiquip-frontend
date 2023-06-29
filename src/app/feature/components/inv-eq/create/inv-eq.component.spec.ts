@@ -8,9 +8,8 @@ describe('InvEqComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ InvEqComponent ]
-    })
-    .compileComponents();
+      declarations: [InvEqComponent],
+    }).compileComponents();
 
     fixture = TestBed.createComponent(InvEqComponent);
     component = fixture.componentInstance;

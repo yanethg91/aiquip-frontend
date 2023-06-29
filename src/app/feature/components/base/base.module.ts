@@ -19,10 +19,8 @@ import { HeaderComponent } from '@shared/components/header/header.component';
 import { BaseComponent } from './base.component';
 import { ToggleThemeComponent } from '@shared/components/toggle-theme/toggle-theme.component';
 import { ProfileComponent } from '@shared/components/profile/profile.component';
-import { AppSidebarComponent } from '@shared/components/sidebar/sidebar.component';
+import { SidebarModule } from '@shared/components/sidebar/sidebar.module';
 import { MenuItems } from '@shared/components/menu-items/menu-items';
-import { MenuListItemComponent } from '@shared/components/sidebar/menu-list-item/menu-list-item.component';
-import { NavService } from '@shared/components/sidebar/menu-list-item/nav.service';
 
 @NgModule({
   declarations: [
@@ -30,8 +28,6 @@ import { NavService } from '@shared/components/sidebar/menu-list-item/nav.servic
     HeaderComponent,
     ToggleThemeComponent,
     ProfileComponent,
-    AppSidebarComponent,
-    MenuListItemComponent,
   ],
   imports: [
     MatTooltipModule,
@@ -45,8 +41,9 @@ import { NavService } from '@shared/components/sidebar/menu-list-item/nav.servic
     MatListModule,
     CommonModule,
     MatMenuModule,
+    SidebarModule,
   ],
   exports: [BaseComponent],
-  providers: [MenuItems, NavService],
+  providers: [MenuItems],
 })
 export class BaseModule {}

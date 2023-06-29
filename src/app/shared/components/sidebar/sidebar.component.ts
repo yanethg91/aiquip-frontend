@@ -6,6 +6,6 @@ import { MenuItems } from '../menu-items/menu-items';
   templateUrl: './sidebar.component.html',
   styleUrls: ['./sidebar.component.scss'],
 })
-export class AppSidebarComponent {
+export class AiSidebarComponent {
   constructor(public menuItems: MenuItems) {}
 }

@@ -1,8 +1,9 @@
-<a mat-list-item (click)="onItemSelected(item)"
-   [ngClass]="{'active': item.route ? router.isActive(item.route, matchOptions): true, 'expanded': expanded}"
-   class="menu-list-item">
-  <div class="item" [ngStyle]="{'padding-left': depth + 'rem'}">
-    <ng-container *ngIf="item.pack==='aicros'; else materialIcons">
+<button class="ai-menu-button" (click)="onClick()"
+        [ngClass]="{'active': isActive}">
+  <div class="ai-menu-button__led-activity"></div>
+  <div class="ai-menu-button__spacer-level" [ngStyle]="{'padding-left': depth + 'rem'}"></div>
+  <div class="ai-menu-button__icon">
+    <ng-container *ngIf="isAicrosIcon; else materialIcons">
       <mat-icon *ngIf="item.iconName"
                 class="routeIcon" [svgIcon]="item.iconName">
       </mat-icon>
@@ -12,17 +13,38 @@
         {{item.iconName}}
       </mat-icon>
     </ng-template>
+  </div>
+  <div class="ai-menu-button__label">
     {{item.displayName}}
-    <span fxFlex *ngIf="item.children && item.children.length">
-    <span fxFlex></span>
+  </div>
+
+  <span class="ai-menu-button__indicator-rotate" fxFlex *ngIf="isFather">
+    <span class="ai-menu-button__indicator-rotate__spacer" fxFlex></span>
     <mat-icon [@indicatorRotate]="expanded ? 'expanded': 'collapsed'"
-              class="icon-expand">
+              class="ai-menu-button__indicator-rotate__icon icon-expand">
       expand_more
     </mat-icon>
-    </span>
+  </span>
+
+  <div *ngIf="isLeaf" #tooltip="matTooltip"
+       class="ai-menu-button__pin-icon"
+       [matTooltip]="msgIconPinTooltip"
+       matTooltipPosition="right"
+       (click)="pinIconClick($event)"
+       (mousedown)="pinIconClickTooltip(tooltip)"
+  >
+    <mat-icon  svgIcon="push_pin" [ngStyle]="{transform: 'rotate('+degIconPinTooltip+'deg)'}">
+    </mat-icon>
   </div>
-</a>
-<div *ngIf="expanded">
-  <ai-menu-list-item *ngFor="let child of item.children" [item]="child" [depth]="depth+1">
-  </ai-menu-list-item>
-</div>
+
+</button>
+
+<ng-container *ngIf="isFather">
+  <div #panelExpanded class="panel-expanded" @panelExpandedTrigger
+       (@panelExpandedTrigger.start)="onAnimationStart(panelExpanded)"
+       (@panelExpandedTrigger.done)="onAnimationDone(panelExpanded)"
+       *ngIf="expanded">
+    <ai-menu-list-item *ngFor="let child of item.children" [item]="child" [depth]="depth+1">
+    </ai-menu-list-item>
+  </div>
+</ng-container>
