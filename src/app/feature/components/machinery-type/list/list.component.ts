@@ -17,6 +17,7 @@ import { CrudDialogTypeEnum } from '@shared/enums/dialog.enum';
 import { IMachineryType } from '../interfaces/machinery-type.interface';
 import { CreateComponent } from '../create/create.component';
 import { MachineryTypeService } from '../machinery-type.service';
+import { GlobalFormInputsMessage } from '@shared/enums/globals-form-messages.enum';
 
 @Component({
   selector: 'ai-list-equipment',
@@ -49,28 +50,34 @@ export class ListComponent {
       .open(CreateComponent, {
         disableClose: true,
         width: '800px',
+        data: {
+          createType: CrudDialogTypeEnum.CREATE,
+        },
       })
       .afterClosed()
       .subscribe((result: boolean) => {
+        this.tabla.reloadData();
         console.log(result);
       });
   }
 
-  edit(id: string): void {
-    console.log(id);
+  edit(row: string): void {
+    console.log(row);
     this.dialog
       .open(CreateComponent, {
         disableClose: true,
         width: '800px',
-        data: { createType: CrudDialogTypeEnum.EDIT },
+        data: { createType: CrudDialogTypeEnum.EDIT, obj: row },
       })
       .afterClosed()
       .subscribe((result: boolean) => {
+        this.tabla.reloadData();
         console.log(result);
       });
   }
 
   deleteMany() {
+    const ids = this.tabla.selection.selected;
     this.dialog
       .open(DialogBasicComponent, {
         data: {
@@ -80,7 +87,15 @@ export class ListComponent {
       .afterClosed()
       .subscribe((result: boolean) => {
         if (result) {
-          // this.snackBarService?.openSnackBar('Test Messange', 'Cerrar');
+          if (result) {
+            this.service.deleteMachineryType(ids).subscribe(() => {
+              this.tabla.reloadData();
+              this.tabla.selection.clear();
+              this.snackBarService?.openSnackBar(
+                GlobalFormInputsMessage.DELETE_SUCCESSFUL
+              );
+            });
+          }
         }
       });
   }

@@ -39,6 +39,7 @@ import { FormValidationErrorNameEnum } from '@shared/enums/form-validation-error
 import {
   createDialogIdFn,
   createFindOneResourceFnGestModels,
+  createFindOneResourceFnMachineryTypes,
 } from '@shared/functions';
 import { ICreateFormMachineryTypes } from '@shared/interfaces/create-form-machinery-types.interface';
 import { IBrand } from '@feature/components/brands/interfaces/brands.interface';
@@ -73,13 +74,13 @@ export class CreateComponent {
         Validators.maxLength(FormMaxLengthEnum.MEDIUM_SIZE),
         AiValidators.noInitialSpaceValidator,
       ],
-      // asyncValidators: [
-      //   AiValidators.uniqFieldAsyncValidator(
-      //     'name',
-      //     createFindOneResourceFnGestModels(GestModelsService),
-      //     createDialogIdFn()
-      //   ),
-      // ],
+      asyncValidators: [
+        AiValidators.uniqFieldAsyncValidator(
+          'name',
+          createFindOneResourceFnMachineryTypes(MachineryTypeService),
+          createDialogIdFn()
+        ),
+      ],
     }),
   });
 
@@ -100,16 +101,12 @@ export class CreateComponent {
     @Inject(MAT_DIALOG_DATA)
     public data: CreateDialogData
   ) {
-    // if (this.data.createType === 1) {
-    //   console.log('Este es el modelo a editar:', this.data.obj);
-    //   const idModel: string = this.data.obj.brand.id;
-    //   this.createForm.setValue({
-    //     name: this.data.obj.name,
-    //     brand: this.data.obj.brand.id,
-    //     code: this.data.obj.code,
-    //   });
-    //   this.selectData.setValue(idModel);
-    // }
+    if (this.data.createType === 1) {
+      console.log('Este es el modelo a editar:', this.data.obj);
+      this.createForm.setValue({
+        name: this.data.obj.name,
+      });
+    }
   }
 
   get name() {
@@ -132,52 +129,48 @@ export class CreateComponent {
 
   accept(): void {
     this.dialogRef.close(false);
-    // if (this.data.createType === 0) {
-    //   console.log('este es el crear', this.createForm.value);
-    //   this.service
-    //     .createModels({
-    //       name: this.createForm.controls['name'].value!,
-    //       brand: this.selectData.value ?? '',
-    //       code: this.createForm.controls['code'].value!,
-    //     })
-    //     .subscribe({
-    //       next: () => {
-    //         this.snackBarService?.openSnackBar(
-    //           GlobalFormInputsMessage.CREATE_SUCCESSFUL
-    //         );
-    //         this.dialogRef.close(false);
-    //       },
-    //       error: () => {
-    //         console.log('Entro aqui???');
-    //         this.snackBarService?.openSnackBar(
-    //           GlobalFormInputsMessage.CREATE_ERROR,
-    //           'error'
-    //         );
-    //       },
-    //     });
-    // } else {
-    //   this.service
-    //     .updateModels({
-    //       id: this.data.obj.id,
-    //       name: this.createForm.controls['name'].value!,
-    //       brand: this.selectData.value ?? '',
-    //       code: this.createForm.controls['code'].value!,
-    //     })
-    //     .subscribe({
-    //       next: () => {
-    //         this.snackBarService?.openSnackBar(
-    //           GlobalFormInputsMessage.CREATE_SUCCESSFUL
-    //         );
-    //         this.dialogRef.close(false);
-    //       },
-    //       error: () => {
-    //         console.log('Entro aqui???');
-    //         this.snackBarService?.openSnackBar(
-    //           GlobalFormInputsMessage.CREATE_ERROR,
-    //           'error'
-    //         );
-    //       },
-    //     });
-    // }
+    if (this.data.createType === 0) {
+      console.log('este es el crear', this.createForm.value);
+      this.service
+        .createMachineryType({
+          name: this.createForm.controls['name'].value!,
+        })
+        .subscribe({
+          next: () => {
+            this.snackBarService?.openSnackBar(
+              GlobalFormInputsMessage.CREATE_SUCCESSFUL
+            );
+            this.dialogRef.close(false);
+          },
+          error: () => {
+            console.log('Entro aqui???');
+            this.snackBarService?.openSnackBar(
+              GlobalFormInputsMessage.CREATE_ERROR,
+              'error'
+            );
+          },
+        });
+    } else {
+      this.service
+        .updateMachineryType({
+          id: this.data.obj.id,
+          name: this.createForm.controls['name'].value!,
+        })
+        .subscribe({
+          next: () => {
+            this.snackBarService?.openSnackBar(
+              GlobalFormInputsMessage.CREATE_SUCCESSFUL
+            );
+            this.dialogRef.close(false);
+          },
+          error: () => {
+            console.log('Entro aqui???');
+            this.snackBarService?.openSnackBar(
+              GlobalFormInputsMessage.CREATE_ERROR,
+              'error'
+            );
+          },
+        });
+    }
   }
 }
