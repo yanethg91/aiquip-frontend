@@ -33,6 +33,7 @@
         type="string"
         [sort]="true"
         minWidth="50px"
+        defaultFilter="startswith"
       >
         <td mat-cell *matCellDef="let row" class="text-left">
           {{ row.name }}
@@ -44,7 +45,7 @@
           <div style="text-align: center">
             <div style="display: inline-flex">
               <button
-                (click)="$event.stopPropagation(); edit(row.id)"
+                (click)="$event.stopPropagation(); edit(row)"
                 mat-icon-button
                 mat-button
                 matTooltip="Editar"

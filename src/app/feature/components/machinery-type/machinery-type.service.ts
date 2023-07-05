@@ -9,33 +9,18 @@ import {
   IPaginateDTO,
 } from '@shared/components/data-grid/component/interface';
 
-import { delay, map, of, take } from 'rxjs';
+import { map, take } from 'rxjs';
 import {
-  CREATE_BRAND,
-  GET_ALL_BRAND,
-  REMOVE_BRAND,
-  UPDATE_BRAND,
+  CREATE_MACHINERY_TYPES,
+  GET_ALL_MACHINERY_TYPES,
+  REMOVE_MACHINERY_TYPES,
+  UPDATE_MACHINERY_TYPES,
 } from './machinery-type.queries';
 import { Apollo } from 'apollo-angular';
 import { SnackBarService } from '@core/components/snack-bar/snack-bar.service';
 import { IMachineryType } from './interfaces/machinery-type.interface';
-// import { IBrandCreate } from './interfaces/machinery-type-create.interface';
-// import { IBrandUpdate } from './interfaces/machinery-type-update.interface';
-
-const fakeData: IMachineryType[] = [
-  {
-    id: '1',
-    name: 'Maquina #1',
-  },
-  {
-    id: '2',
-    name: 'Maquina #2',
-  },
-  {
-    id: '3',
-    name: 'Maquina #3',
-  },
-];
+import { IMachineryTypeCreate } from './interfaces/machinery-type-create.interface';
+import { IMachineryTypeUpdate } from './interfaces/machinery-type-update.interface';
 
 @Injectable()
 export class MachineryTypeService implements IServeData<IMachineryType> {
@@ -47,96 +32,89 @@ export class MachineryTypeService implements IServeData<IMachineryType> {
   findAllPagination(
     skip?: number,
     take?: number | undefined,
-    sort?: ISorting | undefined,
-    dataFilter?: ISearchFilter[],
-    dataFilterAnd?: ISearchFilter[]
+    sortField?: ISorting | undefined,
+    searchFields?: ISearchFilter[],
+    orSearchFields?: ISearchFilter[]
   ): Observable<IPaginateOutDTO<IMachineryType>> {
-    return of({
-      count: 3,
-      items: fakeData,
-    }).pipe(delay(10));
+    const page: IPaginateDTO = {
+      skip,
+      take,
+      sortField,
+      searchFields,
+      orSearchFields,
+    };
+    return this.getMachineryType(page);
   }
 
-  // findAllPagination(
-  //   skip?: number,
-  //   take?: number | undefined,
-  //   sortField?: ISorting | undefined,
-  //   searchFields?: ISearchFilter[],
-  //   orSearchFields?: ISearchFilter[]
-  // ): Observable<IPaginateOutDTO<IBrand>> {
-  //   const page: IPaginateDTO = {
-  //     skip,
-  //     take,
-  //     sortField,
-  //     searchFields,
-  //     orSearchFields,
-  //   };
-  //   return this.getBrands(page);
-  // }
+  findOneResource(page: IPaginateDTO): Observable<IMachineryType | undefined> {
+    return this.apollo
+      .watchQuery({
+        query: GET_ALL_MACHINERY_TYPES,
+        variables: {
+          page,
+        },
+      })
+      .valueChanges.pipe(
+        take(1),
+        map((data) => {
+          return (
+            data.data as {
+              getMachineryType: IPaginateOutDTO<IMachineryType>;
+            }
+          ).getMachineryType.items[0];
+        })
+      );
+  }
 
-  // findOneResource(page: IPaginateDTO): Observable<IBrand | undefined> {
-  //   return this.apollo
-  //     .watchQuery({
-  //       query: GET_ALL_BRAND,
-  //       variables: {
-  //         page,
-  //       },
-  //     })
-  //     .valueChanges.pipe(
-  //       take(1),
-  //       map((data) => {
-  //         return (
-  //           data.data as {
-  //             getBrand: IPaginateOutDTO<IBrand>;
-  //           }
-  //         ).getBrand.items[0];
-  //       })
-  //     );
-  // }
+  getMachineryType(
+    page: IPaginateDTO
+  ): Observable<IPaginateOutDTO<IMachineryType>> {
+    return this.apollo
+      .watchQuery<{ getMachineryType: IPaginateOutDTO<IMachineryType> }>({
+        query: GET_ALL_MACHINERY_TYPES,
+        variables: {
+          page,
+        },
+      })
+      .valueChanges.pipe(
+        take(1),
+        map((data) => {
+          return data.data.getMachineryType;
+        })
+      );
+  }
 
-  // getBrands(page: IPaginateDTO): Observable<IPaginateOutDTO<IBrand>> {
-  //   return this.apollo
-  //     .watchQuery<{ getBrand: IPaginateOutDTO<IBrand> }>({
-  //       query: GET_ALL_BRAND,
-  //       variables: {
-  //         page,
-  //       },
-  //     })
-  //     .valueChanges.pipe(
-  //       take(1),
-  //       map((data) => {
-  //         return data.data.getBrand;
-  //       })
-  //     );
-  // }
+  createMachineryType(
+    machineryType: IMachineryTypeCreate
+  ): Observable<unknown> {
+    console.log('Este es el objeto', machineryType);
+    return this.apollo.mutate({
+      mutation: CREATE_MACHINERY_TYPES,
+      variables: {
+        input: machineryType,
+      },
+    });
+  }
 
-  // createBrand(brand: IBrandCreate): Observable<unknown> {
-  //   console.log('Este es el objeto', brand);
-  //   return this.apollo.mutate({
-  //     mutation: CREATE_BRAND,
-  //     variables: {
-  //       input: brand,
-  //     },
-  //   });
-  // }
+  updateMachineryType(
+    machineryType: IMachineryTypeUpdate
+  ): Observable<unknown> {
+    console.log('Este es el objeto a actualizar', machineryType);
+    return this.apollo.mutate({
+      mutation: UPDATE_MACHINERY_TYPES,
+      variables: {
+        input: machineryType,
+      },
+    });
+  }
 
-  // updateBrand(brand: IBrandUpdate): Observable<unknown> {
-  //   console.log('Este es el objeto a actualizar', brand);
-  //   return this.apollo.mutate({
-  //     mutation: UPDATE_BRAND,
-  //     variables: {
-  //       input: brand,
-  //     },
-  //   });
-  // }
-
-  // deleteBrand(brandsIds: string[]) {
-  //   console.log('Estos son los ids a eliminar', brandsIds);
-  //   return this.apollo.mutate({
-  //     mutation: REMOVE_BRAND,
-  //     variables: {
-  //       ids: brandsIds,
-  //     },
-  //   });
-  // }
+  deleteMachineryType(machineryTypesIds: string[]) {
+    console.log('Estos son los ids a eliminar', machineryTypesIds);
+    return this.apollo.mutate({
+      mutation: REMOVE_MACHINERY_TYPES,
+      variables: {
+        ids: machineryTypesIds,
+      },
+    });
+  }
 }

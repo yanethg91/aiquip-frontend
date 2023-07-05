@@ -69,7 +69,7 @@ export class AiValidators {
         {
           field: field,
           values: [(control.value as string).trim()],
-          operation: 'equalsignorecase' as AllowedOperation,
+          operation: 'EQUALS_IGNORE_CASE' as AllowedOperation,
         },
       ];
       const id = dialogIdFn();
