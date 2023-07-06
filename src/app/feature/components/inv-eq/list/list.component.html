@@ -6,7 +6,7 @@
     Nuevo
   </button>
   <button class="btn-width" mat-raised-button color="primary" disabled="true">Planilla</button>
-  <button class="btn-width" mat-raised-button color="primary" disabled="true">Dar baja</button>
+  <button class="btn-width" mat-raised-button color="primary" [disabled]="!hasDataSelected" (click)="darBaja()">Dar baja</button>
 </div>
 <mat-card>
   <mat-card-content>
