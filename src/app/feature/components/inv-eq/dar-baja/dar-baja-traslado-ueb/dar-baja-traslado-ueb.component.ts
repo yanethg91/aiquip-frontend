@@ -31,6 +31,7 @@ import { IInvEq } from '../../interface/inv-eq.interface';
 import { publishFacade } from '@angular/compiler';
 import { IPaginateDTO } from '@shared/components/data-grid/component/interface';
 import { take } from 'rxjs';
+import { DarBajaComponent } from '../../dar-baja/dar-baja.component';
 
 @Component({
   selector: 'ai-inv-eq-dbaja-ueb',
@@ -188,6 +189,15 @@ export class DarBajaUebComponent {
 
   cancel(): void {
     this.dialogRef.close(false);
+    this.dialog
+      .open(DarBajaComponent, {
+        disableClose: true,
+        width: '800px',
+      })
+      .afterClosed()
+      .subscribe((result: boolean) => {
+        console.log(result);
+      });
   }
 
   accept(): void {

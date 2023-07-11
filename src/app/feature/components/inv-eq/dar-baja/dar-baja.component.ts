@@ -30,6 +30,10 @@ import { InvEqService } from '../inv-eq.service';
 import { MatDialog } from '@angular/material/dialog';
 
 import { DarBajaUebComponent } from '../dar-baja/dar-baja-traslado-ueb/dar-baja-traslado-ueb.component';
+import { DarBajaMismoOsdeComponent } from '../dar-baja/dar-baja-traslado-mismo-osde/dar-baja-traslado-mismo-osde.component';
+import { DarBajaOtroOsdeComponent } from '../dar-baja/dar-baja-taslado-otro-osde/dar-baja-traslado-otro-osde.component';
+import { DarBajaEmpresaExternaComponent } from '../dar-baja/dar-baja-traslado-empresa-externa/dar-baja-traslado-empresa-externa.component';
+import { DarBajaTecnicaComponent } from '../dar-baja/dar-baja-tecnica/dar-baja-tecnica.component';
 
 @Component({
   selector: 'ai-inv-eq-dbaja',
@@ -84,7 +88,7 @@ export class DarBajaComponent {
 
     if(selected == this.tbajas[0]){
       this.dialog
-      .open(DarBajaComponent, {
+      .open(DarBajaTecnicaComponent, {
         disableClose: true,
         width: '1200px',
       })
@@ -96,7 +100,7 @@ export class DarBajaComponent {
 
     if(selected == this.tbajas[1]){
       this.dialog
-      .open(DarBajaComponent, {
+      .open(DarBajaEmpresaExternaComponent, {
         disableClose: true,
         width: '1200px',
       })
@@ -108,7 +112,7 @@ export class DarBajaComponent {
 
     if(selected == this.tbajas[2]){
       this.dialog
-      .open(DarBajaComponent, {
+      .open(DarBajaOtroOsdeComponent, {
         disableClose: true,
         width: '1200px',
       })
@@ -120,7 +124,7 @@ export class DarBajaComponent {
 
     if(selected == this.tbajas[3]){
       this.dialog
-      .open(DarBajaComponent, {
+      .open(DarBajaMismoOsdeComponent, {
         disableClose: true,
         width: '1200px',
       })
