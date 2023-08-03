@@ -27,18 +27,42 @@ import {
 import { ICreateFormInvEq } from '@shared/interfaces/create-form- inv-eq';
 import { InvEqService } from '../../inv-eq.service';
 import { MatDialog } from '@angular/material/dialog';
-import { IInvEq } from '../../interface/inv-eq.interface';
-import { publishFacade } from '@angular/compiler';
-import { IPaginateDTO } from '@shared/components/data-grid/component/interface';
-import { take } from 'rxjs';
-import { DarBajaComponent } from '../../dar-baja/dar-baja.component';
+import { UnsubscribeComponent } from '../unsubscribe.component';
+import { MatRadioModule } from '@angular/material/radio';
+import { MatCheckboxModule } from '@angular/material/checkbox';
+import { MatDatepickerModule } from '@angular/material/datepicker';
+import { MatNativeDateModule } from '@angular/material/core';
+import {
+  MAT_MOMENT_DATE_FORMATS,
+  MomentDateAdapter,
+  MAT_MOMENT_DATE_ADAPTER_OPTIONS,
+} from '@angular/material-moment-adapter';
+import {
+  DateAdapter,
+  MAT_DATE_FORMATS,
+  MAT_DATE_LOCALE,
+} from '@angular/material/core';
 
 @Component({
-  selector: 'ai-inv-eq-dbaja-ueb',
-  templateUrl: './dar-baja-traslado-ueb.component.html',
-  styleUrls: ['./dar-baja-traslado-ueb.component.scss'],
+  selector: 'ai-inv-eq-dbaja-mismo-osde',
+  templateUrl: './unsubscribe-tranfer-same-osde.component.html',
+  styleUrls: ['./unsubscribe-tranfer-same-osde.component.scss'],
   standalone: true,
-  providers: [InvEqService],
+  providers: [
+    InvEqService,
+    // The locale would typically be provided on the root module of your application. We do it at
+    // the component level here, due to limitations of our example generation script.
+    { provide: MAT_DATE_LOCALE, useValue: 'en-GB' },
+    // `MomentDateAdapter` and `MAT_MOMENT_DATE_FORMATS` can be automatically provided by importing
+    // `MatMomentDateModule` in your applications root module. We provide it at the component level
+    // here, due to limitations of our example generation script.
+    {
+      provide: DateAdapter,
+      useClass: MomentDateAdapter,
+      deps: [MAT_DATE_LOCALE, MAT_MOMENT_DATE_ADAPTER_OPTIONS],
+    },
+    { provide: MAT_DATE_FORMATS, useValue: MAT_MOMENT_DATE_FORMATS },
+  ],
   imports: [
     CommonModule,
     FormsModule,
@@ -51,9 +75,16 @@ import { DarBajaComponent } from '../../dar-baja/dar-baja.component';
     MatDialogModule,
     DragDropModule,
     TitleComponent,
+    MatRadioModule,
+    MatCheckboxModule,
+    MatDatepickerModule,
+    MatNativeDateModule,
   ],
 })
-export class DarBajaUebComponent {
+export class UnsubscribeSameOsdeComponent {
+  selectAprov?: string;
+
+  aprov: string[] = ['APROBADA', 'DENEGADA'];
 
   bajaForm = new FormGroup<ICreateFormInvEq>({
     id: new FormControl('', {
@@ -121,76 +152,18 @@ export class DarBajaUebComponent {
     }),
   });
 
-
   constructor(
     private service: InvEqService,
     public dialogRef: MatDialogRef<ICreateFormInvEq>,
     @Inject(MAT_DIALOG_DATA)
     public data: CreateDialogData,
-    public dialog: MatDialog,
+    public dialog: MatDialog
   ) {}
-  invData: IInvEq[] = [];
-
-  page: IPaginateDTO = {
-    take: 1,
-  };
-
-  ngOnInit(): void {
-    this.chargeData();
-  }
-
-  chargeData(): void {
-    this.bajaForm.disable();
-    this.service.findAllPagination().subscribe((data) => {
-      this.invData = data.items;
-      if (this.invData) {
-        this.bajaForm.patchValue(this.invData[0]);
-        this.bajaForm.enable();
-      }
-      console.log(this.invData);
-    });
-  }
-
-  get id() {
-    return this.bajaForm.value.id;
-  }
-
-  get registration() {
-    return this.bajaForm.value.registration;
-  }
-
-  get typeEq() {
-    return this.bajaForm.value.typeEq;
-  }
-
-  get trademark() {
-    return this.bajaForm.value.trademark;
-  }
-
-  get model() {
-    return this.bajaForm.value.model;
-  }
-
-  get serial() {
-    return this.bajaForm.value.serial;
-  }
-
-  get actualSit() {
-    return this.bajaForm.value.actualSit;
-  }
-
-  get state() {
-    return this.bajaForm.value.state;
-  }
-
-  get entity() {
-    return this.bajaForm.value.entity;
-  }
 
   cancel(): void {
     this.dialogRef.close(false);
     this.dialog
-      .open(DarBajaComponent, {
+      .open(UnsubscribeComponent, {
         disableClose: true,
         width: '800px',
       })

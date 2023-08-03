@@ -1,17 +1,17 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { DarBajaComponent } from './dar-baja.component';
+import { UnsubscribeTecnComponent } from './unsubscribe-tecn.component';
 
 describe('InvEqComponent', () => {
-  let component: DarBajaComponent;
-  let fixture: ComponentFixture<DarBajaComponent>;
+  let component: UnsubscribeTecnComponent;
+  let fixture: ComponentFixture<UnsubscribeTecnComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [DarBajaComponent],
+      declarations: [UnsubscribeTecnComponent],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(DarBajaComponent);
+    fixture = TestBed.createComponent(UnsubscribeTecnComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

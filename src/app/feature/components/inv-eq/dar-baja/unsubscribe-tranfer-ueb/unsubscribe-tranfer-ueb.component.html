@@ -20,20 +20,20 @@
     <td colspan="3" style="text-align: right;">Modelo SC-1-01</td>
   </tr>
   <tr style="height: 50px;">
-    <th colspan="3" style="text-align: center;">MOVIMIENTO DE ACTIVOS FIJOS</th>
+    <th colspan="3" class="text-center">MOVIMIENTO DE ACTIVOS FIJOS</th>
   </tr>
   <tr>
-    <td colspan="2" style="text-align: left;">
+    <td colspan="2" class="text-left">
       NOMBRE DE LA ENTIDAD: 
       {{invData[0].entity}}
     </td>
-    <td style="text-align: left;">Código:</td>
+    <td class="text-left">Código:</td>
   </tr>
   <tr>
-    <td colspan="3" style="text-align: left;">Área:</td>
+    <td colspan="3" class="text-left">Área:</td>
   </tr>
   <tr style="height: 50px;">
-    <td colspan="3" style="text-align: left;">
+    <td colspan="3" class="text-left">
       <mat-form-field style="width: 100%;">
         <mat-label class="required">Descripción:</mat-label>
         <input matInput type="text"/>
@@ -41,17 +41,19 @@
     </td>
   </tr>
   <tr>
-    <td style="text-align: left;">No. Inventario:</td>
-    <td colspan="2" style="text-align: left;">
+    <td class="text-left">No. Inventario:</td>
+    <td colspan="2" class="text-left">
       <mat-form-field style="width: 100%;">
-        <mat-label class="required">Fecha de la operación:</mat-label>
-        <input matInput type="date"/>
+        <mat-label>Fecha de la operación:</mat-label>
+        <input matInput class="text-center" [matDatepicker]="pick1">
+        <mat-datepicker-toggle matSuffix  [for]="pick1"></mat-datepicker-toggle>
+        <mat-datepicker #pick1></mat-datepicker>
       </mat-form-field>
     </td>
   </tr>
   <tr>
-    <td colspan="1" rowspan="2" style="text-align: left;">Documento:</td>
-    <td colspan="2" style="text-align: left;">
+    <td colspan="1" rowspan="2" class="text-left">Documento:</td>
+    <td colspan="2" class="text-left">
       <mat-form-field style="width: 100%;">
         <mat-label class="required">Valor:</mat-label>
         <input matInput type="number"/>
@@ -59,7 +61,7 @@
     </td>
   </tr>
   <tr>
-    <td colspan="2" style="text-align: left;">
+    <td colspan="2" class="text-left">
       <mat-form-field style="width: 100%;">
         <mat-label class="required">Importe depreciación acumulada:</mat-label>
         <input matInput type="number"/>
@@ -67,8 +69,8 @@
     </td>
   </tr>
   <tr>
-    <td colspan="1" rowspan="2" style="text-align: left;">Receptor:</td>
-    <td colspan="2" style="text-align: left;">
+    <td colspan="1" rowspan="2" class="text-left">Receptor:</td>
+    <td colspan="2" class="text-left">
       <mat-form-field style="width: 100%;">
         <mat-label class="required">Nombre:</mat-label>
         <input matInput type="text"/>
@@ -76,7 +78,7 @@
     </td>
   </tr>
   <tr>
-    <td colspan="2" style="text-align: left;">
+    <td colspan="2" class="text-left">
       <mat-form-field style="width: 100%;">
         <mat-label class="required">Dirección:</mat-label>
         <input matInput type="text"/>
@@ -84,52 +86,54 @@
     </td>
   </tr>
   <tr>
-    <td colspan="2" style="text-align: left;">
+    <td colspan="2" class="text-left">
       <mat-form-field style="width: 100%;">
         <mat-label class="required">Nombre apellido y firma del receptor:</mat-label>
         <input matInput type="text"/>
       </mat-form-field>
     </td>
-    <td style="text-align: left;">
+    <td class="text-left">
       <mat-form-field style="width: 100%;">
-        <mat-label class="required">Fecha recepción:</mat-label>
-        <input matInput type="date"/>
+        <mat-label>Fecha recepción:</mat-label>
+        <input matInput class="text-center" [matDatepicker]="pick2">
+        <mat-datepicker-toggle matSuffix  [for]="pick2"></mat-datepicker-toggle>
+        <mat-datepicker #pick2></mat-datepicker>
       </mat-form-field>
     </td>
   </tr>
   <tr>
-    <th colspan="3" style="text-align: center;">TIPO DE MOVIMIENTO</th>
+    <th colspan="3" class="text-center">TIPO DE MOVIMIENTO</th>
   </tr>
   <tr>
-    <td style="text-align: left;">Compras</td>
-    <td colspan="2" style="text-align: left;">Ventas</td>
+    <td class="text-left">Compras</td>
+    <td colspan="2" class="text-left">Ventas</td>
   </tr>
   <tr>
-    <td style="text-align: left;">Traslado interno (Recibido)</td>
-    <td colspan="2" style="text-align: left;">Ajuste inventario por baja</td>
+    <td class="text-left">Traslado interno (Recibido)</td>
+    <td colspan="2" class="text-left">Ajuste inventario por baja</td>
   </tr>
   <tr>
-    <td style="text-align: left;">Ajuste inventario por alta</td>
-    <td colspan="2" style="text-align: left;">Pérdidas</td>
+    <td class="text-left">Ajuste inventario por alta</td>
+    <td colspan="2" class="text-left">Pérdidas</td>
   </tr>
   <tr>
-    <td style="text-align: left;">Traslado de ocioso a activo</td>
-    <td colspan="2" style="text-align: left;">Traslado de activo a ocioso</td>
+    <td class="text-left">Traslado de ocioso a activo</td>
+    <td colspan="2" class="text-left">Traslado de activo a ocioso</td>
   </tr>
   <tr>
-    <td style="text-align: left;">Enviado a reparar</td>
-    <td colspan="2" style="text-align: left;">Alquiler</td>
+    <td class="text-left">Enviado a reparar</td>
+    <td colspan="2" class="text-left">Alquiler</td>
   </tr>
   <tr>
-    <td style="text-align: left;"></td>
-    <td colspan="2" style="text-align: left;">Baja</td>
+    <td class="text-left"></td>
+    <td colspan="2" class="text-left">Baja</td>
   </tr>
   <tr>
-    <td style="text-align: left;"></td>
-    <td colspan="2" style="text-align: left;">Préstamo</td>
+    <td class="text-left"></td>
+    <td colspan="2" class="text-left">Préstamo</td>
   </tr>
   <tr style="height: 50px;">
-    <td colspan="3" style="text-align: left;">
+    <td colspan="3" class="text-left">
       <mat-form-field style="width: 100%;">
         <mat-label class="required">Fundamentación de la operación:</mat-label>
         <input matInput type="text"/>
@@ -137,7 +141,7 @@
     </td>
   </tr>
   <tr style="height: 50px;">
-    <td colspan="3" style="text-align: left;">
+    <td colspan="3" class="text-left">
       <mat-form-field style="width: 100%;">
         <mat-label class="required">Técnico que certifica estado:</mat-label>
         <input matInput type="text"/>
@@ -145,31 +149,33 @@
     </td>
   </tr>
   <tr>
-    <td colspan="2" style="text-align: left;">
+    <td colspan="2" class="text-left">
       <mat-form-field style="width: 100%;">
         <mat-label class="required">Elaborado por:</mat-label>
         <input matInput type="text"/>
       </mat-form-field>
     </td>
-    <td style="text-align: left;">
+    <td class="text-left">
       <mat-form-field style="width: 100%;">
-        <mat-label class="required">Fecha emisión:</mat-label>
-        <input matInput type="date"/>
+        <mat-label>Fecha emisión:</mat-label>
+        <input matInput class="text-center" [matDatepicker]="pick3">
+        <mat-datepicker-toggle matSuffix  [for]="pick3"></mat-datepicker-toggle>
+        <mat-datepicker #pick3></mat-datepicker>
       </mat-form-field>
     </td>
   </tr>
   <tr>
-    <td colspan="2" style="text-align: left;">Aprobado por:</td>
-    <td style="text-align: left;">Fecha aprobación:</td>
+    <td colspan="2" class="text-left">Aprobado por:</td>
+    <td class="text-left">Fecha aprobación:</td>
   </tr>
   <tr>
-    <td colspan="2" style="text-align: left;">
+    <td colspan="2" class="text-left">
       <mat-form-field style="width: 100%;">
         <mat-label class="required">Nombre y firma persona que ejecuta la anotación en el control de activo:</mat-label>
         <input matInput type="text"/>
       </mat-form-field>
     </td>
-    <td style="text-align: left;">
+    <td class="text-left">
       <mat-form-field style="width: 100%;">
         <mat-label class="required">No. Consecutivo:</mat-label>
         <input matInput type="number"/>
