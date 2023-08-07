@@ -11,10 +11,10 @@ export const GET_ALL_MACHINERY_TYPES = gql`
     }
   }
 `;
-
+// createMachineryType
 export const CREATE_MACHINERY_TYPES = gql`
   mutation createMachineryType($input: CreateMachineryTypeInput!) {
-    createMachineryType(createMachinaryType: $input) {
+    createMachineryType(createMachineryType: $input) {
       name
     }
   }

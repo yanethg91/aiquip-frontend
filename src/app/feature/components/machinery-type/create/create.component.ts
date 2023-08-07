@@ -24,21 +24,17 @@ import { MachineryTypeService } from '../machinery-type.service';
 
 import { AiValidators } from '@shared/validators/ai-validators.class';
 import { CreateDialogData } from '@shared/interfaces/create-dialog-data.interface';
-// import { ITechnicalCommittees } from '../interfaces/technical-committees.interface';
-import { ICreateFormEquipTypes } from '@shared/interfaces/create-form-equip-types.interface';
 import { TitleComponent } from '@shared/components/title/title.component';
 import { getLabelCreateDialog } from '@shared/constants/create-dialog.constant';
 import { CrudDialogTypeEnum } from '@shared/enums/dialog.enum';
 import { FormMaxLengthEnum } from '@shared/enums/form-max-length.enum';
 import { MatSelectModule } from '@angular/material/select';
 import { GlobalFormInputsMessage } from '@shared/enums/globals-form-messages.enum';
-import { IEqGroups } from '@feature/components/eq-groups/interfaces/eq-groups.interface';
 import { SnackBarService } from '@core/components/snack-bar/snack-bar.service';
 import { AiDirectiveModule } from '@shared/directives/ai-directive.module';
 import { FormValidationErrorNameEnum } from '@shared/enums/form-validation-error-name.enum';
 import {
   createDialogIdFn,
-  createFindOneResourceFnGestModels,
   createFindOneResourceFnMachineryTypes,
 } from '@shared/functions';
 import { ICreateFormMachineryTypes } from '@shared/interfaces/create-form-machinery-types.interface';

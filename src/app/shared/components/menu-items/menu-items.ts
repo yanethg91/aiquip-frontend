@@ -78,7 +78,7 @@ export class MenuItems {
       ],
     },
     {
-      displayName: 'Equipos',
+      displayName: 'Inventario',
       iconName: 'grid_view',
       children: [
         {
