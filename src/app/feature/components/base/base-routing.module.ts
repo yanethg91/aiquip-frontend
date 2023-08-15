@@ -94,13 +94,14 @@ const routes: Routes = [
           },
         ],
       },
+      {
+        path: 'inv-eq',
+        loadChildren: () =>
+          import('../inv-eq/inv-eq.module').then((m) => m.InvEqModule),
+      },
     ],
   },
-  {
-    path: 'inv-eq',
-    loadChildren: () =>
-      import('../inv-eq/inv-eq.module').then((m) => m.InvEqModule),
-  },
+
   { path: '', redirectTo: 'nomenclators', pathMatch: 'full' },
 ];
 
