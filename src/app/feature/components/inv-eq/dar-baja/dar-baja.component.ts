@@ -57,16 +57,6 @@ import { DarBajaTecnicaComponent } from '../dar-baja/dar-baja-tecnica/dar-baja-t
   ],
 })
 export class DarBajaComponent {
-
-  constructor(
-    private service: InvEqService,
-    public dialogRef: MatDialogRef<ICreateFormInvEq>,
-    @Inject(MAT_DIALOG_DATA)
-    public data: CreateDialogData,
-    public dialog: MatDialog
-  ) {
-    console.log('Esta es la data:', data);
-  }
   selectTbaja?: string;
 
   tbajas: string[] = [
@@ -77,73 +67,82 @@ export class DarBajaComponent {
     'Traslado a UEB de la misma empresa',
   ];
 
+  constructor(
+    private service: InvEqService,
+    public dialogRef: MatDialogRef<ICreateFormInvEq>,
+    @Inject(MAT_DIALOG_DATA)
+    public data: CreateDialogData,
+    public dialog: MatDialog
+  ) {
+    console.log('Esta es la data:', data);
+  }
+
   cancel(): void {
     this.dialogRef.close(false);
   }
 
   accept(selected: unknown): void {
-    
     //Todo: Hacer aquí la llamada a crear
     this.dialogRef.close(false);
 
-    if(selected == this.tbajas[0]){
+    if (selected == this.tbajas[0]) {
       this.dialog
-      .open(DarBajaTecnicaComponent, {
-        disableClose: true,
-        width: '1200px',
-      })
-      .afterClosed()
-      .subscribe((result: boolean) => {
-        console.log(result);
-      });
+        .open(DarBajaTecnicaComponent, {
+          disableClose: true,
+          width: '1200px',
+        })
+        .afterClosed()
+        .subscribe((result: boolean) => {
+          console.log(result);
+        });
     }
 
-    if(selected == this.tbajas[1]){
+    if (selected == this.tbajas[1]) {
       this.dialog
-      .open(DarBajaEmpresaExternaComponent, {
-        disableClose: true,
-        width: '1200px',
-      })
-      .afterClosed()
-      .subscribe((result: boolean) => {
-        console.log(result);
-      });
+        .open(DarBajaEmpresaExternaComponent, {
+          disableClose: true,
+          width: '1200px',
+        })
+        .afterClosed()
+        .subscribe((result: boolean) => {
+          console.log(result);
+        });
     }
 
-    if(selected == this.tbajas[2]){
+    if (selected == this.tbajas[2]) {
       this.dialog
-      .open(DarBajaOtroOsdeComponent, {
-        disableClose: true,
-        width: '1200px',
-      })
-      .afterClosed()
-      .subscribe((result: boolean) => {
-        console.log(result);
-      });
+        .open(DarBajaOtroOsdeComponent, {
+          disableClose: true,
+          width: '1200px',
+        })
+        .afterClosed()
+        .subscribe((result: boolean) => {
+          console.log(result);
+        });
     }
 
-    if(selected == this.tbajas[3]){
+    if (selected == this.tbajas[3]) {
       this.dialog
-      .open(DarBajaMismoOsdeComponent, {
-        disableClose: true,
-        width: '1200px',
-      })
-      .afterClosed()
-      .subscribe((result: boolean) => {
-        console.log(result);
-      });
+        .open(DarBajaMismoOsdeComponent, {
+          disableClose: true,
+          width: '1200px',
+        })
+        .afterClosed()
+        .subscribe((result: boolean) => {
+          console.log(result);
+        });
     }
 
-    if(selected == this.tbajas[4]){
+    if (selected == this.tbajas[4]) {
       this.dialog
-      .open(DarBajaUebComponent, {
-        disableClose: true,
-        width: '1200px',
-      })
-      .afterClosed()
-      .subscribe((result: boolean) => {
-        console.log(result);
-      });
+        .open(DarBajaUebComponent, {
+          disableClose: true,
+          width: '1200px',
+        })
+        .afterClosed()
+        .subscribe((result: boolean) => {
+          console.log(result);
+        });
     }
   }
 

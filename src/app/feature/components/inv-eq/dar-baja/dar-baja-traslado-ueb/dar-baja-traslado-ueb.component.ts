@@ -54,6 +54,11 @@ import { DarBajaComponent } from '../../dar-baja/dar-baja.component';
   ],
 })
 export class DarBajaUebComponent {
+  invData: IInvEq[] = [];
+
+  page: IPaginateDTO = {
+    take: 1,
+  };
 
   bajaForm = new FormGroup<ICreateFormInvEq>({
     id: new FormControl('', {
@@ -121,35 +126,13 @@ export class DarBajaUebComponent {
     }),
   });
 
-
   constructor(
     private service: InvEqService,
     public dialogRef: MatDialogRef<ICreateFormInvEq>,
     @Inject(MAT_DIALOG_DATA)
     public data: CreateDialogData,
-    public dialog: MatDialog,
+    public dialog: MatDialog
   ) {}
-  invData: IInvEq[] = [];
-
-  page: IPaginateDTO = {
-    take: 1,
-  };
-
-  ngOnInit(): void {
-    this.chargeData();
-  }
-
-  chargeData(): void {
-    this.bajaForm.disable();
-    this.service.findAllPagination().subscribe((data) => {
-      this.invData = data.items;
-      if (this.invData) {
-        this.bajaForm.patchValue(this.invData[0]);
-        this.bajaForm.enable();
-      }
-      console.log(this.invData);
-    });
-  }
 
   get id() {
     return this.bajaForm.value.id;
@@ -185,6 +168,22 @@ export class DarBajaUebComponent {
 
   get entity() {
     return this.bajaForm.value.entity;
+  }
+
+  ngOnInit(): void {
+    this.chargeData();
+  }
+
+  chargeData(): void {
+    this.bajaForm.disable();
+    this.service.findAllPagination().subscribe((data) => {
+      this.invData = data.items;
+      if (this.invData) {
+        this.bajaForm.patchValue(this.invData[0]);
+        this.bajaForm.enable();
+      }
+      console.log(this.invData);
+    });
   }
 
   cancel(): void {

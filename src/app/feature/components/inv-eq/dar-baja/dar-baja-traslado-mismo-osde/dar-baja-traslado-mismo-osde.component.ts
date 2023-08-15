@@ -54,7 +54,9 @@ import { MatCheckboxModule } from '@angular/material/checkbox';
   ],
 })
 export class DarBajaMismoOsdeComponent {
+  selectAprov?: string;
 
+  aprov: string[] = ['APROBADA', 'DENEGADA'];
   bajaForm = new FormGroup<ICreateFormInvEq>({
     id: new FormControl('', {
       validators: [
@@ -121,21 +123,13 @@ export class DarBajaMismoOsdeComponent {
     }),
   });
 
-
   constructor(
     private service: InvEqService,
     public dialogRef: MatDialogRef<ICreateFormInvEq>,
     @Inject(MAT_DIALOG_DATA)
     public data: CreateDialogData,
-    public dialog: MatDialog,
+    public dialog: MatDialog
   ) {}
-
-  selectAprov?: string;
-
-  aprov: string[] = [
-    'APROBADA',
-    'DENEGADA',
-  ];
 
   cancel(): void {
     this.dialogRef.close(false);

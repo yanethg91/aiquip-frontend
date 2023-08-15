@@ -18,6 +18,7 @@ import { IInvEq } from '../interface/inv-eq.interface';
 import { InvEqService } from '../inv-eq.service';
 import { InvEqComponent } from '../create/inv-eq.component';
 import { DarBajaComponent } from '../dar-baja/dar-baja.component';
+import { PlanillaComponent } from '../planilla/planilla.component';
 
 @Component({
   selector: 'ai-list-equipment',
@@ -103,6 +104,19 @@ export class ListComponent {
         if (result) {
           // this.snackBarService?.openSnackBar('Test Messange', 'Cerrar');
         }
+      });
+  }
+
+  planilla(): void {
+    console.log('openDialog button');
+    this.dialog
+      .open(PlanillaComponent, {
+        disableClose: true,
+        width: '2000px',
+      })
+      .afterClosed()
+      .subscribe((result: boolean) => {
+        console.log(result);
       });
   }
 }
