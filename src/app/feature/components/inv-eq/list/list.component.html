@@ -5,8 +5,7 @@
   <button class="btn-width" mat-raised-button color="primary" (click)="add()">
     Nuevo
   </button>
-  <button class="btn-width" mat-raised-button color="primary" disabled="true">Planilla</button>
-  <button class="btn-width" mat-raised-button color="primary" [disabled]="!hasDataSelected" (click)="darBaja()">Dar baja</button>
+  <button class="btn-width" mat-raised-button color="primary" [disabled]="!hasDataSelected">Eliminar</button>
 </div>
 <mat-card>
   <mat-card-content>
@@ -141,6 +140,24 @@ minWidth="50px"
                 matTooltipPosition="above"
               >
                 <mat-icon fontSet="material-icons-outlined">edit</mat-icon>
+              </button>
+              <button
+                (click)="$event.stopPropagation(); planilla()"
+                mat-icon-button
+                mat-button
+                matTooltip="Planilla"
+                matTooltipPosition="above"
+              >
+                <mat-icon fontSet="material-icons-outlined">assignment</mat-icon>
+              </button>
+              <button
+                (click)="$event.stopPropagation(); darBaja()"
+                mat-icon-button
+                mat-button
+                matTooltip="Dar Baja"
+                matTooltipPosition="above"
+              >
+                <mat-icon fontSet="material-icons-outlined">subtitles_off</mat-icon>
               </button>
             </div>
           </div>

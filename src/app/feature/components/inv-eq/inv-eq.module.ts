@@ -6,7 +6,7 @@ import { InvEqRoutingModule } from './inv-eq-routing.module';
 
 @NgModule({
   declarations: [],
-  imports: [CommonModule, InvEqRoutingModule],
   providers: [InvEqService],
+  imports: [CommonModule, InvEqRoutingModule],
 })
 export class InvEqModule {}
