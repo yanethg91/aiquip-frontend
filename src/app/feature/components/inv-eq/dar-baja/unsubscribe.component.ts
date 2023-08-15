@@ -29,16 +29,16 @@ import { ICreateFormInvEq } from '@shared/interfaces/create-form- inv-eq';
 import { InvEqService } from '../inv-eq.service';
 import { MatDialog } from '@angular/material/dialog';
 
-import { DarBajaUebComponent } from '../dar-baja/dar-baja-traslado-ueb/dar-baja-traslado-ueb.component';
-import { DarBajaMismoOsdeComponent } from '../dar-baja/dar-baja-traslado-mismo-osde/dar-baja-traslado-mismo-osde.component';
-import { DarBajaOtroOsdeComponent } from '../dar-baja/dar-baja-taslado-otro-osde/dar-baja-traslado-otro-osde.component';
-import { DarBajaEmpresaExternaComponent } from '../dar-baja/dar-baja-traslado-empresa-externa/dar-baja-traslado-empresa-externa.component';
-import { DarBajaTecnicaComponent } from '../dar-baja/dar-baja-tecnica/dar-baja-tecnica.component';
+import { UnsubscribeUebComponent } from './unsubscribe-tranfer-ueb/unsubscribe-tranfer-ueb.component';
+import { UnsubscribeSameOsdeComponent } from './unsubscribe-tranfer-same-osde/unsubscribe-tranfer-same-osde.component';
+import { UnsubscribeTranferAnotherOsdeComponent } from './unsubscribe-tranfer-another-osde/unsubscribe-tranfer-another-osde.component';
+import { UnsubscribeTranferExternalCompanyComponent } from './unsubscribe-tranfer-external-company/unsubscribe-tranfer-external-company.component';
+import { UnsubscribeTecnComponent } from './unsubscribe-tecn/unsubscribe-tecn.component';
 
 @Component({
   selector: 'ai-inv-eq-dbaja',
-  templateUrl: './dar-baja.component.html',
-  styleUrls: ['./dar-baja.component.scss'],
+  templateUrl: './unsubscribe.component.html',
+  styleUrls: ['./unsubscribe.component.scss'],
   standalone: true,
   providers: [InvEqService],
   imports: [
@@ -56,7 +56,7 @@ import { DarBajaTecnicaComponent } from '../dar-baja/dar-baja-tecnica/dar-baja-t
     MatRadioModule,
   ],
 })
-export class DarBajaComponent {
+export class UnsubscribeComponent {
   selectTbaja?: string;
 
   tbajas: string[] = [
@@ -87,7 +87,7 @@ export class DarBajaComponent {
 
     if (selected == this.tbajas[0]) {
       this.dialog
-        .open(DarBajaTecnicaComponent, {
+        .open(UnsubscribeTecnComponent, {
           disableClose: true,
           width: '1200px',
         })
@@ -99,7 +99,7 @@ export class DarBajaComponent {
 
     if (selected == this.tbajas[1]) {
       this.dialog
-        .open(DarBajaEmpresaExternaComponent, {
+        .open(UnsubscribeTranferExternalCompanyComponent, {
           disableClose: true,
           width: '1200px',
         })
@@ -111,7 +111,7 @@ export class DarBajaComponent {
 
     if (selected == this.tbajas[2]) {
       this.dialog
-        .open(DarBajaOtroOsdeComponent, {
+        .open(UnsubscribeTranferAnotherOsdeComponent, {
           disableClose: true,
           width: '1200px',
         })
@@ -123,7 +123,7 @@ export class DarBajaComponent {
 
     if (selected == this.tbajas[3]) {
       this.dialog
-        .open(DarBajaMismoOsdeComponent, {
+        .open(UnsubscribeSameOsdeComponent, {
           disableClose: true,
           width: '1200px',
         })
@@ -135,7 +135,7 @@ export class DarBajaComponent {
 
     if (selected == this.tbajas[4]) {
       this.dialog
-        .open(DarBajaUebComponent, {
+        .open(UnsubscribeUebComponent, {
           disableClose: true,
           width: '1200px',
         })

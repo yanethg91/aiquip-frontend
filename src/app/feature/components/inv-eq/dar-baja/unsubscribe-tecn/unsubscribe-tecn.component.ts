@@ -27,16 +27,42 @@ import {
 import { ICreateFormInvEq } from '@shared/interfaces/create-form- inv-eq';
 import { InvEqService } from '../../inv-eq.service';
 import { MatDialog } from '@angular/material/dialog';
-import { DarBajaComponent } from '../dar-baja.component';
+import { UnsubscribeComponent } from '../unsubscribe.component';
 import { MatRadioModule } from '@angular/material/radio';
 import { MatCheckboxModule } from '@angular/material/checkbox';
+import { MatDatepickerModule } from '@angular/material/datepicker';
+import { MatNativeDateModule } from '@angular/material/core';
+import {
+  MAT_MOMENT_DATE_FORMATS,
+  MomentDateAdapter,
+  MAT_MOMENT_DATE_ADAPTER_OPTIONS,
+} from '@angular/material-moment-adapter';
+import {
+  DateAdapter,
+  MAT_DATE_FORMATS,
+  MAT_DATE_LOCALE,
+} from '@angular/material/core';
 
 @Component({
-  selector: 'ai-inv-eq-dbaja-mismo-osde',
-  templateUrl: './dar-baja-traslado-mismo-osde.component.html',
-  styleUrls: ['./dar-baja-traslado-mismo-osde.component.scss'],
+  selector: 'ai-inv-eq-dbaja-tecnica',
+  templateUrl: './unsubscribe-tecn.component.html',
+  styleUrls: ['./_unsubscribe-tecn-theme.scss'],
   standalone: true,
-  providers: [InvEqService],
+  providers: [
+    InvEqService,
+    // The locale would typically be provided on the root module of your application. We do it at
+    // the component level here, due to limitations of our example generation script.
+    { provide: MAT_DATE_LOCALE, useValue: 'en-GB' },
+    // `MomentDateAdapter` and `MAT_MOMENT_DATE_FORMATS` can be automatically provided by importing
+    // `MatMomentDateModule` in your applications root module. We provide it at the component level
+    // here, due to limitations of our example generation script.
+    {
+      provide: DateAdapter,
+      useClass: MomentDateAdapter,
+      deps: [MAT_DATE_LOCALE, MAT_MOMENT_DATE_ADAPTER_OPTIONS],
+    },
+    { provide: MAT_DATE_FORMATS, useValue: MAT_MOMENT_DATE_FORMATS },
+  ],
   imports: [
     CommonModule,
     FormsModule,
@@ -51,12 +77,15 @@ import { MatCheckboxModule } from '@angular/material/checkbox';
     TitleComponent,
     MatRadioModule,
     MatCheckboxModule,
+    MatDatepickerModule,
+    MatNativeDateModule,
   ],
 })
-export class DarBajaMismoOsdeComponent {
+export class UnsubscribeTecnComponent {
   selectAprov?: string;
 
   aprov: string[] = ['APROBADA', 'DENEGADA'];
+
   bajaForm = new FormGroup<ICreateFormInvEq>({
     id: new FormControl('', {
       validators: [
@@ -134,7 +163,7 @@ export class DarBajaMismoOsdeComponent {
   cancel(): void {
     this.dialogRef.close(false);
     this.dialog
-      .open(DarBajaComponent, {
+      .open(UnsubscribeComponent, {
         disableClose: true,
         width: '800px',
       })

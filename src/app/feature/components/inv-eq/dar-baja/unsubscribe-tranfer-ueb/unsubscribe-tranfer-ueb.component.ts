@@ -27,16 +27,46 @@ import {
 import { ICreateFormInvEq } from '@shared/interfaces/create-form- inv-eq';
 import { InvEqService } from '../../inv-eq.service';
 import { MatDialog } from '@angular/material/dialog';
-import { DarBajaComponent } from '../dar-baja.component';
+import { UnsubscribeComponent } from '../unsubscribe.component';
 import { MatRadioModule } from '@angular/material/radio';
 import { MatCheckboxModule } from '@angular/material/checkbox';
+import { MatDatepickerModule } from '@angular/material/datepicker';
+import { MatNativeDateModule } from '@angular/material/core';
+import {
+  MAT_MOMENT_DATE_FORMATS,
+  MomentDateAdapter,
+  MAT_MOMENT_DATE_ADAPTER_OPTIONS,
+} from '@angular/material-moment-adapter';
+import {
+  DateAdapter,
+  MAT_DATE_FORMATS,
+  MAT_DATE_LOCALE,
+} from '@angular/material/core';
+import { IInvEq } from '../../interface/inv-eq.interface';
+import { publishFacade } from '@angular/compiler';
+import { IPaginateDTO } from '@shared/components/data-grid/component/interface';
+import { take } from 'rxjs';
 
 @Component({
-  selector: 'ai-inv-eq-dbaja-tecnica',
-  templateUrl: './dar-baja-tecnica.component.html',
-  styleUrls: ['./dar-baja-tecnica.component.scss'],
+  selector: 'ai-inv-eq-dbaja-ueb',
+  templateUrl: './unsubscribe-tranfer-ueb.component.html',
+  styleUrls: ['./unsubscribe-tranfer-ueb.component.scss'],
   standalone: true,
-  providers: [InvEqService],
+  providers: [
+    InvEqService,
+    // The locale would typically be provided on the root module of your application. We do it at
+    // the component level here, due to limitations of our example generation script.
+    { provide: MAT_DATE_LOCALE, useValue: 'en-GB' },
+    // `MomentDateAdapter` and `MAT_MOMENT_DATE_FORMATS` can be automatically provided by importing
+    // `MatMomentDateModule` in your applications root module. We provide it at the component level
+    // here, due to limitations of our example generation script.
+    {
+      provide: DateAdapter,
+      useClass: MomentDateAdapter,
+      deps: [MAT_DATE_LOCALE, MAT_MOMENT_DATE_ADAPTER_OPTIONS],
+    },
+    { provide: MAT_DATE_FORMATS, useValue: MAT_MOMENT_DATE_FORMATS },
+  ],
   imports: [
     CommonModule,
     FormsModule,
@@ -51,12 +81,16 @@ import { MatCheckboxModule } from '@angular/material/checkbox';
     TitleComponent,
     MatRadioModule,
     MatCheckboxModule,
+    MatDatepickerModule,
+    MatNativeDateModule,
   ],
 })
-export class DarBajaTecnicaComponent {
-  selectAprov?: string;
+export class UnsubscribeUebComponent {
+  invData: IInvEq[] = [];
 
-  aprov: string[] = ['APROBADA', 'DENEGADA'];
+  page: IPaginateDTO = {
+    take: 1,
+  };
 
   bajaForm = new FormGroup<ICreateFormInvEq>({
     id: new FormControl('', {
@@ -132,10 +166,62 @@ export class DarBajaTecnicaComponent {
     public dialog: MatDialog
   ) {}
 
+  get id() {
+    return this.bajaForm.value.id;
+  }
+
+  get registration() {
+    return this.bajaForm.value.registration;
+  }
+
+  get typeEq() {
+    return this.bajaForm.value.typeEq;
+  }
+
+  get trademark() {
+    return this.bajaForm.value.trademark;
+  }
+
+  get model() {
+    return this.bajaForm.value.model;
+  }
+
+  get serial() {
+    return this.bajaForm.value.serial;
+  }
+
+  get actualSit() {
+    return this.bajaForm.value.actualSit;
+  }
+
+  get state() {
+    return this.bajaForm.value.state;
+  }
+
+  get entity() {
+    return this.bajaForm.value.entity;
+  }
+
+  ngOnInit(): void {
+    this.chargeData();
+  }
+
+  chargeData(): void {
+    this.bajaForm.disable();
+    this.service.findAllPagination().subscribe((data) => {
+      this.invData = data.items;
+      if (this.invData) {
+        this.bajaForm.patchValue(this.invData[0]);
+        this.bajaForm.enable();
+      }
+      console.log(this.invData);
+    });
+  }
+
   cancel(): void {
     this.dialogRef.close(false);
     this.dialog
-      .open(DarBajaComponent, {
+      .open(UnsubscribeComponent, {
         disableClose: true,
         width: '800px',
       })

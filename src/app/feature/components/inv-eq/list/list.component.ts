@@ -17,7 +17,7 @@ import { CrudDialogTypeEnum } from '@shared/enums/dialog.enum';
 import { IInvEq } from '../interface/inv-eq.interface';
 import { InvEqService } from '../inv-eq.service';
 import { InvEqComponent } from '../create/inv-eq.component';
-import { DarBajaComponent } from '../dar-baja/dar-baja.component';
+import { UnsubscribeComponent } from '../dar-baja/unsubscribe.component';
 import { PlanillaComponent } from '../planilla/planilla.component';
 
 @Component({
@@ -68,7 +68,7 @@ export class ListComponent {
   darBaja(): void {
     console.log('openDialog button');
     this.dialog
-      .open(DarBajaComponent, {
+      .open(UnsubscribeComponent, {
         disableClose: true,
         width: '800px',
       })
