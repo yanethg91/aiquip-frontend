@@ -78,10 +78,6 @@ export class MenuItems {
       ],
     },
     {
-      displayName: 'Equipos',
-      iconName: 'grid_view',
-    },
-    {
       displayName: 'Inventario de equipos',
       iconName: 'grid_view',
       route: 'inv-eq',
@@ -89,10 +85,10 @@ export class MenuItems {
     {
       displayName: 'Reportes',
       iconName: 'grid_view',
-      route: 'reports',
       children: [
         {
           displayName: 'Tabla 415',
+          iconName: '',
           route: 'reports/table145',
         },
       ],

@@ -17,7 +17,7 @@ import { CrudDialogTypeEnum } from '@shared/enums/dialog.enum';
 import { IInvEq } from '../interface/inv-eq.interface';
 import { InvEqService } from '../inv-eq.service';
 import { InvEqComponent } from '../create/inv-eq.component';
-import { UnsubscribeComponent } from '../dar-baja/unsubscribe.component';
+import { UnsubscribeComponent } from '@feature/components/inv-eq/unsubscribe/unsubscribe.component';
 import { PlanillaComponent } from '../planilla/planilla.component';
 
 @Component({
