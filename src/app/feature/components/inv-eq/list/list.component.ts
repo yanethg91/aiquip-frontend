@@ -17,6 +17,8 @@ import { CrudDialogTypeEnum } from '@shared/enums/dialog.enum';
 import { IInvEq } from '../interface/inv-eq.interface';
 import { InvEqService } from '../inv-eq.service';
 import { InvEqComponent } from '../create/inv-eq.component';
+import { UnsubscribeComponent } from '@feature/components/inv-eq/unsubscribe/unsubscribe.component';
+import { PlanillaComponent } from '../planilla/planilla.component';
 
 @Component({
   selector: 'ai-list-equipment',
@@ -42,11 +44,31 @@ export class ListComponent {
   // emitSelectedValues(event: Array<unknown>) {
   //   this.emitter.emit(event);
   // }
+  get dataSelectId(): string[] {
+    return this.tabla?.selection.selected ?? [];
+  }
+
+  get hasDataSelected(): boolean {
+    return this.tabla?.selection.hasValue() ?? false;
+  }
 
   add(): void {
     console.log('openDialog button');
     this.dialog
       .open(InvEqComponent, {
+        disableClose: true,
+        width: '800px',
+      })
+      .afterClosed()
+      .subscribe((result: boolean) => {
+        console.log(result);
+      });
+  }
+
+  darBaja(): void {
+    console.log('openDialog button');
+    this.dialog
+      .open(UnsubscribeComponent, {
         disableClose: true,
         width: '800px',
       })
@@ -82,6 +104,19 @@ export class ListComponent {
         if (result) {
           // this.snackBarService?.openSnackBar('Test Messange', 'Cerrar');
         }
+      });
+  }
+
+  planilla(): void {
+    console.log('openDialog button');
+    this.dialog
+      .open(PlanillaComponent, {
+        disableClose: true,
+        width: '2000px',
+      })
+      .afterClosed()
+      .subscribe((result: boolean) => {
+        console.log(result);
       });
   }
 }

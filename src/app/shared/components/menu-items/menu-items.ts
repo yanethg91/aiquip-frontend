@@ -78,13 +78,18 @@ export class MenuItems {
       ],
     },
     {
-      displayName: 'Inventario',
+      displayName: 'Inventario de equipos',
+      iconName: 'grid_view',
+      route: 'inv-eq',
+    },
+    {
+      displayName: 'Reportes',
       iconName: 'grid_view',
       children: [
         {
-          displayName: 'Inventario de equipos',
+          displayName: 'Tabla 415',
           iconName: '',
-          route: 'equipsGeneral/inv-eq',
+          route: 'reports/table145',
         },
       ],
     },

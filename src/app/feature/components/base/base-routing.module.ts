@@ -53,11 +53,6 @@ const routes: Routes = [
         path: 'equipsGeneral',
         children: [
           {
-            path: 'inv-eq',
-            loadChildren: () =>
-              import('../inv-eq/inv-eq.module').then((m) => m.InvEqModule),
-          },
-          {
             path: 'equips/equip-types',
             loadChildren: () =>
               import('../equip-types/equip-types.module').then(
@@ -99,8 +94,14 @@ const routes: Routes = [
           },
         ],
       },
+      {
+        path: 'inv-eq',
+        loadChildren: () =>
+          import('../inv-eq/inv-eq.module').then((m) => m.InvEqModule),
+      },
     ],
   },
+
   { path: '', redirectTo: 'nomenclators', pathMatch: 'full' },
 ];
 
