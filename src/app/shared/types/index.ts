@@ -7,4 +7,5 @@ export * from './find-one-resource-gest-models.type';
 export * from './find-one-resource-people.type';
 export * from './find-one-resource-act-sit.type';
 export * from './find-one-resource-tech-states.type';
+export * from './find-one-resource-low-components.type';
 export * from './delete-resource.type';

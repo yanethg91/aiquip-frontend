@@ -1,40 +1,40 @@
 import { gql } from 'apollo-angular';
 
-export const GET_ALL_TECH_STATES = gql`
-  query getAllTechicalState($page: PaginateDTO!) {
-    getTechnicalState(paginationDto: $page) {
+export const GET_ALL_LOW_COMPONENTS = gql`
+  query getAllDowngradeComponent($page: PaginateDTO!) {
+    getDowngradeComponent(paginationDto: $page) {
       count
       items {
         id
         name
-        initials
+        description
       }
     }
   }
 `;
 
-export const CREATE_TECH_STATES = gql`
-  mutation createTechnicalState($input: CreateTechnicalStateInput!) {
-    createTechnicalState(createTechnicalState: $input) {
+export const CREATE_LOW_COMPONENTS = gql`
+  mutation createDowngradeComponent($input: CreateDowngradeComponentInput!) {
+    createDowngradeComponent(createDowngradeComponent: $input) {
       id
       name
-      initials
+      description
     }
   }
 `;
 
-export const UPDATE_TECH_STATES = gql`
-  mutation updateTechnicalState($input: UpdateTechnicalStateInput!) {
-    updateTechnicalState(updateTechnicalState: $input) {
+export const UPDATE_LOW_COMPONENTS = gql`
+  mutation updateDowngradeComponent($input: UpdateDowngradeComponentInput!) {
+    updateDowngradeComponent(updateDowngradeComponent: $input) {
       id
       name
-      initials
+      description
     }
   }
 `;
 
-export const REMOVE_TECH_STATES = gql`
-  mutation removeTechnicalState($ids: [String!]!) {
-    removeTechnicalState(ids: $ids)
+export const REMOVE_LOW_COMPONENTS = gql`
+  mutation removeDowngradeComponent($ids: [String!]!) {
+    removeDowngradeComponent(ids: $ids)
   }
 `;

@@ -73,25 +73,25 @@ export class ListComponent {
 
   deleteMany() {
     const ids = this.tabla.selection.selected;
-    // this.dialog
-    //   .open(DialogBasicComponent, {
-    //     data: {
-    //       value: 1,
-    //     },
-    //   })
-    //   .afterClosed()
-    //   .subscribe((result: boolean) => {
-    //     if (result) {
-    //       if (result) {
-    //         this.service.deleteTechincalState(ids).subscribe(() => {
-    //           this.tabla.reloadData();
-    //           this.tabla.selection.clear();
-    //           this.snackBarService?.openSnackBar(
-    //             GlobalFormInputsMessage.DELETE_SUCCESSFUL
-    //           );
-    //         });
-    //       }
-    //     }
-    //   });
+    this.dialog
+      .open(DialogBasicComponent, {
+        data: {
+          value: 1,
+        },
+      })
+      .afterClosed()
+      .subscribe((result: boolean) => {
+        if (result) {
+          if (result) {
+            this.service.deleteLowComponents(ids).subscribe(() => {
+              this.tabla.reloadData();
+              this.tabla.selection.clear();
+              this.snackBarService?.openSnackBar(
+                GlobalFormInputsMessage.DELETE_SUCCESSFUL
+              );
+            });
+          }
+        }
+      });
   }
 }

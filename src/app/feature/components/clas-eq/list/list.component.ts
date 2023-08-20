@@ -42,6 +42,13 @@ export class ListComponent {
   // emitSelectedValues(event: Array<unknown>) {
   //   this.emitter.emit(event);
   // }
+  get dataSelectId(): string[] {
+    return this.tabla?.selection.selected ?? [];
+  }
+
+  get hasDataSelected(): boolean {
+    return this.tabla?.selection.hasValue() ?? false;
+  }
 
   add(): void {
     console.log('openDialog button');
