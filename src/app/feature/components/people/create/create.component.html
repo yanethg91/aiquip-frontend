@@ -17,7 +17,7 @@
     <mat-form-field appearance="standard">
       <mat-label class="required">Nombre(s) y apellidos:</mat-label>
       <input matInput formControlName="name" type="text" appInputNoEmoji [formControlDirective]="this.createForm.get('name')"
-      appInputOnlyLettersWithSpace [placeholder]="globalFormInputsMessage.INPUT_BRAND" [maxlength]="100"/>
+      appInputOnlyLettersWithSpace [placeholder]="globalFormInputsMessage.INPUT_LAE" [maxlength]="100"/>
       <mat-error *ngIf="this.createForm.controls['name'].hasError(formValidationErrorNameEnum.REQUIRED)">
         {{globalFormInputsMessage.INPUT_REQUIERED}}
       </mat-error>
@@ -28,7 +28,7 @@
     <mat-form-field appearance="standard">
       <mat-label class="required">Cargo:</mat-label>
       <input matInput formControlName="position" type="text" appInputNoEmoji [formControlDirective]="this.createForm.get('position')"
-      appInputOnlyLettersWithSpace [placeholder]="globalFormInputsMessage.INPUT_BRAND" [maxlength]="100"/>
+      appInputOnlyLettersWithSpace [placeholder]="globalFormInputsMessage.INPUT_LAE" [maxlength]="100"/>
       <mat-error *ngIf="this.createForm.controls['position'].hasError(formValidationErrorNameEnum.REQUIRED)">
         {{globalFormInputsMessage.INPUT_REQUIERED}}
       </mat-error>
