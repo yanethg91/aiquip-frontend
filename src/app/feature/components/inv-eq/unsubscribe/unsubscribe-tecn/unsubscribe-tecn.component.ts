@@ -152,6 +152,9 @@ export class UnsubscribeTecnComponent {
     }),
   });
 
+  formC1 = '1';
+  formC2 = '1';
+
   constructor(
     private service: InvEqService,
     public dialogRef: MatDialogRef<ICreateFormInvEq>,

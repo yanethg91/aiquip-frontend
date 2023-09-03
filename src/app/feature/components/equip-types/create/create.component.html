@@ -41,7 +41,7 @@
     </mat-form-field>
 
     <mat-form-field appearance="standard" class="type_input">
-      <mat-label>Grupo de equipos:</mat-label>
+      <mat-label class="required">Grupo de equipos:</mat-label>
       <mat-select [formControl]="selectData" name="fdata" (selectionChange)="loadFormControl()">
         <mat-option *ngFor="let fdata of myEquipsGroups" [value]="fdata.id">
           {{fdata.name}}

@@ -6,5 +6,6 @@ export * from './create-inject-machinery-types.function';
 export * from './create-inject-act-sit.function';
 export * from './create-inject-brand.function';
 export * from './create-inject-tech-states.function';
+export * from './create-inject-low-components.function';
 export * from './create-inject-gest-models.function';
 export * from './create-inject-people.function';
