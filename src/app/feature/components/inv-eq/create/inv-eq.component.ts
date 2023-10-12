@@ -27,6 +27,11 @@ import {
 } from '@angular/material/dialog';
 import { ICreateFormInvEq } from '@shared/interfaces/create-form- inv-eq';
 import { InvEqService } from '../inv-eq.service';
+import { MatStepperModule } from '@angular/material/stepper';
+import { MatSelect, MatSelectModule } from '@angular/material/select';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatTableModule } from '@angular/material/table';
+import { DataGridModule } from '@shared/components/data-grid/data-grid.module';
 
 @Component({
   selector: 'ai-inv-eq',
@@ -46,6 +51,11 @@ import { InvEqService } from '../inv-eq.service';
     MatDialogModule,
     DragDropModule,
     TitleComponent,
+    MatStepperModule,
+    MatSelectModule,
+    MatFormFieldModule,
+    MatTableModule,
+    DataGridModule,
   ],
 })
 export class InvEqComponent {

@@ -57,7 +57,8 @@ export class ListComponent {
     this.dialog
       .open(InvEqComponent, {
         disableClose: true,
-        width: '800px',
+        width: '1000px',
+        // height: '1500px',
       })
       .afterClosed()
       .subscribe((result: boolean) => {
