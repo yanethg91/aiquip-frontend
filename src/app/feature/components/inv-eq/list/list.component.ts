@@ -19,6 +19,7 @@ import { InvEqService } from '../inv-eq.service';
 import { InvEqComponent } from '../create/inv-eq.component';
 import { UnsubscribeComponent } from '@feature/components/inv-eq/unsubscribe/unsubscribe.component';
 import { PlanillaComponent } from '../planilla/planilla.component';
+import { DepreciationComponent } from '../depreciation/depreciation.component';
 
 @Component({
   selector: 'ai-list-equipment',
@@ -57,7 +58,7 @@ export class ListComponent {
     this.dialog
       .open(InvEqComponent, {
         disableClose: true,
-        width: '1000px',
+        width: '800px',
         // height: '1500px',
       })
       .afterClosed()
@@ -114,6 +115,19 @@ export class ListComponent {
       .open(PlanillaComponent, {
         disableClose: true,
         width: '2000px',
+      })
+      .afterClosed()
+      .subscribe((result: boolean) => {
+        console.log(result);
+      });
+  }
+
+  depreciation(): void {
+    console.log('openDialog button');
+    this.dialog
+      .open(DepreciationComponent, {
+        disableClose: true,
+        width: '800px',
       })
       .afterClosed()
       .subscribe((result: boolean) => {

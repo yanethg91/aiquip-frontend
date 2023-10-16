@@ -32,6 +32,8 @@ import { MatSelect, MatSelectModule } from '@angular/material/select';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatTableModule } from '@angular/material/table';
 import { DataGridModule } from '@shared/components/data-grid/data-grid.module';
+import { GlobalFormInputsMessage } from '@shared/enums/globals-form-messages.enum';
+import { FormValidationErrorNameEnum } from '@shared/enums/form-validation-error-name.enum';
 
 @Component({
   selector: 'ai-inv-eq',
@@ -188,6 +190,4 @@ export class InvEqComponent {
     //Todo: Hacer aquí la llamada a crear
     this.dialogRef.close(false);
   }
-
-  /* Hacer un metodo que valide que el nombre y las siglas solo contienen letras */
 }

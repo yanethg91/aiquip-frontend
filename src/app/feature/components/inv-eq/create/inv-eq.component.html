@@ -10,7 +10,7 @@
 </ai-title>
 
 <div mat-dialog-content>
-  <mat-horizontal-stepper>
+  <mat-horizontal-stepper [@.disabled]="true" labelPosition="bottom" linear>
     <mat-step label="Datos del clasificador">
       <form
         class="container form-container"

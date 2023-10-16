@@ -3,6 +3,7 @@ export enum GlobalFormInputsMessage {
   INPUT_FIELD_ALREADY_EXIST = 'El elemento ya existe',
 
   INPUT_CODE = 'Sólo permiten números hasta 10 caracteres.',
+  INPUT_CODE_S = 'Sólo permiten números',
   INPUT_NAME = 'Sólo letras hasta 100 caracteres.',
   INPUT_CODEISOALPHA3_LENGTH = 'Sólo 50 caracteres.',
   INPUT_CODEISOALPHA3 = 'Sólo letras mayúsculas hasta 50 caracteres.',
