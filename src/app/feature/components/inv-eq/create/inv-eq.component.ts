@@ -58,6 +58,7 @@ import { FormValidationErrorNameEnum } from '@shared/enums/form-validation-error
     MatFormFieldModule,
     MatTableModule,
     DataGridModule,
+    MatButtonModule,
   ],
 })
 export class InvEqComponent {
