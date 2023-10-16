@@ -8,9 +8,8 @@ describe('DepreciationComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ DepreciationComponent ]
-    })
-    .compileComponents();
+      declarations: [DepreciationComponent],
+    }).compileComponents();
 
     fixture = TestBed.createComponent(DepreciationComponent);
     component = fixture.componentInstance;
