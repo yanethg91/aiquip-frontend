@@ -5,6 +5,7 @@
   <button class="btn-width" mat-raised-button color="primary" (click)="add()">
     Nuevo
   </button>
+  <button class="btn-width" mat-raised-button color="primary" [disabled]="!hasDataSelected">Imprimir</button>
   <button class="btn-width" mat-raised-button color="primary" [disabled]="!hasDataSelected">Eliminar</button>
 </div>
 <mat-card>
@@ -41,6 +42,18 @@
       >
         <td mat-cell *matCellDef="let row" class="text-left">
           {{ row.registration }}
+        </td>
+      </ai-mat-column-table>
+
+      <ai-mat-column-table
+        title="Clasificador de Equipos"
+        matColumnDef="clasificator"
+        type="string"
+        [sort]="true"
+        minWidth="50px"
+      >
+        <td mat-cell *matCellDef="let row" class="text-left">
+          {{ row.clasificator }}
         </td>
       </ai-mat-column-table>
 
@@ -149,6 +162,15 @@ minWidth="50px"
                 matTooltipPosition="above"
               >
                 <mat-icon fontSet="material-icons-outlined">assignment</mat-icon>
+              </button>
+              <button
+                (click)="$event.stopPropagation(); depreciation()"
+                mat-icon-button
+                mat-button
+                matTooltip="Actualizar depreciación"
+                matTooltipPosition="above"
+              >
+                <mat-icon fontSet="material-icons-outlined">sort</mat-icon>
               </button>
               <button
                 (click)="$event.stopPropagation(); darBaja()"
