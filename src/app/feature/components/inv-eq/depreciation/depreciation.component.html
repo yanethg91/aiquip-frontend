@@ -11,6 +11,7 @@ Actualizar depreciación
 <mat-form-field
 appearance="standard"
 style="padding-right: 8%"
+
 >
 <mat-label class="required">Mes</mat-label>
 <mat-select>
@@ -40,15 +41,15 @@ style="padding-right: 8%"
 </mat-form-field>
 
 <mat-form-field appearance="standard" style="padding-right: 8%">
-    <mat-label>Depreciación acumulada:
-    </mat-label>
-    <input matInput type="text" />
-  </mat-form-field>
-
-  <mat-form-field appearance="standard" style="padding-right: 8%">
-    <mat-label>Valor inicial:</mat-label>
-    <input matInput type="text" />
-  </mat-form-field>
+  <mat-label>Depreciación acumulada:</mat-label>
+  <input matInput readonly />
+</mat-form-field>
+   
+<mat-form-field appearance="standard" style="padding-right: 8%">
+  <mat-label>Valor inicial:</mat-label>
+  <input matInput readonly />
+</mat-form-field>
+  
 
   <mat-form-field appearance="standard" style="padding-right: 8%">
     <mat-label class="required">Depreciación</mat-label>
@@ -57,7 +58,7 @@ style="padding-right: 8%"
 
   <mat-form-field appearance="standard" style="padding-right: 8%">
     <mat-label>Valor actual:</mat-label>
-    <input matInput type="text" />
+    <input matInput readonly />
   </mat-form-field>
 
 
