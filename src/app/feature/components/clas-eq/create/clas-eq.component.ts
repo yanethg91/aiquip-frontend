@@ -27,6 +27,10 @@ import {
 } from '@angular/material/dialog';
 import { ClasEqService } from '../clas-eq.service';
 import { ICreateFormClasEq } from '@shared/interfaces/create-form-clas-eq';
+import { GlobalFormInputsMessage } from '@shared/enums/globals-form-messages.enum';
+import { FormValidationErrorNameEnum } from '@shared/enums/form-validation-error-name.enum';
+import { MatSelectModule } from '@angular/material/select';
+import { MatCheckboxModule } from '@angular/material/checkbox';
 
 @Component({
   selector: 'ai-clas-eq',
@@ -46,6 +50,8 @@ import { ICreateFormClasEq } from '@shared/interfaces/create-form-clas-eq';
     MatDialogModule,
     DragDropModule,
     TitleComponent,
+    MatSelectModule,
+    MatCheckboxModule,
   ],
 })
 export class ClasEqComponent {
@@ -93,6 +99,12 @@ export class ClasEqComponent {
       ],
     }),
   });
+
+  // Mensajes para los inputs
+  globalFormInputsMessage = GlobalFormInputsMessage;
+  formValidationErrorNameEnum = FormValidationErrorNameEnum;
+  inputRequeried = GlobalFormInputsMessage.INPUT_REQUIERED;
+  nameMsg = GlobalFormInputsMessage.INPUT_BRAND;
 
   constructor(
     private service: ClasEqService,
