@@ -10,51 +10,91 @@
 </ai-title>
 
 <div mat-dialog-content>
-  <form
-    class="container form-container"
-    [formGroup]="createForm"
-    fxLayout="column"
-  >
-    <mat-form-field appearance="standard">
-      <mat-label class="required">Id:</mat-label>
-      <input matInput formControlName="id" type="text" />
-    </mat-form-field>
-
-    <mat-form-field appearance="standard">
-      <mat-label class="required">País:</mat-label>
-      <input matInput formControlName="country" type="text" class="uppercase" />
-    </mat-form-field>
-
-    <mat-form-field appearance="standard">
-      <mat-label class="required">Marca:</mat-label>
+  <form class="container form-container" [formGroup]="createForm">
+    <mat-form-field
+      appearance="standard"
+      style="padding-right: 20%; padding-left: 10%"
+    >
+      <mat-label class="required">Código:</mat-label>
       <input
         matInput
-        formControlName="trademark"
+        formControlName="id"
         type="text"
-        class="uppercase"
+        [placeholder]="globalFormInputsMessage.INPUT_CODE_S"
       />
     </mat-form-field>
 
     <mat-form-field appearance="standard">
-      <mat-label class="required">Modelo:</mat-label>
-      <input matInput formControlName="model" type="text" class="uppercase" />
-    </mat-form-field>
-
-    <mat-form-field appearance="standard">
-      <mat-label class="required">Tipo de Equipo:</mat-label>
-      <input matInput formControlName="typeEq" type="text" class="uppercase" />
-    </mat-form-field>
-
-    <mat-form-field appearance="standard">
-      <mat-label class="required">Tipo de Maquinaria:</mat-label>
-      <input
-        matInput
-        formControlName="typeMachine"
-        type="text"
-        class="uppercase"
-      />
+      <mat-label class="required">Países:</mat-label>
+      <mat-select>
+        <mat-option> </mat-option>
+      </mat-select>
     </mat-form-field>
   </form>
+
+  <form class="container form-container" [formGroup]="createForm">
+    <mat-form-field
+      appearance="standard"
+      style="padding-right: 20%; padding-left: 10%"
+    >
+      <mat-label class="required">Tipos de equipo:</mat-label>
+      <mat-select>
+        <mat-option> </mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field appearance="standard">
+      <mat-label class="required">Tipos de maquinarias:</mat-label>
+      <mat-select>
+        <mat-option> </mat-option>
+      </mat-select>
+    </mat-form-field>
+  </form>
+
+  <form class="container form-container" [formGroup]="createForm">
+    <mat-form-field
+      appearance="standard"
+      style="padding-right: 20%; padding-left: 10%"
+    >
+      <mat-label class="required">Marcas:</mat-label>
+      <mat-select>
+        <mat-option> </mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field appearance="standard">
+      <mat-label class="required">Modelos:</mat-label>
+      <mat-select>
+        <mat-option> </mat-option>
+      </mat-select>
+    </mat-form-field>
+  </form>
+
+    <form class="container form-container" [formGroup]="createForm" style="padding-bottom: 3%; padding-top: 2%;">
+      <mat-checkbox style="padding-right: 20%; padding-left: 10%"> Matrícula </mat-checkbox>
+
+      <mat-checkbox style="padding-right: 20%; padding-left: 15%;" > No. Serie </mat-checkbox> 
+
+  </form>
+
+  
+  <mat-label style="padding-left: 10%;">Explotación de equipos: </mat-label>
+  <form class="container form-container" [formGroup]="createForm" style="padding-top: 2%;">
+    
+      <mat-checkbox style="padding-right: 10%; padding-left: 10%;" >
+        C32
+      </mat-checkbox>
+
+      <mat-checkbox style="padding-right: 10%; padding-left: 5%">
+        Hoja de ruta
+      </mat-checkbox>
+
+      <mat-checkbox style="padding-right: 10%">
+        Hoja de ruta simple
+      </mat-checkbox>
+  </form>
+
+  
 </div>
 
 <div mat-dialog-actions align="end">
