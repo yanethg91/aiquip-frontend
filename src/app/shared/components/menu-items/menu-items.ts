@@ -63,6 +63,11 @@ export class MenuItems {
               iconName: '',
               route: 'equipsGeneral/equips/machinery-type',
             },
+          ],
+        },
+        {
+          displayName: 'Bajas',
+          children: [
             {
               displayName: 'Componentes de baja',
               iconName: '',
@@ -72,6 +77,27 @@ export class MenuItems {
               displayName: 'Estado de componentes',
               iconName: '',
               route: 'equipsGeneral/equips/state-low-components',
+            },
+          ],
+        },
+        {
+          displayName: 'Explotación',
+          children: [
+            {
+              displayName: 'Operaciones',
+              route: 'exploitation/ops',
+            },
+            {
+              displayName: 'Tipos de combustibles',
+              route: 'exploitation/types_fuel',
+            },
+            {
+              displayName: 'Normas de Equipos',
+              route: 'exploitation/equipment_standards',
+            },
+            {
+              displayName: 'Conceptos del Modelo 126254',
+              route: 'exploitation/model_126254',
             },
           ],
         },
@@ -87,9 +113,14 @@ export class MenuItems {
       iconName: 'grid_view',
       children: [
         {
-          displayName: 'Tabla 415',
+          displayName: 'Reportes de inventario',
           iconName: '',
-          route: 'reports/table145',
+          children: [
+            {
+              displayName: 'Tabla 415',
+              route: 'reports/table145',
+            },
+          ],
         },
       ],
     },
