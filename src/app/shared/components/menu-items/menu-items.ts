@@ -104,21 +104,28 @@ export class MenuItems {
       ],
     },
     {
-      displayName: 'Inventario de equipos',
-      iconName: 'grid_view',
-      route: 'inv-eq',
-    },
-    {
-      displayName: 'Reportes',
+      displayName: 'Inventario',
       iconName: 'grid_view',
       children: [
         {
-          displayName: 'Reportes de inventario',
-          iconName: '',
+          displayName: 'Inventario de equipos',
+          route: 'inv-eq',
+        },
+        {
+          displayName: 'Solicitudes de baja',
+          route: '',
+        },
+        {
+          displayName: 'Reportes',
           children: [
             {
-              displayName: 'Tabla 415',
-              route: 'reports/table145',
+              displayName: 'Reportes de inventario',
+              children: [
+                {
+                  displayName: 'Tabla 415',
+                  route: 'reports/table145',
+                },
+              ],
             },
           ],
         },
