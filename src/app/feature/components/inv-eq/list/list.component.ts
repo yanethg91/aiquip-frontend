@@ -20,6 +20,7 @@ import { InvEqComponent } from '../create/inv-eq.component';
 import { UnsubscribeComponent } from '@feature/components/inv-eq/unsubscribe/unsubscribe.component';
 import { PlanillaComponent } from '../planilla/planilla.component';
 import { DepreciationComponent } from '../depreciation/depreciation.component';
+import { InvEditComponent } from '../edit/inv-edit.component';
 
 @Component({
   selector: 'ai-list-equipment',
@@ -83,7 +84,7 @@ export class ListComponent {
   edit(id: string): void {
     console.log(id);
     this.dialog
-      .open(InvEqComponent, {
+      .open(InvEditComponent, {
         disableClose: true,
         width: '800px',
         data: { createType: CrudDialogTypeEnum.EDIT },
