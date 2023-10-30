@@ -19,6 +19,11 @@ export class MenuItems {
           iconName: '',
           children: [
             {
+              displayName: 'Tipos de maquinaria',
+              iconName: '',
+              route: 'equipsGeneral/equips/machinery-type',
+            },
+            {
               displayName: 'Tipos de motor',
               iconName: '',
               route: 'nomenclators/equips/types-motor',
@@ -39,12 +44,7 @@ export class MenuItems {
               route: 'nomenclators/equips/eq-groups',
             },
             {
-              displayName: 'Clasificadores de equipos',
-              iconName: '',
-              route: 'nomenclators/equips/clas-eq',
-            },
-            {
-              displayName: 'Tipos de equipo',
+              displayName: 'Tipos de equipos',
               iconName: '',
               route: 'equipsGeneral/equips/equip-types',
             },
@@ -59,9 +59,14 @@ export class MenuItems {
               route: 'equipsGeneral/equips/models',
             },
             {
-              displayName: 'Tipos de maquinaria',
+              displayName: 'Clasificadores de equipos',
               iconName: '',
-              route: 'equipsGeneral/equips/machinery-type',
+              route: 'nomenclators/equips/clas-eq',
+            },
+            {
+              displayName: 'Tipos de combustibles',
+              iconName: '',
+              route: 'nomenclators/equips/clas-eq',
             },
           ],
         },
