@@ -95,6 +95,16 @@ const routes: Routes = [
         ],
       },
       {
+        path: 'exploitation',
+        children: [
+          {
+            path: 'ops',
+            loadChildren: () =>
+              import('../exploitation/ops/ops.module').then((m) => m.OpsModule),
+          },
+        ],
+      },
+      {
         path: 'inv-eq',
         loadChildren: () =>
           import('../inv-eq/inv-eq.module').then((m) => m.InvEqModule),
