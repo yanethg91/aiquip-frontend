@@ -1,94 +1,22 @@
-// @Autor:Gianni Martinez
-import {
-  Component,
-  EventEmitter,
-  Input,
-  Output,
-  ViewChild,
-} from '@angular/core';
-import { Router } from '@angular/router';
-
-import { MatDialog } from '@angular/material/dialog';
-
-import { DataGridComponent } from 'src/app/shared/components/data-grid/component/data-grid.component';
-import { DialogBasicComponent } from 'src/app/core/components/dialog-basic/dialog-basic.component';
-import { SnackBarService } from 'src/app/core/components/snack-bar/snack-bar.service';
-import { CrudDialogTypeEnum } from '@shared/enums/dialog.enum';
+import { Component, ViewChild, inject } from '@angular/core';
+import { DataGridComponent } from '@shared/components/data-grid/component/data-grid.component';
 import { IClasEq } from '../interface/clas-eq.interface';
+import { CreateComponent } from '../modal/create.component';
+import { EditComponent } from '../modal/edit.component';
 import { ClasEqService } from '../clas-eq.service';
-import { ClasEqComponent } from '../create/clas-eq.component';
+import { ClassifierListClass } from '@shared/class/classifier-list.class';
 
 @Component({
-  selector: 'ai-list-equipment',
+  selector: 'ai-list-classifier-type',
   templateUrl: './list.component.html',
   styleUrls: ['./list.component.scss'],
 })
-export class ListComponent {
-  // @Output() emitter = new EventEmitter<Array<unknown>>();
-  // @Input() hideOptions = false;
+export class ListComponent extends ClassifierListClass {
   @ViewChild('tabla')
-  tabla!: DataGridComponent<IClasEq>;
+  override tabla?: DataGridComponent<IClasEq>;
 
-  data: IClasEq[] = [];
+  createComponent = CreateComponent;
+  editComponent = EditComponent;
 
-  constructor(
-    public service: ClasEqService,
-    private router: Router,
-    private snackBarService: SnackBarService,
-    public dialog: MatDialog
-  ) {}
-
-  // @Output()
-  // emitSelectedValues(event: Array<unknown>) {
-  //   this.emitter.emit(event);
-  // }
-  get dataSelectId(): string[] {
-    return this.tabla?.selection.selected ?? [];
-  }
-
-  get hasDataSelected(): boolean {
-    return this.tabla?.selection.hasValue() ?? false;
-  }
-
-  add(): void {
-    console.log('openDialog button');
-    this.dialog
-      .open(ClasEqComponent, {
-        disableClose: true,
-        width: '800px',
-      })
-      .afterClosed()
-      .subscribe((result: boolean) => {
-        console.log(result);
-      });
-  }
-
-  edit(id: string): void {
-    console.log(id);
-    this.dialog
-      .open(ClasEqComponent, {
-        disableClose: true,
-        width: '800px',
-        data: { createType: CrudDialogTypeEnum.EDIT },
-      })
-      .afterClosed()
-      .subscribe((result: boolean) => {
-        console.log(result);
-      });
-  }
-
-  deleteMany() {
-    this.dialog
-      .open(DialogBasicComponent, {
-        data: {
-          value: 1,
-        },
-      })
-      .afterClosed()
-      .subscribe((result: boolean) => {
-        if (result) {
-          // this.snackBarService?.openSnackBar('Test Messange', 'Cerrar');
-        }
-      });
-  }
+  public service: ClasEqService = inject(ClasEqService);
 }

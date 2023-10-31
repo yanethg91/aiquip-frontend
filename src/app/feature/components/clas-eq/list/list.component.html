@@ -48,19 +48,19 @@
         minWidth="50px"
       >
         <td mat-cell *matCellDef="let row" class="text-left">
-          {{ row.country }}
+          {{ row.country.name }}
         </td>
       </ai-mat-column-table>
 
       <ai-mat-column-table
         title="Marca"
-        matColumnDef="trademark"
+        matColumnDef="brand"
         type="string"
         [sort]="true"
         minWidth="50px"
       >
         <td mat-cell *matCellDef="let row" class="text-left">
-          {{ row.trademark }}
+          {{ row.brand.name }}
         </td>
       </ai-mat-column-table>
 
@@ -72,31 +72,31 @@
         minWidth="50px"
       >
         <td mat-cell *matCellDef="let row" class="text-left">
-          {{ row.model }}
+          {{ row.model.name }}
         </td>
       </ai-mat-column-table>
 
       <ai-mat-column-table
         title="Tipo de Equipo"
-        matColumnDef="typeEq"
+        matColumnDef="equipmentType"
         type="string"
         [sort]="true"
         minWidth="50px"
       >
         <td mat-cell *matCellDef="let row" class="text-left">
-          {{ row.typeEq }}
+          {{ row.equipmentType.name }}
         </td>
       </ai-mat-column-table>
 
       <ai-mat-column-table
         title="Tipo de Maquinaria"
-        matColumnDef="typeMachine"
+        matColumnDef="machineryType"
         type="string"
         [sort]="true"
         minWidth="50px"
       >
         <td mat-cell *matCellDef="let row" class="text-left">
-          {{ row.typeMachine }}
+          {{ row.machineryType.name }}
         </td>
       </ai-mat-column-table>
 
