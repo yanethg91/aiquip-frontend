@@ -74,23 +74,23 @@ export const FIND_ONE_BY_ID_EQUIPMENT_CLASSIFIER = gql`
 `;
 
 export const CREATE_EQUIPMENT_CLASSIFIER = gql`
-  mutation createDocMincon($input: CreateDocMinconInput!) {
-    createDocMincon(createDocMincon: $input) {
+  mutation createEquipmentClassifier($input: CreateEquipmentClassifierInput!) {
+    createEquipmentClassifier(createEquipmentClassifier: $input) {
       id
     }
   }
 `;
 
 export const UPDATE_EQUIPMENT_CLASSIFIER = gql`
-  mutation updateDocMincon($input: UpdateDocMinconInput!) {
-    updateDocMincon(updateDocMincon: $input) {
+  mutation updateEquipmentClassifier($input: UpdateEquipmentClassifierInput!) {
+    updateEquipmentClassifier(updateEquipmentClassifier: $input) {
       id
     }
   }
 `;
 
 export const REMOVE_EQUIPMENT_CLASSIFIER = gql`
-  mutation removeDocMincon($ids: [String!]!) {
-    removeDocMincon(ids: $ids)
+  mutation removeEquipment($ids: [String!]!) {
+    removeEquipment(ids: $ids)
   }
 `;
