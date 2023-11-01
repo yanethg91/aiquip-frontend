@@ -19,6 +19,11 @@ export class MenuItems {
           iconName: '',
           children: [
             {
+              displayName: 'Tipos de maquinaria',
+              iconName: '',
+              route: 'equipsGeneral/equips/machinery-type',
+            },
+            {
               displayName: 'Tipos de motor',
               iconName: '',
               route: 'nomenclators/equips/types-motor',
@@ -39,12 +44,7 @@ export class MenuItems {
               route: 'nomenclators/equips/eq-groups',
             },
             {
-              displayName: 'Clasificadores de equipos',
-              iconName: '',
-              route: 'nomenclators/equips/clas-eq',
-            },
-            {
-              displayName: 'Tipos de equipo',
+              displayName: 'Tipos de equipos',
               iconName: '',
               route: 'equipsGeneral/equips/equip-types',
             },
@@ -59,10 +59,20 @@ export class MenuItems {
               route: 'equipsGeneral/equips/models',
             },
             {
-              displayName: 'Tipos de maquinaria',
+              displayName: 'Clasificadores de equipos',
               iconName: '',
-              route: 'equipsGeneral/equips/machinery-type',
+              route: 'nomenclators/equips/clas-eq',
             },
+            {
+              displayName: 'Tipos de combustibles',
+              iconName: '',
+              route: 'nomenclators/equips/clas-eq',
+            },
+          ],
+        },
+        {
+          displayName: 'Bajas',
+          children: [
             {
               displayName: 'Componentes de baja',
               iconName: '',
@@ -75,21 +85,54 @@ export class MenuItems {
             },
           ],
         },
+        {
+          displayName: 'Explotación',
+          children: [
+            {
+              displayName: 'Operaciones',
+              route: 'exploitation/ops',
+            },
+            {
+              displayName: 'Tipos de combustibles',
+              route: 'exploitation/types_fuel',
+            },
+            {
+              displayName: 'Normas de Equipos',
+              route: 'exploitation/equipment_standards',
+            },
+            {
+              displayName: 'Conceptos del Modelo 126254',
+              route: 'exploitation/model_126254',
+            },
+          ],
+        },
       ],
     },
     {
-      displayName: 'Inventario de equipos',
-      iconName: 'grid_view',
-      route: 'inv-eq',
-    },
-    {
-      displayName: 'Reportes',
+      displayName: 'Inventario',
       iconName: 'grid_view',
       children: [
         {
-          displayName: 'Tabla 415',
-          iconName: '',
-          route: 'reports/table145',
+          displayName: 'Inventario de equipos',
+          route: 'inv-eq',
+        },
+        {
+          displayName: 'Solicitudes de baja',
+          route: '',
+        },
+        {
+          displayName: 'Reportes',
+          children: [
+            {
+              displayName: 'Reportes de inventario',
+              children: [
+                {
+                  displayName: 'Tabla 415',
+                  route: 'reports/table145',
+                },
+              ],
+            },
+          ],
         },
       ],
     },
