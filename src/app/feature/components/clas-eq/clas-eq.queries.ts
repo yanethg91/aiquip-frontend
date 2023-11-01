@@ -1,8 +1,8 @@
 import { gql } from 'apollo-angular';
 
 export const FIND_ALL_PAGINATION_EQUIMENT_CLASSIFIER = gql`
-  query getEquipmentCLassifier($page: PaginateDTO!) {
-    getEquipmentCLassifier(paginationDto: $page) {
+  query getEquipmentClassifier($page: PaginateDTO!) {
+    getEquipmentClassifier(paginationDto: $page) {
       count
       items {
         id
@@ -20,18 +20,17 @@ export const FIND_ALL_PAGINATION_EQUIMENT_CLASSIFIER = gql`
           id
           name
           code
-          brand
         }
         equipmentType {
           id
           name
           initials
           code
-          equipmentGroup
         }
-        machinaryType {
+        machineryType {
           id
           name
+          code
         }
       }
     }

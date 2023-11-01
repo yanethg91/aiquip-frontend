@@ -48,7 +48,7 @@ export class ClasEqService
       select: [
         { key: 'classifier.country', alias: 'country' },
         { key: 'classifier.equipmentType', alias: 'equipmentType' },
-        { key: 'classifier.machinaryType', alias: 'machinaryType' },
+        { key: 'classifier.machineryType', alias: 'machineryType' },
         { key: 'classifier.brand', alias: 'brand' },
         { key: 'classifier.model', alias: 'model' },
       ],
