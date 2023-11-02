@@ -411,12 +411,12 @@ export class DataGridComponent<T extends { id: string }>
         if (dataColumnFilter.filterDataBetween) {
           dataDecorate.push({
             field: column.matColumnDef.name,
-            operation: 'moreThanOrEqual' as AllowedOperation,
+            operation: 'MORE_THAN_OR_EQUAL' as AllowedOperation,
             values: values,
           });
           dataDecorate.push({
             field: column.matColumnDef.name,
-            operation: 'lessThanOrEqual' as AllowedOperation,
+            operation: 'MORE_THAN_OR_EQUAL' as AllowedOperation,
             values: [dataColumnFilter.filterDataBetween],
           });
         } else {
