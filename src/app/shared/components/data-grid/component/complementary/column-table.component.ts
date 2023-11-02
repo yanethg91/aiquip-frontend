@@ -13,7 +13,7 @@ export class MatColumnTableComponent {
   @Input() arrowPosition: 'before' | 'after' = 'after';
   @Input() sort = false;
   @Input() filter = true;
-  @Input() defaultFilter: TFilter = 'equals';
+  @Input() defaultFilter: TFilter = 'CONTAINS';
   @Input() hidden = false;
 
   @Input() width: string | undefined;
