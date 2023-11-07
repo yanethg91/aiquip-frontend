@@ -15,23 +15,56 @@ const defaultValues = {
     cache: new InMemoryCache(),
   },
 };
+
 // const uri = ''; // <-- openDialog the URL of the GraphQL server here
 export function createApollo(httpLink: HttpLink) {
   return {
     default: {
-      ...defaultValues,
+      defaultOptions: {
+        watchQuery: {
+          fetchPolicy: 'no-cache',
+        },
+        query: {
+          fetchPolicy: 'no-cache',
+        },
+      },
+      cache: new InMemoryCache(),
       link: httpLink.create({ uri: environment.url }),
     },
     uom: {
-      ...defaultValues,
+      defaultOptions: {
+        watchQuery: {
+          fetchPolicy: 'no-cache',
+        },
+        query: {
+          fetchPolicy: 'no-cache',
+        },
+      },
+      cache: new InMemoryCache(),
       link: httpLink.create({ uri: environment.uom }),
     },
     geolocation: {
-      ...defaultValues,
+      defaultOptions: {
+        watchQuery: {
+          fetchPolicy: 'no-cache',
+        },
+        query: {
+          fetchPolicy: 'no-cache',
+        },
+      },
+      cache: new InMemoryCache(),
       link: httpLink.create({ uri: environment.geolocation }),
     },
     structure: {
-      ...defaultValues,
+      defaultOptions: {
+        watchQuery: {
+          fetchPolicy: 'no-cache',
+        },
+        query: {
+          fetchPolicy: 'no-cache',
+        },
+      },
+      cache: new InMemoryCache(),
       link: httpLink.create({ uri: environment.structure }),
     },
   };
