@@ -10,7 +10,8 @@
     "test": "ng test",
     "lint": "ng lint",
     "prettier": "npx prettier --write .",
-    "prepare": "husky install"
+    "prepare": "husky install",
+    "lint:full": "ng lint --fix --quiet"
   },
   "private": true,
   "dependencies": {
