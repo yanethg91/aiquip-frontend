@@ -11,12 +11,13 @@
 <div mat-dialog-content>
   <form class="container form-container" [formGroup]="formPresenter">
     <div>
-      <mat-form-field appearance="standard">
+      <mat-form-field appearance="standard" style="padding-left: 10%; padding-right: 5%;">
         <mat-label class="required">Código:</mat-label>
         <input matInput formControlName="code"type="text" readonly/>
       </mat-form-field>
       
       <ai-auto-complete
+      style="display: inline; padding-left: 10%; padding-right: 5%;"
       (ngModelChange)="codeCountry()"
       formControlName="country"
       [datasource]="formPresenter.countryDataSource"
@@ -28,6 +29,7 @@
       </ai-auto-complete>
       
       <ai-auto-complete
+      style="display: inline; padding-left: 9%; padding-right: 5%;"
       (ngModelChange)="codeEquipmentType()"
       formControlName="equipmentType"
       [datasource]="formPresenter.equipmentTypeDataSource"
@@ -39,6 +41,7 @@
       </ai-auto-complete>
 
       <ai-auto-complete
+      style="display: inline; padding-left: 5%; padding-right: 5%;"
       formControlName="machineryType"
       [datasource]="formPresenter.machineryTypeDataSource"
       [showExpr]="formPresenter.showExprMa"
@@ -49,6 +52,7 @@
       </ai-auto-complete>
 
       <ai-auto-complete
+      style="display: inline; padding-left: 9%; padding-right: 5%;"
       formControlName="brand"
       [datasource]="formPresenter.brandDataSource"
       [showExpr]="formPresenter.showExprB"
@@ -59,6 +63,7 @@
       </ai-auto-complete>
       
       <ai-auto-complete
+      style="display: inline; padding-left: 5%; padding-right: 5%;"
       formControlName="model"
       [datasource]="formPresenter.modelDataSource"
       [showExpr]="formPresenter.showExprMo"
@@ -69,14 +74,14 @@
       </ai-auto-complete>
       
     </div> 
-  <div style="padding-bottom: 3%; padding-top: 2%;">
+  <div style="padding-bottom: 1%">
     <mat-checkbox formControlName="tuition" style="padding-right: 20%; padding-left: 10%"> Matrícula </mat-checkbox>
 
     <mat-checkbox  formControlName="serial" style="padding-right: 20%; padding-left: 15%;" > No. Serie </mat-checkbox> 
 
   </div>
   <mat-label style="padding-left: 10%;">Explotación de equipos: </mat-label>
-<div style="padding-top: 2%;">
+<div style="padding-top: 1%;">
   
     <mat-checkbox formControlName="c32" style="padding-right: 10%; padding-left: 10%;" >
       C32
