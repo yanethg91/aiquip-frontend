@@ -65,11 +65,13 @@ export class ClasEqService
       .valueChanges.pipe(
         take(1),
         map((data) => {
+          console.log(data);
+
           return (
             data.data as {
-              getEquipmentClassfier: IPaginateOutDTO<IClasEq>;
+              getEquipmentClassifier: IPaginateOutDTO<IClasEq>;
             }
-          ).getEquipmentClassfier;
+          ).getEquipmentClassifier;
         })
       );
   }
