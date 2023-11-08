@@ -1,8 +1,8 @@
 import { gql } from 'apollo-angular';
 
 export const FIND_ALL_PAGINATION_COUNTRY = gql`
-  query getDocMincon($page: PaginateDTO!) {
-    getDocMincon(paginationDto: $page) {
+  query getCountry($page: PaginateDTO!) {
+    getCountry(paginationDto: $page) {
       count
       items {
         id
