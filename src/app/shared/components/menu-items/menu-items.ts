@@ -125,12 +125,11 @@ export class MenuItems {
           children: [
             {
               displayName: 'Reportes de inventario',
-              children: [
-                {
-                  displayName: 'Tabla 415',
-                  route: 'reports/table145',
-                },
-              ],
+              route: 'reports/inv-reports',
+            },
+            {
+              displayName: 'Tabla 415',
+              route: 'reports/report415',
             },
           ],
         },
