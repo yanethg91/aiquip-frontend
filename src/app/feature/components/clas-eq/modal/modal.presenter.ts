@@ -11,7 +11,15 @@ import { IGestModels } from '@feature/components/gest-models/interfaces/gest-mod
 import { CCodeControl } from '@shared/controls/c-code.control';
 import { CBooleanControl } from '@shared/controls/c-boolean.control';
 import { IDatasourceAC } from '@shared/auto-complete/datasource-ac.interface';
-import { IPaginateOutDTO } from '@shared/components/data-grid/component/interface';
+import {
+  IPaginateDTO,
+  IPaginateOutDTO,
+} from '@shared/components/data-grid/component/interface';
+import { CountryService } from '../country.service';
+import { BrandService } from '@feature/components/brands/brands.service';
+import { GestModelsService } from '@feature/components/gest-models/gest-models.service';
+import { MachineryTypeService } from '@feature/components/machinery-type/machinery-type.service';
+import { EquipTypesService } from '@feature/components/equip-types/equip-types.service';
 
 @Injectable()
 export class ModalPresenter extends FormGroup<ICreateFormClasEq> {
@@ -43,7 +51,13 @@ export class ModalPresenter extends FormGroup<ICreateFormClasEq> {
     | undefined;
 
   fieldsMachineryType = ['machineryType.name'];
-  constructor() {
+  constructor(
+    private countryService: CountryService,
+    private brandService: BrandService,
+    private modelService: GestModelsService,
+    private machineryTypeService: MachineryTypeService,
+    private equipmentTypeService: EquipTypesService
+  ) {
     super({
       code: new CCodeControl(),
       serial: new CBooleanControl(),
@@ -65,6 +79,11 @@ export class ModalPresenter extends FormGroup<ICreateFormClasEq> {
         nonNullable: true,
       }),
     });
+    this.loadCountry();
+    this.loadBrand();
+    this.loadModel();
+    this.loadMachineyType();
+    this.loadEquipmentType();
   }
 
   get classifierDataForm(): ClassifierCreateDto {
@@ -73,6 +92,71 @@ export class ModalPresenter extends FormGroup<ICreateFormClasEq> {
 
   fillData(data: IClasEq): void {
     this.patchValue(data);
+  }
+
+  loadCountry() {
+    this.countryDataSource = {
+      load: (options: IPaginateDTO) => {
+        return this.countryService.findAllPagination(
+          options.skip,
+          options.take,
+          options.sortField,
+          options.orSearchFields
+        );
+      },
+    };
+  }
+
+  loadBrand() {
+    this.brandDataSource = {
+      load: (options: IPaginateDTO) => {
+        return this.brandService.findAllPagination(
+          options.skip,
+          options.take,
+          options.sortField,
+          options.orSearchFields
+        );
+      },
+    };
+  }
+
+  loadModel() {
+    this.modelDataSource = {
+      load: (options: IPaginateDTO) => {
+        return this.modelService.findAllPagination(
+          options.skip,
+          options.take,
+          options.sortField,
+          options.orSearchFields
+        );
+      },
+    };
+  }
+
+  loadMachineyType() {
+    this.machineryTypeDataSource = {
+      load: (options: IPaginateDTO) => {
+        return this.machineryTypeService.findAllPagination(
+          options.skip,
+          options.take,
+          options.sortField,
+          options.orSearchFields
+        );
+      },
+    };
+  }
+
+  loadEquipmentType() {
+    this.equipmentTypeDataSource = {
+      load: (options: IPaginateDTO) => {
+        return this.equipmentTypeService.findAllPagination(
+          options.skip,
+          options.take,
+          options.sortField,
+          options.orSearchFields
+        );
+      },
+    };
   }
 
   hasErrorByControl(

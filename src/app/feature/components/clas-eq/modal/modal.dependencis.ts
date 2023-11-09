@@ -17,6 +17,11 @@ import { AutoCompleteModule } from '@shared/auto-complete/auto-complete.module';
 import { TitleComponent } from '@shared/components/title/title.component';
 import { ClasEqService } from '../clas-eq.service';
 import { ModalPresenter } from './modal.presenter';
+import { BrandService } from '@feature/components/brands/brands.service';
+import { GestModelsService } from '@feature/components/gest-models/gest-models.service';
+import { CountryService } from '../country.service';
+import { EquipTypesService } from '@feature/components/equip-types/equip-types.service';
+import { MachineryTypeService } from '@feature/components/machinery-type/machinery-type.service';
 
 export const MODAL_DEPENDENCIES = {
   imports: [
@@ -40,5 +45,13 @@ export const MODAL_DEPENDENCIES = {
     MatFormFieldModule,
     AutoCompleteModule,
   ],
-  providers: [ClasEqService, ModalPresenter],
+  providers: [
+    ClasEqService,
+    ModalPresenter,
+    BrandService,
+    GestModelsService,
+    CountryService,
+    EquipTypesService,
+    MachineryTypeService,
+  ],
 };
