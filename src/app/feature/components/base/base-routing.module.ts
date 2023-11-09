@@ -109,6 +109,25 @@ const routes: Routes = [
         loadChildren: () =>
           import('../inv-eq/inv-eq.module').then((m) => m.InvEqModule),
       },
+      {
+        path: 'reports',
+        children: [
+          {
+            path: 'inv-reports',
+            loadChildren: () =>
+              import(
+                '../reports/reports-filtering/reports-filtering.module'
+              ).then((m) => m.ReportsFilteringModule),
+          },
+          {
+            path: 'report415',
+            loadChildren: () =>
+              import('../reports/report415/report415.module').then(
+                (m) => m.Report415Module
+              ),
+          },
+        ],
+      },
     ],
   },
 
