@@ -133,6 +133,13 @@ const routes: Routes = [
                 '../reports/report-entity-and-brand/report-entity-and-brand.module'
               ).then((m) => m.ReportEntityAndBrandModule),
           },
+          {
+            path: 'report-motor-without-serial-number',
+            loadChildren: () =>
+              import(
+                '../reports/report-motor-without-serial-number/report-motor-without-serial-number.module'
+              ).then((m) => m.ReportMotorWithoutSerialNumberModule),
+          },
         ],
       },
     ],
