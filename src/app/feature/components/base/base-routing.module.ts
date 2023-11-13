@@ -126,6 +126,13 @@ const routes: Routes = [
                 (m) => m.Report415Module
               ),
           },
+          {
+            path: 'reportEntityAndBrand',
+            loadChildren: () =>
+              import(
+                '../reports/report-entity-and-brand/report-entity-and-brand.module'
+              ).then((m) => m.ReportEntityAndBrandModule),
+          },
         ],
       },
     ],
