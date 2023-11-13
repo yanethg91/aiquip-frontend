@@ -135,6 +135,10 @@ export class MenuItems {
               displayName: 'Tabla Equipos por entidad y marca',
               route: 'reports/reportEntityAndBrand',
             },
+            {
+              displayName: 'Equipos con Motor sin no. Serie',
+              route: 'reports/report-motor-without-serial-number',
+            },
           ],
         },
       ],
