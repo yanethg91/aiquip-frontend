@@ -131,6 +131,10 @@ export class MenuItems {
               displayName: 'Tabla 415',
               route: 'reports/report415',
             },
+            {
+              displayName: 'Tabla Equipos por entidad y marca',
+              route: 'reports/reportEntityAndBrand',
+            },
           ],
         },
       ],
