@@ -1,0 +1,157 @@
+<mat-card>
+  <mat-card-content>
+      <button
+      class=" btn-width btn-right"
+      mat-icon-button
+      type="submit"
+      color="primary"
+    >
+      <mat-icon>print</mat-icon>
+      </button>
+
+<mat-tab-group  animationDuration="0ms"  >
+  <mat-tab label="Carátula"> 
+    <mat-card class="cardOF">
+      <mat-card-title class="tittleOF">
+        MICONS
+      </mat-card-title>  
+      <mat-card-title class="tittleOF">
+        Dirección de Equipos
+      </mat-card-title>  
+      <mat-card-title class="tittleOF2">
+        Tabla 411
+      </mat-card-title>  
+    </mat-card>
+    <mat-card>
+
+      
+      <mat-card-title class="subttileOF">
+        Fecha:
+      </mat-card-title>
+      <mat-card-title class="subttileOF">
+        Entidades:
+      </mat-card-title>
+      <mat-card-title class="subttileOF">
+        Incluye entidades subordinadas:
+      </mat-card-title>
+
+    </mat-card>
+  
+  </mat-tab>
+  <mat-tab label="Tabla 411">
+    
+      <ai-mat-data-table
+        #tabla
+        [verticalLine]="true"
+        
+      >
+        <ai-mat-column-table
+          title="Código/Tipo de Equipo"
+          matColumnDef="id"
+          type="string"
+          [sort]="true"
+          [filter]="false"
+          minWidth="50px"
+        >
+        </ai-mat-column-table>
+
+        <ai-mat-column-table
+        title="Siglas"
+        matColumnDef="acronym"
+        type="string"
+        [sort]="true"
+        [filter]="false"
+        minWidth="50px"
+      >
+      </ai-mat-column-table>
+
+      <ai-mat-column-table
+          title="País"
+          matColumnDef="country"
+          type="string"
+          [sort]="true"
+          [filter]="false"
+          minWidth="50px"
+        >
+        </ai-mat-column-table>
+
+      <ai-mat-column-table
+          title="Marca"
+          matColumnDef="trademark"
+          type="string"
+          [sort]="true"
+          [filter]="false"
+          minWidth="50px"
+        >
+        </ai-mat-column-table>
+
+         <ai-mat-column-table
+          title="Modelo"
+          matColumnDef="model"
+          type="string"
+          [sort]="true"
+          [filter]="false"
+          minWidth="50px"
+        >
+        </ai-mat-column-table>
+
+       <ai-mat-column-table
+          title="Cantidad"
+          matColumnDef="cant"
+          type="string"
+          [sort]="true"
+          [filter]="false"
+          minWidth="50px"
+        >
+        </ai-mat-column-table>
+       
+         
+        <ai-mat-column-table
+          title="Parámetro Fundamental"
+          matColumnDef="param"
+          type="string"
+          [sort]="true"
+          [filter]="false"
+          minWidth="50px"
+        >
+        </ai-mat-column-table>
+
+        <ai-mat-column-table
+        title="UM de PF"
+        matColumnDef="um"
+        type="string"
+        [sort]="true"
+        [filter]="false"
+        minWidth="50px"
+      >
+      </ai-mat-column-table>
+
+      <ai-mat-column-table
+      title="PRI"
+      matColumnDef="pri"
+      type="string"
+      [sort]="true"
+      [filter]="false"
+      minWidth="50px"
+    >
+    </ai-mat-column-table>
+
+    <ai-mat-column-table
+      title="ART"
+      matColumnDef="art"
+      type="string"
+      [sort]="true"
+      [filter]="false"
+      minWidth="50px"
+    >
+    </ai-mat-column-table>
+
+
+      </ai-mat-data-table> 
+
+  </mat-tab>
+
+</mat-tab-group>
+</mat-card-content>
+</mat-card>
+
