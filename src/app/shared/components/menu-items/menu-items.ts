@@ -139,6 +139,10 @@ export class MenuItems {
               displayName: 'Equipos con Motor sin no. Serie',
               route: 'reports/report-motor-without-serial-number',
             },
+            {
+              displayName: 'Equipos sin matrícula',
+              route: 'reports/report-unregistered-equipment',
+            },
           ],
         },
       ],
