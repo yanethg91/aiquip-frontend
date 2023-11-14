@@ -4,7 +4,7 @@
 @use "../../../feature/components/base/base-theme" as preswinx;
 @use "../../components/snack-bar/snack-bar-theme" as snack-bar;
 @use "../../../shared/components/data-grid/component/data-grid.component-theme" as data-grid;
-@use "src/app/core/theme/global";
+@use "../global";
 
 @mixin all-custom-component-theme-colors($theme-or-color-config) {
   @include header.theme($theme-or-color-config);

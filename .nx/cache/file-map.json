@@ -1,0 +1,2040 @@
+{
+  "version": "6.0",
+  "nxVersion": "17.0.3",
+  "deps": {
+    "@angular/animations": "^17.0.0",
+    "@angular/cdk": "14.2.7",
+    "@angular/common": "^17.0.0",
+    "@angular/compiler": "^17.0.0",
+    "@angular/core": "^17.0.0",
+    "@angular/flex-layout": "^15.0.0-beta.42",
+    "@angular/forms": "^17.0.0",
+    "@angular/material": "14.2.7",
+    "@angular/material-moment-adapter": "^17.0.0",
+    "@angular/platform-browser": "^17.0.0",
+    "@angular/platform-browser-dynamic": "^17.0.0",
+    "@angular/router": "^17.0.0",
+    "@apollo/client": "3.7.14",
+    "apollo-angular": "^5.0.2",
+    "graphql": "^16.8.1",
+    "material-icons": "^1.13.12",
+    "moment": "^2.29.4",
+    "pdfmake": "^0.2.8",
+    "roboto-fontface": "^0.10.0",
+    "rxjs": "~7.8.0",
+    "tslib": "^2.3.0",
+    "zone.js": "~0.14.2",
+    "@angular-devkit/build-angular": "^17.0.0",
+    "@angular-eslint/builder": "^17.0.1",
+    "@angular-eslint/eslint-plugin": "^17.0.1",
+    "@angular-eslint/eslint-plugin-template": "^17.0.1",
+    "@angular-eslint/schematics": "^17.0.1",
+    "@angular-eslint/template-parser": "^17.0.1",
+    "@angular/cli": "^17.0.0",
+    "@angular/compiler-cli": "^17.0.0",
+    "@types/jasmine": "~5.1.0",
+    "@typescript-eslint/eslint-plugin": "^6.10.0",
+    "@typescript-eslint/parser": "^6.10.0",
+    "eslint": "^8.53.0",
+    "eslint-config-prettier": "^9.0.0",
+    "eslint-plugin-prettier": "^5.0.1",
+    "jasmine-core": "~5.1.0",
+    "karma": "~6.4.0",
+    "karma-chrome-launcher": "~3.2.0",
+    "karma-coverage": "~2.2.0",
+    "karma-jasmine": "~5.1.0",
+    "karma-jasmine-html-reporter": "~2.1.0",
+    "prettier": "^3.0.3",
+    "prettier-eslint": "^16.1.2",
+    "typescript": "~5.2.2"
+  },
+  "pathMappings": {
+    "@core/*": [
+      "src/app/core/*"
+    ],
+    "@feature/*": [
+      "src/app/feature/*"
+    ],
+    "@shared/*": [
+      "src/app/shared/*"
+    ]
+  },
+  "nxJsonPlugins": [],
+  "fileMap": {
+    "projectFileMap": {},
+    "nonProjectFiles": [
+      {
+        "file": ".editorconfig",
+        "hash": "6686520031028425313"
+      },
+      {
+        "file": ".eslintrc.json",
+        "hash": "409646544761650244"
+      },
+      {
+        "file": ".gitignore",
+        "hash": "13044518069027839699"
+      },
+      {
+        "file": ".husky/commit-msg",
+        "hash": "6344310059663982270"
+      },
+      {
+        "file": ".husky/pre-commit",
+        "hash": "14514033913754054065"
+      },
+      {
+        "file": ".prettierignore",
+        "hash": "7269360601831984529"
+      },
+      {
+        "file": ".prettierrc.json",
+        "hash": "3111490199198760757"
+      },
+      {
+        "file": "README.md",
+        "hash": "12317554904498469571"
+      },
+      {
+        "file": "angular.json",
+        "hash": "10061124282437232368"
+      },
+      {
+        "file": "commitlint.config.js",
+        "hash": "14014965562667558644"
+      },
+      {
+        "file": "package.json",
+        "hash": "8469651600010072516"
+      },
+      {
+        "file": "src/app/app-routing.module.ts",
+        "hash": "1031200377898204652"
+      },
+      {
+        "file": "src/app/app.component.html",
+        "hash": "17816966185630879015"
+      },
+      {
+        "file": "src/app/app.component.scss",
+        "hash": "3244421341483603138"
+      },
+      {
+        "file": "src/app/app.component.ts",
+        "hash": "9396145428970857771"
+      },
+      {
+        "file": "src/app/app.module.ts",
+        "hash": "11925388764957554389"
+      },
+      {
+        "file": "src/app/core/components/dialog-basic/dialog-basic.component.html",
+        "hash": "11957040394166772025"
+      },
+      {
+        "file": "src/app/core/components/dialog-basic/dialog-basic.component.scss",
+        "hash": "8777772932113720069"
+      },
+      {
+        "file": "src/app/core/components/dialog-basic/dialog-basic.component.ts",
+        "hash": "7349763092350014027"
+      },
+      {
+        "file": "src/app/core/components/snack-bar/_snack-bar-theme.scss",
+        "hash": "5883711791753080965"
+      },
+      {
+        "file": "src/app/core/components/snack-bar/snack-bar.component.html",
+        "hash": "3001762268121828648"
+      },
+      {
+        "file": "src/app/core/components/snack-bar/snack-bar.component.scss",
+        "hash": "719136361927880305"
+      },
+      {
+        "file": "src/app/core/components/snack-bar/snack-bar.component.ts",
+        "hash": "4291236009641227444"
+      },
+      {
+        "file": "src/app/core/components/snack-bar/snack-bar.service.ts",
+        "hash": "15052143922946444863"
+      },
+      {
+        "file": "src/app/core/core.module.ts",
+        "hash": "696682313823969911"
+      },
+      {
+        "file": "src/app/core/exceptions/.gitkeep",
+        "hash": "3244421341483603138"
+      },
+      {
+        "file": "src/app/core/guards/.gitkeep",
+        "hash": "3244421341483603138"
+      },
+      {
+        "file": "src/app/core/resolvers/.gitkeep",
+        "hash": "3244421341483603138"
+      },
+      {
+        "file": "src/app/core/symbols/.gitkeep",
+        "hash": "3244421341483603138"
+      },
+      {
+        "file": "src/app/core/theme/_global.scss",
+        "hash": "989034985566679718"
+      },
+      {
+        "file": "src/app/core/theme/style/_style.scss",
+        "hash": "7475527207713157581"
+      },
+      {
+        "file": "src/app/core/theme/theme-colors/_all-custom-theme-colors.scss",
+        "hash": "2631606423368417566"
+      },
+      {
+        "file": "src/app/core/theme/theme-colors/_material-dark-theme.scss",
+        "hash": "11309857818612456232"
+      },
+      {
+        "file": "src/app/core/theme/theme-colors/_material-light-theme.scss",
+        "hash": "17145626031569760823"
+      },
+      {
+        "file": "src/app/core/theme/theme.scss",
+        "hash": "6501303008489745071"
+      },
+      {
+        "file": "src/app/feature/components/act-sit/act-sit-routing.module.ts",
+        "hash": "8924409643809950668"
+      },
+      {
+        "file": "src/app/feature/components/act-sit/act-sit.module.ts",
+        "hash": "13534076363056542039"
+      },
+      {
+        "file": "src/app/feature/components/act-sit/act-sit.queries.ts",
+        "hash": "15045015648580066997"
+      },
+      {
+        "file": "src/app/feature/components/act-sit/act-sit.service.ts",
+        "hash": "8284657168353073302"
+      },
+      {
+        "file": "src/app/feature/components/act-sit/create/create.component.html",
+        "hash": "17554340914246225289"
+      },
+      {
+        "file": "src/app/feature/components/act-sit/create/create.component.scss",
+        "hash": "11770760301585798179"
+      },
+      {
+        "file": "src/app/feature/components/act-sit/create/create.component.ts",
+        "hash": "306040276567370942"
+      },
+      {
+        "file": "src/app/feature/components/act-sit/interfaces/act-sit-create.interface.ts",
+        "hash": "18219367230269097409"
+      },
+      {
+        "file": "src/app/feature/components/act-sit/interfaces/act-sit-update.interface.ts",
+        "hash": "8199136052095728502"
+      },
+      {
+        "file": "src/app/feature/components/act-sit/interfaces/act-sit.interface.ts",
+        "hash": "12325485717772977242"
+      },
+      {
+        "file": "src/app/feature/components/act-sit/list/list-routing.module.ts",
+        "hash": "8726408953475655732"
+      },
+      {
+        "file": "src/app/feature/components/act-sit/list/list.component.html",
+        "hash": "9166887628738814468"
+      },
+      {
+        "file": "src/app/feature/components/act-sit/list/list.component.scss",
+        "hash": "3244421341483603138"
+      },
+      {
+        "file": "src/app/feature/components/act-sit/list/list.component.spec.ts",
+        "hash": "1020950594009215234"
+      },
+      {
+        "file": "src/app/feature/components/act-sit/list/list.component.ts",
+        "hash": "3181124323621994614"
+      },
+      {
+        "file": "src/app/feature/components/act-sit/list/list.module.ts",
+        "hash": "9116346819432321132"
+      },
+      {
+        "file": "src/app/feature/components/base/_base-theme.scss",
+        "hash": "6453923453349937313"
+      },
+      {
+        "file": "src/app/feature/components/base/base-routing.module.ts",
+        "hash": "10838590196515388739"
+      },
+      {
+        "file": "src/app/feature/components/base/base.component.html",
+        "hash": "12241647714676222977"
+      },
+      {
+        "file": "src/app/feature/components/base/base.component.scss",
+        "hash": "17997399298742691604"
+      },
+      {
+        "file": "src/app/feature/components/base/base.component.ts",
+        "hash": "17815862778316056555"
+      },
+      {
+        "file": "src/app/feature/components/base/base.module.ts",
+        "hash": "11284106948959695920"
+      },
+      {
+        "file": "src/app/feature/components/brands/brands-routing.module.ts",
+        "hash": "1340227103699131035"
+      },
+      {
+        "file": "src/app/feature/components/brands/brands.module.ts",
+        "hash": "16094004611576638097"
+      },
+      {
+        "file": "src/app/feature/components/brands/brands.queries.ts",
+        "hash": "13280501413240568337"
+      },
+      {
+        "file": "src/app/feature/components/brands/brands.service.ts",
+        "hash": "12781264578388134811"
+      },
+      {
+        "file": "src/app/feature/components/brands/create/create.component.html",
+        "hash": "2982746923699968424"
+      },
+      {
+        "file": "src/app/feature/components/brands/create/create.component.scss",
+        "hash": "11770760301585798179"
+      },
+      {
+        "file": "src/app/feature/components/brands/create/create.component.ts",
+        "hash": "9547030877749047149"
+      },
+      {
+        "file": "src/app/feature/components/brands/interfaces/brands-create.interface.ts",
+        "hash": "13379256292191927782"
+      },
+      {
+        "file": "src/app/feature/components/brands/interfaces/brands-update.interface.ts",
+        "hash": "9503563975232416001"
+      },
+      {
+        "file": "src/app/feature/components/brands/interfaces/brands.interface.ts",
+        "hash": "2079842478355426893"
+      },
+      {
+        "file": "src/app/feature/components/brands/list/list-routing.module.ts",
+        "hash": "8726408953475655732"
+      },
+      {
+        "file": "src/app/feature/components/brands/list/list.component.html",
+        "hash": "17362319354705550302"
+      },
+      {
+        "file": "src/app/feature/components/brands/list/list.component.scss",
+        "hash": "3244421341483603138"
+      },
+      {
+        "file": "src/app/feature/components/brands/list/list.component.spec.ts",
+        "hash": "1020950594009215234"
+      },
+      {
+        "file": "src/app/feature/components/brands/list/list.component.ts",
+        "hash": "11965888766444253488"
+      },
+      {
+        "file": "src/app/feature/components/brands/list/list.module.ts",
+        "hash": "9116346819432321132"
+      },
+      {
+        "file": "src/app/feature/components/clas-eq/clas-eq-routing.module.ts",
+        "hash": "14300480815688510851"
+      },
+      {
+        "file": "src/app/feature/components/clas-eq/clas-eq.module.ts",
+        "hash": "11797661732274295235"
+      },
+      {
+        "file": "src/app/feature/components/clas-eq/clas-eq.queries.ts",
+        "hash": "8865296931603207053"
+      },
+      {
+        "file": "src/app/feature/components/clas-eq/clas-eq.service.ts",
+        "hash": "3774343317064913564"
+      },
+      {
+        "file": "src/app/feature/components/clas-eq/class/classifier-create.dto.class.ts",
+        "hash": "12451559431051639234"
+      },
+      {
+        "file": "src/app/feature/components/clas-eq/class/classifier-update.dto.class.ts",
+        "hash": "8750339833126032657"
+      },
+      {
+        "file": "src/app/feature/components/clas-eq/class/modal.class.ts",
+        "hash": "13085697124854178551"
+      },
+      {
+        "file": "src/app/feature/components/clas-eq/country.queries.ts",
+        "hash": "5048776729620369831"
+      },
+      {
+        "file": "src/app/feature/components/clas-eq/country.service.ts",
+        "hash": "15905010524336850409"
+      },
+      {
+        "file": "src/app/feature/components/clas-eq/interface/clas-eq.interface.ts",
+        "hash": "13085514130007222019"
+      },
+      {
+        "file": "src/app/feature/components/clas-eq/interface/country.interface.ts",
+        "hash": "10497255285894188675"
+      },
+      {
+        "file": "src/app/feature/components/clas-eq/list/list-routing.module.ts",
+        "hash": "8726408953475655732"
+      },
+      {
+        "file": "src/app/feature/components/clas-eq/list/list.component.html",
+        "hash": "12625324206530627409"
+      },
+      {
+        "file": "src/app/feature/components/clas-eq/list/list.component.scss",
+        "hash": "3244421341483603138"
+      },
+      {
+        "file": "src/app/feature/components/clas-eq/list/list.component.spec.ts",
+        "hash": "1027958769785512073"
+      },
+      {
+        "file": "src/app/feature/components/clas-eq/list/list.component.ts",
+        "hash": "6840917330455509531"
+      },
+      {
+        "file": "src/app/feature/components/clas-eq/list/list.module.ts",
+        "hash": "9116346819432321132"
+      },
+      {
+        "file": "src/app/feature/components/clas-eq/modal/create.component.ts",
+        "hash": "14535748673743638697"
+      },
+      {
+        "file": "src/app/feature/components/clas-eq/modal/edit.component.ts",
+        "hash": "18023745861429873366"
+      },
+      {
+        "file": "src/app/feature/components/clas-eq/modal/modal.component.html",
+        "hash": "165993117506768976"
+      },
+      {
+        "file": "src/app/feature/components/clas-eq/modal/modal.component.scss",
+        "hash": "15036214574332298676"
+      },
+      {
+        "file": "src/app/feature/components/clas-eq/modal/modal.dependencis.ts",
+        "hash": "1114590501317475887"
+      },
+      {
+        "file": "src/app/feature/components/clas-eq/modal/modal.presenter.ts",
+        "hash": "1028187979198926951"
+      },
+      {
+        "file": "src/app/feature/components/eq-groups/create/create.component.html",
+        "hash": "5850706332577493531"
+      },
+      {
+        "file": "src/app/feature/components/eq-groups/create/create.component.scss",
+        "hash": "11770760301585798179"
+      },
+      {
+        "file": "src/app/feature/components/eq-groups/create/create.component.ts",
+        "hash": "656763446482696591"
+      },
+      {
+        "file": "src/app/feature/components/eq-groups/eq-groups-routing.module.ts",
+        "hash": "2635440784355888668"
+      },
+      {
+        "file": "src/app/feature/components/eq-groups/eq-groups.module.ts",
+        "hash": "6255498828681103850"
+      },
+      {
+        "file": "src/app/feature/components/eq-groups/eq-groups.queries.ts",
+        "hash": "4040953693309016498"
+      },
+      {
+        "file": "src/app/feature/components/eq-groups/eq-groups.service.ts",
+        "hash": "3308697325726999152"
+      },
+      {
+        "file": "src/app/feature/components/eq-groups/interfaces/eq-groups-create.interface.ts",
+        "hash": "5313573659514038817"
+      },
+      {
+        "file": "src/app/feature/components/eq-groups/interfaces/eq-groups-update.interface.ts",
+        "hash": "5086448797351840417"
+      },
+      {
+        "file": "src/app/feature/components/eq-groups/interfaces/eq-groups.interface.ts",
+        "hash": "5560964289783719899"
+      },
+      {
+        "file": "src/app/feature/components/eq-groups/list/list-routing.module.ts",
+        "hash": "8726408953475655732"
+      },
+      {
+        "file": "src/app/feature/components/eq-groups/list/list.component.html",
+        "hash": "1239349846575706511"
+      },
+      {
+        "file": "src/app/feature/components/eq-groups/list/list.component.scss",
+        "hash": "3244421341483603138"
+      },
+      {
+        "file": "src/app/feature/components/eq-groups/list/list.component.spec.ts",
+        "hash": "1020950594009215234"
+      },
+      {
+        "file": "src/app/feature/components/eq-groups/list/list.component.ts",
+        "hash": "11478075303595445647"
+      },
+      {
+        "file": "src/app/feature/components/eq-groups/list/list.module.ts",
+        "hash": "9116346819432321132"
+      },
+      {
+        "file": "src/app/feature/components/equip-types/create/create.component.html",
+        "hash": "10678072083378609167"
+      },
+      {
+        "file": "src/app/feature/components/equip-types/create/create.component.scss",
+        "hash": "11770760301585798179"
+      },
+      {
+        "file": "src/app/feature/components/equip-types/create/create.component.ts",
+        "hash": "9136012473831356649"
+      },
+      {
+        "file": "src/app/feature/components/equip-types/equip-types-routing.module.ts",
+        "hash": "6419523313182315725"
+      },
+      {
+        "file": "src/app/feature/components/equip-types/equip-types.module.ts",
+        "hash": "9510467052501304556"
+      },
+      {
+        "file": "src/app/feature/components/equip-types/equip-types.queries.ts",
+        "hash": "7253996913348012529"
+      },
+      {
+        "file": "src/app/feature/components/equip-types/equip-types.service.ts",
+        "hash": "13270107646091957415"
+      },
+      {
+        "file": "src/app/feature/components/equip-types/interfaces/equip-types-create.interface.ts",
+        "hash": "14129930855562508378"
+      },
+      {
+        "file": "src/app/feature/components/equip-types/interfaces/equip-types-update.interface.ts",
+        "hash": "10357328266716550337"
+      },
+      {
+        "file": "src/app/feature/components/equip-types/interfaces/equip-types.interface.ts",
+        "hash": "7314473733807998162"
+      },
+      {
+        "file": "src/app/feature/components/equip-types/list/list-routing.module.ts",
+        "hash": "8726408953475655732"
+      },
+      {
+        "file": "src/app/feature/components/equip-types/list/list.component.html",
+        "hash": "965272501004077640"
+      },
+      {
+        "file": "src/app/feature/components/equip-types/list/list.component.scss",
+        "hash": "3244421341483603138"
+      },
+      {
+        "file": "src/app/feature/components/equip-types/list/list.component.spec.ts",
+        "hash": "1020950594009215234"
+      },
+      {
+        "file": "src/app/feature/components/equip-types/list/list.component.ts",
+        "hash": "3374006081136299583"
+      },
+      {
+        "file": "src/app/feature/components/equip-types/list/list.module.ts",
+        "hash": "9116346819432321132"
+      },
+      {
+        "file": "src/app/feature/components/exploitation/ops/add/ops.component.html",
+        "hash": "16347992160024004360"
+      },
+      {
+        "file": "src/app/feature/components/exploitation/ops/add/ops.component.scss",
+        "hash": "3244421341483603138"
+      },
+      {
+        "file": "src/app/feature/components/exploitation/ops/add/ops.component.spec.ts",
+        "hash": "12816048650910368429"
+      },
+      {
+        "file": "src/app/feature/components/exploitation/ops/add/ops.component.ts",
+        "hash": "7867377629946842644"
+      },
+      {
+        "file": "src/app/feature/components/exploitation/ops/interface/ops.interface.ts",
+        "hash": "12641303055283187935"
+      },
+      {
+        "file": "src/app/feature/components/exploitation/ops/list/list-routing.module.ts",
+        "hash": "8726408953475655732"
+      },
+      {
+        "file": "src/app/feature/components/exploitation/ops/list/list.component.html",
+        "hash": "16326851065629290030"
+      },
+      {
+        "file": "src/app/feature/components/exploitation/ops/list/list.component.scss",
+        "hash": "3244421341483603138"
+      },
+      {
+        "file": "src/app/feature/components/exploitation/ops/list/list.component.spec.ts",
+        "hash": "1027958769785512073"
+      },
+      {
+        "file": "src/app/feature/components/exploitation/ops/list/list.component.ts",
+        "hash": "16499008395893659690"
+      },
+      {
+        "file": "src/app/feature/components/exploitation/ops/list/list.module.ts",
+        "hash": "9116346819432321132"
+      },
+      {
+        "file": "src/app/feature/components/exploitation/ops/ops-routing.module.ts",
+        "hash": "15815196422316878176"
+      },
+      {
+        "file": "src/app/feature/components/exploitation/ops/ops.module.ts",
+        "hash": "1890154881680202721"
+      },
+      {
+        "file": "src/app/feature/components/exploitation/ops/ops.service.ts",
+        "hash": "17094814893010483283"
+      },
+      {
+        "file": "src/app/feature/components/gest-models/create/create.component.html",
+        "hash": "15493328190774611271"
+      },
+      {
+        "file": "src/app/feature/components/gest-models/create/create.component.scss",
+        "hash": "11770760301585798179"
+      },
+      {
+        "file": "src/app/feature/components/gest-models/create/create.component.ts",
+        "hash": "4131646266683118914"
+      },
+      {
+        "file": "src/app/feature/components/gest-models/gest-models-routing.module.ts",
+        "hash": "17105020390473650289"
+      },
+      {
+        "file": "src/app/feature/components/gest-models/gest-models.module.ts",
+        "hash": "16192281308489021360"
+      },
+      {
+        "file": "src/app/feature/components/gest-models/gest-models.queries.ts",
+        "hash": "16647877622430880059"
+      },
+      {
+        "file": "src/app/feature/components/gest-models/gest-models.service.ts",
+        "hash": "5808253712469765175"
+      },
+      {
+        "file": "src/app/feature/components/gest-models/interfaces/gest-models-create.interface.ts",
+        "hash": "3592579809363991360"
+      },
+      {
+        "file": "src/app/feature/components/gest-models/interfaces/gest-models-update.interface.ts",
+        "hash": "7715538726825682019"
+      },
+      {
+        "file": "src/app/feature/components/gest-models/interfaces/gest-models.interface.ts",
+        "hash": "7614695845094167329"
+      },
+      {
+        "file": "src/app/feature/components/gest-models/list/list-routing.module.ts",
+        "hash": "8726408953475655732"
+      },
+      {
+        "file": "src/app/feature/components/gest-models/list/list.component.html",
+        "hash": "8021026842588098912"
+      },
+      {
+        "file": "src/app/feature/components/gest-models/list/list.component.scss",
+        "hash": "3244421341483603138"
+      },
+      {
+        "file": "src/app/feature/components/gest-models/list/list.component.spec.ts",
+        "hash": "1020950594009215234"
+      },
+      {
+        "file": "src/app/feature/components/gest-models/list/list.component.ts",
+        "hash": "6525178463510807006"
+      },
+      {
+        "file": "src/app/feature/components/gest-models/list/list.module.ts",
+        "hash": "9116346819432321132"
+      },
+      {
+        "file": "src/app/feature/components/inv-eq/create/inv-eq.component.html",
+        "hash": "18163195929484730759"
+      },
+      {
+        "file": "src/app/feature/components/inv-eq/create/inv-eq.component.scss",
+        "hash": "3244421341483603138"
+      },
+      {
+        "file": "src/app/feature/components/inv-eq/create/inv-eq.component.spec.ts",
+        "hash": "17313867148664467073"
+      },
+      {
+        "file": "src/app/feature/components/inv-eq/create/inv-eq.component.ts",
+        "hash": "326142892820520680"
+      },
+      {
+        "file": "src/app/feature/components/inv-eq/depreciation/depreciation.component.html",
+        "hash": "5094121177889203370"
+      },
+      {
+        "file": "src/app/feature/components/inv-eq/depreciation/depreciation.component.scss",
+        "hash": "3244421341483603138"
+      },
+      {
+        "file": "src/app/feature/components/inv-eq/depreciation/depreciation.component.spec.ts",
+        "hash": "13979940500240580479"
+      },
+      {
+        "file": "src/app/feature/components/inv-eq/depreciation/depreciation.component.ts",
+        "hash": "390769649328183741"
+      },
+      {
+        "file": "src/app/feature/components/inv-eq/edit/inv-edit.component.html",
+        "hash": "14175156714647811903"
+      },
+      {
+        "file": "src/app/feature/components/inv-eq/edit/inv-edit.component.scss",
+        "hash": "3244421341483603138"
+      },
+      {
+        "file": "src/app/feature/components/inv-eq/edit/inv-edit.component.spec.ts",
+        "hash": "6616010964704968535"
+      },
+      {
+        "file": "src/app/feature/components/inv-eq/edit/inv-edit.component.ts",
+        "hash": "15770338144222526111"
+      },
+      {
+        "file": "src/app/feature/components/inv-eq/interface/equipment.interface.ts",
+        "hash": "17803350160522426070"
+      },
+      {
+        "file": "src/app/feature/components/inv-eq/interface/inv-eq.interface.ts",
+        "hash": "17541222198063447268"
+      },
+      {
+        "file": "src/app/feature/components/inv-eq/interface/province.interface.ts",
+        "hash": "5959495799412433700"
+      },
+      {
+        "file": "src/app/feature/components/inv-eq/inv-eq-routing.module.ts",
+        "hash": "17108304540920208987"
+      },
+      {
+        "file": "src/app/feature/components/inv-eq/inv-eq.module.ts",
+        "hash": "6152265795007127238"
+      },
+      {
+        "file": "src/app/feature/components/inv-eq/inv-eq.service.ts",
+        "hash": "5253325920741574807"
+      },
+      {
+        "file": "src/app/feature/components/inv-eq/list/list-routing.module.ts",
+        "hash": "8726408953475655732"
+      },
+      {
+        "file": "src/app/feature/components/inv-eq/list/list.component.html",
+        "hash": "6713661080052195427"
+      },
+      {
+        "file": "src/app/feature/components/inv-eq/list/list.component.scss",
+        "hash": "3244421341483603138"
+      },
+      {
+        "file": "src/app/feature/components/inv-eq/list/list.component.spec.ts",
+        "hash": "1020950594009215234"
+      },
+      {
+        "file": "src/app/feature/components/inv-eq/list/list.component.ts",
+        "hash": "7434653220898825369"
+      },
+      {
+        "file": "src/app/feature/components/inv-eq/list/list.module.ts",
+        "hash": "9116346819432321132"
+      },
+      {
+        "file": "src/app/feature/components/inv-eq/planilla/planilla.component.html",
+        "hash": "3281723217430052869"
+      },
+      {
+        "file": "src/app/feature/components/inv-eq/planilla/planilla.component.scss",
+        "hash": "8147075401893251219"
+      },
+      {
+        "file": "src/app/feature/components/inv-eq/planilla/planilla.component.spec.ts",
+        "hash": "12456215575008824176"
+      },
+      {
+        "file": "src/app/feature/components/inv-eq/planilla/planilla.component.ts",
+        "hash": "2312691979273703294"
+      },
+      {
+        "file": "src/app/feature/components/inv-eq/unsubscribe/unsubscribe-tecn/_unsubscribe-tecn-theme.scss",
+        "hash": "14655565793324847400"
+      },
+      {
+        "file": "src/app/feature/components/inv-eq/unsubscribe/unsubscribe-tecn/unsubscribe-tecn.component.html",
+        "hash": "11501259040741932300"
+      },
+      {
+        "file": "src/app/feature/components/inv-eq/unsubscribe/unsubscribe-tecn/unsubscribe-tecn.component.spec.ts",
+        "hash": "2073433803069314353"
+      },
+      {
+        "file": "src/app/feature/components/inv-eq/unsubscribe/unsubscribe-tecn/unsubscribe-tecn.component.ts",
+        "hash": "1646430805959022215"
+      },
+      {
+        "file": "src/app/feature/components/inv-eq/unsubscribe/unsubscribe-tranfer-another-osde/unsubscribe-tranfer-another-osde.component.html",
+        "hash": "12403325823875814354"
+      },
+      {
+        "file": "src/app/feature/components/inv-eq/unsubscribe/unsubscribe-tranfer-another-osde/unsubscribe-tranfer-another-osde.component.scss",
+        "hash": "9562699196312466340"
+      },
+      {
+        "file": "src/app/feature/components/inv-eq/unsubscribe/unsubscribe-tranfer-another-osde/unsubscribe-tranfer-another-osde.component.spec.ts",
+        "hash": "17166356656081826333"
+      },
+      {
+        "file": "src/app/feature/components/inv-eq/unsubscribe/unsubscribe-tranfer-another-osde/unsubscribe-tranfer-another-osde.component.ts",
+        "hash": "14295973490699000690"
+      },
+      {
+        "file": "src/app/feature/components/inv-eq/unsubscribe/unsubscribe-tranfer-external-company/unsubscribe-tranfer-external-company.component.html",
+        "hash": "962106687576003095"
+      },
+      {
+        "file": "src/app/feature/components/inv-eq/unsubscribe/unsubscribe-tranfer-external-company/unsubscribe-tranfer-external-company.component.scss",
+        "hash": "9562699196312466340"
+      },
+      {
+        "file": "src/app/feature/components/inv-eq/unsubscribe/unsubscribe-tranfer-external-company/unsubscribe-tranfer-external-company.component.spec.ts",
+        "hash": "3582680141519142385"
+      },
+      {
+        "file": "src/app/feature/components/inv-eq/unsubscribe/unsubscribe-tranfer-external-company/unsubscribe-tranfer-external-company.component.ts",
+        "hash": "4315508122541429093"
+      },
+      {
+        "file": "src/app/feature/components/inv-eq/unsubscribe/unsubscribe-tranfer-same-osde/unsubscribe-tranfer-same-osde.component.html",
+        "hash": "11760837807741684687"
+      },
+      {
+        "file": "src/app/feature/components/inv-eq/unsubscribe/unsubscribe-tranfer-same-osde/unsubscribe-tranfer-same-osde.component.scss",
+        "hash": "9562699196312466340"
+      },
+      {
+        "file": "src/app/feature/components/inv-eq/unsubscribe/unsubscribe-tranfer-same-osde/unsubscribe-tranfer-same-osde.component.spec.ts",
+        "hash": "14846084168557205044"
+      },
+      {
+        "file": "src/app/feature/components/inv-eq/unsubscribe/unsubscribe-tranfer-same-osde/unsubscribe-tranfer-same-osde.component.ts",
+        "hash": "13271276399066656632"
+      },
+      {
+        "file": "src/app/feature/components/inv-eq/unsubscribe/unsubscribe-tranfer-ueb/unsubscribe-tranfer-ueb.component.html",
+        "hash": "4935539993476186848"
+      },
+      {
+        "file": "src/app/feature/components/inv-eq/unsubscribe/unsubscribe-tranfer-ueb/unsubscribe-tranfer-ueb.component.scss",
+        "hash": "9562699196312466340"
+      },
+      {
+        "file": "src/app/feature/components/inv-eq/unsubscribe/unsubscribe-tranfer-ueb/unsubscribe-tranfer-ueb.component.spec.ts",
+        "hash": "78161349507101654"
+      },
+      {
+        "file": "src/app/feature/components/inv-eq/unsubscribe/unsubscribe-tranfer-ueb/unsubscribe-tranfer-ueb.component.ts",
+        "hash": "1381108503440966593"
+      },
+      {
+        "file": "src/app/feature/components/inv-eq/unsubscribe/unsubscribe.component.html",
+        "hash": "6587860126127348819"
+      },
+      {
+        "file": "src/app/feature/components/inv-eq/unsubscribe/unsubscribe.component.scss",
+        "hash": "4148114527500580665"
+      },
+      {
+        "file": "src/app/feature/components/inv-eq/unsubscribe/unsubscribe.component.spec.ts",
+        "hash": "5747773584935763114"
+      },
+      {
+        "file": "src/app/feature/components/inv-eq/unsubscribe/unsubscribe.component.ts",
+        "hash": "3339021923726215922"
+      },
+      {
+        "file": "src/app/feature/components/low-components/create/create.component.html",
+        "hash": "6260423764643912835"
+      },
+      {
+        "file": "src/app/feature/components/low-components/create/create.component.scss",
+        "hash": "6685756973988640469"
+      },
+      {
+        "file": "src/app/feature/components/low-components/create/create.component.ts",
+        "hash": "17777316410973723350"
+      },
+      {
+        "file": "src/app/feature/components/low-components/interfaces/low-components-create.interface.ts",
+        "hash": "14981756017333571904"
+      },
+      {
+        "file": "src/app/feature/components/low-components/interfaces/low-components-update.interface.ts",
+        "hash": "8009787426400211127"
+      },
+      {
+        "file": "src/app/feature/components/low-components/interfaces/low-components.interface.ts",
+        "hash": "15843732820715298577"
+      },
+      {
+        "file": "src/app/feature/components/low-components/list/list-routing.module.ts",
+        "hash": "8726408953475655732"
+      },
+      {
+        "file": "src/app/feature/components/low-components/list/list.component.html",
+        "hash": "891549973613795368"
+      },
+      {
+        "file": "src/app/feature/components/low-components/list/list.component.scss",
+        "hash": "3244421341483603138"
+      },
+      {
+        "file": "src/app/feature/components/low-components/list/list.component.spec.ts",
+        "hash": "1020950594009215234"
+      },
+      {
+        "file": "src/app/feature/components/low-components/list/list.component.ts",
+        "hash": "11557696345253633596"
+      },
+      {
+        "file": "src/app/feature/components/low-components/list/list.module.ts",
+        "hash": "9116346819432321132"
+      },
+      {
+        "file": "src/app/feature/components/low-components/low-components-routing.module.ts",
+        "hash": "4445645381031626759"
+      },
+      {
+        "file": "src/app/feature/components/low-components/low-components.module.ts",
+        "hash": "10527585750762904683"
+      },
+      {
+        "file": "src/app/feature/components/low-components/low-components.queries.ts",
+        "hash": "16369318716133207144"
+      },
+      {
+        "file": "src/app/feature/components/low-components/low-components.service.ts",
+        "hash": "10994217974056181690"
+      },
+      {
+        "file": "src/app/feature/components/machinery-type/create/create.component.html",
+        "hash": "11213336927539565905"
+      },
+      {
+        "file": "src/app/feature/components/machinery-type/create/create.component.scss",
+        "hash": "11770760301585798179"
+      },
+      {
+        "file": "src/app/feature/components/machinery-type/create/create.component.ts",
+        "hash": "13409320752634978435"
+      },
+      {
+        "file": "src/app/feature/components/machinery-type/interfaces/machinery-type-create.interface.ts",
+        "hash": "6753030422375851752"
+      },
+      {
+        "file": "src/app/feature/components/machinery-type/interfaces/machinery-type-update.interface.ts",
+        "hash": "3764588689142024229"
+      },
+      {
+        "file": "src/app/feature/components/machinery-type/interfaces/machinery-type.interface.ts",
+        "hash": "17591703739669301619"
+      },
+      {
+        "file": "src/app/feature/components/machinery-type/list/list-routing.module.ts",
+        "hash": "8726408953475655732"
+      },
+      {
+        "file": "src/app/feature/components/machinery-type/list/list.component.html",
+        "hash": "7310606086122133897"
+      },
+      {
+        "file": "src/app/feature/components/machinery-type/list/list.component.scss",
+        "hash": "3244421341483603138"
+      },
+      {
+        "file": "src/app/feature/components/machinery-type/list/list.component.spec.ts",
+        "hash": "1020950594009215234"
+      },
+      {
+        "file": "src/app/feature/components/machinery-type/list/list.component.ts",
+        "hash": "11685593614650468171"
+      },
+      {
+        "file": "src/app/feature/components/machinery-type/list/list.module.ts",
+        "hash": "9116346819432321132"
+      },
+      {
+        "file": "src/app/feature/components/machinery-type/machinery-type-routing.module.ts",
+        "hash": "6072306211338628195"
+      },
+      {
+        "file": "src/app/feature/components/machinery-type/machinery-type.module.ts",
+        "hash": "6257177372225820360"
+      },
+      {
+        "file": "src/app/feature/components/machinery-type/machinery-type.queries.ts",
+        "hash": "14858406963460357602"
+      },
+      {
+        "file": "src/app/feature/components/machinery-type/machinery-type.service.ts",
+        "hash": "12073291603162634355"
+      },
+      {
+        "file": "src/app/feature/components/manage-reports/interfaces/manage-report-interfaces.ts",
+        "hash": "489861700884830486"
+      },
+      {
+        "file": "src/app/feature/components/people/create/create.component.html",
+        "hash": "3889603289834073447"
+      },
+      {
+        "file": "src/app/feature/components/people/create/create.component.scss",
+        "hash": "11770760301585798179"
+      },
+      {
+        "file": "src/app/feature/components/people/create/create.component.ts",
+        "hash": "12112818629366377860"
+      },
+      {
+        "file": "src/app/feature/components/people/interfaces/people-create.interface.ts",
+        "hash": "1951321730007964695"
+      },
+      {
+        "file": "src/app/feature/components/people/interfaces/people-update.interface.ts",
+        "hash": "17010142780214670913"
+      },
+      {
+        "file": "src/app/feature/components/people/interfaces/people.interface.ts",
+        "hash": "4430542817297842548"
+      },
+      {
+        "file": "src/app/feature/components/people/list/list-routing.module.ts",
+        "hash": "8726408953475655732"
+      },
+      {
+        "file": "src/app/feature/components/people/list/list.component.html",
+        "hash": "16533118665618336021"
+      },
+      {
+        "file": "src/app/feature/components/people/list/list.component.scss",
+        "hash": "3244421341483603138"
+      },
+      {
+        "file": "src/app/feature/components/people/list/list.component.spec.ts",
+        "hash": "1020950594009215234"
+      },
+      {
+        "file": "src/app/feature/components/people/list/list.component.ts",
+        "hash": "4346773306932733257"
+      },
+      {
+        "file": "src/app/feature/components/people/list/list.module.ts",
+        "hash": "9116346819432321132"
+      },
+      {
+        "file": "src/app/feature/components/people/people-routing.module.ts",
+        "hash": "10145255915789103545"
+      },
+      {
+        "file": "src/app/feature/components/people/people.module.ts",
+        "hash": "12255897831518329792"
+      },
+      {
+        "file": "src/app/feature/components/people/people.queries.ts",
+        "hash": "13888970589165172827"
+      },
+      {
+        "file": "src/app/feature/components/people/people.service.ts",
+        "hash": "11954331772187356176"
+      },
+      {
+        "file": "src/app/feature/components/reports/report415/list/list-routing.module.ts",
+        "hash": "8726408953475655732"
+      },
+      {
+        "file": "src/app/feature/components/reports/report415/list/list.component.html",
+        "hash": "17141929930509532413"
+      },
+      {
+        "file": "src/app/feature/components/reports/report415/list/list.component.scss",
+        "hash": "14959831528728949795"
+      },
+      {
+        "file": "src/app/feature/components/reports/report415/list/list.component.spec.ts",
+        "hash": "1027958769785512073"
+      },
+      {
+        "file": "src/app/feature/components/reports/report415/list/list.component.ts",
+        "hash": "17755067010208139153"
+      },
+      {
+        "file": "src/app/feature/components/reports/report415/list/list.module.ts",
+        "hash": "6761848146297832373"
+      },
+      {
+        "file": "src/app/feature/components/reports/report415/report415-routing.module.ts",
+        "hash": "15701520650111588607"
+      },
+      {
+        "file": "src/app/feature/components/reports/report415/report415.module.ts",
+        "hash": "4651049949346275515"
+      },
+      {
+        "file": "src/app/feature/components/reports/report415/report415service.ts",
+        "hash": "13110627477989637661"
+      },
+      {
+        "file": "src/app/feature/components/reports/reports-filtering/list/list-routing.module.ts",
+        "hash": "8726408953475655732"
+      },
+      {
+        "file": "src/app/feature/components/reports/reports-filtering/list/list.component.html",
+        "hash": "13652804014898697822"
+      },
+      {
+        "file": "src/app/feature/components/reports/reports-filtering/list/list.component.scss",
+        "hash": "751909639875267120"
+      },
+      {
+        "file": "src/app/feature/components/reports/reports-filtering/list/list.component.spec.ts",
+        "hash": "1020950594009215234"
+      },
+      {
+        "file": "src/app/feature/components/reports/reports-filtering/list/list.component.ts",
+        "hash": "17755067010208139153"
+      },
+      {
+        "file": "src/app/feature/components/reports/reports-filtering/list/list.module.ts",
+        "hash": "5023552910513196133"
+      },
+      {
+        "file": "src/app/feature/components/reports/reports-filtering/reports-filtering-routing.module.ts",
+        "hash": "10289370669479757085"
+      },
+      {
+        "file": "src/app/feature/components/reports/reports-filtering/reports-filtering.module.ts",
+        "hash": "16340249112532940641"
+      },
+      {
+        "file": "src/app/feature/components/reports/reports-filtering/reports-filtering.service.ts",
+        "hash": "6351209016062169893"
+      },
+      {
+        "file": "src/app/feature/components/state-low-components/create/create.component.html",
+        "hash": "7887630542748235977"
+      },
+      {
+        "file": "src/app/feature/components/state-low-components/create/create.component.scss",
+        "hash": "11770760301585798179"
+      },
+      {
+        "file": "src/app/feature/components/state-low-components/create/create.component.ts",
+        "hash": "12888064465057013173"
+      },
+      {
+        "file": "src/app/feature/components/state-low-components/interfaces/state-low-components-create.interface.ts",
+        "hash": "5042415915207765114"
+      },
+      {
+        "file": "src/app/feature/components/state-low-components/interfaces/state-low-components-update.interface.ts",
+        "hash": "6073960145417706136"
+      },
+      {
+        "file": "src/app/feature/components/state-low-components/interfaces/state-low-components.interface.ts",
+        "hash": "6892649364403796008"
+      },
+      {
+        "file": "src/app/feature/components/state-low-components/list/list-routing.module.ts",
+        "hash": "8726408953475655732"
+      },
+      {
+        "file": "src/app/feature/components/state-low-components/list/list.component.html",
+        "hash": "16443140288734345930"
+      },
+      {
+        "file": "src/app/feature/components/state-low-components/list/list.component.scss",
+        "hash": "3244421341483603138"
+      },
+      {
+        "file": "src/app/feature/components/state-low-components/list/list.component.spec.ts",
+        "hash": "1020950594009215234"
+      },
+      {
+        "file": "src/app/feature/components/state-low-components/list/list.component.ts",
+        "hash": "16666888114960317987"
+      },
+      {
+        "file": "src/app/feature/components/state-low-components/list/list.module.ts",
+        "hash": "9116346819432321132"
+      },
+      {
+        "file": "src/app/feature/components/state-low-components/state-low-components-routing.module.ts",
+        "hash": "12394911139908766906"
+      },
+      {
+        "file": "src/app/feature/components/state-low-components/state-low-components.module.ts",
+        "hash": "9698440785784382949"
+      },
+      {
+        "file": "src/app/feature/components/state-low-components/state-low-components.queries.ts",
+        "hash": "12850511661752371234"
+      },
+      {
+        "file": "src/app/feature/components/state-low-components/state-low-components.service.ts",
+        "hash": "4924591906623605455"
+      },
+      {
+        "file": "src/app/feature/components/tech-states/create/create.component.html",
+        "hash": "8200773737613540322"
+      },
+      {
+        "file": "src/app/feature/components/tech-states/create/create.component.scss",
+        "hash": "11770760301585798179"
+      },
+      {
+        "file": "src/app/feature/components/tech-states/create/create.component.ts",
+        "hash": "5392585682003479771"
+      },
+      {
+        "file": "src/app/feature/components/tech-states/interfaces/tech-states-create.interface.ts",
+        "hash": "7948872787620853133"
+      },
+      {
+        "file": "src/app/feature/components/tech-states/interfaces/tech-states-update.interface.ts",
+        "hash": "11585972881306167552"
+      },
+      {
+        "file": "src/app/feature/components/tech-states/interfaces/tech-states.interface.ts",
+        "hash": "17225577360172247135"
+      },
+      {
+        "file": "src/app/feature/components/tech-states/list/list-routing.module.ts",
+        "hash": "8726408953475655732"
+      },
+      {
+        "file": "src/app/feature/components/tech-states/list/list.component.html",
+        "hash": "16719001074913863661"
+      },
+      {
+        "file": "src/app/feature/components/tech-states/list/list.component.scss",
+        "hash": "3244421341483603138"
+      },
+      {
+        "file": "src/app/feature/components/tech-states/list/list.component.spec.ts",
+        "hash": "1020950594009215234"
+      },
+      {
+        "file": "src/app/feature/components/tech-states/list/list.component.ts",
+        "hash": "15565723948370284161"
+      },
+      {
+        "file": "src/app/feature/components/tech-states/list/list.module.ts",
+        "hash": "9116346819432321132"
+      },
+      {
+        "file": "src/app/feature/components/tech-states/tech-states-routing.module.ts",
+        "hash": "3601009513179689680"
+      },
+      {
+        "file": "src/app/feature/components/tech-states/tech-states.module.ts",
+        "hash": "2037627994446777804"
+      },
+      {
+        "file": "src/app/feature/components/tech-states/tech-states.queries.ts",
+        "hash": "12850511661752371234"
+      },
+      {
+        "file": "src/app/feature/components/tech-states/tech-states.service.ts",
+        "hash": "1197226011536865326"
+      },
+      {
+        "file": "src/app/feature/components/types-motor/create/create.component.html",
+        "hash": "420047645305588560"
+      },
+      {
+        "file": "src/app/feature/components/types-motor/create/create.component.scss",
+        "hash": "11770760301585798179"
+      },
+      {
+        "file": "src/app/feature/components/types-motor/create/create.component.ts",
+        "hash": "6943599850728692495"
+      },
+      {
+        "file": "src/app/feature/components/types-motor/interfaces/types-motor-create.interface.ts",
+        "hash": "1689389768842723380"
+      },
+      {
+        "file": "src/app/feature/components/types-motor/interfaces/types-motor-update.interface.ts",
+        "hash": "13448709763238470701"
+      },
+      {
+        "file": "src/app/feature/components/types-motor/interfaces/types-motor.interface.ts",
+        "hash": "14002868484478252731"
+      },
+      {
+        "file": "src/app/feature/components/types-motor/list/list-routing.module.ts",
+        "hash": "8726408953475655732"
+      },
+      {
+        "file": "src/app/feature/components/types-motor/list/list.component.html",
+        "hash": "16129274216712840136"
+      },
+      {
+        "file": "src/app/feature/components/types-motor/list/list.component.scss",
+        "hash": "3244421341483603138"
+      },
+      {
+        "file": "src/app/feature/components/types-motor/list/list.component.spec.ts",
+        "hash": "1020950594009215234"
+      },
+      {
+        "file": "src/app/feature/components/types-motor/list/list.component.ts",
+        "hash": "8102436097055027292"
+      },
+      {
+        "file": "src/app/feature/components/types-motor/list/list.module.ts",
+        "hash": "9116346819432321132"
+      },
+      {
+        "file": "src/app/feature/components/types-motor/types-motor-routing.module.ts",
+        "hash": "15098134681168413005"
+      },
+      {
+        "file": "src/app/feature/components/types-motor/types-motor.module.ts",
+        "hash": "17586205047371791017"
+      },
+      {
+        "file": "src/app/feature/components/types-motor/types-motor.queries.ts",
+        "hash": "11378848892612717998"
+      },
+      {
+        "file": "src/app/feature/components/types-motor/types-motor.service.ts",
+        "hash": "15883805569652562865"
+      },
+      {
+        "file": "src/app/graphql.module.ts",
+        "hash": "243040073883948659"
+      },
+      {
+        "file": "src/app/shared/animations/rotacion.animation.ts",
+        "hash": "3606890139059008817"
+      },
+      {
+        "file": "src/app/shared/auto-complete/auto-complete.component.html",
+        "hash": "17828774767749876872"
+      },
+      {
+        "file": "src/app/shared/auto-complete/auto-complete.component.scss",
+        "hash": "13580842268419420221"
+      },
+      {
+        "file": "src/app/shared/auto-complete/auto-complete.component.spec.ts",
+        "hash": "8426050250500549333"
+      },
+      {
+        "file": "src/app/shared/auto-complete/auto-complete.component.ts",
+        "hash": "7036031794309494164"
+      },
+      {
+        "file": "src/app/shared/auto-complete/auto-complete.module.ts",
+        "hash": "10571751043334068675"
+      },
+      {
+        "file": "src/app/shared/auto-complete/datasource-ac.interface.ts",
+        "hash": "2855080500408810036"
+      },
+      {
+        "file": "src/app/shared/class/classifier-list.class.ts",
+        "hash": "11161576071059263385"
+      },
+      {
+        "file": "src/app/shared/components/data-grid/component/complementary/column-table.component.ts",
+        "hash": "15484197880478187236"
+      },
+      {
+        "file": "src/app/shared/components/data-grid/component/complementary/error-data.component.ts",
+        "hash": "8877814816774496514"
+      },
+      {
+        "file": "src/app/shared/components/data-grid/component/complementary/footer-cell.component.ts",
+        "hash": "14380419482983614612"
+      },
+      {
+        "file": "src/app/shared/components/data-grid/component/complementary/footer.component.ts",
+        "hash": "740224976014625645"
+      },
+      {
+        "file": "src/app/shared/components/data-grid/component/complementary/index.ts",
+        "hash": "6857910183867326023"
+      },
+      {
+        "file": "src/app/shared/components/data-grid/component/complementary/option-table.component.ts",
+        "hash": "10020507097945711217"
+      },
+      {
+        "file": "src/app/shared/components/data-grid/component/complementary/paginator-data-table.component.ts",
+        "hash": "13552869852229217132"
+      },
+      {
+        "file": "src/app/shared/components/data-grid/component/complementary/select-footer-cell.component.ts",
+        "hash": "15470005475192498228"
+      },
+      {
+        "file": "src/app/shared/components/data-grid/component/data-grid.component-theme.scss",
+        "hash": "145343017402407139"
+      },
+      {
+        "file": "src/app/shared/components/data-grid/component/data-grid.component.html",
+        "hash": "15974517444526696775"
+      },
+      {
+        "file": "src/app/shared/components/data-grid/component/data-grid.component.scss",
+        "hash": "3831777761354898800"
+      },
+      {
+        "file": "src/app/shared/components/data-grid/component/data-grid.component.spec.ts",
+        "hash": "14914671191161634588"
+      },
+      {
+        "file": "src/app/shared/components/data-grid/component/data-grid.component.ts",
+        "hash": "17155925436608446312"
+      },
+      {
+        "file": "src/app/shared/components/data-grid/component/enum/paginate-operator.enum.ts",
+        "hash": "12723108381856138035"
+      },
+      {
+        "file": "src/app/shared/components/data-grid/component/interface/column-filter-data.interface.ts",
+        "hash": "15786569690111466698"
+      },
+      {
+        "file": "src/app/shared/components/data-grid/component/interface/filter-operation.ts",
+        "hash": "4196756658519961164"
+      },
+      {
+        "file": "src/app/shared/components/data-grid/component/interface/index.ts",
+        "hash": "1303606553221564544"
+      },
+      {
+        "file": "src/app/shared/components/data-grid/component/interface/paginate-out.interface.ts",
+        "hash": "8436471111943830575"
+      },
+      {
+        "file": "src/app/shared/components/data-grid/component/interface/paginate.interface.ts",
+        "hash": "647535561279728513"
+      },
+      {
+        "file": "src/app/shared/components/data-grid/component/interface/row.interface.ts",
+        "hash": "885174614837153840"
+      },
+      {
+        "file": "src/app/shared/components/data-grid/component/interface/search-filter.interface.ts",
+        "hash": "13251104578457019728"
+      },
+      {
+        "file": "src/app/shared/components/data-grid/component/interface/select.interface.ts",
+        "hash": "9161159086421281225"
+      },
+      {
+        "file": "src/app/shared/components/data-grid/component/interface/serve-data.interface.ts",
+        "hash": "17039069351021828967"
+      },
+      {
+        "file": "src/app/shared/components/data-grid/component/interface/sorting.interface.ts",
+        "hash": "6201683492539444305"
+      },
+      {
+        "file": "src/app/shared/components/data-grid/component/type/filter.type.ts",
+        "hash": "13107847515799117754"
+      },
+      {
+        "file": "src/app/shared/components/data-grid/data-grid.module.ts",
+        "hash": "3857506250500437842"
+      },
+      {
+        "file": "src/app/shared/components/data-grid/injectable/data-grid-paginator-intl.ts",
+        "hash": "11578861504997492359"
+      },
+      {
+        "file": "src/app/shared/components/header/_header-theme.scss",
+        "hash": "4206593670117643975"
+      },
+      {
+        "file": "src/app/shared/components/header/header.component.html",
+        "hash": "14941030086855476136"
+      },
+      {
+        "file": "src/app/shared/components/header/header.component.scss",
+        "hash": "12745778691941538779"
+      },
+      {
+        "file": "src/app/shared/components/header/header.component.ts",
+        "hash": "3638416779487664428"
+      },
+      {
+        "file": "src/app/shared/components/menu-items/menu-items.ts",
+        "hash": "17635686363675603353"
+      },
+      {
+        "file": "src/app/shared/components/profile/profile.component.html",
+        "hash": "18360095102748722787"
+      },
+      {
+        "file": "src/app/shared/components/profile/profile.component.scss",
+        "hash": "10687305807396412255"
+      },
+      {
+        "file": "src/app/shared/components/profile/profile.component.spec.ts",
+        "hash": "14284342317088454415"
+      },
+      {
+        "file": "src/app/shared/components/profile/profile.component.ts",
+        "hash": "2760007114511620241"
+      },
+      {
+        "file": "src/app/shared/components/sidebar/menu-list-item/_menu-list-item.scss",
+        "hash": "15126990143620992645"
+      },
+      {
+        "file": "src/app/shared/components/sidebar/menu-list-item/menu-list-item.animation.ts",
+        "hash": "8821717618802226854"
+      },
+      {
+        "file": "src/app/shared/components/sidebar/menu-list-item/menu-list-item.component.html",
+        "hash": "416932453206836935"
+      },
+      {
+        "file": "src/app/shared/components/sidebar/menu-list-item/menu-list-item.component.scss",
+        "hash": "17591267912807990668"
+      },
+      {
+        "file": "src/app/shared/components/sidebar/menu-list-item/menu-list-item.component.ts",
+        "hash": "11318372718645861949"
+      },
+      {
+        "file": "src/app/shared/components/sidebar/menu-list-item/nav-item.ts",
+        "hash": "12632463301044738223"
+      },
+      {
+        "file": "src/app/shared/components/sidebar/menu-list-item-pinned/menu-list-item-pinned.component.html",
+        "hash": "9002490796144732477"
+      },
+      {
+        "file": "src/app/shared/components/sidebar/menu-list-item-pinned/menu-list-item-pinned.component.ts",
+        "hash": "11922470239646648959"
+      },
+      {
+        "file": "src/app/shared/components/sidebar/menu-list-item-pinned/menu-list-item-pinned.service.ts",
+        "hash": "9016593663524314755"
+      },
+      {
+        "file": "src/app/shared/components/sidebar/sidebar.component.html",
+        "hash": "10019157640364909762"
+      },
+      {
+        "file": "src/app/shared/components/sidebar/sidebar.component.scss",
+        "hash": "716621849014534163"
+      },
+      {
+        "file": "src/app/shared/components/sidebar/sidebar.component.ts",
+        "hash": "5027089952567259588"
+      },
+      {
+        "file": "src/app/shared/components/sidebar/sidebar.module.ts",
+        "hash": "15901785104483776032"
+      },
+      {
+        "file": "src/app/shared/components/title/title.component.html",
+        "hash": "13594120071747458199"
+      },
+      {
+        "file": "src/app/shared/components/title/title.component.scss",
+        "hash": "3244421341483603138"
+      },
+      {
+        "file": "src/app/shared/components/title/title.component.ts",
+        "hash": "9700702820758870356"
+      },
+      {
+        "file": "src/app/shared/components/toggle-theme/toggle-theme.component.html",
+        "hash": "6486630830040403824"
+      },
+      {
+        "file": "src/app/shared/components/toggle-theme/toggle-theme.component.scss",
+        "hash": "3294280961953597420"
+      },
+      {
+        "file": "src/app/shared/components/toggle-theme/toggle-theme.component.ts",
+        "hash": "232422868229898204"
+      },
+      {
+        "file": "src/app/shared/config/.gitkeep",
+        "hash": "3244421341483603138"
+      },
+      {
+        "file": "src/app/shared/constants/create-dialog.constant.ts",
+        "hash": "4466737918738312296"
+      },
+      {
+        "file": "src/app/shared/constants/date-formats.constant.ts",
+        "hash": "9957910135556453053"
+      },
+      {
+        "file": "src/app/shared/constants/date-functions.constant.ts",
+        "hash": "10213832575288163207"
+      },
+      {
+        "file": "src/app/shared/constants/labels.constant.ts",
+        "hash": "14081758410220901217"
+      },
+      {
+        "file": "src/app/shared/controls/.gitkeep",
+        "hash": "3244421341483603138"
+      },
+      {
+        "file": "src/app/shared/controls/c-boolean.control.ts",
+        "hash": "2011542972337861585"
+      },
+      {
+        "file": "src/app/shared/controls/c-code.control.ts",
+        "hash": "2069118781336356695"
+      },
+      {
+        "file": "src/app/shared/directives/.gitkeep",
+        "hash": "3244421341483603138"
+      },
+      {
+        "file": "src/app/shared/directives/ai-directive.module.ts",
+        "hash": "9653481002567295565"
+      },
+      {
+        "file": "src/app/shared/directives/input-acronym.directive.ts",
+        "hash": "6591929241877067919"
+      },
+      {
+        "file": "src/app/shared/directives/input-no-emoji.directive.ts",
+        "hash": "4737400648603409876"
+      },
+      {
+        "file": "src/app/shared/directives/input-number.directive.ts",
+        "hash": "14074572728932015582"
+      },
+      {
+        "file": "src/app/shared/directives/input-only-letters.directivev2.ts",
+        "hash": "16706709335078864697"
+      },
+      {
+        "file": "src/app/shared/directives/old directives/ai-directive.module.ts",
+        "hash": "15024604622520804025"
+      },
+      {
+        "file": "src/app/shared/directives/old directives/input-number.directive.ts",
+        "hash": "5500895291403265302"
+      },
+      {
+        "file": "src/app/shared/directives/old directives/input-only-letters-with-space.directive.ts",
+        "hash": "11879253222491740074"
+      },
+      {
+        "file": "src/app/shared/directives/old directives/input-only-letters.directive.ts",
+        "hash": "17356947914643259553"
+      },
+      {
+        "file": "src/app/shared/enums/create-dialog-type.enum.ts",
+        "hash": "14911741122611426626"
+      },
+      {
+        "file": "src/app/shared/enums/dialog.enum.ts",
+        "hash": "10269384233747814177"
+      },
+      {
+        "file": "src/app/shared/enums/form-max-length.enum.ts",
+        "hash": "10315861077434334411"
+      },
+      {
+        "file": "src/app/shared/enums/form-validation-error-name.enum.ts",
+        "hash": "7238239106454161134"
+      },
+      {
+        "file": "src/app/shared/enums/globals-form-messages.enum.ts",
+        "hash": "14400457428902974005"
+      },
+      {
+        "file": "src/app/shared/enums/snack-bar-message.enum copy.ts",
+        "hash": "16940254197783641993"
+      },
+      {
+        "file": "src/app/shared/functions/.gitkeep",
+        "hash": "3244421341483603138"
+      },
+      {
+        "file": "src/app/shared/functions/create-dialog-id.funtion.ts",
+        "hash": "10077012038009565990"
+      },
+      {
+        "file": "src/app/shared/functions/create-inject-act-sit.function.ts",
+        "hash": "5015541860391568008"
+      },
+      {
+        "file": "src/app/shared/functions/create-inject-brand.function.ts",
+        "hash": "16442029067136620943"
+      },
+      {
+        "file": "src/app/shared/functions/create-inject-eq-groups.function.ts",
+        "hash": "5611482465585964782"
+      },
+      {
+        "file": "src/app/shared/functions/create-inject-equip-types.function.ts",
+        "hash": "7717133817577850261"
+      },
+      {
+        "file": "src/app/shared/functions/create-inject-gest-models.function.ts",
+        "hash": "16705732987392182303"
+      },
+      {
+        "file": "src/app/shared/functions/create-inject-low-components.function.ts",
+        "hash": "7477195820014701568"
+      },
+      {
+        "file": "src/app/shared/functions/create-inject-machinery-types.function.ts",
+        "hash": "14529923689507520537"
+      },
+      {
+        "file": "src/app/shared/functions/create-inject-people.function.ts",
+        "hash": "3170173812416058860"
+      },
+      {
+        "file": "src/app/shared/functions/create-inject-tech-states.function.ts",
+        "hash": "4641198381572145781"
+      },
+      {
+        "file": "src/app/shared/functions/create-inject-types-motor.function.ts",
+        "hash": "12484808112520309614"
+      },
+      {
+        "file": "src/app/shared/functions/create-inject.function.ts",
+        "hash": "13353207918601725974"
+      },
+      {
+        "file": "src/app/shared/functions/index.ts",
+        "hash": "17786007370749364958"
+      },
+      {
+        "file": "src/app/shared/guards/.gitkeep",
+        "hash": "3244421341483603138"
+      },
+      {
+        "file": "src/app/shared/interfaces/create-dialog-data.interface.ts",
+        "hash": "9623524505460139186"
+      },
+      {
+        "file": "src/app/shared/interfaces/create-form- inv-eq.ts",
+        "hash": "10379518080323311377"
+      },
+      {
+        "file": "src/app/shared/interfaces/create-form-act-sit.ts",
+        "hash": "16102394580501481674"
+      },
+      {
+        "file": "src/app/shared/interfaces/create-form-brands.interface.ts",
+        "hash": "3560839468703889008"
+      },
+      {
+        "file": "src/app/shared/interfaces/create-form-clas-eq.ts",
+        "hash": "1794027830592125103"
+      },
+      {
+        "file": "src/app/shared/interfaces/create-form-eq-groups.ts",
+        "hash": "13062627350299957196"
+      },
+      {
+        "file": "src/app/shared/interfaces/create-form-equip-types.interface.ts",
+        "hash": "16049076205993686889"
+      },
+      {
+        "file": "src/app/shared/interfaces/create-form-gest-models.interface.ts",
+        "hash": "9944940375538395809"
+      },
+      {
+        "file": "src/app/shared/interfaces/create-form-group.ts",
+        "hash": "1804382700255741012"
+      },
+      {
+        "file": "src/app/shared/interfaces/create-form-inv-eq-depreciation.ts",
+        "hash": "12584316744870310245"
+      },
+      {
+        "file": "src/app/shared/interfaces/create-form-inv-eq-planilla.ts",
+        "hash": "17527314164448324950"
+      },
+      {
+        "file": "src/app/shared/interfaces/create-form-low-components.interface.ts",
+        "hash": "12033612876779615466"
+      },
+      {
+        "file": "src/app/shared/interfaces/create-form-machinery-types.interface.ts",
+        "hash": "8844733125190421149"
+      },
+      {
+        "file": "src/app/shared/interfaces/create-form-manage-documents.ts",
+        "hash": "9932475920037754307"
+      },
+      {
+        "file": "src/app/shared/interfaces/create-form-ops.interface.ts",
+        "hash": "16352985337530240825"
+      },
+      {
+        "file": "src/app/shared/interfaces/create-form-people.interface.ts",
+        "hash": "676919436508668240"
+      },
+      {
+        "file": "src/app/shared/interfaces/create-form-people.ts",
+        "hash": "9370307763260595867"
+      },
+      {
+        "file": "src/app/shared/interfaces/create-form-state-low-components.interface.ts",
+        "hash": "3886288268015955922"
+      },
+      {
+        "file": "src/app/shared/interfaces/create-form-tech-states.ts",
+        "hash": "8899698975972101054"
+      },
+      {
+        "file": "src/app/shared/interfaces/create-form-technical-committees.ts",
+        "hash": "7360231310842722571"
+      },
+      {
+        "file": "src/app/shared/interfaces/create-form-types-motor.interface.ts",
+        "hash": "18252913098776147831"
+      },
+      {
+        "file": "src/app/shared/interfaces/delete-resource-service.interface.ts",
+        "hash": "1085234506443772155"
+      },
+      {
+        "file": "src/app/shared/interfaces/find-one-resource-service-act-sit.interface.ts",
+        "hash": "339497934783719426"
+      },
+      {
+        "file": "src/app/shared/interfaces/find-one-resource-service-brand.interface.ts",
+        "hash": "11554418023157461319"
+      },
+      {
+        "file": "src/app/shared/interfaces/find-one-resource-service-eq-groups.interface.ts",
+        "hash": "2351758243110284213"
+      },
+      {
+        "file": "src/app/shared/interfaces/find-one-resource-service-equip-types.interface.ts",
+        "hash": "7771829824992612340"
+      },
+      {
+        "file": "src/app/shared/interfaces/find-one-resource-service-gest-models.interface.ts",
+        "hash": "8143620980777740058"
+      },
+      {
+        "file": "src/app/shared/interfaces/find-one-resource-service-low-components.interface.ts",
+        "hash": "12735854646979256256"
+      },
+      {
+        "file": "src/app/shared/interfaces/find-one-resource-service-machinery-types.interface.ts",
+        "hash": "18300460923445153027"
+      },
+      {
+        "file": "src/app/shared/interfaces/find-one-resource-service-people.interface.ts",
+        "hash": "9536661060129149505"
+      },
+      {
+        "file": "src/app/shared/interfaces/find-one-resource-service-tech-states.interface.ts",
+        "hash": "9038860808674435717"
+      },
+      {
+        "file": "src/app/shared/interfaces/find-one-resource-service-types-motor.interface.ts",
+        "hash": "16552856981010995882"
+      },
+      {
+        "file": "src/app/shared/interfaces/find-one-resource-service.interface.ts",
+        "hash": "66904653846886073"
+      },
+      {
+        "file": "src/app/shared/interfaces/index.ts",
+        "hash": "9876588421889719913"
+      },
+      {
+        "file": "src/app/shared/interfaces/search-form-advanced-search.ts",
+        "hash": "11135286876454140943"
+      },
+      {
+        "file": "src/app/shared/pipes/.gitkeep",
+        "hash": "3244421341483603138"
+      },
+      {
+        "file": "src/app/shared/services/.gitkeep",
+        "hash": "3244421341483603138"
+      },
+      {
+        "file": "src/app/shared/shared.module.ts",
+        "hash": "8055047317086522495"
+      },
+      {
+        "file": "src/app/shared/states/.gitkeep",
+        "hash": "3244421341483603138"
+      },
+      {
+        "file": "src/app/shared/types/delete-resource.type.ts",
+        "hash": "15252336996672122368"
+      },
+      {
+        "file": "src/app/shared/types/find-one-resource-act-sit.type.ts",
+        "hash": "16576232779151761396"
+      },
+      {
+        "file": "src/app/shared/types/find-one-resource-brand.type.ts",
+        "hash": "7569291501504794064"
+      },
+      {
+        "file": "src/app/shared/types/find-one-resource-eq-groups.type.ts",
+        "hash": "10411804174080067774"
+      },
+      {
+        "file": "src/app/shared/types/find-one-resource-equip-types.type.ts",
+        "hash": "17317691290192626032"
+      },
+      {
+        "file": "src/app/shared/types/find-one-resource-gest-models.type.ts",
+        "hash": "7418234563152891530"
+      },
+      {
+        "file": "src/app/shared/types/find-one-resource-low-components.type.ts",
+        "hash": "8698322855344596604"
+      },
+      {
+        "file": "src/app/shared/types/find-one-resource-machinery-types.type.ts",
+        "hash": "2568079892575678269"
+      },
+      {
+        "file": "src/app/shared/types/find-one-resource-people.type.ts",
+        "hash": "10684688709333148814"
+      },
+      {
+        "file": "src/app/shared/types/find-one-resource-tech-states.type.ts",
+        "hash": "11747323067815005659"
+      },
+      {
+        "file": "src/app/shared/types/find-one-resource-types-motor.type.ts",
+        "hash": "6212975278795758771"
+      },
+      {
+        "file": "src/app/shared/types/find-one-resource.type.ts",
+        "hash": "1420799323634345315"
+      },
+      {
+        "file": "src/app/shared/types/index.ts",
+        "hash": "18339925408281831554"
+      },
+      {
+        "file": "src/app/shared/validators/ai-validators.class.ts",
+        "hash": "12957852456168120586"
+      },
+      {
+        "file": "src/assets/fonts/.gitkeep",
+        "hash": "3244421341483603138"
+      },
+      {
+        "file": "src/assets/img/svg/push_pin_outline.svg",
+        "hash": "12498769557153417874"
+      },
+      {
+        "file": "src/environments/environment.prod.ts",
+        "hash": "16176657511430442636"
+      },
+      {
+        "file": "src/environments/environment.ts",
+        "hash": "11510034559448056123"
+      },
+      {
+        "file": "src/favicon.ico",
+        "hash": "3464744996580215640"
+      },
+      {
+        "file": "src/index.html",
+        "hash": "1833559537972270874"
+      },
+      {
+        "file": "src/main.ts",
+        "hash": "3259059517603285449"
+      },
+      {
+        "file": "src/styles.scss",
+        "hash": "14897496791293778990"
+      },
+      {
+        "file": "tsconfig.app.json",
+        "hash": "17337579397915052279"
+      },
+      {
+        "file": "tsconfig.json",
+        "hash": "11680752202519476348"
+      },
+      {
+        "file": "tsconfig.spec.json",
+        "hash": "15575553540147145788"
+      },
+      {
+        "file": "yarn.lock",
+        "hash": "5216280805680943131"
+      }
+    ]
+  }
+}
