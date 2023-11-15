@@ -40,7 +40,6 @@ export class CountryService
       orSearchFields,
     };
     return this.apollo
-      .use('country')
       .watchQuery({
         query: FIND_ALL_PAGINATION_COUNTRY,
         variables: {
@@ -61,7 +60,6 @@ export class CountryService
 
   findOneById(id: string) {
     return this.apollo
-      .use('country')
       .watchQuery({
         query: FIND_ONE_BY_ID_COUNTRY,
         variables: {
@@ -82,7 +80,6 @@ export class CountryService
 
   findOneResource(page: IPaginateDTO): Observable<ICountry | undefined> {
     return this.apollo
-      .use('country')
       .watchQuery({
         query: FIND_ALL_PAGINATION_COUNTRY,
         variables: {
