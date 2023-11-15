@@ -120,11 +120,46 @@ const routes: Routes = [
               ).then((m) => m.ReportsFilteringModule),
           },
           {
+            path: 'report406',
+            loadChildren: () =>
+              import('../reports/report406/report406.module').then(
+                (m) => m.Report406Module
+              ),
+          },
+          {
+            path: 'report411',
+            loadChildren: () =>
+              import('../reports/report411/report411.module').then(
+                (m) => m.Report411Module
+              ),
+          },
+          {
             path: 'report415',
             loadChildren: () =>
               import('../reports/report415/report415.module').then(
                 (m) => m.Report415Module
               ),
+          },
+          {
+            path: 'reportEntityAndBrand',
+            loadChildren: () =>
+              import(
+                '../reports/report-entity-and-brand/report-entity-and-brand.module'
+              ).then((m) => m.ReportEntityAndBrandModule),
+          },
+          {
+            path: 'report-motor-without-serial-number',
+            loadChildren: () =>
+              import(
+                '../reports/report-motor-without-serial-number/report-motor-without-serial-number.module'
+              ).then((m) => m.ReportMotorWithoutSerialNumberModule),
+          },
+          {
+            path: 'report-unregistered-equipment',
+            loadChildren: () =>
+              import(
+                '../reports/report-unregistered-equipment/report-unregistered-equipment.module'
+              ).then((m) => m.ReportUnregisteredEquipment),
           },
         ],
       },
