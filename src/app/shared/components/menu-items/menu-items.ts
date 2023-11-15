@@ -128,6 +128,14 @@ export class MenuItems {
               route: 'reports/inv-reports',
             },
             {
+              displayName: 'Tabla 406',
+              route: 'reports/report406',
+            },
+            {
+              displayName: 'Tabla 411',
+              route: 'reports/report411',
+            },
+            {
               displayName: 'Tabla 415',
               route: 'reports/report415',
             },
@@ -138,6 +146,10 @@ export class MenuItems {
             {
               displayName: 'Equipos con Motor sin no. Serie',
               route: 'reports/report-motor-without-serial-number',
+            },
+            {
+              displayName: 'Equipos sin matrícula',
+              route: 'reports/report-unregistered-equipment',
             },
           ],
         },

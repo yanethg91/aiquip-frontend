@@ -1,0 +1,132 @@
+<mat-card>
+    <mat-card-content>
+        <button
+        class=" btn-width btn-right"
+        mat-icon-button
+        type="submit"
+        color="primary"
+        >
+        <mat-icon>print</mat-icon>
+        </button>
+
+        <mat-tab-group animationDuration="0ms">
+            <mat-tab label="Carátula"> 
+                <mat-card class="cardOF">
+                  <mat-card-title class="tittleOF">
+                    MICONS
+                  </mat-card-title>  
+                  <mat-card-title class="tittleOF">
+                    Dirección de Equipos
+                  </mat-card-title>  
+                  <mat-card-title class="tittleOF2">
+                    Equipos sin matrícula
+                  </mat-card-title>  
+                </mat-card>
+                <mat-card>
+            
+                  
+                  <mat-card-title class="subttileOF">
+                    Fecha:
+                  </mat-card-title>
+                  <mat-card-title class="subttileOF">
+                    Entidades:
+                  </mat-card-title>
+                  <mat-card-title class="subttileOF">
+                    Incluye entidades subordinadas:
+                  </mat-card-title>
+            
+                </mat-card>
+              </mat-tab>
+
+              <mat-tab label="Equipos sin matrícula" >
+                <ai-mat-data-table 
+                #tabla
+                [verticalLine]="true">
+
+                    <ai-mat-column-table
+                    title="Código/Tipo de Equipo"
+                    matColumnDef="id/type-eq"
+                    type="string"
+                    [sort]="true"
+                    [filter]="false"
+                    minWidth="50px">
+                    
+                    </ai-mat-column-table>
+                    
+                    <ai-mat-column-table
+                    title="No. Inventario"
+                    matColumnDef="no-inv"
+                    type="string"
+                    [sort]="true"
+                    [filter]="false"
+                    minWidth="50px">
+                    
+                    </ai-mat-column-table>
+                    
+                    <ai-mat-column-table
+                    title="País"
+                    matColumnDef="country"
+                    type="string"
+                    [sort]="true"
+                    [filter]="false"
+                    minWidth="50px">
+                    
+                    </ai-mat-column-table>
+                    
+                    <ai-mat-column-table
+                    title="Marca"
+                    matColumnDef="brand"
+                    type="string"
+                    [sort]="true"
+                    [filter]="false"
+                    minWidth="50px">
+                    
+                    </ai-mat-column-table>
+
+                    <ai-mat-column-table
+                    title="Modelo"
+                    matColumnDef="model"
+                    type="string"
+                    [sort]="true"
+                    [filter]="false"
+                    minWidth="50px">
+                    
+                    </ai-mat-column-table>
+                    
+                    <ai-mat-column-table
+                    title="Estado Técnico"
+                    matColumnDef="tec"
+                    type="string"
+                    [sort]="true"
+                    [filter]="false"
+                    minWidth="50px">
+                    
+                    </ai-mat-column-table>
+                    
+                    <ai-mat-column-table
+                    title="Situación Actual"
+                    matColumnDef="status"
+                    type="string"
+                    [sort]="true"
+                    [filter]="false"
+                    minWidth="50px">
+                    
+                    </ai-mat-column-table>
+                    
+                    <ai-mat-column-table
+                    title="Entidad"
+                    matColumnDef="entity"
+                    type="string"
+                    [sort]="true"
+                    [filter]="false"
+                    minWidth="50px">
+                    
+                    </ai-mat-column-table>
+                    
+                    
+                </ai-mat-data-table>
+              </mat-tab>
+
+        </mat-tab-group>
+    </mat-card-content>
+</mat-card>
