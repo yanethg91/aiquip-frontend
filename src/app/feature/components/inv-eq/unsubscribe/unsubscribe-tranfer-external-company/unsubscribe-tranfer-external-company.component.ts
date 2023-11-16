@@ -2,8 +2,6 @@ import { Component, Inject } from '@angular/core';
 import { CreateDialogData } from '@shared/interfaces/create-dialog-data.interface';
 import { FormMaxLengthEnum } from '@shared/enums/form-max-length.enum';
 import { AiValidators } from '@shared/validators/ai-validators.class';
-import { getLabelCreateDialog } from '@shared/constants/create-dialog.constant';
-import { CrudDialogTypeEnum } from '@shared/enums/dialog.enum';
 import { CommonModule } from '@angular/common';
 import { MatIconModule } from '@angular/material/icon';
 import { FlexModule } from '@angular/flex-layout';
@@ -13,35 +11,35 @@ import { TitleComponent } from '@shared/components/title/title.component';
 import { DragDropModule } from '@angular/cdk/drag-drop';
 import { MatInputModule } from '@angular/material/input';
 import {
+  FormControl,
+  FormGroup,
   FormsModule,
   ReactiveFormsModule,
-  FormGroup,
-  FormControl,
   Validators,
 } from '@angular/forms';
 import {
+  MAT_DIALOG_DATA,
+  MatDialog,
   MatDialogModule,
   MatDialogRef,
-  MAT_DIALOG_DATA,
 } from '@angular/material/dialog';
 import { ICreateFormInvEq } from '@shared/interfaces/create-form- inv-eq';
 import { InvEqService } from '../../inv-eq.service';
-import { MatDialog } from '@angular/material/dialog';
 import { UnsubscribeComponent } from '../unsubscribe.component';
 import { MatRadioModule } from '@angular/material/radio';
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatDatepickerModule } from '@angular/material/datepicker';
-import { MatNativeDateModule } from '@angular/material/core';
-import {
-  MAT_MOMENT_DATE_FORMATS,
-  MomentDateAdapter,
-  MAT_MOMENT_DATE_ADAPTER_OPTIONS,
-} from '@angular/material-moment-adapter';
 import {
   DateAdapter,
   MAT_DATE_FORMATS,
   MAT_DATE_LOCALE,
+  MatNativeDateModule,
 } from '@angular/material/core';
+import {
+  MAT_MOMENT_DATE_ADAPTER_OPTIONS,
+  MAT_MOMENT_DATE_FORMATS,
+  MomentDateAdapter,
+} from '@angular/material-moment-adapter';
 
 @Component({
   selector: 'ai-inv-eq-dbaja-empresa-externa',
@@ -157,7 +155,7 @@ export class UnsubscribeTranferExternalCompanyComponent {
     public dialogRef: MatDialogRef<ICreateFormInvEq>,
     @Inject(MAT_DIALOG_DATA)
     public data: CreateDialogData,
-    public dialog: MatDialog
+    public dialog: MatDialog,
   ) {}
 
   cancel(): void {

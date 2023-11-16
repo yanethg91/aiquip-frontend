@@ -8,6 +8,6 @@ export interface IServeData<T> {
     skip?: number,
     take?: number | undefined,
     sort?: ISorting | undefined,
-    dataFilter?: ISearchFilter[]
+    dataFilter?: ISearchFilter[],
   ): Observable<IPaginateOutDTO<T>>;
 }

@@ -39,7 +39,7 @@ export class MenuListItemComponent implements OnInit {
 
   constructor(
     protected router: Router,
-    protected listItemPinnedService: MenuListItemPinnedService
+    protected listItemPinnedService: MenuListItemPinnedService,
   ) {
     this.ariaExpanded = this.expanded;
   }
@@ -72,7 +72,7 @@ export class MenuListItemComponent implements OnInit {
     } else {
       return (
         this.childArrayRoutes?.some((route) =>
-          this.router.isActive(route, this.matchOptions)
+          this.router.isActive(route, this.matchOptions),
         ) ?? false
       );
     }

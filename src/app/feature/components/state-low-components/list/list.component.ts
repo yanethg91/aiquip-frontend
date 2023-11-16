@@ -5,13 +5,11 @@ import { Router } from '@angular/router';
 import { MatDialog } from '@angular/material/dialog';
 
 import { DataGridComponent } from 'src/app/shared/components/data-grid/component/data-grid.component';
-import { DialogBasicComponent } from 'src/app/core/components/dialog-basic/dialog-basic.component';
 import { SnackBarService } from 'src/app/core/components/snack-bar/snack-bar.service';
 import { CrudDialogTypeEnum } from '@shared/enums/dialog.enum';
 import { IStateLowComponents } from '../interfaces/state-low-components.interface';
 import { StateLowComponentsService } from '../state-low-components.service';
 import { CreateComponent } from '../create/create.component';
-import { GlobalFormInputsMessage } from '@shared/enums/globals-form-messages.enum';
 
 @Component({
   selector: 'ai-list-equipment',
@@ -28,7 +26,7 @@ export class ListComponent {
     public service: StateLowComponentsService,
     private router: Router,
     private snackBarService: SnackBarService,
-    public dialog: MatDialog
+    public dialog: MatDialog,
   ) {}
 
   get dataSelectId(): string[] {

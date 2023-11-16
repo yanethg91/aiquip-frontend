@@ -75,7 +75,7 @@ export class CreateComponent {
         AiValidators.uniqFieldAsyncValidator(
           'name',
           createFindOneResourceFnGestModels(GestModelsService),
-          createDialogIdFn()
+          createDialogIdFn(),
         ),
       ],
     }),
@@ -89,7 +89,7 @@ export class CreateComponent {
         AiValidators.uniqFieldAsyncValidator(
           'code',
           createFindOneResourceFnGestModels(GestModelsService),
-          createDialogIdFn()
+          createDialogIdFn(),
         ),
       ],
     }),
@@ -114,7 +114,7 @@ export class CreateComponent {
     private snackBarService: SnackBarService,
     @Inject(MAT_DIALOG_DATA)
     public data: CreateDialogData,
-    public brandService: BrandService
+    public brandService: BrandService,
   ) {
     brandService
       .getBrands({
@@ -122,7 +122,7 @@ export class CreateComponent {
         take: -1,
       })
       .subscribe((data) => (this.myBrands = data.items));
-    if (this.data.createType === 1) {
+    if (this.data.createType === CrudDialogTypeEnum.EDIT) {
       console.log('Este es el modelo a editar:', this.data.obj);
       const idModel: string = this.data.obj.brand.id;
       this.createForm.setValue({
@@ -148,7 +148,7 @@ export class CreateComponent {
 
   get labelTitle(): string {
     return getLabelCreateDialog(
-      this.data?.createType ? this.data.createType : CrudDialogTypeEnum.CREATE
+      this.data?.createType ? this.data.createType : CrudDialogTypeEnum.CREATE,
     );
   }
 
@@ -161,7 +161,7 @@ export class CreateComponent {
   }
 
   accept(): void {
-    if (this.data.createType === 0) {
+    if (this.data.createType === CrudDialogTypeEnum.CREATE) {
       console.log('este es el crear', this.createForm.value);
       this.service
         .createModels({
@@ -172,7 +172,7 @@ export class CreateComponent {
         .subscribe({
           next: () => {
             this.snackBarService?.openSnackBar(
-              GlobalFormInputsMessage.CREATE_SUCCESSFUL
+              GlobalFormInputsMessage.CREATE_SUCCESSFUL,
             );
             this.dialogRef.close(false);
           },
@@ -180,7 +180,7 @@ export class CreateComponent {
             console.log('Entro aqui???');
             this.snackBarService?.openSnackBar(
               GlobalFormInputsMessage.CREATE_ERROR,
-              'error'
+              'error',
             );
           },
         });
@@ -195,7 +195,7 @@ export class CreateComponent {
         .subscribe({
           next: () => {
             this.snackBarService?.openSnackBar(
-              GlobalFormInputsMessage.CREATE_SUCCESSFUL
+              GlobalFormInputsMessage.CREATE_SUCCESSFUL,
             );
             this.dialogRef.close(false);
           },
@@ -203,7 +203,7 @@ export class CreateComponent {
             console.log('Entro aqui???');
             this.snackBarService?.openSnackBar(
               GlobalFormInputsMessage.CREATE_ERROR,
-              'error'
+              'error',
             );
           },
         });

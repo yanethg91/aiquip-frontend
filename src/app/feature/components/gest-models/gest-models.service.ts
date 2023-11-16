@@ -30,7 +30,7 @@ export class GestModelsService implements IServeData<IGestModels> {
   equipsGroup = ['Marítimo', 'Construcción', 'Transporte'];
   constructor(
     private apollo: Apollo,
-    private readonly snackBarService: SnackBarService
+    private readonly snackBarService: SnackBarService,
   ) {}
 
   findAllPagination(
@@ -38,7 +38,7 @@ export class GestModelsService implements IServeData<IGestModels> {
     take?: number | undefined,
     sortField?: ISorting | undefined,
     searchFields?: ISearchFilter[],
-    orSearchFields?: ISearchFilter[]
+    orSearchFields?: ISearchFilter[],
   ): Observable<IPaginateOutDTO<IGestModels>> {
     const page: IPaginateDTO = {
       skip,
@@ -67,7 +67,7 @@ export class GestModelsService implements IServeData<IGestModels> {
               getModel: IPaginateOutDTO<IGestModels>;
             }
           ).getModel.items[0];
-        })
+        }),
       );
   }
 
@@ -83,7 +83,7 @@ export class GestModelsService implements IServeData<IGestModels> {
         take(1),
         map((data) => {
           return data.data.getModel;
-        })
+        }),
       );
   }
 

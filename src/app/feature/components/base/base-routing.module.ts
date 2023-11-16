@@ -1,6 +1,6 @@
 // @Autor:Gianni Martinez
 import { NgModule } from '@angular/core';
-import { Routes, RouterModule } from '@angular/router';
+import { RouterModule, Routes } from '@angular/router';
 import { BaseComponent } from './base.component';
 
 const routes: Routes = [
@@ -20,7 +20,7 @@ const routes: Routes = [
             path: 'equips/types-motor',
             loadChildren: () =>
               import('../types-motor/types-motor.module').then(
-                (m) => m.TypesMotorModule
+                (m) => m.TypesMotorModule,
               ),
           },
           {
@@ -32,14 +32,14 @@ const routes: Routes = [
             path: 'equips/tech-states',
             loadChildren: () =>
               import('../tech-states/tech-states.module').then(
-                (m) => m.TechStatesModule
+                (m) => m.TechStatesModule,
               ),
           },
           {
             path: 'equips/eq-groups',
             loadChildren: () =>
               import('../eq-groups/eq-groups.module').then(
-                (m) => m.EqGroupsModule
+                (m) => m.EqGroupsModule,
               ),
           },
           {
@@ -56,7 +56,7 @@ const routes: Routes = [
             path: 'equips/equip-types',
             loadChildren: () =>
               import('../equip-types/equip-types.module').then(
-                (m) => m.EquipTypesModule
+                (m) => m.EquipTypesModule,
               ),
           },
           {
@@ -68,21 +68,21 @@ const routes: Routes = [
             path: 'equips/models',
             loadChildren: () =>
               import('../gest-models/gest-models.module').then(
-                (m) => m.GestModelsModule
+                (m) => m.GestModelsModule,
               ),
           },
           {
             path: 'equips/machinery-type',
             loadChildren: () =>
               import('../machinery-type/machinery-type.module').then(
-                (m) => m.MachineryTypeModule
+                (m) => m.MachineryTypeModule,
               ),
           },
           {
             path: 'equips/low-components',
             loadChildren: () =>
               import('../low-components/low-components.module').then(
-                (m) => m.LowComponentsModule
+                (m) => m.LowComponentsModule,
               ),
           },
           {
@@ -123,21 +123,21 @@ const routes: Routes = [
             path: 'report406',
             loadChildren: () =>
               import('../reports/report406/report406.module').then(
-                (m) => m.Report406Module
+                (m) => m.Report406Module,
               ),
           },
           {
             path: 'report411',
             loadChildren: () =>
               import('../reports/report411/report411.module').then(
-                (m) => m.Report411Module
+                (m) => m.Report411Module,
               ),
           },
           {
             path: 'report415',
             loadChildren: () =>
               import('../reports/report415/report415.module').then(
-                (m) => m.Report415Module
+                (m) => m.Report415Module,
               ),
           },
           {

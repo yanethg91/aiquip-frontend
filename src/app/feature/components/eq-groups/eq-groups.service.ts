@@ -26,7 +26,7 @@ import { IEqGroupsUpdate } from './interfaces/eq-groups-update.interface';
 export class EqGroupsService implements IServeData<IEqGroups> {
   constructor(
     private apollo: Apollo,
-    private readonly snackBarService: SnackBarService
+    private readonly snackBarService: SnackBarService,
   ) {}
 
   findAllPagination(
@@ -34,7 +34,7 @@ export class EqGroupsService implements IServeData<IEqGroups> {
     take?: number | undefined,
     sortField?: ISorting | undefined,
     searchFields?: ISearchFilter[],
-    orSearchFields?: ISearchFilter[]
+    orSearchFields?: ISearchFilter[],
   ): Observable<IPaginateOutDTO<IEqGroups>> {
     const page: IPaginateDTO = {
       skip,
@@ -62,7 +62,7 @@ export class EqGroupsService implements IServeData<IEqGroups> {
               getEquipmentGroup: IPaginateOutDTO<IEqGroups>;
             }
           ).getEquipmentGroup.items[0];
-        })
+        }),
       );
   }
 
@@ -78,7 +78,7 @@ export class EqGroupsService implements IServeData<IEqGroups> {
         take(1),
         map((data) => {
           return data.data.getEquipmentGroup;
-        })
+        }),
       );
   }
 

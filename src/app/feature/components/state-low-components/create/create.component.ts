@@ -33,10 +33,6 @@ import { GlobalFormInputsMessage } from '@shared/enums/globals-form-messages.enu
 import { SnackBarService } from '@core/components/snack-bar/snack-bar.service';
 import { AiDirectiveModule } from '@shared/directives/ai-directive.module';
 import { FormValidationErrorNameEnum } from '@shared/enums/form-validation-error-name.enum';
-import {
-  createDialogIdFn,
-  createFindOneResourceFnTechStates,
-} from '@shared/functions';
 import { ICreateFormStateLowComponents } from '@shared/interfaces/create-form-state-low-components.interface';
 
 @Component({
@@ -90,7 +86,7 @@ export class CreateComponent {
     public dialogRef: MatDialogRef<CreateComponent>,
     private snackBarService: SnackBarService,
     @Inject(MAT_DIALOG_DATA)
-    public data: CreateDialogData
+    public data: CreateDialogData,
   ) {
     // if (this.data.createType === 1) {
     //   this.createForm.setValue({
@@ -106,7 +102,7 @@ export class CreateComponent {
 
   get labelTitle(): string {
     return getLabelCreateDialog(
-      this.data?.createType ? this.data.createType : CrudDialogTypeEnum.CREATE
+      this.data?.createType ? this.data.createType : CrudDialogTypeEnum.CREATE,
     );
   }
 

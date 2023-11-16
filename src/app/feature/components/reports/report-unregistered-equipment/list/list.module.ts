@@ -19,7 +19,6 @@ import { TitleComponent } from '@shared/components/title/title.component';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatTabsModule } from '@angular/material/tabs';
 
-
 @NgModule({
   declarations: [ListComponent],
   imports: [
@@ -41,4 +40,4 @@ import { MatTabsModule } from '@angular/material/tabs';
   ],
   exports: [ListComponent],
 })
-export class ListModule { }
+export class ListModule {}

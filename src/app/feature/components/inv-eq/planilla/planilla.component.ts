@@ -2,9 +2,9 @@ import { Component, Inject } from '@angular/core';
 import {
   FormControl,
   FormGroup,
-  Validators,
-  ReactiveFormsModule,
   FormsModule,
+  ReactiveFormsModule,
+  Validators,
 } from '@angular/forms';
 import { FormMaxLengthEnum } from '@shared/enums/form-max-length.enum';
 import { ICreateFormPlanillaInv } from '@shared/interfaces/create-form-inv-eq-planilla';
@@ -12,8 +12,8 @@ import { AiValidators } from '@shared/validators/ai-validators.class';
 import { InvEqService } from '../inv-eq.service';
 import {
   MAT_DIALOG_DATA,
-  MatDialogRef,
   MatDialogModule,
+  MatDialogRef,
 } from '@angular/material/dialog';
 import { CreateDialogData } from '@shared/interfaces';
 import { getLabelCreateDialog } from '@shared/constants/create-dialog.constant';
@@ -122,7 +122,7 @@ export class PlanillaComponent {
     private service: InvEqService,
     public dialogRef: MatDialogRef<ICreateFormPlanillaInv>,
     @Inject(MAT_DIALOG_DATA)
-    public data: CreateDialogData
+    public data: CreateDialogData,
   ) {
     console.log('Esta es la data:', data);
   }
@@ -165,7 +165,7 @@ export class PlanillaComponent {
 
   get labelTitle(): string {
     return getLabelCreateDialog(
-      this.data?.createType ? this.data.createType : CrudDialogTypeEnum.CREATE
+      this.data?.createType ? this.data.createType : CrudDialogTypeEnum.CREATE,
     );
   }
 

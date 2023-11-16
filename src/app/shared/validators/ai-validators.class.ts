@@ -11,7 +11,7 @@ import { AllowedOperation } from '@shared/components/data-grid/component/enum/pa
 
 export class AiValidators {
   static noInitialSpaceValidator = (
-    control: AbstractControl
+    control: AbstractControl,
   ): ValidationErrors | null => {
     return (control.value as string).trim().length === 0
       ? { noInitWhiteSpace: { value: control.value } }
@@ -19,7 +19,7 @@ export class AiValidators {
   };
 
   static isObjectValidator = (
-    control: AbstractControl
+    control: AbstractControl,
   ): ValidationErrors | null => {
     return control.value && typeof control.value !== 'object'
       ? { isObject: { value: control.value } }
@@ -27,7 +27,7 @@ export class AiValidators {
   };
 
   static valueUnderZeroValidator = (
-    control: AbstractControl
+    control: AbstractControl,
   ): ValidationErrors | null => {
     return control.value && (control.value as number) < 0
       ? { valueUnderZero: { value: control.value } }
@@ -35,7 +35,7 @@ export class AiValidators {
   };
 
   static isNumberValidator = (
-    control: AbstractControl
+    control: AbstractControl,
   ): ValidationErrors | null => {
     return control.value && !isNaN(+control.value)
       ? { isNumberValidator: { value: control.value } }
@@ -43,7 +43,7 @@ export class AiValidators {
   };
 
   static isStringValidator = (
-    control: AbstractControl
+    control: AbstractControl,
   ): ValidationErrors | null => {
     return control.value && isNaN(+control.value)
       ? { isStringValidator: { value: control.value } }
@@ -51,7 +51,7 @@ export class AiValidators {
   };
 
   static fourDigitValidator = (
-    control: AbstractControl
+    control: AbstractControl,
   ): ValidationErrors | null => {
     const array: string[] = control.value.split('.') ?? '';
     return control.value && array.length > 1 && array[1].length > 4
@@ -62,7 +62,7 @@ export class AiValidators {
   static uniqFieldAsyncValidator(
     field: string,
     searchFn: (input: IPaginateDTO) => Observable<unknown>,
-    dialogIdFn: () => string | undefined
+    dialogIdFn: () => string | undefined,
   ): AsyncValidatorFn {
     return (control: AbstractControl): Observable<ValidationErrors | null> => {
       const searchFields = [
@@ -85,7 +85,7 @@ export class AiValidators {
         map((data) => {
           return data ? { fieldExist: true } : null;
         }),
-        catchError(() => of(null))
+        catchError(() => of(null)),
       );
     };
   }

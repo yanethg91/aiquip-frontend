@@ -24,7 +24,6 @@ import { SnackBarService } from '@core/components/snack-bar/snack-bar.service';
     GraphQLModule,
   ],
   providers: [SnackBarService],
-
   bootstrap: [AppComponent],
 })
 export class AppModule {}

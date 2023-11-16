@@ -16,7 +16,7 @@ export class CCodeControl extends FormControl {
         AiValidators.uniqFieldAsyncValidator(
           'code',
           createFindOneResourceFn(ClasEqService),
-          createDialogIdFn()
+          createDialogIdFn(),
         ),
       ],
       nonNullable: true,

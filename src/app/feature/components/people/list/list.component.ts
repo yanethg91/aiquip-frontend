@@ -28,7 +28,7 @@ export class ListComponent {
     public service: PeopleService,
     private router: Router,
     private snackBarService: SnackBarService,
-    public dialog: MatDialog
+    public dialog: MatDialog,
   ) {}
 
   get dataSelectId(): string[] {
@@ -85,7 +85,7 @@ export class ListComponent {
               this.tabla.reloadData();
               this.tabla.selection.clear();
               this.snackBarService?.openSnackBar(
-                GlobalFormInputsMessage.DELETE_SUCCESSFUL
+                GlobalFormInputsMessage.DELETE_SUCCESSFUL,
               );
             });
           }

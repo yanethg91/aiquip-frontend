@@ -2,11 +2,11 @@
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs/internal/Observable';
 import {
-  ISearchFilter,
-  ISorting,
-  IPaginateOutDTO,
-  IServeData,
   IPaginateDTO,
+  IPaginateOutDTO,
+  ISearchFilter,
+  IServeData,
+  ISorting,
 } from '@shared/components/data-grid/component/interface';
 
 import { map, take } from 'rxjs';
@@ -26,7 +26,7 @@ import { IMachineryTypeUpdate } from './interfaces/machinery-type-update.interfa
 export class MachineryTypeService implements IServeData<IMachineryType> {
   constructor(
     private apollo: Apollo,
-    private readonly snackBarService: SnackBarService
+    private readonly snackBarService: SnackBarService,
   ) {}
 
   findAllPagination(
@@ -34,7 +34,7 @@ export class MachineryTypeService implements IServeData<IMachineryType> {
     take?: number | undefined,
     sortField?: ISorting | undefined,
     searchFields?: ISearchFilter[],
-    orSearchFields?: ISearchFilter[]
+    orSearchFields?: ISearchFilter[],
   ): Observable<IPaginateOutDTO<IMachineryType>> {
     const page: IPaginateDTO = {
       skip,
@@ -62,12 +62,12 @@ export class MachineryTypeService implements IServeData<IMachineryType> {
               getMachineryType: IPaginateOutDTO<IMachineryType>;
             }
           ).getMachineryType.items[0];
-        })
+        }),
       );
   }
 
   getMachineryType(
-    page: IPaginateDTO
+    page: IPaginateDTO,
   ): Observable<IPaginateOutDTO<IMachineryType>> {
     return this.apollo
       .watchQuery<{ getMachineryType: IPaginateOutDTO<IMachineryType> }>({
@@ -80,12 +80,12 @@ export class MachineryTypeService implements IServeData<IMachineryType> {
         take(1),
         map((data) => {
           return data.data.getMachineryType;
-        })
+        }),
       );
   }
 
   createMachineryType(
-    machineryType: IMachineryTypeCreate
+    machineryType: IMachineryTypeCreate,
   ): Observable<unknown> {
     console.log('Este es el objeto', machineryType);
     return this.apollo.mutate({
@@ -97,7 +97,7 @@ export class MachineryTypeService implements IServeData<IMachineryType> {
   }
 
   updateMachineryType(
-    machineryType: IMachineryTypeUpdate
+    machineryType: IMachineryTypeUpdate,
   ): Observable<unknown> {
     console.log('Este es el objeto a actualizar', machineryType);
     return this.apollo.mutate({

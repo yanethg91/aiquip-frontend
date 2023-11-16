@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component } from '@angular/core';
 import { CrudDialogTypeEnum } from '@shared/enums/dialog.enum';
 import { MODAL_DEPENDENCIES } from './modal.dependencis';
 import { ModalComponent } from '../class/modal.class';
@@ -47,7 +47,7 @@ export class CreateComponent extends ModalComponent<CreateComponent> {
       error: () => {
         this.snackBarService.openSnackBar(
           SnackBarMessageEnum.CREATE_ERROR,
-          'error'
+          'error',
         );
       },
     });

@@ -11,7 +11,7 @@ export const indicatorRotate = trigger('indicatorRotate', [
   state('expanded', style({ transform: 'rotate(180deg)' })),
   transition(
     'expanded <=> collapsed',
-    animate('225ms cubic-bezier(0.4,0.0,0.2,1)')
+    animate('225ms cubic-bezier(0.4,0.0,0.2,1)'),
   ),
 ]);
 export const panelExpandedTrigger = trigger('panelExpandedTrigger', [

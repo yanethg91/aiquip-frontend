@@ -3,44 +3,42 @@
   <div class="ai-menu-button__led-activity"></div>
   <div class="ai-menu-button__spacer-level" [ngStyle]="{'padding-left': depth + 'rem'}"></div>
   <div class="ai-menu-button__icon">
-    <ng-container *ngIf="isAicrosIcon; else materialIcons">
-      <mat-icon *ngIf="item.iconName"
-                class="routeIcon" [svgIcon]="item.iconName">
+    @if (isAicrosIcon) {
+      <mat-icon class="routeIcon" [svgIcon]="item.iconName ?? ''">
       </mat-icon>
-    </ng-container>
-    <ng-template #materialIcons>
-      <mat-icon *ngIf="item.iconName" class="routeIcon">
+    } @else {
+      <mat-icon class="routeIcon">
         {{item.iconName}}
       </mat-icon>
-    </ng-template>
+    }
   </div>
   <div class="ai-menu-button__label">
     {{item.displayName}}
   </div>
-
-  <span fxFlex *ngIf="isFather">
+  @if (isFather) {
+    <span fxFlex>
     <span fxFlex></span>
     <mat-icon [@indicatorRotate]="expanded ? 'expanded': 'collapsed'"
               class="icon-expand">
       expand_more
     </mat-icon>
   </span>
-
+  }
 </button>
 
-<ng-container *ngIf="isFather">
+@if (isFather && expanded) {
   <div #panelExpanded class="panel-expanded" @panelExpandedTrigger
        (@panelExpandedTrigger.start)="onAnimationStart(panelExpanded)"
-       (@panelExpandedTrigger.done)="onAnimationDone(panelExpanded)"
-       *ngIf="expanded">
-    <ng-container *ngIf="hasChildren else pinnedEmpty">
-      <ai-menu-list-item *ngFor="let child of item.children" [item]="child" [depth]="depth+1">
-      </ai-menu-list-item>
-    </ng-container>
-    <ng-template #pinnedEmpty>
+       (@panelExpandedTrigger.done)="onAnimationDone(panelExpanded)">
+    @if (hasChildren) {
+      @for (child of item.children;track $index){
+        <ai-menu-list-item [item]="child" [depth]="depth+1">
+        </ai-menu-list-item>
+      }
+    } @else {
       <div class="pinned-empty">
         No posee elementos fijados
       </div>
-    </ng-template>
+    }
   </div>
-</ng-container>
+}
