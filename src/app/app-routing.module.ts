@@ -5,7 +5,7 @@ const routes: Routes = [
   {
     path: '',
     loadChildren: () =>
-      import('./feature/components/base/base.module').then((m) => m.BaseModule),
+      import('@feature/base/base.module').then((m) => m.BaseModule),
   },
 ];
 

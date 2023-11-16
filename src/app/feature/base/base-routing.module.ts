@@ -14,38 +14,38 @@ const routes: Routes = [
           {
             path: 'people',
             loadChildren: () =>
-              import('../people/people.module').then((m) => m.PeopleModule),
+              import('../components/people/people.module').then((m) => m.PeopleModule),
           },
           {
             path: 'equips/types-motor',
             loadChildren: () =>
-              import('../types-motor/types-motor.module').then(
+              import('../components/types-motor/types-motor.module').then(
                 (m) => m.TypesMotorModule,
               ),
           },
           {
             path: 'equips/act-sit',
             loadChildren: () =>
-              import('../act-sit/act-sit.module').then((m) => m.ActSitModule),
+              import('../components/act-sit/act-sit.module').then((m) => m.ActSitModule),
           },
           {
             path: 'equips/tech-states',
             loadChildren: () =>
-              import('../tech-states/tech-states.module').then(
+              import('../components/tech-states/tech-states.module').then(
                 (m) => m.TechStatesModule,
               ),
           },
           {
             path: 'equips/eq-groups',
             loadChildren: () =>
-              import('../eq-groups/eq-groups.module').then(
+              import('../components/eq-groups/eq-groups.module').then(
                 (m) => m.EqGroupsModule,
               ),
           },
           {
             path: 'equips/clas-eq',
             loadChildren: () =>
-              import('../clas-eq/clas-eq.module').then((m) => m.ClasEqModule),
+              import('../components/clas-eq/clas-eq.module').then((m) => m.ClasEqModule),
           },
         ],
       },
@@ -55,33 +55,33 @@ const routes: Routes = [
           {
             path: 'equips/equip-types',
             loadChildren: () =>
-              import('../equip-types/equip-types.module').then(
+              import('../components/equip-types/equip-types.module').then(
                 (m) => m.EquipTypesModule,
               ),
           },
           {
             path: 'equips/brands',
             loadChildren: () =>
-              import('../brands/brands.module').then((m) => m.BrandModule),
+              import('../components/brands/brands.module').then((m) => m.BrandModule),
           },
           {
             path: 'equips/models',
             loadChildren: () =>
-              import('../gest-models/gest-models.module').then(
+              import('../components/gest-models/gest-models.module').then(
                 (m) => m.GestModelsModule,
               ),
           },
           {
             path: 'equips/machinery-type',
             loadChildren: () =>
-              import('../machinery-type/machinery-type.module').then(
+              import('../components/machinery-type/machinery-type.module').then(
                 (m) => m.MachineryTypeModule,
               ),
           },
           {
             path: 'equips/low-components',
             loadChildren: () =>
-              import('../low-components/low-components.module').then(
+              import('../components/low-components/low-components.module').then(
                 (m) => m.LowComponentsModule,
               ),
           },
@@ -89,7 +89,7 @@ const routes: Routes = [
             path: 'equips/state-low-components',
             loadChildren: () =>
               import(
-                '../state-low-components/state-low-components.module'
+                '../components/state-low-components/state-low-components.module'
               ).then((m) => m.StateLowComponentsModule),
           },
         ],
@@ -100,14 +100,14 @@ const routes: Routes = [
           {
             path: 'ops',
             loadChildren: () =>
-              import('../exploitation/ops/ops.module').then((m) => m.OpsModule),
+              import('../components/exploitation/ops/ops.module').then((m) => m.OpsModule),
           },
         ],
       },
       {
         path: 'inv-eq',
         loadChildren: () =>
-          import('../inv-eq/inv-eq.module').then((m) => m.InvEqModule),
+          import('../components/inv-eq/inv-eq.module').then((m) => m.InvEqModule),
       },
       {
         path: 'reports',
@@ -116,27 +116,27 @@ const routes: Routes = [
             path: 'inv-reports',
             loadChildren: () =>
               import(
-                '../reports/reports-filtering/reports-filtering.module'
+                '../components/reports/reports-filtering/reports-filtering.module'
               ).then((m) => m.ReportsFilteringModule),
           },
           {
             path: 'report406',
             loadChildren: () =>
-              import('../reports/report406/report406.module').then(
+              import('../components/reports/report406/report406.module').then(
                 (m) => m.Report406Module,
               ),
           },
           {
             path: 'report411',
             loadChildren: () =>
-              import('../reports/report411/report411.module').then(
+              import('../components/reports/report411/report411.module').then(
                 (m) => m.Report411Module,
               ),
           },
           {
             path: 'report415',
             loadChildren: () =>
-              import('../reports/report415/report415.module').then(
+              import('../components/reports/report415/report415.module').then(
                 (m) => m.Report415Module,
               ),
           },
@@ -144,21 +144,21 @@ const routes: Routes = [
             path: 'reportEntityAndBrand',
             loadChildren: () =>
               import(
-                '../reports/report-entity-and-brand/report-entity-and-brand.module'
+                '../components/reports/report-entity-and-brand/report-entity-and-brand.module'
               ).then((m) => m.ReportEntityAndBrandModule),
           },
           {
             path: 'report-motor-without-serial-number',
             loadChildren: () =>
               import(
-                '../reports/report-motor-without-serial-number/report-motor-without-serial-number.module'
+                '../components/reports/report-motor-without-serial-number/report-motor-without-serial-number.module'
               ).then((m) => m.ReportMotorWithoutSerialNumberModule),
           },
           {
             path: 'report-unregistered-equipment',
             loadChildren: () =>
               import(
-                '../reports/report-unregistered-equipment/report-unregistered-equipment.module'
+                '../components/reports/report-unregistered-equipment/report-unregistered-equipment.module'
               ).then((m) => m.ReportUnregisteredEquipment),
           },
         ],

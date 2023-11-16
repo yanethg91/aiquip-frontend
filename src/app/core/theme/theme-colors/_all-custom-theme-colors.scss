@@ -1,7 +1,7 @@
 // CUSTOM COMPONENTS
 @use "../../../shared/components/header/header-theme" as header;
 @use "../../../shared/components/sidebar/menu-list-item/menu-list-item" as menu-list-item;
-@use "../../../feature/components/base/base-theme" as preswinx;
+@use "../../../feature/base/base-theme" as preswinx;
 @use "../../components/snack-bar/snack-bar-theme" as snack-bar;
 @use "../../../shared/components/data-grid/component/data-grid.component-theme" as data-grid;
 @use "../global";

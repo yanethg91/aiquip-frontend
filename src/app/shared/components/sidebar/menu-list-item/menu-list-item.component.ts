@@ -65,17 +65,18 @@ export class MenuListItemComponent implements OnInit {
   }
 
   get isActive(): boolean {
-    if (this.isLeaf) {
+    if (this.expanded) return false;
+
+    if (this.isLeaf)
       return this.item.route
         ? this.router.isActive(this.item.route, this.matchOptions)
         : false;
-    } else {
-      return (
-        this.childArrayRoutes?.some((route) =>
-          this.router.isActive(route, this.matchOptions),
-        ) ?? false
-      );
-    }
+
+    return (
+      this.childArrayRoutes?.some((route) =>
+        this.router.isActive(route, this.matchOptions),
+      ) ?? false
+    );
   }
 
   get isAicrosIcon(): boolean {
@@ -100,12 +101,10 @@ export class MenuListItemComponent implements OnInit {
   }
 
   onAnimationStart(element: HTMLDivElement): void {
-    // eslint-disable-next-line @typescript-eslint/no-unsafe-member-access
     element.style.overflow = 'hidden';
   }
 
   onAnimationDone(element: HTMLDivElement): void {
-    // eslint-disable-next-line @typescript-eslint/no-unsafe-member-access
     element.style.overflow = 'unset';
   }
 
