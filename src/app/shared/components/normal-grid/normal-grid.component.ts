@@ -100,7 +100,7 @@ export class NormalGridComponent implements AfterViewInit, OnDestroy, OnInit {
 
     this.defaultSettings = this.updateDefaultOptions(
       this.defaultSettings,
-      this.tableSettings
+      this.tableSettings,
     );
     this.createHeaderLabel();
     this.loadTable = true;
@@ -113,7 +113,7 @@ export class NormalGridComponent implements AfterViewInit, OnDestroy, OnInit {
 
   updateDefaultOptions(
     defaultOp: ITableSettings,
-    userOp: Partial<ITableSettings>
+    userOp: Partial<ITableSettings>,
   ) {
     return { ...defaultOp, ...userOp };
   }
@@ -136,7 +136,7 @@ export class NormalGridComponent implements AfterViewInit, OnDestroy, OnInit {
       this.tableSettings.showPartialTotal = false;
     } else {
       this.displayTotalColumn.push(
-        ...this.tableTotal.map((options) => options.field)
+        ...this.tableTotal.map((options) => options.field),
       );
     }
 
@@ -151,7 +151,7 @@ export class NormalGridComponent implements AfterViewInit, OnDestroy, OnInit {
       });
 
       this.displayFooterColumn.push(
-        ...this.tableTotal.map((options) => options.field + 'Total')
+        ...this.tableTotal.map((options) => options.field + 'Total'),
       );
     }
 
