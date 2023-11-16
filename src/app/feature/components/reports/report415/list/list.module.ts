@@ -19,6 +19,8 @@ import { TitleComponent } from '@shared/components/title/title.component';
 
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatTabsModule } from '@angular/material/tabs';
+import { NormalGridComponent } from '@shared/components/normal-grid/normal-grid.component';
+import { NormalGridModule } from '@shared/components/normal-grid/normal-grid.module';
 
 @NgModule({
   declarations: [ListComponent],
@@ -34,10 +36,11 @@ import { MatTabsModule } from '@angular/material/tabs';
     MatTooltipModule,
     DataGridModule,
     MatCardModule,
-    TitleComponent,
+    NormalGridModule,
     ReactiveFormsModule,
     MatFormFieldModule,
     MatTabsModule,
+    NormalGridModule,
   ],
   exports: [ListComponent],
 })

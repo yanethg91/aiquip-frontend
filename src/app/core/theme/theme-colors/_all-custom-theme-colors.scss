@@ -1,10 +1,11 @@
 // CUSTOM COMPONENTS
+@use "../global";
 @use "../../../shared/components/header/header-theme" as header;
 @use "../../../shared/components/sidebar/menu-list-item/menu-list-item" as menu-list-item;
 @use "../../../feature/base/base-theme" as preswinx;
 @use "../../components/snack-bar/snack-bar-theme" as snack-bar;
 @use "../../../shared/components/data-grid/component/data-grid.component-theme" as data-grid;
-@use "../global";
+@use "../../../shared/components/normal-grid/normal-grid" as normal-grid;
 
 @mixin all-custom-component-theme-colors($theme-or-color-config) {
   @include header.theme($theme-or-color-config);
@@ -13,4 +14,5 @@
   @include snack-bar.theme($theme-or-color-config);
   @include data-grid.theme($theme-or-color-config);
   @include global.theme($theme-or-color-config);
+  @include normal-grid.theme($theme-or-color-config);
 }

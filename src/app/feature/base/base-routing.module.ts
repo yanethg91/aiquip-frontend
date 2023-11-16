@@ -14,7 +14,9 @@ const routes: Routes = [
           {
             path: 'people',
             loadChildren: () =>
-              import('../components/people/people.module').then((m) => m.PeopleModule),
+              import('../components/people/people.module').then(
+                (m) => m.PeopleModule,
+              ),
           },
           {
             path: 'equips/types-motor',
@@ -26,7 +28,9 @@ const routes: Routes = [
           {
             path: 'equips/act-sit',
             loadChildren: () =>
-              import('../components/act-sit/act-sit.module').then((m) => m.ActSitModule),
+              import('../components/act-sit/act-sit.module').then(
+                (m) => m.ActSitModule,
+              ),
           },
           {
             path: 'equips/tech-states',
@@ -45,7 +49,9 @@ const routes: Routes = [
           {
             path: 'equips/clas-eq',
             loadChildren: () =>
-              import('../components/clas-eq/clas-eq.module').then((m) => m.ClasEqModule),
+              import('../components/clas-eq/clas-eq.module').then(
+                (m) => m.ClasEqModule,
+              ),
           },
         ],
       },
@@ -62,7 +68,9 @@ const routes: Routes = [
           {
             path: 'equips/brands',
             loadChildren: () =>
-              import('../components/brands/brands.module').then((m) => m.BrandModule),
+              import('../components/brands/brands.module').then(
+                (m) => m.BrandModule,
+              ),
           },
           {
             path: 'equips/models',
@@ -100,14 +108,18 @@ const routes: Routes = [
           {
             path: 'ops',
             loadChildren: () =>
-              import('../components/exploitation/ops/ops.module').then((m) => m.OpsModule),
+              import('../components/exploitation/ops/ops.module').then(
+                (m) => m.OpsModule,
+              ),
           },
         ],
       },
       {
         path: 'inv-eq',
         loadChildren: () =>
-          import('../components/inv-eq/inv-eq.module').then((m) => m.InvEqModule),
+          import('../components/inv-eq/inv-eq.module').then(
+            (m) => m.InvEqModule,
+          ),
       },
       {
         path: 'reports',

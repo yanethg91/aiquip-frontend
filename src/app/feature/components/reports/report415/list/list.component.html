@@ -10,21 +10,21 @@
       </button>
 
 <mat-tab-group  animationDuration="0ms"  >
-  <mat-tab label="Carátula"> 
+  <mat-tab label="Carátula">
     <mat-card class="cardOF">
       <mat-card-title class="tittleOF">
         MICONS
-      </mat-card-title>  
+      </mat-card-title>
       <mat-card-title class="tittleOF">
         Dirección de Equipos
-      </mat-card-title>  
+      </mat-card-title>
       <mat-card-title class="tittleOF2">
         Tabla 415
-      </mat-card-title>  
+      </mat-card-title>
     </mat-card>
     <mat-card>
 
-      
+
       <mat-card-title class="subttileOF">
         Fecha:
       </mat-card-title>
@@ -36,14 +36,14 @@
       </mat-card-title>
 
     </mat-card>
-  
+
   </mat-tab>
   <mat-tab label="Tabla 415">
-    
+
       <ai-mat-data-table
         #tabla
         [verticalLine]="true"
-        
+
       >
         <ai-mat-column-table
           title="Código"
@@ -94,7 +94,7 @@
           minWidth="50px"
         >
         </ai-mat-column-table>
-       
+
          <ai-mat-column-table
           title="Cant Mod"
           matColumnDef="cant-model"
@@ -224,7 +224,7 @@
       minWidth="50px"
     >
     </ai-mat-column-table>
-    
+
     <ai-mat-column-table
       title="EstTécM"
       matColumnDef="tecm"
@@ -234,7 +234,7 @@
       minWidth="50px"
     >
     </ai-mat-column-table>
-      </ai-mat-data-table> 
+      </ai-mat-data-table>
 
   </mat-tab>
 
@@ -242,3 +242,9 @@
 </mat-card-content>
 </mat-card>
 
+<ai-normal-grid [data]="exampleData"
+                [tableFields]="tableFields"
+                [tableTotal]="tableTotal"
+                [tableSettings]="tableConfig"
+                [customHeader]="customHeader"
+                [customTotal]="customTotal"> </ai-normal-grid>

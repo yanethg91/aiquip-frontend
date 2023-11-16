@@ -77,8 +77,9 @@ export class AiValidators {
         searchFields.push({
           field: 'id',
           values: [id],
-          operation: 'distint' as AllowedOperation,
+          operation: 'DISTINCT' as AllowedOperation,
         });
+
       return searchFn({
         searchFields,
       }).pipe(

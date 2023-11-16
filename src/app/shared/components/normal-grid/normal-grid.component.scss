@@ -1,0 +1,17 @@
+.table-text{
+  font-size: 12px;
+  font-family: Roboto;
+  position: relative;
+  padding-left: 5px;
+  padding-right: 5px;
+
+}
+
+.table-border:not(:last-child)  {
+  border-right: rgba(0,0,0,0.2) 1px solid;
+}
+
+.compress-row{
+  width: 5px !important;
+}
+
