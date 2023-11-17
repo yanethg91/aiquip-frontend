@@ -1,4 +1,3 @@
-
 export interface IEquipTypes {
   readonly id: string;
   readonly name: string;
