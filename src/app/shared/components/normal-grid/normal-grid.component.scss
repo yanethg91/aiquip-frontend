@@ -7,6 +7,11 @@
 
 }
 
+.table-headers{
+  font-size: 14px !important;
+  font-weight: bold !important;
+}
+
 .table-border:not(:last-child)  {
   border-right: rgba(0,0,0,0.2) 1px solid;
 }

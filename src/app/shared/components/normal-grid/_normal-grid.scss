@@ -5,9 +5,14 @@
   $color-config: mat.get-color-config($theme);
   $primary: map.get($color-config, primary);
   $b: map.get($color-config, background);
+  $f: map.get($color-config, foreground);
 
   .stripped {
-    background-color: mat.get-color-from-palette($b, stripped) !important;
+    background-color: mat.get-color-from-palette($b, menu-button-hover) !important;
+  }
+
+  .table-headers {
+    color: mat.get-color-from-palette($f, primary-text) !important;
   }
 }
 

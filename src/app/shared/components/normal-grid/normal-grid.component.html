@@ -7,7 +7,7 @@
       <td
         mat-cell
         style="text-align: center"
-        class="table-text table-border"
+        class="table-text table-border table-headers"
         [colSpan]="this.displaySecondColumn.length"
       >
         {{row[this.tableSettings.groupByField ?? 'id']}}
@@ -24,7 +24,7 @@
         mat-header-cell
         *matHeaderCellDef
         mat-sort-header
-        class="table-text table-border stripped"
+        class="table-text table-border table-headers primary-text"
       >
         <strong>{{ options.label }}</strong>
       </th>
@@ -51,7 +51,7 @@
 
     <td
       mat-cell
-      class="table-text table-border"
+      class="table-text table-border table-headers"
       style="text-align: left"
       *matCellDef="let row; let i = index"
     >
@@ -65,7 +65,7 @@
       <td
         mat-cell
         style="text-align: right"
-        class="table-text table-border"
+        class="table-text table-border table-headers"
         *matCellDef="let row;"
 
       >
@@ -81,7 +81,7 @@
   <!--  Footer -->
   <!-- Disclaimer column -->
   <ng-container matColumnDef="footer">
-    <td mat-footer-cell *matFooterCellDef class="table-text table-border">
+    <td mat-footer-cell *matFooterCellDef class="table-text table-border table-headers">
       {{this.tableSettings.footerText ?? "Total"}}:
     </td>
   </ng-container>
@@ -90,7 +90,7 @@
           <td
             mat-footer-cell
             style="text-align: right"
-            class="table-text table-border"
+            class="table-text table-border table-headers"
             *matFooterCellDef
 
           >
@@ -106,16 +106,16 @@
   <!--  End footer-->
 
   <!--  Mat def-->
-  <tr mat-header-row *matHeaderRowDef="this.displayColumn"></tr>
+  <tr class="stripped" mat-header-row *matHeaderRowDef="this.displayColumn"></tr>
   <ng-container *ngIf="this.tableSettings.showInitialGroup">
-    <tr mat-row *matRowDef="let row; columns: ['groupBy']; when:  customHeader "></tr>
+    <tr  mat-row *matRowDef="let row; columns: ['groupBy']; when:  customHeader "></tr>
   </ng-container>
-  <tr mat-row *matRowDef="let row; columns: this.displayColumn;"></tr>
+  <tr  mat-row *matRowDef="let row; columns: this.displayColumn;"></tr>
   <ng-container *ngIf="this.tableSettings.showPartialTotal">
-    <tr class="stripped" mat-row *matRowDef="let row; let index = dataIndex; columns: this.displayTotalColumn; when:  customTotal"></tr>
+    <tr class="stripped"  mat-row *matRowDef="let row; let index = dataIndex; columns: this.displayTotalColumn; when:  customTotal"></tr>
   </ng-container>
   <ng-container *ngIf="this.tableSettings.showFooter">
-    <tr class="stripped" mat-row *matFooterRowDef="this.displayFooterColumn;"></tr>
+    <tr class="stripped"  mat-row *matFooterRowDef="this.displayFooterColumn;"></tr>
   </ng-container>
   <!--  End mat def-->
 
