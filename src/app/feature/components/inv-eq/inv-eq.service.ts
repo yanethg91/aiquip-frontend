@@ -1,11 +1,11 @@
-// @Autor:Gianni Martinez
+
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs/internal/Observable';
 import {
-  ISearchFilter,
-  ISorting,
   IPaginateOutDTO,
+  ISearchFilter,
   IServeData,
+  ISorting,
 } from '@shared/components/data-grid/component/interface';
 
 import { delay, of } from 'rxjs';
@@ -57,7 +57,7 @@ export class InvEqService implements IServeData<IInvEq> {
     take?: number | undefined,
     sort?: ISorting | undefined,
     dataFilter?: ISearchFilter[],
-    dataFilterAnd?: ISearchFilter[]
+    dataFilterAnd?: ISearchFilter[],
   ): Observable<IPaginateOutDTO<IInvEq>> {
     return of({
       count: 3,

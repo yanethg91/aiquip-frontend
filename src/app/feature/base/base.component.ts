@@ -1,10 +1,10 @@
 import {
+  AfterContentChecked,
   ChangeDetectorRef,
   Component,
   HostBinding,
   Input,
   OnDestroy,
-  AfterContentChecked,
 } from '@angular/core';
 import { MediaMatcher } from '@angular/cdk/layout';
 import { OverlayContainer } from '@angular/cdk/overlay';
@@ -28,7 +28,7 @@ export class BaseComponent implements OnDestroy, AfterContentChecked {
     public overlay: OverlayContainer,
     private change: ChangeDetectorRef,
     private matIconRegistry: MatIconRegistry,
-    private domSanitizer: DomSanitizer
+    private domSanitizer: DomSanitizer,
   ) {
     this.mobileQuery = media.matchMedia('(min-width: 768px)');
     this._mobileQueryListener = () => change.detectChanges();
@@ -55,7 +55,7 @@ export class BaseComponent implements OnDestroy, AfterContentChecked {
   iconRegistry(iconName: string, url: string): void {
     this.matIconRegistry.addSvgIcon(
       iconName,
-      this.domSanitizer.bypassSecurityTrustResourceUrl(url)
+      this.domSanitizer.bypassSecurityTrustResourceUrl(url),
     );
   }
 }

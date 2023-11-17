@@ -1,4 +1,4 @@
-// @Autor:Gianni Martinez
+
 import { Component, Inject } from '@angular/core';
 import { CreateDialogData } from '@shared/interfaces/create-dialog-data.interface';
 import { FormMaxLengthEnum } from '@shared/enums/form-max-length.enum';
@@ -14,26 +14,24 @@ import { TitleComponent } from '@shared/components/title/title.component';
 import { DragDropModule } from '@angular/cdk/drag-drop';
 import { MatInputModule } from '@angular/material/input';
 import {
+  FormControl,
+  FormGroup,
   FormsModule,
   ReactiveFormsModule,
-  FormGroup,
-  FormControl,
   Validators,
 } from '@angular/forms';
 import {
+  MAT_DIALOG_DATA,
   MatDialogModule,
   MatDialogRef,
-  MAT_DIALOG_DATA,
 } from '@angular/material/dialog';
 import { ICreateFormInvEq } from '@shared/interfaces/create-form- inv-eq';
 import { InvEqService } from '../inv-eq.service';
 import { MatStepperModule } from '@angular/material/stepper';
-import { MatSelect, MatSelectModule } from '@angular/material/select';
+import { MatSelectModule } from '@angular/material/select';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatTableModule } from '@angular/material/table';
 import { DataGridModule } from '@shared/components/data-grid/data-grid.module';
-import { GlobalFormInputsMessage } from '@shared/enums/globals-form-messages.enum';
-import { FormValidationErrorNameEnum } from '@shared/enums/form-validation-error-name.enum';
 
 @Component({
   selector: 'ai-inv-eq',
@@ -132,7 +130,7 @@ export class InvEqComponent {
     private service: InvEqService,
     public dialogRef: MatDialogRef<ICreateFormInvEq>,
     @Inject(MAT_DIALOG_DATA)
-    public data: CreateDialogData
+    public data: CreateDialogData,
   ) {
     console.log('Esta es la data:', data);
   }
@@ -175,7 +173,7 @@ export class InvEqComponent {
 
   get labelTitle(): string {
     return getLabelCreateDialog(
-      this.data?.createType ? this.data.createType : CrudDialogTypeEnum.CREATE
+      this.data?.createType ? this.data.createType : CrudDialogTypeEnum.CREATE,
     );
   }
 

@@ -12,7 +12,7 @@ describe('InvEqComponent', () => {
     }).compileComponents();
 
     fixture = TestBed.createComponent(
-      UnsubscribeTranferExternalCompanyComponent
+      UnsubscribeTranferExternalCompanyComponent,
     );
     component = fixture.componentInstance;
     fixture.detectChanges();

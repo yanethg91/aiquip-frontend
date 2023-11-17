@@ -5,11 +5,11 @@ import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
-import { CoreModule } from '@core/core.module';
-import { SnackBarService } from '@core/components/snack-bar/snack-bar.service';
 import { MatSnackBarModule } from '@angular/material/snack-bar';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { GraphQLModule } from './graphql.module';
+import { CoreModule } from '@core/core.module';
+import { SnackBarService } from '@core/components/snack-bar/snack-bar.service';
 
 @NgModule({
   declarations: [AppComponent],
@@ -24,7 +24,6 @@ import { GraphQLModule } from './graphql.module';
     GraphQLModule,
   ],
   providers: [SnackBarService],
-
   bootstrap: [AppComponent],
 })
 export class AppModule {}

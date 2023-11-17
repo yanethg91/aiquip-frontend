@@ -1,7 +1,7 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 /** Material imports */
-import { ReactiveFormsModule, FormsModule } from '@angular/forms';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 
 import { MatButtonModule } from '@angular/material/button';
 import { MatCheckboxModule } from '@angular/material/checkbox';
@@ -23,13 +23,13 @@ import { MatTooltipModule } from '@angular/material/tooltip';
 import { DataGridComponent } from './component/data-grid.component';
 import { DataGridPaginatorIntl } from './injectable/data-grid-paginator-intl';
 import {
-  MatSelectFooterCellComponent,
+  MatColumnTableComponent,
+  MatErrorDataTableComponent,
   MatFooterCellComponent,
   MatFooterComponent,
-  MatPaginatorDataTableComponent,
-  MatErrorDataTableComponent,
-  MatColumnTableComponent,
   MatOptionTableComponent,
+  MatPaginatorDataTableComponent,
+  MatSelectFooterCellComponent,
 } from './component/complementary';
 
 @NgModule({

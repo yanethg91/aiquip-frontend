@@ -1,12 +1,12 @@
-// @Autor:Gianni Martinez
+
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs/internal/Observable';
 import {
-  ISearchFilter,
-  ISorting,
-  IPaginateOutDTO,
-  IServeData,
   IPaginateDTO,
+  IPaginateOutDTO,
+  ISearchFilter,
+  IServeData,
+  ISorting,
 } from '@shared/components/data-grid/component/interface';
 
 import { map, take } from 'rxjs';
@@ -26,7 +26,7 @@ import {
 export class LowComponentsService implements IServeData<ILowComponents> {
   constructor(
     private apollo: Apollo,
-    private readonly snackBarService: SnackBarService
+    private readonly snackBarService: SnackBarService,
   ) {}
 
   findAllPagination(
@@ -34,7 +34,7 @@ export class LowComponentsService implements IServeData<ILowComponents> {
     take?: number | undefined,
     sortField?: ISorting | undefined,
     searchFields?: ISearchFilter[],
-    orSearchFields?: ISearchFilter[]
+    orSearchFields?: ISearchFilter[],
   ): Observable<IPaginateOutDTO<ILowComponents>> {
     const page: IPaginateDTO = {
       skip,
@@ -62,12 +62,12 @@ export class LowComponentsService implements IServeData<ILowComponents> {
               getTechnicalState: IPaginateOutDTO<ILowComponents>;
             }
           ).getTechnicalState.items[0];
-        })
+        }),
       );
   }
 
   getLowComponents(
-    page: IPaginateDTO
+    page: IPaginateDTO,
   ): Observable<IPaginateOutDTO<ILowComponents>> {
     return this.apollo
       .watchQuery<{ getDowngradeComponent: IPaginateOutDTO<ILowComponents> }>({
@@ -80,7 +80,7 @@ export class LowComponentsService implements IServeData<ILowComponents> {
         take(1),
         map((data) => {
           return data.data.getDowngradeComponent;
-        })
+        }),
       );
   }
 

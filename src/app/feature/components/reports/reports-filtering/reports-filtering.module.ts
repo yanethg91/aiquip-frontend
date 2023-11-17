@@ -1,4 +1,4 @@
-// @Autor:Gianni Martinez
+
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ReportsFilteringRoutingModule } from './reports-filtering-routing.module';

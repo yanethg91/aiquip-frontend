@@ -1,4 +1,4 @@
-// @Autor:Gianni Martinez
+
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ListComponent } from '@feature/components/people/list/list.component';
 

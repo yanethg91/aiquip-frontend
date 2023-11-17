@@ -1,12 +1,12 @@
-// @Autor:Gianni Martinez
+
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs/internal/Observable';
 import {
-  ISearchFilter,
-  ISorting,
-  IPaginateOutDTO,
-  IServeData,
   IPaginateDTO,
+  IPaginateOutDTO,
+  ISearchFilter,
+  IServeData,
+  ISorting,
 } from '@shared/components/data-grid/component/interface';
 
 import { map, take } from 'rxjs';
@@ -31,7 +31,7 @@ export class ClasEqService
 {
   constructor(
     private apollo: Apollo,
-    private readonly snackBarService: SnackBarService
+    private readonly snackBarService: SnackBarService,
   ) {}
 
   findAllPagination(
@@ -39,7 +39,7 @@ export class ClasEqService
     takeData?: number | undefined,
     sortField?: ISorting | undefined,
     searchFields?: ISearchFilter[],
-    orSearchFields?: ISearchFilter[]
+    orSearchFields?: ISearchFilter[],
   ): Observable<IPaginateOutDTO<IClasEq>> {
     const page: IPaginateDTO = {
       skip,
@@ -72,7 +72,7 @@ export class ClasEqService
               getEquipmentClassifier: IPaginateOutDTO<IClasEq>;
             }
           ).getEquipmentClassifier;
-        })
+        }),
       );
   }
 
@@ -92,7 +92,7 @@ export class ClasEqService
               findOne: IClasEq;
             }
           ).findOne;
-        })
+        }),
       );
   }
 
@@ -112,7 +112,7 @@ export class ClasEqService
               getEquipmentClassifier: IPaginateOutDTO<IClasEq>;
             }
           ).getEquipmentClassifier.items[0];
-        })
+        }),
       );
   }
 
@@ -128,14 +128,14 @@ export class ClasEqService
         take(1),
         map((data) => {
           this.snackBarService.openSnackBar(
-            SnackBarMessageEnum.CREATE_SUCCESSFUL
+            SnackBarMessageEnum.CREATE_SUCCESSFUL,
           );
           return (
             data.data as {
               createEquipmentClassifier: IClasEq;
             }
           ).createEquipmentClassifier;
-        })
+        }),
       );
   }
 
@@ -151,14 +151,14 @@ export class ClasEqService
         take(1),
         map((data) => {
           this.snackBarService.openSnackBar(
-            SnackBarMessageEnum.UPDATE_SUCCESSFUL
+            SnackBarMessageEnum.UPDATE_SUCCESSFUL,
           );
           return (
             data.data as {
               createEquipmentClassfier: IClasEq;
             }
           ).createEquipmentClassfier;
-        })
+        }),
       );
   }
 
@@ -174,9 +174,9 @@ export class ClasEqService
         take(1),
         map(() => {
           this.snackBarService.openSnackBar(
-            SnackBarMessageEnum.DELETE_SUCCESSFUL
+            SnackBarMessageEnum.DELETE_SUCCESSFUL,
           );
-        })
+        }),
       );
   }
 }

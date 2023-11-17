@@ -4,7 +4,7 @@ import { IFindOneResourceService } from '@shared/interfaces/find-one-resource-se
 import { FindOneResourceType } from '@shared/types/find-one-resource.type';
 
 export const createFindOneResourceFn = <T extends IFindOneResourceService>(
-  token: ProviderToken<T>
+  token: ProviderToken<T>,
 ): FindOneResourceType => {
   const service: T = inject(token);
 

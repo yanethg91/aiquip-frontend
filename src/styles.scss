@@ -1,5 +1,5 @@
-@use "app/core/theme/theme.scss";
-@use "material-icons/iconfont/material-icons.scss";
+@use "app/core/theme/theme";
+@use "material-icons/iconfont/material-icons";
 
 html, body { height: 100%; }
 body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }

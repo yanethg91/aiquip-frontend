@@ -10,10 +10,13 @@
     box-shadow: none;
   }
 
-  .snackbar .snackbar-panel {
-    color: mat.get-color-from-palette($f, ai-bar) !important;
+  ai-snack-bar .snackbar-panel {
+    color: mat.get-color-from-palette($f, app-bar) !important;
     .icon-message mat-icon {
-      color: mat.get-color-from-palette($f, ai-bar) !important;
+      color: mat.get-color-from-palette($f, app-bar) !important;
+    }
+    .message {
+      color: mat.get-color-from-palette($f, app-bar) !important;
     }
   }
 

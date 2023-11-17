@@ -1,26 +1,17 @@
-// @Autor:Gianni Martinez
+
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs/internal/Observable';
 import {
-  ISearchFilter,
-  ISorting,
   IPaginateOutDTO,
+  ISearchFilter,
   IServeData,
-  IPaginateDTO,
+  ISorting,
 } from '@shared/components/data-grid/component/interface';
 
-import { map, take, delay, of } from 'rxjs';
+import { delay, of } from 'rxjs';
 import { Apollo } from 'apollo-angular';
 import { SnackBarService } from '@core/components/snack-bar/snack-bar.service';
 import { IStateLowComponents } from './interfaces/state-low-components.interface';
-import { IStateLowComponentsCreate } from './interfaces/state-low-components-create.interface';
-import { IStateLowComponentsUpdate } from './interfaces/state-low-components-update.interface';
-import {
-  CREATE_TECH_STATES,
-  GET_ALL_TECH_STATES,
-  REMOVE_TECH_STATES,
-  UPDATE_TECH_STATES,
-} from './state-low-components.queries';
 
 const fakeData: IStateLowComponents[] = [
   {
@@ -43,7 +34,7 @@ export class StateLowComponentsService
 {
   constructor(
     private apollo: Apollo,
-    private readonly snackBarService: SnackBarService
+    private readonly snackBarService: SnackBarService,
   ) {}
 
   findAllPagination(
@@ -51,7 +42,7 @@ export class StateLowComponentsService
     take?: number | undefined,
     sort?: ISorting | undefined,
     dataFilter?: ISearchFilter[],
-    dataFilterAnd?: ISearchFilter[]
+    dataFilterAnd?: ISearchFilter[],
   ): Observable<IPaginateOutDTO<IStateLowComponents>> {
     return of({
       count: 3,

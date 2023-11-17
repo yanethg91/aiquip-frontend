@@ -1,12 +1,12 @@
-// @Autor:Gianni Martinez
+
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs/internal/Observable';
 import {
-  ISearchFilter,
-  ISorting,
-  IPaginateOutDTO,
-  IServeData,
   IPaginateDTO,
+  IPaginateOutDTO,
+  ISearchFilter,
+  IServeData,
+  ISorting,
 } from '@shared/components/data-grid/component/interface';
 
 import { map, take } from 'rxjs';
@@ -27,7 +27,7 @@ import {
 export class PeopleService implements IServeData<IPeople> {
   constructor(
     private apollo: Apollo,
-    private readonly snackBarService: SnackBarService
+    private readonly snackBarService: SnackBarService,
   ) {}
 
   findAllPagination(
@@ -35,7 +35,7 @@ export class PeopleService implements IServeData<IPeople> {
     take?: number | undefined,
     sortField?: ISorting | undefined,
     searchFields?: ISearchFilter[],
-    orSearchFields?: ISearchFilter[]
+    orSearchFields?: ISearchFilter[],
   ): Observable<IPaginateOutDTO<IPeople>> {
     const page: IPaginateDTO = {
       skip,
@@ -63,7 +63,7 @@ export class PeopleService implements IServeData<IPeople> {
               getPersonPosition: IPaginateOutDTO<IPeople>;
             }
           ).getPersonPosition.items[0];
-        })
+        }),
       );
   }
 
@@ -79,7 +79,7 @@ export class PeopleService implements IServeData<IPeople> {
         take(1),
         map((data) => {
           return data.data.getPersonPosition;
-        })
+        }),
       );
   }
 

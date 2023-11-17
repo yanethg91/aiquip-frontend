@@ -122,7 +122,7 @@ export class DepreciationComponent {
     private service: InvEqService,
     public dialogRef: MatDialogRef<ICreateFormDepreciation>,
     @Inject(MAT_DIALOG_DATA)
-    public data: CreateDialogData
+    public data: CreateDialogData,
   ) {
     console.log('Esta es la data:', data);
   }
@@ -165,7 +165,7 @@ export class DepreciationComponent {
 
   get labelTitle(): string {
     return getLabelCreateDialog(
-      this.data?.createType ? this.data.createType : CrudDialogTypeEnum.CREATE
+      this.data?.createType ? this.data.createType : CrudDialogTypeEnum.CREATE,
     );
   }
 
