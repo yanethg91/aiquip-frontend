@@ -1,4 +1,4 @@
-// @Autor:Javier Aleaga García
+
 export interface IEqGroups {
   readonly id: string;
   readonly code: string;

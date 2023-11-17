@@ -1,4 +1,4 @@
-// @Autor:Gianni Martinez
+
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs/internal/Observable';
 import {

@@ -4,7 +4,7 @@ import { IGestModels } from '@feature/components/gest-models/interfaces/gest-mod
 import { IEquipTypes } from '@feature/components/equip-types/interfaces/equip-types.interface';
 import { IMachineryType } from '@feature/components/machinery-type/interfaces/machinery-type.interface';
 
-// @Autor:Gianni Martinez
+
 export interface IClasEq {
   readonly id: string;
   readonly code: string;

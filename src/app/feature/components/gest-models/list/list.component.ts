@@ -1,4 +1,4 @@
-// @Autor:Gianni Martinez
+
 import {
   Component,
   EventEmitter,
