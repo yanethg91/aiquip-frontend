@@ -1,5 +1,5 @@
 import { NgModule } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { CommonModule, NgOptimizedImage } from '@angular/common';
 import { RouterModule } from '@angular/router';
 
 import { FlexLayoutModule } from '@angular/flex-layout';
@@ -42,6 +42,7 @@ import { MenuItems } from '@shared/components/menu-items/menu-items';
     CommonModule,
     MatMenuModule,
     SidebarModule,
+    NgOptimizedImage,
   ],
   exports: [BaseComponent],
   providers: [MenuItems],

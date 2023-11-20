@@ -70,7 +70,7 @@ export abstract class ClassifierListClass {
             error: () => {
               this.snackBarService.openSnackBar(
                 SnackBarMessageEnum.DELETE_ERROR,
-                'error'
+                'error',
               );
             },
           });

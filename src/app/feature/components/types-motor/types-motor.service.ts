@@ -1,12 +1,11 @@
-// @Autor:Gianni Martinez
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs/internal/Observable';
 import {
-  ISearchFilter,
-  ISorting,
-  IPaginateOutDTO,
-  IServeData,
   IPaginateDTO,
+  IPaginateOutDTO,
+  ISearchFilter,
+  IServeData,
+  ISorting,
 } from '@shared/components/data-grid/component/interface';
 
 import { map, take } from 'rxjs';
@@ -26,7 +25,7 @@ import { ITypesMotorUpdate } from './interfaces/types-motor-update.interface';
 export class TypesMotorService implements IServeData<ITypesMotor> {
   constructor(
     private apollo: Apollo,
-    private readonly snackBarService: SnackBarService
+    private readonly snackBarService: SnackBarService,
   ) {}
 
   findAllPagination(
@@ -34,7 +33,7 @@ export class TypesMotorService implements IServeData<ITypesMotor> {
     take?: number | undefined,
     sortField?: ISorting | undefined,
     searchFields?: ISearchFilter[],
-    orSearchFields?: ISearchFilter[]
+    orSearchFields?: ISearchFilter[],
   ): Observable<IPaginateOutDTO<ITypesMotor>> {
     const page: IPaginateDTO = {
       skip,
@@ -62,7 +61,7 @@ export class TypesMotorService implements IServeData<ITypesMotor> {
               getEngineType: IPaginateOutDTO<ITypesMotor>;
             }
           ).getEngineType.items[0];
-        })
+        }),
       );
   }
 
@@ -78,7 +77,7 @@ export class TypesMotorService implements IServeData<ITypesMotor> {
         take(1),
         map((data) => {
           return data.data.getEngineType;
-        })
+        }),
       );
   }
 

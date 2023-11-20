@@ -1,6 +1,6 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { Report406Service } from './report406service';
+import { Report406Service } from './report406.service';
 import { Report406RoutingModule } from './report406-routing.module';
 
 @NgModule({

@@ -1,12 +1,11 @@
-// @Autor:Gianni Martinez
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs/internal/Observable';
 import {
-  ISearchFilter,
-  ISorting,
-  IPaginateOutDTO,
-  IServeData,
   IPaginateDTO,
+  IPaginateOutDTO,
+  ISearchFilter,
+  IServeData,
+  ISorting,
 } from '@shared/components/data-grid/component/interface';
 
 import { map, take } from 'rxjs';
@@ -26,7 +25,7 @@ import {
 export class ActSitService implements IServeData<IActSit> {
   constructor(
     private apollo: Apollo,
-    private readonly snackBarService: SnackBarService
+    private readonly snackBarService: SnackBarService,
   ) {}
 
   findAllPagination(
@@ -34,7 +33,7 @@ export class ActSitService implements IServeData<IActSit> {
     take?: number | undefined,
     sortField?: ISorting | undefined,
     searchFields?: ISearchFilter[],
-    orSearchFields?: ISearchFilter[]
+    orSearchFields?: ISearchFilter[],
   ): Observable<IPaginateOutDTO<IActSit>> {
     const page: IPaginateDTO = {
       skip,
@@ -62,12 +61,12 @@ export class ActSitService implements IServeData<IActSit> {
               getCurrentSituation: IPaginateOutDTO<IActSit>;
             }
           ).getCurrentSituation.items[0];
-        })
+        }),
       );
   }
 
   getCurrentSituation(
-    page: IPaginateDTO
+    page: IPaginateDTO,
   ): Observable<IPaginateOutDTO<IActSit>> {
     return this.apollo
       .watchQuery<{ getCurrentSituation: IPaginateOutDTO<IActSit> }>({
@@ -80,7 +79,7 @@ export class ActSitService implements IServeData<IActSit> {
         take(1),
         map((data) => {
           return data.data.getCurrentSituation;
-        })
+        }),
       );
   }
 

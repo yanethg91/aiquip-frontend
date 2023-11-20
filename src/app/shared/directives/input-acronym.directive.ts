@@ -1,4 +1,4 @@
-import { Directive, HostListener, Input, Optional } from '@angular/core';
+import { Directive, HostListener, Optional } from '@angular/core';
 import { NgControl } from '@angular/forms';
 
 @Directive({
@@ -20,7 +20,7 @@ export class InputAcronymDirective {
   acronym(event: Event) {
     const eventTarget = event.target as HTMLInputElement;
     this.ngControl.control?.setValue(
-      eventTarget.value.replace(/[^a-zA-ZñÑ]/g, '').toLocaleUpperCase()
+      eventTarget.value.replace(/[^a-zA-ZñÑ]/g, '').toLocaleUpperCase(),
     );
   }
 }

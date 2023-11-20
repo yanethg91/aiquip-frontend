@@ -1,4 +1,4 @@
-import { Directive, HostListener, Input, ElementRef } from '@angular/core';
+import { Directive, HostListener, Input } from '@angular/core';
 import { AbstractControl } from '@angular/forms';
 
 export const EMOJI_RANGE =
@@ -17,7 +17,7 @@ export class InputNoEmojiDirective {
   notEmoji(event: Event): void {
     const eventTarget = event.target as HTMLInputElement;
     this.formControlDirective?.setValue(
-      eventTarget.value.replace(EMOJI_RANGE, '')
+      eventTarget.value.replace(EMOJI_RANGE, ''),
     );
   }
 }

@@ -2,9 +2,8 @@
   <mat-divider></mat-divider>
   <ai-menu-list-item-pinned></ai-menu-list-item-pinned>
   <mat-divider></mat-divider>
-  <ai-menu-list-item *ngFor="let item of menuItems.getMenuitem()"
-                      [item]="item"
-  >
-  </ai-menu-list-item>
+  @for (item of menuItems.getMenuitem(); track $index) {
+    <ai-menu-list-item [item]="item"></ai-menu-list-item>
+  }
   <mat-divider></mat-divider>
 </mat-nav-list>

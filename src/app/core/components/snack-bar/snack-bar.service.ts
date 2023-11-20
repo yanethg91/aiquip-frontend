@@ -19,7 +19,7 @@ export class SnackBarService {
       verticalPosition: 'top',
     },
     action = '',
-    closeButton = false
+    closeButton = false,
   ): void {
     if (config) {
       config.duration = config.duration

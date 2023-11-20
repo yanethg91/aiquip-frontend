@@ -17,6 +17,6 @@ export class ClassifierUpdateDto {
     public tuition?: boolean,
     public c32?: boolean,
     public rutePaper?: boolean,
-    public simpleRutePaper?: boolean
+    public simpleRutePaper?: boolean,
   ) {}
 }

@@ -1,11 +1,4 @@
-// @Autor:Gianni Martinez
-import {
-  Component,
-  EventEmitter,
-  Input,
-  Output,
-  ViewChild,
-} from '@angular/core';
+import { Component, ViewChild } from '@angular/core';
 import { Router } from '@angular/router';
 
 import { MatDialog } from '@angular/material/dialog';
@@ -39,7 +32,7 @@ export class ListComponent {
     public service: InvEqService,
     private router: Router,
     private snackBarService: SnackBarService,
-    public dialog: MatDialog
+    public dialog: MatDialog,
   ) {}
 
   // @Output()

@@ -56,7 +56,7 @@ export class ModalPresenter extends FormGroup<ICreateFormClasEq> {
     private brandService: BrandService,
     private modelService: GestModelsService,
     private machineryTypeService: MachineryTypeService,
-    private equipmentTypeService: EquipTypesService
+    private equipmentTypeService: EquipTypesService,
   ) {
     super({
       code: new CCodeControl(),
@@ -101,7 +101,7 @@ export class ModalPresenter extends FormGroup<ICreateFormClasEq> {
           options.skip,
           options.take,
           options.sortField,
-          options.orSearchFields
+          options.orSearchFields,
         );
       },
     };
@@ -114,7 +114,7 @@ export class ModalPresenter extends FormGroup<ICreateFormClasEq> {
           options.skip,
           options.take,
           options.sortField,
-          options.orSearchFields
+          options.orSearchFields,
         );
       },
     };
@@ -127,7 +127,7 @@ export class ModalPresenter extends FormGroup<ICreateFormClasEq> {
           options.skip,
           options.take,
           options.sortField,
-          options.orSearchFields
+          options.orSearchFields,
         );
       },
     };
@@ -140,7 +140,7 @@ export class ModalPresenter extends FormGroup<ICreateFormClasEq> {
           options.skip,
           options.take,
           options.sortField,
-          options.orSearchFields
+          options.orSearchFields,
         );
       },
     };
@@ -153,7 +153,7 @@ export class ModalPresenter extends FormGroup<ICreateFormClasEq> {
           options.skip,
           options.take,
           options.sortField,
-          options.orSearchFields
+          options.orSearchFields,
         );
       },
     };
@@ -161,7 +161,7 @@ export class ModalPresenter extends FormGroup<ICreateFormClasEq> {
 
   hasErrorByControl(
     field: keyof ICreateFormClasEq,
-    errorName: string
+    errorName: string,
   ): boolean {
     return this.controls[field].hasError(errorName);
   }

@@ -4,9 +4,9 @@ import { IFindOneResourceServiceEquipTypes } from '../interfaces';
 import { FindOneResourceTypeEquipTypes } from '../types';
 
 export const createFindOneResourceFnEquipTypes = <
-  T extends IFindOneResourceServiceEquipTypes
+  T extends IFindOneResourceServiceEquipTypes,
 >(
-  token: ProviderToken<T>
+  token: ProviderToken<T>,
 ): FindOneResourceTypeEquipTypes => {
   const service: T = inject(token);
 

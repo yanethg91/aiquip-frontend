@@ -3,5 +3,5 @@ import { IPaginateDTO } from '@shared/components/data-grid/component/interface';
 import { IBrand } from '@feature/components/brands/interfaces/brands.interface';
 
 export type FindOneResourceTypeBrand = (
-  input: IPaginateDTO
+  input: IPaginateDTO,
 ) => Observable<IBrand | undefined>;

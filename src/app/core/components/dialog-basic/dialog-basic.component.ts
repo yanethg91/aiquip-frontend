@@ -22,7 +22,7 @@ export class DialogBasicComponent implements OnInit {
 
   constructor(
     // public dialogRef: MatDialogRef<DialogBasicComponent>,
-    @Inject(MAT_DIALOG_DATA) public data: IDialogData
+    @Inject(MAT_DIALOG_DATA) public data: IDialogData,
   ) {}
 
   ngOnInit(): void {

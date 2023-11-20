@@ -1,4 +1,3 @@
-// @Autor:Gianni Martinez
 export interface IInvEq {
   readonly id: string;
   readonly registration: string;
