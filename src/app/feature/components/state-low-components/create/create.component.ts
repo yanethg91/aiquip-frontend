@@ -115,7 +115,6 @@ export class CreateComponent {
   }
 
   accept(): void {
-    this.dialogRef.close(false);
     // if (this.data.createType === 0) {
     //   this.service
     //     .createTechincalState({

@@ -1,4 +1,3 @@
-
 export interface IActSitUpdate {
   id: string;
   name: string;

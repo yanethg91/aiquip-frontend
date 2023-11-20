@@ -124,7 +124,6 @@ export class CreateComponent {
   }
 
   accept(): void {
-    this.dialogRef.close(false);
     if (this.data.createType === CrudDialogTypeEnum.CREATE) {
       console.log('este es el crear', this.createForm.value);
       this.service
