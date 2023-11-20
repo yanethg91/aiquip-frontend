@@ -126,7 +126,6 @@ export class CreateComponent {
   }
 
   accept(): void {
-    this.dialogRef.close(false);
     if (this.data.createType === CrudDialogTypeEnum.CREATE) {
       this.service
         .createCurrentSituation({
