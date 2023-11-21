@@ -46,7 +46,7 @@
   <!-- End table data -->
 
   <!--  Partial values  -->
-
+  <ng-container *ngIf="this.partial">
   <ng-container matColumnDef="title">
 
     <td
@@ -69,53 +69,54 @@
         *matCellDef="let row;"
 
       >
-        {{this.data.totalPartial[options.field]
-        ? this.data.totalPartial[options.field](row)
+        {{this.partial.totalPartial[options.field]
+        ? this.partial.totalPartial[options.field](row)
         : " "}}
       </td>
     </ng-container>
+  </ng-container>
   </ng-container>
 
   <!-- End partial values  -->
 
   <!--  Footer -->
   <!-- Disclaimer column -->
-  <ng-container matColumnDef="footer">
-    <td mat-footer-cell *matFooterCellDef class="table-text table-border table-headers">
-      {{this.tableSettings.footerText ?? "Total"}}:
-    </td>
+  <ng-container *ngIf="this.partial">
+    <ng-container matColumnDef="footer">
+      <td mat-footer-cell *matFooterCellDef class="table-text table-border table-headers">
+        {{this.tableSettings.footerText ?? "Total"}}:
+      </td>
+    </ng-container>
+
+    <ng-container *ngFor="let options of tableFooter" [matColumnDef]="options.field">
+      <td
+        mat-footer-cell
+        style="text-align: right"
+        class="table-text table-border table-headers"
+        *matFooterCellDef
+
+      >
+        {{this.partial.tableTotal[options.field]
+        ? this.partial.tableTotal[options.field]()
+        : ""}}
+      </td>
+    </ng-container>
   </ng-container>
-
-        <ng-container *ngFor="let options of tableFooter" [matColumnDef]="options.field">
-          <td
-            mat-footer-cell
-            style="text-align: right"
-            class="table-text table-border table-headers"
-            *matFooterCellDef
-
-          >
-            {{this.data.tableTotal[options.field]
-            ? this.data.tableTotal[options.field]()
-            : ""}}
-          </td>
-        </ng-container>
-
-
-
 
   <!--  End footer-->
 
   <!--  Mat def-->
   <tr class="stripped" mat-header-row *matHeaderRowDef="this.displayColumn"></tr>
   <ng-container *ngIf="this.tableSettings.showInitialGroup">
-    <tr  mat-row *matRowDef="let row; columns: ['groupBy']; when:  customHeader "></tr>
+    <tr mat-row *matRowDef="let row; columns: ['groupBy']; when:  customHeader "></tr>
   </ng-container>
-  <tr  mat-row *matRowDef="let row; columns: this.displayColumn;"></tr>
+  <tr mat-row *matRowDef="let row; columns: this.displayColumn;"></tr>
   <ng-container *ngIf="this.tableSettings.showPartialTotal">
-    <tr class="stripped"  mat-row *matRowDef="let row; let index = dataIndex; columns: this.displayTotalColumn; when:  customTotal"></tr>
+    <tr class="stripped" mat-row
+        *matRowDef="let row; let index = dataIndex; columns: this.displayTotalColumn; when:  customTotal"></tr>
   </ng-container>
   <ng-container *ngIf="this.tableSettings.showFooter">
-    <tr class="stripped"  mat-row *matFooterRowDef="this.displayFooterColumn;"></tr>
+    <tr class="stripped" mat-row *matFooterRowDef="this.displayFooterColumn;"></tr>
   </ng-container>
   <!--  End mat def-->
 

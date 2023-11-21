@@ -9,12 +9,12 @@ import { FlexModule } from '@angular/flex-layout';
 @NgModule({
   declarations: [NormalGridComponent],
   imports: [
+    CommonModule,
     MatFormFieldModule,
     MatTableModule,
     SharedModule,
     CdkTableModule,
     FlexModule,
-    CommonModule,
   ],
   exports: [NormalGridComponent],
 })
