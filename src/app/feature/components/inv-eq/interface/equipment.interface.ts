@@ -23,7 +23,7 @@ export interface IEquipment {
   readonly sNumberE: string;
   readonly brandModelE: string;
   readonly power: number;
-//  readOnly powerUom: IUom;
+  //  readOnly powerUom: IUom;
   readonly extent: string;
   readonly rin: string;
   readonly quantityT: string;
@@ -43,5 +43,4 @@ export interface IEquipment {
   readonly currentSituation: string; // Cambiar por currentSituation y acceder por currentSituation.name
   readonly legalPerson: string; // Cambiar por LegalPerson y acceder mediante legalPerson.name
   readonly equipmentType: string; // cambiar por EquipmentType y acceder mediante equipmentType.name
-
 }

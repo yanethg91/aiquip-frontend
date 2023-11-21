@@ -26,7 +26,7 @@ export const GET_ALL_EQUIPMENT = gql`
         useLife
         price
         weigthG
-        uomWG  {
+        uomWG {
           id
           name
         }
@@ -34,7 +34,7 @@ export const GET_ALL_EQUIPMENT = gql`
         sNumberE
         brandModelE
         power
-        powerUom  {
+        powerUom {
           id
           name
         } # relacion con uom
@@ -47,7 +47,7 @@ export const GET_ALL_EQUIPMENT = gql`
         classifier {
           id
           code
-        }# Equipment classifer
+        } # Equipment classifer
         currentSituation {
           id
           name
@@ -56,10 +56,10 @@ export const GET_ALL_EQUIPMENT = gql`
           id
           name
         } # technical state
-#        province {
-#          id
-#          name
-#        } # province
+        #        province {
+        #          id
+        #          name
+        #        } # province
         legalPerson {
           id
           name
@@ -69,4 +69,3 @@ export const GET_ALL_EQUIPMENT = gql`
     }
   }
 `;
-

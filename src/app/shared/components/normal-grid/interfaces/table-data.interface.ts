@@ -1,6 +1,5 @@
 export interface ITableDataInterface {
   data: any;
-
 }
 
 export interface ITotalFunction {

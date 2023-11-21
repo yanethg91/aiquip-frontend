@@ -18,28 +18,28 @@ import { TitleComponent } from '@shared/components/title/title.component';
 
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatTabsModule } from '@angular/material/tabs';
-import {NormalGridModule} from "@shared/components/normal-grid/normal-grid.module";
+import { NormalGridModule } from '@shared/components/normal-grid/normal-grid.module';
 
 @NgModule({
   declarations: [ListComponent],
-    imports: [
-        CommonModule,
-        ListRoutingModule,
-        MatButtonModule,
-        MatInputModule,
-        MatTableModule,
-        FormsModule,
-        MatIconModule,
-        ListRoutingModule,
-        MatTooltipModule,
-        DataGridModule,
-        MatCardModule,
-        TitleComponent,
-        ReactiveFormsModule,
-        MatFormFieldModule,
-        MatTabsModule,
-        NormalGridModule,
-    ],
+  imports: [
+    CommonModule,
+    ListRoutingModule,
+    MatButtonModule,
+    MatInputModule,
+    MatTableModule,
+    FormsModule,
+    MatIconModule,
+    ListRoutingModule,
+    MatTooltipModule,
+    DataGridModule,
+    MatCardModule,
+    TitleComponent,
+    ReactiveFormsModule,
+    MatFormFieldModule,
+    MatTabsModule,
+    NormalGridModule,
+  ],
   exports: [ListComponent],
 })
 export class ListModule {}

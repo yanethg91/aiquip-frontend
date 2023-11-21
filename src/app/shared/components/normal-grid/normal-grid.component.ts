@@ -16,7 +16,10 @@ import { MatSort } from '@angular/material/sort';
 import { Subject, takeUntil } from 'rxjs';
 import { DEFAULT_NORMAL_GRID_SETTINGS } from '@shared/components/normal-grid/default-values/defauld-settings';
 import { MatTableDataSource } from '@angular/material/table';
-import {ITableDataInterface, ITablePartialCalc} from '@shared/components/normal-grid/interfaces/table-data.interface';
+import {
+  ITableDataInterface,
+  ITablePartialCalc,
+} from '@shared/components/normal-grid/interfaces/table-data.interface';
 
 @Component({
   selector: 'ai-normal-grid',
@@ -88,12 +91,9 @@ export class NormalGridComponent implements AfterViewInit, OnDestroy, OnInit {
 
   ngOnInit(): void {
     if (this.tableSettings.groupByField) {
-      const field: string = this.tableSettings.groupByField!;
+      const field: string = this.tableSettings.groupByField;
       this.data.data = this.data.data.sort((a: any, b: any) => {
-        if (
-          a[field] >
-          b[field]
-        ) {
+        if (a[field] > b[field]) {
           return 1;
         } else {
           return -1;
