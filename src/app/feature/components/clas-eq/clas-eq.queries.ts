@@ -10,7 +10,7 @@ export const FIND_ALL_PAGINATION_EQUIMENT_CLASSIFIER = gql`
         country {
           id
           name
-          code
+          codeM49
         }
         brand {
           id
@@ -30,7 +30,6 @@ export const FIND_ALL_PAGINATION_EQUIMENT_CLASSIFIER = gql`
         machineryType {
           id
           name
-          code
         }
       }
     }

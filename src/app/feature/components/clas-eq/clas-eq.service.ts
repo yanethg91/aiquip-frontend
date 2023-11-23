@@ -66,6 +66,8 @@ export class ClasEqService
         map((data) => {
           console.log(data);
 
+          console.log(data);
+
           return (
             data.data as {
               getEquipmentClassifier: IPaginateOutDTO<IClasEq>;
