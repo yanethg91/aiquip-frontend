@@ -1,5 +1,6 @@
-import { IEquipmentReportData } from '@feature/components/reports/report-equip-without-serial-number/list/auxiliar/equipment-without-serial.interface';
+import { IEquipmentReportData } from '@feature/components/reports/report-107/list/auxiliar/equipment-without-serial.interface';
 
+export const NEW_DATA = [];
 export const EXAMPLE_DATA = [
   {
     sNumber: '21050',
@@ -12,6 +13,17 @@ export const EXAMPLE_DATA = [
     currentSituation: 'Producción',
     legalPerson: 'UEB Augusto Cesar Sandino',
   },
+  // {
+  //   sNumber: '21054',
+  //   equipmentType: 'EXCAVADORA',
+  //   noInventary: '734071',
+  //   province: 'China',
+  //   brand: 'VOLVO',
+  //   brandModelE: '320D',
+  //   technicalState: 'Regular',
+  //   currentSituation: 'Mantenimiento',
+  //   legalPerson: 'Ministerio de Obras Públicas',
+  // },
   {
     sNumber: '21050',
     equipmentType: 'CAMION VOLTEO',

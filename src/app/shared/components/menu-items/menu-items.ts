@@ -143,7 +143,7 @@ export class MenuItems {
               route: 'reports/reportEntityAndBrand',
             },
             {
-              displayName: 'Equipos con ajdsjd sin no. Serie',
+              displayName: 'Equipos sin no. Serie',
               route: 'reports/report-equip-without-serial-number',
             },
             {

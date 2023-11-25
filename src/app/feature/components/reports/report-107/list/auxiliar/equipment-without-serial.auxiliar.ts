@@ -6,13 +6,22 @@ import {
   getPartial,
   getTotal,
 } from '@feature/components/reports/report-motor-without-serial-number/list/auxiliar/equipment-without-serial.methods';
-import { EQUIPMENT_TABLE_CONFIG } from '@feature/components/reports/report-equip-without-serial-number/list/auxiliar/equipment-without-serial.config';
+import { EQUIPMENT_TABLE_CONFIG } from '@feature/components/reports/report-107/list/auxiliar/equipment-without-serial.config';
 import {
   IEquipmentReportData,
   IEquipmentWithoutSerialInterface,
-} from '@feature/components/reports/report-equip-without-serial-number/list/auxiliar/equipment-without-serial.interface';
+} from '@feature/components/reports/report-107/list/auxiliar/equipment-without-serial.interface';
 
 export const EQUIPMENT_TABLE_FIELDS: ITableFields[] = [
+  {
+    field: 'code',
+    label: 'Código / Tipo de equipo',
+    sort: false,
+    filter: false,
+    type: 'string',
+    width: 10,
+    position: 'right',
+  },
   {
     field: 'noInventary',
     label: 'No. Inventario',

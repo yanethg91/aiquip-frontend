@@ -1,5 +1,5 @@
 // Method to get a specific total value from a column
-import { IEquipmentReportData } from '@feature/components/reports/report-equip-without-serial-number/list/auxiliar/equipment-without-serial.interface';
+import { IEquipmentReportData } from '@feature/components/reports/report-107/list/auxiliar/equipment-without-serial.interface';
 
 export function getTotal<T>(field: string, originalData: T[]) {
   let total = 0;
