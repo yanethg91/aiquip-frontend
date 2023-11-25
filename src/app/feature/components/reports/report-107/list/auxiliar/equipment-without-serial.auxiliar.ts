@@ -90,7 +90,6 @@ export const EQUIPMENT_TABLE_FIELDS: ITableFields[] = [
 export const EQUIPMENT_PARTIAL_ROW: ITablePartial[] = [
   { field: 'countCalc', label: 'Contador' },
   { field: 'depreciationValueCalc', label: 'depreciationValue' },
-  { field: 'serieCalc', label: 'serieCalc' },
   { field: 'actualSituationCalc', label: 'actualSituationCalc' },
   { field: 'codReeupCalc', label: 'codReeupCalc' },
   { field: 'entityCalc', label: 'entityCalc' },
