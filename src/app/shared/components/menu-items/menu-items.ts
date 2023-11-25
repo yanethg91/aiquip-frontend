@@ -143,6 +143,10 @@ export class MenuItems {
               route: 'reports/reportEntityAndBrand',
             },
             {
+              displayName: 'Equipos con ajdsjd sin no. Serie',
+              route: 'reports/report-equip-without-serial-number',
+            },
+            {
               displayName: 'Equipos con Motor sin no. Serie',
               route: 'reports/report-motor-without-serial-number',
             },
