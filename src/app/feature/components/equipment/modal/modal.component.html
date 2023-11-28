@@ -18,6 +18,7 @@
       >
         <ai-equipment-modal></ai-equipment-modal>
         <ai-auto-complete
+         (ngModelChange)="showEnable()"
          style="padding-right: 10%"
          class="required"
          appearance="standard"
@@ -42,6 +43,7 @@
         ></ai-auto-complete>
 
         <ai-auto-complete
+        
           style="padding-right: 10%"
           class="required"
           appearance="standard"
@@ -299,11 +301,17 @@
           </mat-select>
         </mat-form-field>
 
-        <mat-form-field appearance="standard" style="padding-right: 5%">
-          <mat-select class="required" placeholder="Provincia:">
-            <mat-option></mat-option>
-          </mat-select>
-        </mat-form-field>
+        
+          <ai-auto-complete
+          style="padding-right: 5%"
+          class="required"
+          appearance="standard"
+          [datasource]="formPresenter.provinceDataSource"
+          [showExpr]="formPresenter.showExprPr"
+          [label]="'Provincia'"
+          [fields]="formPresenter.fieldsProvince"
+          [(ngModel)]="formPresenter.fieldValuePr"
+        ></ai-auto-complete>
 
         <mat-form-field appearance="standard" style="padding-right: 5%">
           <mat-select class="required" placeholder="UM:">

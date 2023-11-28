@@ -45,7 +45,7 @@ export const FIND_ONE_BY_ID_EQUIPMENT_CLASSIFIER = gql`
       country {
         id
         name
-        code
+        codeM49
       }
       brand {
         id

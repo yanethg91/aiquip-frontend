@@ -7,6 +7,7 @@ export const FIND_ALL_PAGINATION_COUNTRY = gql`
       items {
         id
         name
+        codeM49
       }
     }
   }
@@ -17,6 +18,7 @@ export const FIND_ONE_BY_ID_COUNTRY = gql`
     findOne(id: $id) {
       id
       name
+      codeM49
     }
   }
 `;

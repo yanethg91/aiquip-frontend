@@ -67,6 +67,11 @@ export class ModalPresenter extends FormGroup<ICreateFormEquipment> {
 
   fieldsCountry = ['country.name'];
 
+  fieldValuePr = '';
+  provinceDataSource: IDatasourceAC<IPaginateOutDTO<IProvince>> | undefined;
+
+  fieldsProvince = ['province.name'];
+
   fieldValueMo = '';
   modelDataSource: IDatasourceAC<IPaginateOutDTO<IGestModels>> | undefined;
 
@@ -89,7 +94,7 @@ export class ModalPresenter extends FormGroup<ICreateFormEquipment> {
     private brandService: BrandService,
     private modelService: GestModelsService,
     private machineryTypeService: MachineryTypeService,
-    private equipmentTypeService: EquipTypesService
+    private equipmentTypeService: EquipTypesService // private provinceService: ProvinceService
   ) {
     super({
       // Falta annadir validacion de campos Unicos
@@ -195,5 +200,10 @@ export class ModalPresenter extends FormGroup<ICreateFormEquipment> {
   showExprMa(machineryType: IMachineryType): string {
     if (!machineryType) return '';
     return `${machineryType?.name}`;
+  }
+
+  showExprPr(province: IProvince): string {
+    if (!province) return '';
+    return `${province?.name}`;
   }
 }
