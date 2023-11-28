@@ -21,6 +21,7 @@ import { SnackBarService } from '@core/components/snack-bar/snack-bar.service';
 import { IBrand } from './interfaces/brands.interface';
 import { IBrandCreate } from './interfaces/brands-create.interface';
 import { IBrandUpdate } from './interfaces/brands-update.interface';
+import { SnackBarMessageEnum } from '@shared/enums/snack-bar-message.enum copy';
 
 @Injectable()
 export class BrandService implements IServeData<IBrand> {
@@ -93,23 +94,64 @@ export class BrandService implements IServeData<IBrand> {
     });
   }
 
-  updateBrand(brand: IBrandUpdate): Observable<unknown> {
-    console.log('Este es el objeto a actualizar', brand);
-    return this.apollo.mutate({
-      mutation: UPDATE_BRAND,
-      variables: {
-        input: brand,
-      },
-    });
+  // updateBrand(brand: IBrandUpdate): Observable<unknown> {
+  //   console.log('Este es el objeto a actualizar', brand);
+  //   return this.apollo.mutate({
+  //     mutation: UPDATE_BRAND,
+  //     variables: {
+  //       input: brand,
+  //     },
+  //   });
+  // }
+
+  updateBrand(brand: IBrandUpdate) {
+    return this.apollo
+      .mutate({
+        mutation: UPDATE_BRAND,
+        variables: {
+          input: brand,
+        },
+      })
+      .pipe(
+        take(1),
+        map((data) => {
+          this.snackBarService.openSnackBar(
+            SnackBarMessageEnum.UPDATE_SUCCESSFUL
+          );
+          return (
+            data.data as {
+              createBrand: IBrand;
+            }
+          ).createBrand;
+        })
+      );
   }
 
-  deleteBrand(brandsIds: string[]) {
-    console.log('Estos son los ids a eliminar', brandsIds);
-    return this.apollo.mutate({
-      mutation: REMOVE_BRAND,
-      variables: {
-        ids: brandsIds,
-      },
-    });
+  // deleteBrand(brandsIds: string[]) {
+  //   console.log('Estos son los ids a eliminar', brandsIds);
+  //   return this.apollo.mutate({
+  //     mutation: REMOVE_BRAND,
+  //     variables: {
+  //       ids: brandsIds,
+  //     },
+  //   });
+  // }
+
+  deleteBrand(ids: string[]) {
+    return this.apollo
+      .mutate({
+        mutation: REMOVE_BRAND,
+        variables: {
+          ids,
+        },
+      })
+      .pipe(
+        take(1),
+        map(() => {
+          this.snackBarService.openSnackBar(
+            SnackBarMessageEnum.DELETE_SUCCESSFUL
+          );
+        })
+      );
   }
 }
