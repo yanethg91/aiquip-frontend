@@ -10,7 +10,7 @@ export const FIND_ALL_PAGINATION_EQUIMENT_CLASSIFIER = gql`
         country {
           id
           name
-          codeM49
+          code
         }
         brand {
           id
