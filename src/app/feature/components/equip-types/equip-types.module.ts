@@ -1,4 +1,3 @@
-// @Autor:Gianni Martinez
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { EquipTypesRoutingModule } from './equip-types-routing.module';

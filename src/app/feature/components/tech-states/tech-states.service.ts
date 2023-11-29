@@ -1,4 +1,3 @@
-// @Autor:Gianni Martinez
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs/internal/Observable';
 import {
@@ -26,7 +25,7 @@ import {
 export class TechStatesService implements IServeData<ITechStates> {
   constructor(
     private apollo: Apollo,
-    private readonly snackBarService: SnackBarService
+    private readonly snackBarService: SnackBarService,
   ) {}
 
   findAllPagination(
@@ -34,7 +33,7 @@ export class TechStatesService implements IServeData<ITechStates> {
     take?: number | undefined,
     sortField?: ISorting | undefined,
     searchFields?: ISearchFilter[],
-    orSearchFields?: ISearchFilter[]
+    orSearchFields?: ISearchFilter[],
   ): Observable<IPaginateOutDTO<ITechStates>> {
     const page: IPaginateDTO = {
       skip,
@@ -62,12 +61,12 @@ export class TechStatesService implements IServeData<ITechStates> {
               getTechnicalState: IPaginateOutDTO<ITechStates>;
             }
           ).getTechnicalState.items[0];
-        })
+        }),
       );
   }
 
   getTechincalState(
-    page: IPaginateDTO
+    page: IPaginateDTO,
   ): Observable<IPaginateOutDTO<ITechStates>> {
     return this.apollo
       .watchQuery<{ getTechnicalState: IPaginateOutDTO<ITechStates> }>({
@@ -80,12 +79,12 @@ export class TechStatesService implements IServeData<ITechStates> {
         take(1),
         map((data) => {
           return data.data.getTechnicalState;
-        })
+        }),
       );
   }
 
   createTechincalState(
-    technicalSituation: ITechStatesCreate
+    technicalSituation: ITechStatesCreate,
   ): Observable<unknown> {
     console.log('Este es el objeto', technicalSituation);
     return this.apollo.mutate({
@@ -97,7 +96,7 @@ export class TechStatesService implements IServeData<ITechStates> {
   }
 
   updateTechincalState(
-    technicalSituation: ITechStatesUpdate
+    technicalSituation: ITechStatesUpdate,
   ): Observable<unknown> {
     console.log('Este es el objeto a actualizar', technicalSituation);
     return this.apollo.mutate({

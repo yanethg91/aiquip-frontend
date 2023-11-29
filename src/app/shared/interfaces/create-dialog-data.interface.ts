@@ -11,6 +11,6 @@ export class CreateDialogData {
   constructor(
     public id?: string,
     public createType?: CrudDialogTypeEnum,
-    public obj?: any
+    public obj?: any,
   ) {}
 }

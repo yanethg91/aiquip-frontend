@@ -20,7 +20,7 @@ export class MenuListItemPinnedService {
 
   initBuildMap(): void {
     const preswinxMenuItemPinned = localStorage.getItem(
-      'preswinxMenuItemPinned'
+      'preswinxMenuItemPinned',
     );
     const arrayPinnedItem: INavItem[] = preswinxMenuItemPinned
       ? JSON.parse(preswinxMenuItemPinned)
@@ -57,7 +57,7 @@ export class MenuListItemPinnedService {
   save(): void {
     localStorage.setItem(
       'preswinxMenuItemPinned',
-      JSON.stringify(Array.from(this.mapPinnedItem))
+      JSON.stringify(Array.from(this.mapPinnedItem)),
     );
   }
 }

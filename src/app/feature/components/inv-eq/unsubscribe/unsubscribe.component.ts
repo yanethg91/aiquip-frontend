@@ -1,9 +1,5 @@
 import { Component, Inject } from '@angular/core';
 import { CreateDialogData } from '@shared/interfaces/create-dialog-data.interface';
-import { FormMaxLengthEnum } from '@shared/enums/form-max-length.enum';
-import { AiValidators } from '@shared/validators/ai-validators.class';
-import { getLabelCreateDialog } from '@shared/constants/create-dialog.constant';
-import { CrudDialogTypeEnum } from '@shared/enums/dialog.enum';
 import { CommonModule } from '@angular/common';
 import { MatIconModule } from '@angular/material/icon';
 import { FlexModule } from '@angular/flex-layout';
@@ -13,21 +9,15 @@ import { TitleComponent } from '@shared/components/title/title.component';
 import { DragDropModule } from '@angular/cdk/drag-drop';
 import { MatInputModule } from '@angular/material/input';
 import { MatRadioModule } from '@angular/material/radio';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import {
-  FormsModule,
-  ReactiveFormsModule,
-  FormGroup,
-  FormControl,
-  Validators,
-} from '@angular/forms';
-import {
+  MAT_DIALOG_DATA,
+  MatDialog,
   MatDialogModule,
   MatDialogRef,
-  MAT_DIALOG_DATA,
 } from '@angular/material/dialog';
 import { ICreateFormInvEq } from '@shared/interfaces/create-form- inv-eq';
 import { InvEqService } from '../inv-eq.service';
-import { MatDialog } from '@angular/material/dialog';
 
 import { UnsubscribeUebComponent } from './unsubscribe-tranfer-ueb/unsubscribe-tranfer-ueb.component';
 import { UnsubscribeSameOsdeComponent } from './unsubscribe-tranfer-same-osde/unsubscribe-tranfer-same-osde.component';
@@ -72,7 +62,7 @@ export class UnsubscribeComponent {
     public dialogRef: MatDialogRef<ICreateFormInvEq>,
     @Inject(MAT_DIALOG_DATA)
     public data: CreateDialogData,
-    public dialog: MatDialog
+    public dialog: MatDialog,
   ) {
     console.log('Esta es la data:', data);
   }

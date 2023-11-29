@@ -147,7 +147,10 @@
             "prefix": "ai",
             "style": "kebab-case"
           }
-        ]
+        ],
+        "@typescript-eslint/no-explicit-any": 1,
+        "@typescript-eslint/no-duplicate-enum-values": 1,
+        "@typescript-eslint/no-unused-vars": 1
       }
     },
     {

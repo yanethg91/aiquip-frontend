@@ -18,9 +18,9 @@ import { IFindOneResourceServiceLowComponents } from '../interfaces';
 import { FindOneResourceTypeLowComponents } from '../types';
 
 export const createFindOneResourceFnLowComponents = <
-  T extends IFindOneResourceServiceLowComponents
+  T extends IFindOneResourceServiceLowComponents,
 >(
-  token: ProviderToken<T>
+  token: ProviderToken<T>,
 ): FindOneResourceTypeLowComponents => {
   const service: T = inject(token);
   console.log((input: IPaginateDTO) => service.findOneResource(input));

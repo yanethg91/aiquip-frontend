@@ -1,4 +1,3 @@
-// @Autor:Gianni Martinez
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs/internal/Observable';
 import {
@@ -30,7 +29,7 @@ export class EquipTypesService implements IServeData<IEquipTypes> {
   equipsGroup = ['Marítimo', 'Construcción', 'Transporte'];
   constructor(
     private apollo: Apollo,
-    private readonly snackBarService: SnackBarService
+    private readonly snackBarService: SnackBarService,
   ) {}
 
   findAllPagination(
@@ -38,7 +37,7 @@ export class EquipTypesService implements IServeData<IEquipTypes> {
     take?: number | undefined,
     sortField?: ISorting | undefined,
     searchFields?: ISearchFilter[],
-    orSearchFields?: ISearchFilter[]
+    orSearchFields?: ISearchFilter[],
   ): Observable<IPaginateOutDTO<IEquipTypes>> {
     const page: IPaginateDTO = {
       skip,
@@ -69,7 +68,7 @@ export class EquipTypesService implements IServeData<IEquipTypes> {
               getEquipmentType: IPaginateOutDTO<IEquipTypes>;
             }
           ).getEquipmentType.items[0];
-        })
+        }),
       );
   }
 
@@ -85,7 +84,7 @@ export class EquipTypesService implements IServeData<IEquipTypes> {
         take(1),
         map((data) => {
           return data.data.getEquipmentType;
-        })
+        }),
       );
   }
 

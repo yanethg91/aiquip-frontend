@@ -1,0 +1,128 @@
+<table *ngIf="showTable" mat-table [dataSource]="this.data.data" matSort style="width: 100%" multiTemplateDataRows>
+
+  <!--  Group row header-->
+
+  <ng-container matColumnDef="groupBy">
+    <ng-container *matCellDef="let row; let i = index">
+      <td
+        mat-cell
+        style="text-align: center"
+        class="table-text table-border table-headers"
+        [colSpan]="this.displaySecondColumn.length"
+      >
+        {{row[this.tableSettings.groupByField ?? 'id']}}
+      </td>
+    </ng-container>
+  </ng-container>
+
+  <!--  End group row header-->
+
+  <!--  Table data -->
+  <ng-container *ngFor="let options of this.tableFields">
+    <ng-container [matColumnDef]="options.field">
+      <th
+        mat-header-cell
+        *matHeaderCellDef
+        mat-sort-header
+        class="table-text table-border table-headers primary-text"
+      >
+        <strong>{{ options.label }}</strong>
+      </th>
+
+      <td
+        *matCellDef="let row; let i = index"
+        mat-cell
+        class="table-text compress-row table-border"
+        [ngStyle]="{
+          'text-align': options.position ? options.position : 'center'
+        }"
+      >
+        {{ row[options.field] }}
+
+      </td>
+    </ng-container>
+  </ng-container>
+
+  <!-- End table data -->
+
+  <!--  Partial values  -->
+  <ng-container *ngIf="this.partial">
+  <ng-container matColumnDef="title">
+
+    <td
+      mat-cell
+      class="table-text table-border table-headers"
+      style="text-align: left"
+      *matCellDef="let row; let i = index"
+    >
+      {{this.tableSettings.partialTotalLabel ?? 'Total'}}:
+    </td>
+  </ng-container>
+
+  <ng-container *ngFor="let options of this.tableTotal">
+    <ng-container [matColumnDef]="options.field">
+
+      <td
+        mat-cell
+        style="text-align: right"
+        class="table-text table-border table-headers"
+        *matCellDef="let row;"
+
+      >
+        {{this.partial.totalPartial[options.field]
+        ? this.partial.totalPartial[options.field](row)
+        : " "}}
+      </td>
+    </ng-container>
+  </ng-container>
+  </ng-container>
+
+  <!-- End partial values  -->
+
+  <!--  Footer -->
+  <!-- Disclaimer column -->
+  <ng-container *ngIf="this.partial">
+    <ng-container matColumnDef="footer">
+      <td mat-footer-cell *matFooterCellDef class="table-text table-border table-headers">
+        {{this.tableSettings.footerText ?? "Total"}}:
+      </td>
+    </ng-container>
+
+    <ng-container *ngFor="let options of tableFooter" [matColumnDef]="options.field">
+      <td
+        mat-footer-cell
+        style="text-align: right"
+        class="table-text table-border table-headers"
+        *matFooterCellDef
+
+      >
+        {{this.partial.tableTotal[options.field]
+        ? this.partial.tableTotal[options.field]()
+        : ""}}
+      </td>
+    </ng-container>
+  </ng-container>
+
+  <!--  End footer-->
+
+  <!--  Mat def-->
+  <tr class="stripped" mat-header-row *matHeaderRowDef="this.displayColumn"></tr>
+  <ng-container *ngIf="this.tableSettings.showInitialGroup">
+    <tr mat-row *matRowDef="let row; columns: ['groupBy']; when:  customHeader "></tr>
+  </ng-container>
+  <tr mat-row *matRowDef="let row; columns: this.displayColumn;"></tr>
+  <ng-container *ngIf="this.tableSettings.showPartialTotal">
+    <tr class="stripped" mat-row
+        *matRowDef="let row; let index = dataIndex; columns: this.displayTotalColumn; when:  customTotal"></tr>
+  </ng-container>
+  <ng-container *ngIf="this.tableSettings.showFooter">
+    <tr class="stripped" mat-row *matFooterRowDef="this.displayFooterColumn;"></tr>
+  </ng-container>
+  <!--  End mat def-->
+
+  <!-- Row shown when there is no matching data. -->
+  <tr class="mat-row" *matNoDataRow>
+    <td class="mat-cell" [colSpan]="this.tableFields.length">No se encontraron valores</td>
+  </tr>
+</table>
+

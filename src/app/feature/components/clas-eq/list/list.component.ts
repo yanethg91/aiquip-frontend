@@ -1,4 +1,4 @@
-import { Component, ViewChild, inject } from '@angular/core';
+import { Component, inject, ViewChild } from '@angular/core';
 import { DataGridComponent } from '@shared/components/data-grid/component/data-grid.component';
 import { IClasEq } from '../interface/clas-eq.interface';
 import { CreateComponent } from '../modal/create.component';

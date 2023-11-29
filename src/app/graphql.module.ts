@@ -1,5 +1,5 @@
 import { NgModule } from '@angular/core';
-import { ApolloModule, APOLLO_NAMED_OPTIONS } from 'apollo-angular';
+import { APOLLO_NAMED_OPTIONS, ApolloModule } from 'apollo-angular';
 import { InMemoryCache } from '@apollo/client/core';
 import { HttpLink } from 'apollo-angular/http';
 import { environment } from '../environments/environment';

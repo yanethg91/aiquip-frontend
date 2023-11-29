@@ -33,7 +33,7 @@ export class MenuListItemPinnedComponent
 
   constructor(
     protected override router: Router,
-    protected override listItemPinnedService: MenuListItemPinnedService
+    protected override listItemPinnedService: MenuListItemPinnedService,
   ) {
     super(router, listItemPinnedService);
     this.initialSubscribe();
@@ -69,7 +69,7 @@ export class MenuListItemPinnedComponent
 
   initialCharged(): void {
     this.item['children'] = Array.from(
-      this.listItemPinnedService.mapPinnedItem
+      this.listItemPinnedService.mapPinnedItem,
     );
   }
 }

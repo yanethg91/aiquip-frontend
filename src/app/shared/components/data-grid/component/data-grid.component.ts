@@ -1,21 +1,26 @@
 import {
-  AfterViewInit,
   AfterContentInit,
+  AfterViewInit,
+  ChangeDetectorRef,
   Component,
-  Input,
-  ViewChild,
-  OnDestroy,
   ContentChild,
   ContentChildren,
-  QueryList,
+  Input,
   OnChanges,
-  SimpleChanges,
+  OnDestroy,
+  QueryList,
   SimpleChange,
-  ChangeDetectorRef,
+  SimpleChanges,
+  ViewChild,
 } from '@angular/core';
 import { merge, Observable, of, Subject } from 'rxjs';
-import { debounceTime } from 'rxjs/operators';
-import { catchError, map, startWith, switchMap } from 'rxjs/operators';
+import {
+  catchError,
+  debounceTime,
+  map,
+  startWith,
+  switchMap,
+} from 'rxjs/operators';
 import { FormArray, FormControl, FormGroup } from '@angular/forms';
 
 import { SelectionModel } from '@angular/cdk/collections';
@@ -34,12 +39,12 @@ import { IRow } from './interface/row.interface';
 import { IServeData } from './interface/serve-data.interface';
 import { AllowedOperation } from './enum/paginate-operator.enum';
 import {
-  MatSelectFooterCellComponent,
-  MatFooterComponent,
-  MatPaginatorDataTableComponent,
-  MatErrorDataTableComponent,
-  MatOptionTableComponent,
   MatColumnTableComponent,
+  MatErrorDataTableComponent,
+  MatFooterComponent,
+  MatOptionTableComponent,
+  MatPaginatorDataTableComponent,
+  MatSelectFooterCellComponent,
 } from './complementary';
 
 @Component({
@@ -228,7 +233,7 @@ export class DataGridComponent<T extends { id: string }>
 
   deselectRows(
     ids: string[],
-    filterFunction = (id: string, raw: IRow) => id === raw.id
+    filterFunction = (id: string, raw: IRow) => id === raw.id,
   ): void {
     if (ids.length === 0) {
       this.selection.clear();
@@ -238,8 +243,8 @@ export class DataGridComponent<T extends { id: string }>
     this.selection.deselect(...ids);
     this.selectionRaw.deselect(
       ...this.selectionRaw.selected.filter((raw: IRow) =>
-        ids.some((id) => filterFunction(id, raw))
-      )
+        ids.some((id) => filterFunction(id, raw)),
+      ),
     );
   }
 
@@ -324,7 +329,7 @@ export class DataGridComponent<T extends { id: string }>
           filterDataBetween: new FormControl(''),
           optionFilterData: new FormControl(column.defaultFilter),
           typeData: new FormControl(this.getType(column.type)),
-        })
+        }),
       );
       this.displayedColumns.push(column.matColumnDef.name);
       if (column.filter) {
@@ -453,7 +458,7 @@ export class DataGridComponent<T extends { id: string }>
         //this.sort.sortChange,
         this.paginator.page,
         //this.filtersState.valueChanges.pipe(debounceTime(500)),
-        this._reloadSubject.asObservable()
+        this._reloadSubject.asObservable(),
       )
         .pipe(
           startWith({}),
@@ -465,7 +470,7 @@ export class DataGridComponent<T extends { id: string }>
                 this.skip,
                 this.paginator?.pageSize,
                 this.sortFilter,
-                this.decorationFilterData()
+                this.decorationFilterData(),
               )
               .pipe(catchError(() => of(null)));
           }),
@@ -483,7 +488,7 @@ export class DataGridComponent<T extends { id: string }>
             // would prevent users from re-triggering requests.
             this.resultsLength = data.count;
             return data.items;
-          })
+          }),
         )
         .subscribe((data) => (this.dataSource.data = data));
     }
@@ -493,11 +498,11 @@ export class DataGridComponent<T extends { id: string }>
     if (change && change.currentValue !== change.firstChange) {
       this.selection = new SelectionModel<string>(
         change.currentValue as boolean,
-        this.selection.selected
+        this.selection.selected,
       );
       this.selectionRaw = new SelectionModel<T>(
         change.currentValue as boolean,
-        this.selectionRaw.selected
+        this.selectionRaw.selected,
       );
     }
   }

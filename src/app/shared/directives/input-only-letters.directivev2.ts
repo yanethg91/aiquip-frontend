@@ -1,4 +1,4 @@
-import { Directive, HostListener, Input, Optional } from '@angular/core';
+import { Directive, HostListener, Optional } from '@angular/core';
 import { NgControl } from '@angular/forms';
 
 @Directive({
@@ -11,7 +11,7 @@ export class InputOnlyLettersWithSpaceDirective {
   acronym(event: Event) {
     const eventTarget = event.target as HTMLInputElement;
     this.ngControl.control?.setValue(
-      eventTarget.value.replace(/[^a-zA-ZñÑáéíóúÁÉÍÓÚ\s]/g, '')
+      eventTarget.value.replace(/[^a-zA-ZñÑáéíóúÁÉÍÓÚ\s]/g, ''),
     );
   }
 }

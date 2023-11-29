@@ -73,7 +73,7 @@ export class CreateComponent {
         AiValidators.uniqFieldAsyncValidator(
           'name',
           createFindOneResourceFnMotorTypes(TypesMotorService),
-          createDialogIdFn()
+          createDialogIdFn(),
         ),
       ],
     }),
@@ -97,9 +97,9 @@ export class CreateComponent {
     public dialogRef: MatDialogRef<CreateComponent>,
     private snackBarService: SnackBarService,
     @Inject(MAT_DIALOG_DATA)
-    public data: CreateDialogData
+    public data: CreateDialogData,
   ) {
-    if (this.data.createType === 1) {
+    if (this.data.createType === CrudDialogTypeEnum.EDIT) {
       this.createForm.setValue({
         name: this.data.obj.name,
         initials: this.data.obj.initials,
@@ -113,7 +113,7 @@ export class CreateComponent {
 
   get labelTitle(): string {
     return getLabelCreateDialog(
-      this.data?.createType ? this.data.createType : CrudDialogTypeEnum.CREATE
+      this.data?.createType ? this.data.createType : CrudDialogTypeEnum.CREATE,
     );
   }
 
@@ -126,8 +126,7 @@ export class CreateComponent {
   }
 
   accept(): void {
-    this.dialogRef.close(false);
-    if (this.data.createType === 0) {
+    if (this.data.createType === CrudDialogTypeEnum.CREATE) {
       this.service
         .createTypesMotor({
           name: this.createForm.controls['name'].value!,
@@ -136,14 +135,14 @@ export class CreateComponent {
         .subscribe({
           next: () => {
             this.snackBarService?.openSnackBar(
-              GlobalFormInputsMessage.CREATE_SUCCESSFUL
+              GlobalFormInputsMessage.CREATE_SUCCESSFUL,
             );
             this.dialogRef.close(false);
           },
           error: () => {
             this.snackBarService?.openSnackBar(
               GlobalFormInputsMessage.CREATE_ERROR,
-              'error'
+              'error',
             );
           },
         });
@@ -157,14 +156,14 @@ export class CreateComponent {
         .subscribe({
           next: () => {
             this.snackBarService?.openSnackBar(
-              GlobalFormInputsMessage.CREATE_SUCCESSFUL
+              GlobalFormInputsMessage.CREATE_SUCCESSFUL,
             );
             this.dialogRef.close(false);
           },
           error: () => {
             this.snackBarService?.openSnackBar(
               GlobalFormInputsMessage.CREATE_ERROR,
-              'error'
+              'error',
             );
           },
         });

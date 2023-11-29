@@ -4,7 +4,7 @@ import { getLabelCreateDialog } from '@shared/constants/create-dialog.constant';
 import { CrudDialogTypeEnum } from '@shared/enums/dialog.enum';
 import { ClasEqService } from '../clas-eq.service';
 import { SnackBarService } from '@core/components/snack-bar/snack-bar.service';
-import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
+import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 import { CreateDialogData } from '@shared/interfaces';
 
 export abstract class ModalComponent<T> {

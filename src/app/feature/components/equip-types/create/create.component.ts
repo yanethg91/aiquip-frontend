@@ -75,7 +75,7 @@ export class CreateComponent {
         AiValidators.uniqFieldAsyncValidator(
           'name',
           createFindOneResourceFnEquipTypes(EquipTypesService),
-          createDialogIdFn()
+          createDialogIdFn(),
         ),
       ],
     }),
@@ -89,7 +89,7 @@ export class CreateComponent {
         AiValidators.uniqFieldAsyncValidator(
           'code',
           createFindOneResourceFnEquipTypes(EquipTypesService),
-          createDialogIdFn()
+          createDialogIdFn(),
         ),
       ],
     }),
@@ -121,7 +121,7 @@ export class CreateComponent {
     private snackBarService: SnackBarService,
     @Inject(MAT_DIALOG_DATA)
     public data: CreateDialogData,
-    public equipGroupService: EqGroupsService
+    public equipGroupService: EqGroupsService,
   ) {
     this.equipGroupService
       .getEqGroups({
@@ -129,7 +129,7 @@ export class CreateComponent {
         take: -1,
       })
       .subscribe((data) => (this.myEquipsGroups = data.items));
-    if (this.data.createType === 1) {
+    if (this.data.createType === CrudDialogTypeEnum.EDIT) {
       const idEquipGroup: string = this.data.obj.equipmentGroup.id;
       this.createForm.setValue({
         name: this.data.obj.name,
@@ -159,7 +159,7 @@ export class CreateComponent {
 
   get labelTitle(): string {
     return getLabelCreateDialog(
-      this.data?.createType ? this.data.createType : CrudDialogTypeEnum.CREATE
+      this.data?.createType ? this.data.createType : CrudDialogTypeEnum.CREATE,
     );
   }
 
@@ -172,7 +172,7 @@ export class CreateComponent {
   }
 
   accept(): void {
-    if (this.data.createType === 0) {
+    if (this.data.createType === CrudDialogTypeEnum.CREATE) {
       this.service
         .createEquipType({
           name: this.createForm.controls['name'].value!,
@@ -183,7 +183,7 @@ export class CreateComponent {
         .subscribe({
           next: () => {
             this.snackBarService?.openSnackBar(
-              GlobalFormInputsMessage.CREATE_SUCCESSFUL
+              GlobalFormInputsMessage.CREATE_SUCCESSFUL,
             );
             this.dialogRef.close(false);
           },
@@ -191,7 +191,7 @@ export class CreateComponent {
             console.log('Entro aqui???');
             this.snackBarService?.openSnackBar(
               GlobalFormInputsMessage.CREATE_ERROR,
-              'error'
+              'error',
             );
           },
         });
@@ -207,7 +207,7 @@ export class CreateComponent {
         .subscribe({
           next: () => {
             this.snackBarService?.openSnackBar(
-              GlobalFormInputsMessage.CREATE_SUCCESSFUL
+              GlobalFormInputsMessage.CREATE_SUCCESSFUL,
             );
             this.dialogRef.close(false);
           },
@@ -215,7 +215,7 @@ export class CreateComponent {
             console.log('Entro aqui???');
             this.snackBarService?.openSnackBar(
               GlobalFormInputsMessage.CREATE_ERROR,
-              'error'
+              'error',
             );
           },
         });
@@ -224,7 +224,7 @@ export class CreateComponent {
 
   loadFormControl(): void {
     this.createForm.controls['equipmentGroup'].setValue(
-      this.selectData.value ?? ''
+      this.selectData.value ?? '',
     );
   }
 }

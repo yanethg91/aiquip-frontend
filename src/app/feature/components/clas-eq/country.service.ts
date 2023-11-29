@@ -1,15 +1,15 @@
 import { Injectable } from '@angular/core';
 import { SnackBarService } from '@core/components/snack-bar/snack-bar.service';
 import {
+  IPaginateDTO,
+  IPaginateOutDTO,
+  ISearchFilter,
   IServeData,
   ISorting,
-  ISearchFilter,
-  IPaginateOutDTO,
-  IPaginateDTO,
 } from '@shared/components/data-grid/component/interface';
 import { IFindOneResourceService } from '@shared/interfaces/find-one-resource-service.interface';
 import { Apollo } from 'apollo-angular';
-import { Observable, take, map } from 'rxjs';
+import { map, Observable, take } from 'rxjs';
 import {
   FIND_ALL_PAGINATION_COUNTRY,
   FIND_ONE_BY_ID_COUNTRY,
@@ -22,7 +22,7 @@ export class CountryService
 {
   constructor(
     private apollo: Apollo,
-    private readonly snackBarService: SnackBarService
+    private readonly snackBarService: SnackBarService,
   ) {}
 
   findAllPagination(
@@ -30,7 +30,7 @@ export class CountryService
     takeData?: number | undefined,
     sortField?: ISorting | undefined,
     searchFields?: ISearchFilter[],
-    orSearchFields?: ISearchFilter[]
+    orSearchFields?: ISearchFilter[],
   ): Observable<IPaginateOutDTO<ICountry>> {
     const page: IPaginateDTO = {
       skip,
@@ -54,7 +54,7 @@ export class CountryService
               getCountry: IPaginateOutDTO<ICountry>;
             }
           ).getCountry;
-        })
+        }),
       );
   }
 
@@ -74,7 +74,7 @@ export class CountryService
               findOne: ICountry;
             }
           ).findOne;
-        })
+        }),
       );
   }
 
@@ -94,7 +94,7 @@ export class CountryService
               getCountry: IPaginateOutDTO<ICountry>;
             }
           ).getCountry.items[0];
-        })
+        }),
       );
   }
 }

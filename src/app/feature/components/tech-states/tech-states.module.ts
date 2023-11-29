@@ -1,4 +1,3 @@
-// @Autor:Gianni Martinez
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { TechStatesRoutingModule } from './tech-states-routing.module';
