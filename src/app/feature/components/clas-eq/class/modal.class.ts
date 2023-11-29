@@ -15,7 +15,6 @@ export abstract class ModalComponent<T> {
 
   public readonly formPresenter: ModalPresenter = inject(ModalPresenter);
   show = this.formPresenter.controls['equipmentType'].value.name;
-  code = this.formPresenter.controls['code'].setValue(this.codG);
   protected readonly service: ClasEqService = inject(ClasEqService);
   protected readonly snackBarService: SnackBarService = inject(SnackBarService);
   protected readonly dialogRef: MatDialogRef<T> = inject(MatDialogRef<T>);
@@ -30,16 +29,19 @@ export abstract class ModalComponent<T> {
   codeEquipmentType(): void {
     const obj: any = this.formPresenter.controls['equipmentType'].value;
     this.codE = obj.code;
+    this.formPresenter.controls['code'].setValue(this.codG);
   }
 
   codeCountry(): void {
     const obj: any = this.formPresenter.controls['country'].value;
     this.codC = obj.code;
+    this.formPresenter.controls['code'].setValue(this.codG);
   }
 
   codeModel(): void {
     const obj: any = this.formPresenter.controls['model'].value;
     this.codM = obj.code;
+    this.formPresenter.controls['code'].setValue(this.codG);
   }
 
   accept(): void {

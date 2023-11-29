@@ -22,7 +22,7 @@ export const CREATE_MACHINERY_TYPES = gql`
 
 export const UPDATE_MACHINERY_TYPES = gql`
   mutation updateMachineryType($input: UpdateMachineryTypeInput!) {
-    updateMachineryType(updateMachinaryType: $input) {
+    updateMachineryType(updateMachineryType: $input) {
       id
       name
     }
