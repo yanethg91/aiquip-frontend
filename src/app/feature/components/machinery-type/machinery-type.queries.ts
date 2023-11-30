@@ -7,6 +7,7 @@ export const GET_ALL_MACHINERY_TYPES = gql`
       items {
         id
         name
+
       }
     }
   }
