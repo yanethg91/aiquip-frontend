@@ -13,6 +13,8 @@ import { GET_ALL_EQUIPMENT } from '@feature/components/reports/report-motor-with
 import { Observable } from 'rxjs/internal/Observable';
 import { IEquipmentReportData } from '@feature/components/reports/report-motor-without-serial-number/list/auxiliar/equipment-without-serial.interface';
 
+
+
 @Injectable()
 export class ReportEquipWithoutSerialNumberService {
   constructor(
@@ -74,6 +76,7 @@ export class ReportEquipWithoutSerialNumberService {
       },
     ];
 
+    
     return this.apollo
       .watchQuery<{ getEquipment: IPaginateOutDTO<IEquipmentReportData> }>({
         query: GET_ALL_EQUIPMENT,
@@ -86,5 +89,7 @@ export class ReportEquipWithoutSerialNumberService {
           return data.data.getEquipment;
         }),
       );
+
+    
   }
 }

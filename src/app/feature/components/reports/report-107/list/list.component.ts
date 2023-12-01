@@ -73,6 +73,9 @@ export class ListComponent {
       // para pasar los datos limpios al frontend.
 
       for (const datum of data.items) {
+        const legalPersonInfo = datum.legalPerson.name;
+        console.log("el console log" + legalPersonInfo);
+
         this.data.data.push({
           code: `${datum.sNumber} / ${datum.equipmentType}`,
           noInventary: datum.noInventary,
@@ -82,7 +85,7 @@ export class ListComponent {
           brandModelE: datum.brandModelE,
           technicalState: datum.technicalState,
           currentSituation: datum.currentSituation,
-          // legalPerson: datum.legalPerson,
+          legalPerson: datum.legalPerson.name,
         });
       }
 
