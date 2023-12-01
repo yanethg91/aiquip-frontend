@@ -6,5 +6,5 @@ import { IClasEq } from '@feature/components/clas-eq/interface/clas-eq.interface
 import { IEquipment } from '@feature/components/equipment/interface/equipment.interface';
 
 export type FindOneResourceType = (
-  input: IPaginateDTO
+  input: IPaginateDTO,
 ) => Observable<ICountry | IClasEq | IEquipment | undefined>;

@@ -6,7 +6,7 @@ import { ClasEqService } from '../clas-eq.service';
 import { SnackBarService } from '@core/components/snack-bar/snack-bar.service';
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 import { CreateDialogData } from '@shared/interfaces';
-import {Subject, takeUntil} from "rxjs";
+import { Subject, takeUntil } from 'rxjs';
 
 export abstract class ModalComponent<T> {
   codC = '0';
@@ -14,7 +14,6 @@ export abstract class ModalComponent<T> {
   codM = '0';
   codG = this.codC + this.codE + this.codM;
   $unsub: Subject<void> = new Subject<void>();
-
 
   public readonly formPresenter: ModalPresenter = inject(ModalPresenter);
   show = this.formPresenter.controls['equipmentType'].value.name;
@@ -33,26 +32,32 @@ export abstract class ModalComponent<T> {
     this.codG = (this.codC ?? '0') + (this.codE ?? '0') + (this.codM ?? '0');
   }
 
-  reloadFormCode(){
+  reloadFormCode() {
     this.changeCode();
     this.formPresenter.controls['code'].patchValue(this.codG);
   }
 
-  subscribeToCodeChangers(){
-    this.formPresenter.controls['country'].valueChanges.pipe(takeUntil(this.$unsub)).subscribe(data => {
-      this.codC = data.code;
-      this.reloadFormCode();
-    })
+  subscribeToCodeChangers() {
+    this.formPresenter.controls['country'].valueChanges
+      .pipe(takeUntil(this.$unsub))
+      .subscribe((data) => {
+        this.codC = data.code;
+        this.reloadFormCode();
+      });
 
-    this.formPresenter.controls['equipmentType'].valueChanges.pipe(takeUntil(this.$unsub)).subscribe(data => {
-      this.codE = data.code;
-      this.reloadFormCode();
-    })
+    this.formPresenter.controls['equipmentType'].valueChanges
+      .pipe(takeUntil(this.$unsub))
+      .subscribe((data) => {
+        this.codE = data.code;
+        this.reloadFormCode();
+      });
 
-    this.formPresenter.controls['machineryType'].valueChanges.pipe(takeUntil(this.$unsub)).subscribe(data => {
-      this.codM = data.name;
-      this.reloadFormCode();
-    })
+    this.formPresenter.controls['machineryType'].valueChanges
+      .pipe(takeUntil(this.$unsub))
+      .subscribe((data) => {
+        this.codM = data.name;
+        this.reloadFormCode();
+      });
   }
 
   // codeEquipmentType(): void {
