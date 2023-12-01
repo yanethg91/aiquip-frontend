@@ -20,4 +20,3 @@ export interface IEquipmentReportData {
   currentSituation: string;
   legalPerson: string;
 }
-
