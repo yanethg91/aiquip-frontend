@@ -38,52 +38,16 @@
 
       </mat-tab>
       <mat-tab label="Equipos por entidad y marca">
-        <ai-mat-data-table
-          [selectAvailable]="true"
-          [verticalLine] = "true"
-        >
+        <ng-container *ngIf="data.data.length > 0">
+          <ai-normal-grid [data]="data"
+                          [tableFields]="tableFields"
+                          [tableTotal]="tableTotal"
+                          [tableSettings]="tableConfig"
+                          [partial]="partial"
+                          [customHeader]="customHeader"
+                          [customTotal]="customTotal"> </ai-normal-grid>
 
-          <ai-mat-column-table
-            title="Código Reeup"
-            matColumnDef="id"
-            type="string"
-            [sort]="true"
-            [filter]="false"
-            minWidth="50px"
-          >
-          </ai-mat-column-table>
-
-          <ai-mat-column-table
-            title="Entidad"
-            matColumnDef="entity"
-            type="string"
-            [sort]="true"
-            [filter]="false"
-            minWidth="100px"
-          >
-          </ai-mat-column-table>
-
-          <ai-mat-column-table
-            title="Marca/Modelo"
-            matColumnDef="brand-model"
-            type="string"
-            [sort]="true"
-            [filter]="false"
-            minWidth="50px"
-          >
-          </ai-mat-column-table>
-
-          <ai-mat-column-table
-            title="Cantidad"
-            matColumnDef="amount"
-            type="string"
-            [sort]="true"
-            [filter]="false"
-            minWidth="50px"
-          >
-          </ai-mat-column-table>
-
-        </ai-mat-data-table>
+        </ng-container>
       </mat-tab>
     </mat-tab-group>
 

@@ -8,6 +8,7 @@ import { ListRoutingModule } from '@feature/components/reports/report-entity-and
 import { MatTabsModule } from '@angular/material/tabs';
 import { DataGridModule } from '@shared/components/data-grid/data-grid.module';
 import { MatTableModule } from '@angular/material/table';
+import { NormalGridModule } from '@shared/components/normal-grid/normal-grid.module';
 
 @NgModule({
   declarations: [ListComponent],
@@ -20,6 +21,7 @@ import { MatTableModule } from '@angular/material/table';
     MatTabsModule,
     DataGridModule,
     MatTableModule,
+    NormalGridModule,
   ],
   exports: [ListComponent],
 })
