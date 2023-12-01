@@ -18,11 +18,6 @@ export interface IEquipmentReportData {
   brandModelE: string;
   technicalState: string;
   currentSituation: string;
-  legalPerson: ILegalPerson;
+  legalPerson: string;
 }
 
-export interface ILegalPerson {
-  id: string;
-  name: string;
-  initials: string;
-}

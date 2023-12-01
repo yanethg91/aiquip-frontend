@@ -9,11 +9,9 @@ import {
 } from '@shared/components/data-grid/component/interface';
 import { map, take } from 'rxjs';
 import { IEquipment } from '@feature/components/inv-eq/interface/equipment.interface';
-import { GET_ALL_EQUIPMENT } from '@feature/components/reports/report-motor-without-serial-number/report-motor-without-serial-number.queries';
+import { GET_ALL_EQUIPMENT } from '@feature/components/reports/report-107/report-equip-without-serial-number.queries';
 import { Observable } from 'rxjs/internal/Observable';
-import { IEquipmentReportData } from '@feature/components/reports/report-motor-without-serial-number/list/auxiliar/equipment-without-serial.interface';
-
-
+import { IEquipmentReportData } from '@feature/components/reports/report-107/list/auxiliar/equipment-without-serial.interface';
 
 @Injectable()
 export class ReportEquipWithoutSerialNumberService {
@@ -76,7 +74,6 @@ export class ReportEquipWithoutSerialNumberService {
       },
     ];
 
-    
     return this.apollo
       .watchQuery<{ getEquipment: IPaginateOutDTO<IEquipmentReportData> }>({
         query: GET_ALL_EQUIPMENT,
@@ -89,7 +86,5 @@ export class ReportEquipWithoutSerialNumberService {
           return data.data.getEquipment;
         }),
       );
-
-    
   }
 }

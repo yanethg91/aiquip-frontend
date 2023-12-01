@@ -16,7 +16,6 @@ import {
   EQUIPMENT_TOTAL_ROW_CALC,
 } from '@feature/components/reports/report-107/list/auxiliar/equipment-without-serial.auxiliar';
 import { EQUIPMENT_TABLE_CONFIG } from '@feature/components/reports/report-107/list/auxiliar/equipment-without-serial.config';
-import { EXAMPLE_DATA } from '@feature/components/reports/report-107/list/auxiliar/example.data';
 import {
   IEquipmentReportData,
   IEquipmentWithoutSerialInterface,
@@ -74,7 +73,7 @@ export class ListComponent {
 
       for (const datum of data.items) {
         const legalPersonInfo = datum.legalPerson.name;
-        console.log("el console log" + legalPersonInfo);
+        console.log('el console log' + legalPersonInfo);
 
         this.data.data.push({
           code: `${datum.sNumber} / ${datum.equipmentType}`,

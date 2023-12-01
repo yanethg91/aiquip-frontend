@@ -5,7 +5,7 @@ import {
 import {
   getPartial,
   getTotal,
-} from '@feature/components/reports/report-motor-without-serial-number/list/auxiliar/equipment-without-serial.methods';
+} from '@feature/components/reports/report-107/list/auxiliar/equipment-without-serial.methods';
 import { EQUIPMENT_TABLE_CONFIG } from '@feature/components/reports/report-107/list/auxiliar/equipment-without-serial.config';
 import {
   IEquipmentReportData,
