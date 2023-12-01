@@ -94,7 +94,7 @@ export class ModalPresenter extends FormGroup<ICreateFormEquipment> {
     private brandService: BrandService,
     private modelService: GestModelsService,
     private machineryTypeService: MachineryTypeService,
-    private equipmentTypeService: EquipTypesService // private provinceService: ProvinceService
+    private equipmentTypeService: EquipTypesService, // private provinceService: ProvinceService
   ) {
     super({
       // Falta annadir validacion de campos Unicos
@@ -154,7 +154,7 @@ export class ModalPresenter extends FormGroup<ICreateFormEquipment> {
 
   hasErrorByControl(
     field: keyof ICreateFormEquipment,
-    errorName: string
+    errorName: string,
   ): boolean {
     return this.controls[field].hasError(errorName);
   }
@@ -166,7 +166,7 @@ export class ModalPresenter extends FormGroup<ICreateFormEquipment> {
           options.skip,
           options.take,
           options.sortField,
-          options.orSearchFields
+          options.orSearchFields,
         );
       },
     };

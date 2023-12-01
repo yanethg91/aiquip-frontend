@@ -27,7 +27,7 @@ export class BrandService implements IServeData<IBrand> {
   equipsGroup = ['Marítimo', 'Construcción', 'Transporte'];
   constructor(
     private apollo: Apollo,
-    private readonly snackBarService: SnackBarService
+    private readonly snackBarService: SnackBarService,
   ) {}
 
   findAllPagination(
@@ -35,7 +35,7 @@ export class BrandService implements IServeData<IBrand> {
     take?: number | undefined,
     sortField?: ISorting | undefined,
     searchFields?: ISearchFilter[],
-    orSearchFields?: ISearchFilter[]
+    orSearchFields?: ISearchFilter[],
   ): Observable<IPaginateOutDTO<IBrand>> {
     const page: IPaginateDTO = {
       skip,
@@ -63,7 +63,7 @@ export class BrandService implements IServeData<IBrand> {
               getBrand: IPaginateOutDTO<IBrand>;
             }
           ).getBrand.items[0];
-        })
+        }),
       );
   }
 
@@ -79,7 +79,7 @@ export class BrandService implements IServeData<IBrand> {
         take(1),
         map((data) => {
           return data.data.getBrand;
-        })
+        }),
       );
   }
 
@@ -115,14 +115,14 @@ export class BrandService implements IServeData<IBrand> {
         take(1),
         map((data) => {
           this.snackBarService.openSnackBar(
-            SnackBarMessageEnum.UPDATE_SUCCESSFUL
+            SnackBarMessageEnum.UPDATE_SUCCESSFUL,
           );
           return (
             data.data as {
               createBrand: IBrand;
             }
           ).createBrand;
-        })
+        }),
       );
   }
 
@@ -148,9 +148,9 @@ export class BrandService implements IServeData<IBrand> {
         take(1),
         map(() => {
           this.snackBarService.openSnackBar(
-            SnackBarMessageEnum.DELETE_SUCCESSFUL
+            SnackBarMessageEnum.DELETE_SUCCESSFUL,
           );
-        })
+        }),
       );
   }
 }

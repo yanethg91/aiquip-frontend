@@ -118,7 +118,7 @@ export class EditComponent
         error: () => {
           this.snackBarService.openSnackBar(
             SnackBarMessageEnum.UPDATE_ERROR,
-            'error'
+            'error',
           );
         },
       });

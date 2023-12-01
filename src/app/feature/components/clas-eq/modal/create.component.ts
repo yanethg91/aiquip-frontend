@@ -1,10 +1,10 @@
-import {Component, OnDestroy, OnInit} from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import { CrudDialogTypeEnum } from '@shared/enums/dialog.enum';
 import { MODAL_DEPENDENCIES } from './modal.dependencis';
 import { ModalComponent } from '../class/modal.class';
 import { SnackBarMessageEnum } from '@shared/enums/snack-bar-message.enum copy';
 import { ClassifierCreateDto } from '../class/classifier-create.dto.class';
-import {Subject, takeUntil} from "rxjs";
+import { Subject, takeUntil } from 'rxjs';
 
 @Component({
   selector: 'ai-classifier-modal',
@@ -15,12 +15,15 @@ import {Subject, takeUntil} from "rxjs";
   imports: MODAL_DEPENDENCIES.imports,
 })
 // implements OnInit
-export class CreateComponent extends ModalComponent<CreateComponent>  implements OnInit, OnDestroy{
+export class CreateComponent
+  extends ModalComponent<CreateComponent>
+  implements OnInit, OnDestroy
+{
   readonly type: CrudDialogTypeEnum = CrudDialogTypeEnum.CREATE;
   d: any;
 
   ngOnInit(): void {
-   this.subscribeToCodeChangers();
+    this.subscribeToCodeChangers();
   }
 
   ngOnDestroy(): void {
@@ -58,6 +61,4 @@ export class CreateComponent extends ModalComponent<CreateComponent>  implements
       },
     });
   }
-
-
 }

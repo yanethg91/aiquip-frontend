@@ -39,7 +39,7 @@ export class ListComponent {
     public service: InvEqService,
     private router: Router,
     private snackBarService: SnackBarService,
-    public dialog: MatDialog
+    public dialog: MatDialog,
   ) {}
 
   // @Output()

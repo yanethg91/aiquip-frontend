@@ -28,7 +28,7 @@ export class EquipmentService
 {
   constructor(
     private apollo: Apollo,
-    private readonly snackBarService: SnackBarService
+    private readonly snackBarService: SnackBarService,
   ) {}
 
   findAllPagination(
@@ -36,7 +36,7 @@ export class EquipmentService
     takeData?: number | undefined,
     sortField?: ISorting | undefined,
     searchFields?: ISearchFilter[],
-    orSearchFields?: ISearchFilter[]
+    orSearchFields?: ISearchFilter[],
   ): Observable<IPaginateOutDTO<IEquipment>> {
     const page: IPaginateDTO = {
       skip,
@@ -71,7 +71,7 @@ export class EquipmentService
               getEquipment: IPaginateOutDTO<IEquipment>;
             }
           ).getEquipment;
-        })
+        }),
       );
   }
 
@@ -91,7 +91,7 @@ export class EquipmentService
               findOne: IEquipment;
             }
           ).findOne;
-        })
+        }),
       );
   }
 
@@ -111,7 +111,7 @@ export class EquipmentService
               getEquipment: IPaginateOutDTO<IEquipment>;
             }
           ).getEquipment.items[0];
-        })
+        }),
       );
   }
 
@@ -127,14 +127,14 @@ export class EquipmentService
         take(1),
         map((data) => {
           this.snackBarService.openSnackBar(
-            SnackBarMessageEnum.CREATE_SUCCESSFUL
+            SnackBarMessageEnum.CREATE_SUCCESSFUL,
           );
           return (
             data.data as {
               createEquipment: IEquipment;
             }
           ).createEquipment;
-        })
+        }),
       );
   }
 
@@ -150,14 +150,14 @@ export class EquipmentService
         take(1),
         map((data) => {
           this.snackBarService.openSnackBar(
-            SnackBarMessageEnum.UPDATE_SUCCESSFUL
+            SnackBarMessageEnum.UPDATE_SUCCESSFUL,
           );
           return (
             data.data as {
               createEquipment: IEquipment;
             }
           ).createEquipment;
-        })
+        }),
       );
   }
 
@@ -173,9 +173,9 @@ export class EquipmentService
         take(1),
         map(() => {
           this.snackBarService.openSnackBar(
-            SnackBarMessageEnum.DELETE_SUCCESSFUL
+            SnackBarMessageEnum.DELETE_SUCCESSFUL,
           );
-        })
+        }),
       );
   }
 }
