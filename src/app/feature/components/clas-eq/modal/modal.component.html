@@ -18,7 +18,6 @@
 
       <ai-auto-complete
       style="display: inline; padding-left: 10%; padding-right: 5%;"
-      (ngModelChange)="codeCountry()"
       formControlName="country"
       [datasource]="formPresenter.countryDataSource"
       [showExpr]="formPresenter.showExprC"
@@ -30,7 +29,6 @@
 
       <ai-auto-complete
       style="display: inline; padding-left: 9%; padding-right: 5%;"
-      (ngModelChange)="codeEquipmentType()"
       formControlName="equipmentType"
       [datasource]="formPresenter.equipmentTypeDataSource"
       [showExpr]="formPresenter.showExprE"

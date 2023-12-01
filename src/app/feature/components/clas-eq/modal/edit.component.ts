@@ -8,6 +8,7 @@ import { IPaginateDTO } from '@shared/components/data-grid/component/interface';
 import { AllowedOperation } from '@shared/components/data-grid/component/enum/paginate-operator.enum';
 import { IClasEq } from '../interface/clas-eq.interface';
 import { SnackBarMessageEnum } from '@shared/enums/snack-bar-message.enum copy';
+import {Subject, takeUntil} from "rxjs";
 
 @Component({
   selector: 'ai-classifier-modal',
@@ -23,6 +24,9 @@ export class EditComponent
   implements OnInit
 {
   readonly type: CrudDialogTypeEnum = CrudDialogTypeEnum.EDIT;
+
+
+
 
   page: IPaginateDTO = {
     take: 1,
@@ -48,6 +52,13 @@ export class EditComponent
 
   ngOnInit(): void {
     this.chargeData();
+
+
+  }
+
+  ngOnDestroy(): void {
+    this.$unsub.next();
+    this.$unsub.complete();
   }
 
   chargeData(): Promise<void> {

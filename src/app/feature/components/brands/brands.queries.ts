@@ -1,7 +1,7 @@
 import { gql } from 'apollo-angular';
 
 export const GET_ALL_BRAND = gql`
-  query getAllBrand($page: PaginateDTO!) {
+  query getBrand($page: PaginateDTO!) {
     getBrand(paginationDto: $page) {
       count
       items {

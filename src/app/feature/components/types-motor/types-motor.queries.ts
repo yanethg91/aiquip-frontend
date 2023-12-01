@@ -1,7 +1,7 @@
 import { gql } from 'apollo-angular';
 
 export const GET_ALL_TYPES_MOTOR = gql`
-  query getAllEngineType($page: PaginateDTO!) {
+  query getEngineType($page: PaginateDTO!) {
     getEngineType(paginationDto: $page) {
       count
       items {

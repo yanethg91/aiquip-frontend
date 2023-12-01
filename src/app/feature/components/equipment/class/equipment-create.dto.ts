@@ -1,0 +1,76 @@
+import { IActSit } from '@feature/components/act-sit/interfaces/act-sit.interface';
+import { IClasEq } from '@feature/components/clas-eq/interface/clas-eq.interface';
+import { ITechStates } from '@feature/components/tech-states/interfaces/tech-states.interface';
+import { IEquipment } from '../interface/equipment.interface';
+import { ILegalPerson } from '../interface/legal-person.interface';
+import { IUom } from '../interface/uom.interface';
+import { IProvince } from '../interface/province.interface';
+
+export class EquipmentCreateDto {
+  public classifier?: IClasEq;
+  public noInventary: number;
+  public original: boolean;
+  public vin: string;
+  public tuition: string;
+  public sNumber: string;
+  public fundamental: number;
+  public uomPF?: IUom;
+  public manofactureYear: number;
+  public startUp: number;
+  public adqValue: number;
+  public weigth: number;
+  public uomW?: IUom;
+  public useLife: number;
+  public price: number;
+  public weigthG: number;
+  public uomWG?: IUom;
+  public observation: string;
+  public sNumberE: string;
+  public brandModelE: string;
+  public power: number;
+  public powerUom?: IUom;
+  public extent: string;
+  public rin: number;
+  public quantityT: number;
+  public voltage: number;
+  public amperage: number;
+  public quantityB: number;
+  public currentSituation?: IActSit;
+  public technicalState?: ITechStates;
+  public legalPerson?: ILegalPerson;
+  public province?: IProvince;
+
+  constructor(element?: Partial<IEquipment>) {
+    this.classifier = element?.classifier;
+    this.noInventary = element?.noInventary ?? 0;
+    this.original = element?.original ?? false;
+    this.vin = element?.vin ?? '';
+    this.tuition = element?.tuition ?? '';
+    this.sNumber = element?.sNumber ?? '';
+    this.fundamental = element?.fundamental ?? 0;
+    this.uomPF = element?.uomPF;
+    this.manofactureYear = element?.manofactureYear ?? 0;
+    this.startUp = element?.startUp ?? 0;
+    this.adqValue = element?.adqValue ?? 0;
+    this.weigth = element?.weigth ?? 0;
+    this.uomW = element?.uomW;
+    this.useLife = element?.useLife ?? 0;
+    this.price = element?.price ?? 0;
+    this.weigthG = element?.weigthG ?? 0;
+    this.uomWG = element?.uomWG;
+    this.observation = element?.observation ?? '';
+    this.sNumberE = element?.sNumberE ?? '';
+    this.brandModelE = element?.brandModelE ?? '';
+    this.power = element?.power ?? 0;
+    this.extent = element?.extent ?? '';
+    this.rin = element?.rin ?? 0;
+    this.quantityT = element?.quantityT ?? 0;
+    this.voltage = element?.voltage ?? 0;
+    this.amperage = element?.amperage ?? 0;
+    this.quantityB = element?.quantityB ?? 0;
+    this.currentSituation = element?.currentSituation;
+    this.technicalState = element?.technicalState;
+    this.legalPerson = element?.legalPerson;
+    this.province = element?.province;
+  }
+}
