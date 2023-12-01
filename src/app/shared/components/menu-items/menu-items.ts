@@ -65,7 +65,7 @@ export class MenuItems {
             {
               displayName: 'Tipos de combustibles',
               iconName: '',
-              route: 'nomenclators/equips/clas-eq',
+              route: '',
             },
           ],
         },
@@ -93,15 +93,20 @@ export class MenuItems {
             },
             {
               displayName: 'Tipos de combustibles',
-              route: 'exploitation/types_fuel',
+              // route: 'exploitation/types_fuel',
+              route: '',
             },
             {
               displayName: 'Normas de Equipos',
-              route: 'exploitation/equipment_standards',
+              // route: 'exploitation/equipment_standards',
+              route: '',
+
             },
             {
               displayName: 'Conceptos del Modelo 126254',
-              route: 'exploitation/model_126254',
+              // route: 'exploitation/model_126254',
+              route: '',
+
             },
           ],
         },
