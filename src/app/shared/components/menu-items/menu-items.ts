@@ -139,7 +139,7 @@ export class MenuItems {
               route: 'reports/report415',
             },
             {
-              displayName: 'Tabla Equipos por entidad y marca',
+              displayName: 'Equipos por entidad y marca',
               route: 'reports/reportEntityAndBrand',
             },
             {
