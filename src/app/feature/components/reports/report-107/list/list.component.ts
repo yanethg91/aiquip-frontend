@@ -60,17 +60,7 @@ export class ListComponent {
     private readonly reportService: ReportEquipWithoutSerialNumberService,
   ) {
     this.reportService.findAllPagination(0, -1).subscribe((data) => {
-      // Cuando tengan datos en la tabla equipo borren la línea de abajo. Es solo para que vean como queda
-      // data.items = EXAMPLE_DATA;
-
-      // Ojo, a la tabla no le van a pasar directamente el data, tienen que transformarlo a como van a mostrar la tabla.
-      // Pueden guiarse por los fields que pongan en el table header.
-      // Les recomiendo hacer esto en vez de tirar todos los datos ya que les será
-      //  más dificil acceder a los datos después.
-      // Incluso, si es posible, hagan un endpoint en el backend que se encargue
-      //  de todas las transformaciones que necesitan
-      // para pasar los datos limpios al frontend.
-
+   
       for (const datum of data.items) {
         const legalPersonInfo = datum.legalPerson.name;
         console.log('el console log' + legalPersonInfo);
@@ -88,6 +78,8 @@ export class ListComponent {
         });
       }
 
+
+      
       // Este paso tengo que mejorarlo, el problema es que se deben actualizar los datos del
       // partial table para realizar los calculos parciales y total si es que lo tienen.
       // ReloadPartial
