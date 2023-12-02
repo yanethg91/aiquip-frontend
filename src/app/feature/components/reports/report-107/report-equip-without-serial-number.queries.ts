@@ -5,10 +5,8 @@ export const GET_ALL_EQUIPMENT = gql`
     getEquipment(paginationDto: $page) {
       count
       items {
-        id
         noInventary
         sNumber
-        sNumberE
         brandModelE
         # Equipment classifer
         currentSituation {
@@ -24,6 +22,17 @@ export const GET_ALL_EQUIPMENT = gql`
           name
           initials
         } # legal person
+        classifier {
+          country {
+            name
+          }
+          brand {
+            name
+          }
+          equipmentType {
+            name
+          }
+        }
       }
     }
   }

@@ -36,25 +36,18 @@ export class ReportEquipWithoutSerialNumberService {
     };
 
     page.select = [
-      {
-        key: 'equipment.uomPF',
-        alias: 'uomPF',
-      },
-      {
-        key: 'equipment.uomW',
-        alias: 'uomW',
-      },
-      {
-        key: 'equipment.uomWG',
-        alias: 'uomWG',
-      },
-      {
-        key: 'equipment.powerUom',
-        alias: 'powerUom',
-      },
+      
       {
         key: 'equipment.classifier',
         alias: 'classifier',
+      },
+      {
+        key: 'classifier.brand',
+        alias: 'brand',
+      },
+      {
+        key: 'classifier.model',
+        alias: 'model',
       },
       {
         key: 'equipment.currentSituation',

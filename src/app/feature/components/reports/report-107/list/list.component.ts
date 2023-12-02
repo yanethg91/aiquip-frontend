@@ -61,15 +61,14 @@ export class ListComponent {
   ) {
     this.reportService.findAllPagination(0, -1).subscribe((data) => {
       for (const datum of data.items) {
-        const legalPersonInfo = datum.sNumberS;
-        console.log('el console log' + legalPersonInfo);
+        // if(datum.sNumberS == null) console.log("esa talla undefined");
 
         this.data.data.push({
-          code: `${datum.sNumber} / ${datum.equipmentType}`,
+          code: `${datum.sNumber} / ${datum.classifier.equipmentType.name}`,
           noInventary: datum.noInventary,
           sNumber: datum.sNumber,
-          country: datum.province,
-          brand: datum.brand,
+          country: datum.classifier.country.name,
+          brand: datum.classifier.brand.name,
           brandModelE: datum.brandModelE,
           technicalState: datum.technicalState.name,
           currentSituation: datum.currentSituation.name,
@@ -77,9 +76,6 @@ export class ListComponent {
         });
       }
 
-      // Este paso tengo que mejorarlo, el problema es que se deben actualizar los datos del
-      // partial table para realizar los calculos parciales y total si es que lo tienen.
-      // ReloadPartial
       this.partial = {
         totalPartial: EQUIPMENT_PARTIAL_ROW_CALC(
           this.data.data as IEquipmentWithoutSerialInterface[],

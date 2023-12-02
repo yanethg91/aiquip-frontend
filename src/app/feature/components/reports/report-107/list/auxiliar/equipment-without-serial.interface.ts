@@ -11,11 +11,21 @@ export interface IEquipmentWithoutSerialInterface {
 
 export interface IEquipmentReportData {
   sNumber: string;
-  sNumberS: string;
   equipmentType: string;
   noInventary: string;
   province: string;
   brand: string;
+  classifier: {
+    country: {
+      name: string;
+    };
+    brand: {
+      name: string;
+    }
+    equipmentType: {
+      name: string;
+    }
+  };
   brandModelE: string;
   technicalState: ITechnicalState;
   currentSituation: ICurrentSituation;
