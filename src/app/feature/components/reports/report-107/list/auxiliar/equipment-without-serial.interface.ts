@@ -21,10 +21,10 @@ export interface IEquipmentReportData {
     };
     brand: {
       name: string;
-    }
+    };
     equipmentType: {
       name: string;
-    }
+    };
   };
   brandModelE: string;
   technicalState: ITechnicalState;

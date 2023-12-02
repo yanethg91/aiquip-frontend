@@ -61,19 +61,19 @@ export class ListComponent {
   ) {
     this.reportService.findAllPagination(0, -1).subscribe((data) => {
       for (const datum of data.items) {
-        // if(datum.sNumberS == null) console.log("esa talla undefined");
-
-        this.data.data.push({
-          code: `${datum.sNumber} / ${datum.classifier.equipmentType.name}`,
-          noInventary: datum.noInventary,
-          sNumber: datum.sNumber,
-          country: datum.classifier.country.name,
-          brand: datum.classifier.brand.name,
-          brandModelE: datum.brandModelE,
-          technicalState: datum.technicalState.name,
-          currentSituation: datum.currentSituation.name,
-          legalPerson: datum.legalPerson.name,
-        });
+        if (datum.sNumber != null) {
+          this.data.data.push({
+            code: `${datum.sNumber} / ${datum.classifier.equipmentType.name}`,
+            noInventary: datum.noInventary,
+            sNumber: datum.sNumber,
+            country: datum.classifier.country.name,
+            brand: datum.classifier.brand.name,
+            brandModelE: datum.brandModelE,
+            technicalState: datum.technicalState.name,
+            currentSituation: datum.currentSituation.name,
+            legalPerson: datum.legalPerson.name,
+          });
+        }
       }
 
       this.partial = {

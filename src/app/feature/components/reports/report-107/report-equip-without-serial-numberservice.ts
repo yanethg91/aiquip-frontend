@@ -36,7 +36,6 @@ export class ReportEquipWithoutSerialNumberService {
     };
 
     page.select = [
-      
       {
         key: 'equipment.classifier',
         alias: 'classifier',
@@ -44,7 +43,7 @@ export class ReportEquipWithoutSerialNumberService {
       {
         key: 'classifier.country',
         alias: 'country',
-      }, 
+      },
       {
         key: 'classifier.brand',
         alias: 'brand',

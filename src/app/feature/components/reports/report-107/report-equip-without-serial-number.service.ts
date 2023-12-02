@@ -36,7 +36,6 @@ export class ReportEquipWithoutSerialNumberService {
     };
 
     page.select = [
-      
       {
         key: 'equipment.classifier',
         alias: 'classifier',
