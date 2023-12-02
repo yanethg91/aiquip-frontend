@@ -7,47 +7,10 @@ export const GET_ALL_EQUIPMENT = gql`
       items {
         id
         noInventary
-        vin
-        tuition
         sNumber
-        fundamental
-        uomPF {
-          id
-          name
-        } # relacion con uom
-        manofactureYear
-        startUp
-        adqValue
-        weigth
-        uomW {
-          id
-          name
-        } # relacion con uom
-        useLife
-        price
-        weigthG
-        uomWG {
-          id
-          name
-        }
-        observation
         sNumberE
         brandModelE
-        power
-        powerUom {
-          id
-          name
-        } # relacion con uom
-        extent
-        rin
-        quantityT
-        voltage
-        amperage
-        quantityB
-        classifier {
-          id
-          code
-        } # Equipment classifer
+        # Equipment classifer
         currentSituation {
           id
           name
@@ -56,10 +19,6 @@ export const GET_ALL_EQUIPMENT = gql`
           id
           name
         } # technical state
-        #        province {
-        #          id
-        #          name
-        #        } # province
         legalPerson {
           id
           name

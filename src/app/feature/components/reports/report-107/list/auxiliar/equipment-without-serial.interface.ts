@@ -11,6 +11,7 @@ export interface IEquipmentWithoutSerialInterface {
 
 export interface IEquipmentReportData {
   sNumber: string;
+  sNumberS: string;
   equipmentType: string;
   noInventary: string;
   province: string;

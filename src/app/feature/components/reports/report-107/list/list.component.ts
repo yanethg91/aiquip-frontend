@@ -61,7 +61,7 @@ export class ListComponent {
   ) {
     this.reportService.findAllPagination(0, -1).subscribe((data) => {
       for (const datum of data.items) {
-        const legalPersonInfo = datum.legalPerson.name;
+        const legalPersonInfo = datum.sNumberS;
         console.log('el console log' + legalPersonInfo);
 
         this.data.data.push({
