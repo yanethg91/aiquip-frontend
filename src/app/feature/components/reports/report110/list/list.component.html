@@ -26,14 +26,9 @@
       </mat-tab>
       <mat-tab label="Equipos con matrícula repetida">
 
-        <ng-container *ngIf="data.data.length > 0">
-
-
           <ai-normal-grid [data]="data" [tableFields]="tableFields" [tableTotal]="tableTotal"
             [tableSettings]="tableConfig" [partial]="partial" [customHeader]="customHeader" [customTotal]="customTotal">
           </ai-normal-grid>
-
-        </ng-container>
 
       </mat-tab>
     </mat-tab-group>
