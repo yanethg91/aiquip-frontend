@@ -10,10 +10,7 @@ import {
 import { map } from 'rxjs';
 import { GET_ALL_EQUIPMENT } from '@feature/components/reports/report110/report-equipments-with-same-registration.queries';
 import { Observable } from 'rxjs/internal/Observable';
-import {
-  IEquipmentReportData,
-  IEquipmentWSR,
-} from '@feature/components/reports/report110/list/auxiliar/equipment-with-same-registration.interface';
+import { IEquipmentReportData } from '@feature/components/reports/report110/list/auxiliar/equipment-with-same-registration.interface';
 
 @Injectable()
 export class ReportEquipmentsWithSameRegistrationService {
@@ -28,7 +25,7 @@ export class ReportEquipmentsWithSameRegistrationService {
     sortField?: ISorting | undefined,
     searchFields?: ISearchFilter[],
     orSearchFields?: ISearchFilter[],
-  ): Observable<IPaginateOutDTO<IEquipmentWSR>> {
+  ): Observable<IPaginateOutDTO<IEquipmentReportData>> {
     const page: IPaginateDTO = {
       skip,
       take,
@@ -45,7 +42,7 @@ export class ReportEquipmentsWithSameRegistrationService {
     ];
 
     return this.apollo
-      .watchQuery<{ getEquipment: IPaginateOutDTO<IEquipmentWSR> }>({
+      .watchQuery<{ getEquipment: IPaginateOutDTO<IEquipmentReportData> }>({
         query: GET_ALL_EQUIPMENT,
         variables: {
           page,

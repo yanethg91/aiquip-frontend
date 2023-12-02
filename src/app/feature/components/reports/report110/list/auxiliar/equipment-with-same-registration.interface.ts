@@ -1,17 +1,11 @@
-export interface IEquipmentWSR {
+export interface IEquipmentsWithSameRegistration {
+  tuition: string;
+  legalPerson: string;
+  count: number;
+}
+export interface IEquipmentReportData {
   tuition: string;
   legalPerson: {
     name: string;
   };
-}
-export interface IEquipmentReportData {
-  sNumber: string;
-  equipmentType: string;
-  noInventary: string;
-  province: string;
-  brand: string;
-  brandModelE: string;
-  technicalState: string;
-  currentSituation: string;
-  legalPerson: string;
 }

@@ -16,11 +16,7 @@ import {
   EQUIPMENT_TOTAL_ROW_CALC,
 } from '@feature/components/reports/report110/list/auxiliar/equipment-with-same-registration.auxiliar';
 import { EQUIPMENT_TABLE_CONFIG } from '@feature/components/reports/report110/list/auxiliar/equipment-with-same-registration.config';
-import { EXAMPLE_DATA } from '@feature/components/reports/report110/list/auxiliar/example.data';
-import {
-  IEquipmentReportData,
-  IEquipmentWSR,
-} from '@feature/components/reports/report110/list/auxiliar/equipment-with-same-registration.interface';
+import { IEquipmentsWithSameRegistration } from '@feature/components/reports/report110/list/auxiliar/equipment-with-same-registration.interface';
 
 @Component({
   selector: 'ai-list-equipment',
@@ -28,64 +24,75 @@ import {
   styleUrls: ['./list.component.scss'],
 })
 export class ListComponent {
-  // Normal Table
-  // Value to group the info
   lastValueInTable = new Set<string>();
-
-  // Aqui declaran los headers de la tabla, tengan en cuenta que los headers son bastante personalizables.
-  // Para no formar reguero en el codigo principal, pueden usar un archivo con constantes a parte.
   tableFields: ITableFields[] = EQUIPMENT_TABLE_FIELDS;
-
-  // Calc row header
   tableTotal: ITablePartial[] = EQUIPMENT_PARTIAL_ROW;
-
-  // Table Config
   tableConfig: Partial<ITableSettings> = EQUIPMENT_TABLE_CONFIG;
-
   data: ITableDataInterface = {
-    data: [
-      // Data to show in table
-    ],
-    // Partials Calcs in table
+    data: [],
   };
 
+  frequency: { [key: string]: number } = {};
+  allData: IEquipmentsWithSameRegistration[] = [];
+
   partial: ITablePartialCalc = {
-    totalPartial: EQUIPMENT_PARTIAL_ROW_CALC(this.data.data as IEquipmentWSR[]),
+    totalPartial: EQUIPMENT_PARTIAL_ROW_CALC(
+      this.data.data as IEquipmentsWithSameRegistration[],
+    ),
     // Total Clacs Int table. Please use the same name as above and add Total at the end
-    tableTotal: EQUIPMENT_TOTAL_ROW_CALC(this.data.data as IEquipmentWSR[]),
+    tableTotal: EQUIPMENT_TOTAL_ROW_CALC(
+      this.data.data as IEquipmentsWithSameRegistration[],
+    ),
   };
 
   constructor(
     private readonly reportService: ReportEquipmentsWithSameRegistrationService,
   ) {
     this.reportService.findAllPagination(0, -1).subscribe((data) => {
-      // Cuando tengan datos en la tabla equipo borren la línea de abajo. Es solo para que vean como queda
-      // data.items = EXAMPLE_DATA;
-
-      // Ojo, a la tabla no le van a pasar directamente el data, tienen que transformarlo a como van a mostrar la tabla. Pueden guiarse por los fields que pongan en el table header.
-      // Les recomiendo hacer esto en vez de tirar todos los datos ya que les será más dificil acceder a los datos después.
-      // Incluso, si es posible, hagan un endpoint en el backend que se encargue de todas las transformaciones que necesitan para pasar los datos limpios al frontend.
+      // data.items = EXAMPLE_DATA1;
       for (const datum of data.items) {
-        this.data.data.push({
+        if (this.frequency[datum.tuition]) {
+          this.frequency[datum.tuition]++;
+        } else {
+          this.frequency[datum.tuition] = 1;
+        }
+        this.allData.push({
           tuition: datum.tuition,
           legalPerson: datum.legalPerson.name,
+          count: 1,
         });
       }
+      for (const elemen of this.allData) {
+        if (this.frequency[elemen.tuition] > 1) {
+          const existingIndex = this.data.data.findIndex(
+            (item: any) =>
+              item.legalPerson === elemen.legalPerson &&
+              item.tuition === elemen.tuition,
+          );
 
-      // Este paso tengo que mejorarlo, el problema es que se deben actualizar los datos del partial table para realizar los calculos parciales y total si es que lo tienen.
-      // ReloadPartial
+          if (existingIndex !== -1) {
+            this.data.data[existingIndex].count++;
+          } else {
+            this.data.data.push({
+              tuition: elemen.tuition,
+              legalPerson: elemen.legalPerson,
+              count: 1,
+            });
+          }
+        }
+      }
       this.partial = {
         totalPartial: EQUIPMENT_PARTIAL_ROW_CALC(
-          this.data.data as IEquipmentWSR[],
+          this.data.data as IEquipmentsWithSameRegistration[],
         ),
         // Total Clacs Int table. Please use the same name as above and add Total at the end
-        tableTotal: EQUIPMENT_TOTAL_ROW_CALC(this.data.data as IEquipmentWSR[]),
+        tableTotal: EQUIPMENT_TOTAL_ROW_CALC(
+          this.data.data as IEquipmentsWithSameRegistration[],
+        ),
       };
-      console.log(this.data.data);
     });
   }
 
-  // Cuando tengan que agrupar por cabecera, pueden dejar este método tal y como esta. Solo deben tener en cuenta que el EQUIPMENT_TABLE_CONFIG.groupByField hace referencia al campo por el que se agrupa
   customHeader(index: number, data: any) {
     if (!this.lastValueInTable) {
       this.lastValueInTable = new Set<string>();
@@ -104,7 +111,6 @@ export class ListComponent {
     }
   }
 
-  // En este caso lo mismo que lo anterior, pero este agrupa los calculos de los totales parciales
   customTotal = (index: number, data: any) => {
     if (this.data.data[index + 1] == undefined) {
       return true;

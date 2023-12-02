@@ -2,15 +2,13 @@ import {
   ITableFields,
   ITablePartial,
 } from '@shared/components/normal-grid/interfaces/table-options.interface';
-import {
-  getPartial,
-  getTotal,
-} from '@feature/components/reports/report-motor-without-serial-number/list/auxiliar/equipment-without-serial.methods';
+import { getPartial } from '@feature/components/reports/report110/list/auxiliar/equipment-with-same-registration.methods';
 import { EQUIPMENT_TABLE_CONFIG } from '@feature/components/reports/report110/list/auxiliar/equipment-with-same-registration.config';
+import { IEquipmentsWithSameRegistration } from '@feature/components/reports/report110/list/auxiliar/equipment-with-same-registration.interface';
 import {
-  IEquipmentReportData,
-  IEquipmentWSR,
-} from '@feature/components/reports/report110/list/auxiliar/equipment-with-same-registration.interface';
+  getMany,
+  getManyTotal,
+} from './equipment-with-same-registration.methods';
 
 export const EQUIPMENT_TABLE_FIELDS: ITableFields[] = [
   {
@@ -20,7 +18,7 @@ export const EQUIPMENT_TABLE_FIELDS: ITableFields[] = [
     filter: false,
     type: 'string',
     width: 10,
-    position: 'right',
+    position: 'center',
   },
   {
     field: 'legalPerson',
@@ -29,7 +27,7 @@ export const EQUIPMENT_TABLE_FIELDS: ITableFields[] = [
     filter: false,
     type: 'string',
     width: 10,
-    position: 'left',
+    position: 'center',
   },
   {
     field: 'count',
@@ -38,18 +36,28 @@ export const EQUIPMENT_TABLE_FIELDS: ITableFields[] = [
     filter: false,
     type: 'number',
     width: 10,
-    position: 'left',
+    position: 'center',
   },
 ];
 
 export const EQUIPMENT_PARTIAL_ROW: ITablePartial[] = [
-  { field: 'countCalc', label: 'Contador' },
-  { field: 'countCalcTota', label: 'TotalEquipos' },
+  { field: 'countCalac', label: 'nothing' },
+  { field: 'countEquip', label: 'TotalEquipos' },
 ];
 
-export const EQUIPMENT_PARTIAL_ROW_CALC = (originalData: IEquipmentWSR[]) => ({
+export const EQUIPMENT_PARTIAL_ROW_CALC = (
+  originalData: IEquipmentsWithSameRegistration[],
+) => ({
   countCalc: (data: any) => {
-    return getPartial<IEquipmentWSR>(
+    return getPartial<IEquipmentsWithSameRegistration>(
+      data,
+      'count',
+      EQUIPMENT_TABLE_CONFIG.groupByField!,
+      originalData,
+    ).toString();
+  },
+  countEquip: (data: any) => {
+    return getMany<IEquipmentsWithSameRegistration>(
       data,
       'count',
       EQUIPMENT_TABLE_CONFIG.groupByField!,
@@ -58,10 +66,11 @@ export const EQUIPMENT_PARTIAL_ROW_CALC = (originalData: IEquipmentWSR[]) => ({
   },
 });
 
-export const EQUIPMENT_TOTAL_ROW_CALC = (originalData: IEquipmentWSR[]) => ({
-  countCalcTotal: (data: any) => {
-    return getTotal<IEquipmentWSR>(
-      EQUIPMENT_TABLE_CONFIG.groupByField!,
+export const EQUIPMENT_TOTAL_ROW_CALC = (
+  originalData: IEquipmentsWithSameRegistration[],
+) => ({
+  countEquipTotal: (data: any) => {
+    return getManyTotal<IEquipmentsWithSameRegistration>(
       originalData,
     ).toString();
   },

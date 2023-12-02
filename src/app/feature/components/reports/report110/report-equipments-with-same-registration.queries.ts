@@ -13,10 +13,3 @@ export const GET_ALL_EQUIPMENT = gql`
     }
   }
 `;
-export const GET_COUNTRY = gql`
-  query getCountry($page: PaginateDTO!) {
-    getCountry(paginationDto: $page) {
-      
-    }
-  }
-`;
