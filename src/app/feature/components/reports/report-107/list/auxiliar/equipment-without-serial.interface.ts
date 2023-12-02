@@ -16,8 +16,8 @@ export interface IEquipmentReportData {
   province: string;
   brand: string;
   brandModelE: string;
-  technicalState: string;
-  currentSituation: string;
+  technicalState: ITechnicalState;
+  currentSituation: ICurrentSituation;
   legalPerson: ILegalPerson;
 }
 
@@ -25,4 +25,14 @@ export interface ILegalPerson {
   id: string;
   name: string;
   initials: string;
+}
+
+export interface ITechnicalState {
+  id: string;
+  name: string;
+}
+
+export interface ICurrentSituation {
+  id: string;
+  name: string;
 }

@@ -60,7 +60,6 @@ export class ListComponent {
     private readonly reportService: ReportEquipWithoutSerialNumberService,
   ) {
     this.reportService.findAllPagination(0, -1).subscribe((data) => {
-   
       for (const datum of data.items) {
         const legalPersonInfo = datum.legalPerson.name;
         console.log('el console log' + legalPersonInfo);
@@ -72,14 +71,12 @@ export class ListComponent {
           country: datum.province,
           brand: datum.brand,
           brandModelE: datum.brandModelE,
-          technicalState: datum.technicalState,
-          currentSituation: datum.currentSituation,
+          technicalState: datum.technicalState.name,
+          currentSituation: datum.currentSituation.name,
           legalPerson: datum.legalPerson.name,
         });
       }
 
-
-      
       // Este paso tengo que mejorarlo, el problema es que se deben actualizar los datos del
       // partial table para realizar los calculos parciales y total si es que lo tienen.
       // ReloadPartial
