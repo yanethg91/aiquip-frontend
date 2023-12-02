@@ -100,13 +100,11 @@ export class MenuItems {
               displayName: 'Normas de Equipos',
               // route: 'exploitation/equipment_standards',
               route: '',
-
             },
             {
               displayName: 'Conceptos del Modelo 126254',
               // route: 'exploitation/model_126254',
               route: '',
-
             },
           ],
         },
@@ -154,6 +152,10 @@ export class MenuItems {
             {
               displayName: 'Equipos sin matrícula',
               route: 'reports/report-unregistered-equipment',
+            },
+            {
+              displayName: 'Equipos con matrícula repetida',
+              route: 'reports/report110',
             },
           ],
         },
