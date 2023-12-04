@@ -25,6 +25,7 @@ export interface IEquipmentReportData {
     equipmentType: {
       name: string;
     };
+    code: string;
   };
   brandModelE: string;
   technicalState: ITechnicalState;

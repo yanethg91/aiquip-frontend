@@ -32,6 +32,7 @@ export const GET_ALL_EQUIPMENT = gql`
           equipmentType {
             name
           }
+          code
         }
       }
     }

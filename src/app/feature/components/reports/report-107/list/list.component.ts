@@ -63,7 +63,7 @@ export class ListComponent {
       for (const datum of data.items) {
         if (datum.sNumber != null) {
           this.data.data.push({
-            code: `${datum.sNumber} / ${datum.classifier.equipmentType.name}`,
+            code: `${datum.classifier.code} / ${datum.classifier.equipmentType.name}`,
             noInventary: datum.noInventary,
             sNumber: datum.sNumber,
             country: datum.classifier.country.name,
