@@ -7,9 +7,7 @@ import {
   getTotal,
 } from '@feature/components/reports/report-107/list/auxiliar/equipment-without-serial.methods';
 import { EQUIPMENT_TABLE_CONFIG } from '@feature/components/reports/report-107/list/auxiliar/equipment-without-serial.config';
-import {
-  IEquipmentReportData,
-} from '@feature/components/reports/report-107/list/auxiliar/equipment-without-serial.interface';
+import { IEquipmentReportData } from '@feature/components/reports/report-107/list/auxiliar/equipment-without-serial.interface';
 
 export const EQUIPMENT_TABLE_FIELDS: ITableFields[] = [
   {

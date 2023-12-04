@@ -16,9 +16,7 @@ import {
   EQUIPMENT_TOTAL_ROW_CALC,
 } from '@feature/components/reports/report-107/list/auxiliar/equipment-without-serial.auxiliar';
 import { EQUIPMENT_TABLE_CONFIG } from '@feature/components/reports/report-107/list/auxiliar/equipment-without-serial.config';
-import {
-  IEquipmentReportData,
-} from '@feature/components/reports/report-107/list/auxiliar/equipment-without-serial.interface';
+import { IEquipmentReportData } from '@feature/components/reports/report-107/list/auxiliar/equipment-without-serial.interface';
 
 @Component({
   selector: 'ai-list-equipment',
@@ -27,18 +25,15 @@ import {
 })
 export class ListComponent {
   lastValueInTable = new Set<string>();
-  
+
   tableFields: ITableFields[] = EQUIPMENT_TABLE_FIELDS;
 
-  
   tableTotal: ITablePartial[] = EQUIPMENT_PARTIAL_ROW;
 
-  
   tableConfig: Partial<ITableSettings> = EQUIPMENT_TABLE_CONFIG;
 
   data: ITableDataInterface = {
-    data: [
-    ],
+    data: [],
   };
 
   partial: ITablePartialCalc = {
@@ -70,26 +65,25 @@ export class ListComponent {
         }
       }
 
-      if (this.data.data.length === 0)
-      {
+      if (this.data.data.length === 0) {
         this.data.data.push({
-            code: "Sin datos",
-            noInventary: "Sin datos",
-            sNumber:  "Sin datos",
-            country:  "Sin datos",
-            brand:  "Sin datos",
-            brandModelE:  "Sin datos",
-            technicalState:  "Sin datos",
-            currentSituation:  "Sin datos",
-            legalPerson:  "Sin datos",
-          });
+          code: 'Sin datos',
+          noInventary: 'Sin datos',
+          sNumber: 'Sin datos',
+          country: 'Sin datos',
+          brand: 'Sin datos',
+          brandModelE: 'Sin datos',
+          technicalState: 'Sin datos',
+          currentSituation: 'Sin datos',
+          legalPerson: 'Sin datos',
+        });
       }
 
       this.partial = {
         totalPartial: EQUIPMENT_PARTIAL_ROW_CALC(
           this.data.data as IEquipmentReportData[],
         ),
-        
+
         tableTotal: EQUIPMENT_TOTAL_ROW_CALC(
           this.data.data as IEquipmentReportData[],
         ),
@@ -98,7 +92,6 @@ export class ListComponent {
     });
   }
 
- 
   customHeader(index: number, data: any) {
     if (!this.lastValueInTable) {
       this.lastValueInTable = new Set<string>();
@@ -117,7 +110,6 @@ export class ListComponent {
     }
   }
 
- 
   customTotal = (index: number, data: any) => {
     if (this.data.data[index + 1] == undefined) {
       return true;
