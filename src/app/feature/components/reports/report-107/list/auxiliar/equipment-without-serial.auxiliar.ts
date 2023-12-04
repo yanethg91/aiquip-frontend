@@ -9,7 +9,6 @@ import {
 import { EQUIPMENT_TABLE_CONFIG } from '@feature/components/reports/report-107/list/auxiliar/equipment-without-serial.config';
 import {
   IEquipmentReportData,
-  IEquipmentWithoutSerialInterface,
 } from '@feature/components/reports/report-107/list/auxiliar/equipment-without-serial.interface';
 
 export const EQUIPMENT_TABLE_FIELDS: ITableFields[] = [
@@ -88,6 +87,7 @@ export const EQUIPMENT_TABLE_FIELDS: ITableFields[] = [
 ];
 
 export const EQUIPMENT_PARTIAL_ROW: ITablePartial[] = [
+  //parche para cantidad de columnas
   { field: 'countCalc', label: 'Contador' },
   { field: 'depreciationValueCalc', label: 'depreciationValue' },
   { field: 'actualSituationCalc', label: 'actualSituationCalc' },
@@ -98,10 +98,10 @@ export const EQUIPMENT_PARTIAL_ROW: ITablePartial[] = [
 ];
 
 export const EQUIPMENT_PARTIAL_ROW_CALC = (
-  originalData: IEquipmentWithoutSerialInterface[],
+  originalData: IEquipmentReportData[],
 ) => ({
   countCalc: (data: any) => {
-    return getPartial<IEquipmentWithoutSerialInterface>(
+    return getPartial<IEquipmentReportData>(
       data,
       'count',
       EQUIPMENT_TABLE_CONFIG.groupByField!,
@@ -111,10 +111,10 @@ export const EQUIPMENT_PARTIAL_ROW_CALC = (
 });
 
 export const EQUIPMENT_TOTAL_ROW_CALC = (
-  originalData: IEquipmentWithoutSerialInterface[],
+  originalData: IEquipmentReportData[],
 ) => ({
   countCalcTotal: (data: any) => {
-    return getTotal<IEquipmentWithoutSerialInterface>(
+    return getTotal<IEquipmentReportData>(
       EQUIPMENT_TABLE_CONFIG.groupByField!,
       originalData,
     ).toString();

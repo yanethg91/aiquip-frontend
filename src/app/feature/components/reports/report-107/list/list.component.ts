@@ -18,7 +18,6 @@ import {
 import { EQUIPMENT_TABLE_CONFIG } from '@feature/components/reports/report-107/list/auxiliar/equipment-without-serial.config';
 import {
   IEquipmentReportData,
-  IEquipmentWithoutSerialInterface,
 } from '@feature/components/reports/report-107/list/auxiliar/equipment-without-serial.interface';
 
 @Component({
@@ -27,32 +26,27 @@ import {
   styleUrls: ['./list.component.scss'],
 })
 export class ListComponent {
-  // Normal Table
-  // Value to group the info
   lastValueInTable = new Set<string>();
-  //Declaration of the headers
+  
   tableFields: ITableFields[] = EQUIPMENT_TABLE_FIELDS;
 
-  // Calc row header
+  
   tableTotal: ITablePartial[] = EQUIPMENT_PARTIAL_ROW;
 
-  // Table Config
+  
   tableConfig: Partial<ITableSettings> = EQUIPMENT_TABLE_CONFIG;
 
   data: ITableDataInterface = {
     data: [
-      // Data to show in table
     ],
-    // Partials Calcs in table
   };
 
   partial: ITablePartialCalc = {
     totalPartial: EQUIPMENT_PARTIAL_ROW_CALC(
-      this.data.data as IEquipmentWithoutSerialInterface[],
+      this.data.data as IEquipmentReportData[],
     ),
-    // Total Clacs Int table. Please use the same name as above and add Total at the end
     tableTotal: EQUIPMENT_TOTAL_ROW_CALC(
-      this.data.data as IEquipmentWithoutSerialInterface[],
+      this.data.data as IEquipmentReportData[],
     ),
   };
 
@@ -61,7 +55,7 @@ export class ListComponent {
   ) {
     this.reportService.findAllPagination(0, -1).subscribe((data) => {
       for (const datum of data.items) {
-        if (datum.sNumber != null) {
+        if (datum.sNumber == null) {
           this.data.data.push({
             code: `${datum.classifier.code} / ${datum.classifier.equipmentType.name}`,
             noInventary: datum.noInventary,
@@ -76,21 +70,35 @@ export class ListComponent {
         }
       }
 
+      if (this.data.data.length === 0)
+      {
+        this.data.data.push({
+            code: "Sin datos",
+            noInventary: "Sin datos",
+            sNumber:  "Sin datos",
+            country:  "Sin datos",
+            brand:  "Sin datos",
+            brandModelE:  "Sin datos",
+            technicalState:  "Sin datos",
+            currentSituation:  "Sin datos",
+            legalPerson:  "Sin datos",
+          });
+      }
+
       this.partial = {
         totalPartial: EQUIPMENT_PARTIAL_ROW_CALC(
-          this.data.data as IEquipmentWithoutSerialInterface[],
+          this.data.data as IEquipmentReportData[],
         ),
-        // Total Clacs Int table. Please use the same name as above and add Total at the end
+        
         tableTotal: EQUIPMENT_TOTAL_ROW_CALC(
-          this.data.data as IEquipmentWithoutSerialInterface[],
+          this.data.data as IEquipmentReportData[],
         ),
       };
       console.log(this.data.data);
     });
   }
 
-  // Cuando tengan que agrupar por cabecera, pueden dejar este método tal y como esta.
-  // Solo deben tener en cuenta que el EQUIPMENT_TABLE_CONFIG.groupByField hace referencia al campo por el que se agrupa
+ 
   customHeader(index: number, data: any) {
     if (!this.lastValueInTable) {
       this.lastValueInTable = new Set<string>();
@@ -109,7 +117,7 @@ export class ListComponent {
     }
   }
 
-  // En este caso lo mismo que lo anterior, pero este agrupa los calculos de los totales parciales
+ 
   customTotal = (index: number, data: any) => {
     if (this.data.data[index + 1] == undefined) {
       return true;
