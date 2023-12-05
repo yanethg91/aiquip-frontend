@@ -2,7 +2,7 @@ import { ITableSettings } from '@shared/components/normal-grid/interfaces/table-
 
 export const EQUIPMENT_TABLE_CONFIG: Partial<ITableSettings> = {
   groupByField: 'code',
-  showInitialGroup: false,
+  showInitialGroup: true,
   showPartialTotal: true,
   showFooter: true,
 };

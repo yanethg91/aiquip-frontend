@@ -11,8 +11,8 @@ import { IEquipmentReportData } from '@feature/components/reports/report-107/lis
 
 export const EQUIPMENT_TABLE_FIELDS: ITableFields[] = [
   {
-    field: 'code',
-    label: 'Código / Tipo de equipo',
+    field: 'nothing',
+    label: '',
     sort: false,
     filter: false,
     type: 'string',

@@ -88,7 +88,6 @@ export class ListComponent {
           this.data.data as IEquipmentReportData[],
         ),
       };
-      console.log(this.data.data);
     });
   }
 
