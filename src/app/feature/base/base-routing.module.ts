@@ -179,6 +179,13 @@ const routes: Routes = [
                 '../components/reports/report-unregistered-equipment/report-unregistered-equipment.module'
               ).then((m) => m.ReportUnregisteredEquipment),
           },
+          {
+            path: 'report110',
+            loadChildren: () =>
+              import(
+                '../components/reports/report110/report-equipments-with-same-registration.module'
+              ).then((m) => m.ReportEquipmentsWithSameRegistrationModule),
+          },
         ],
       },
     ],
