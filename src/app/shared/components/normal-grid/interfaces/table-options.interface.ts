@@ -11,6 +11,7 @@ export interface ITableFields {
 export interface ITablePartial {
   label: string;
   field: string;
+  // width: number;
 }
 
 export interface ITableSettings {

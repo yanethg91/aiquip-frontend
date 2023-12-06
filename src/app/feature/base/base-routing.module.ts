@@ -166,6 +166,13 @@ const routes: Routes = [
               ).then((m) => m.ReportMotorWithoutSerialNumberModule),
           },
           {
+            path: 'report-equip-without-serial-number',
+            loadChildren: () =>
+              import(
+                '../components/reports/report-107/report-equip-without-serial-number.module'
+              ).then((m) => m.ReportEquipWithoutSerialNumberModule),
+          },
+          {
             path: 'report-unregistered-equipment',
             loadChildren: () =>
               import(

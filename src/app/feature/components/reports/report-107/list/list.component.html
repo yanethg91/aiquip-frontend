@@ -1,0 +1,50 @@
+<mat-card>
+  <mat-card-content>
+    <button
+      class="btn-width btn-right"
+      mat-icon-button
+      type="submit"
+      color="primary"
+    >
+      <mat-icon>print</mat-icon>
+    </button>
+
+    <mat-tab-group animationDuration="0ms">
+      <mat-tab label="Carátula">
+        <mat-card class="cardOF">
+          <mat-card-title class="tittleOF"> MICONS </mat-card-title>
+          <mat-card-title class="tittleOF">
+            Dirección de Equipos
+          </mat-card-title>
+          <mat-card-title class="tittleOF2">
+            Equipos por entidad y marca
+          </mat-card-title>
+        </mat-card>
+
+        <mat-card>
+          <mat-card-title class="subttileOF"> Fecha: </mat-card-title>
+          <mat-card-title class="subttileOF"> Entidades: </mat-card-title>
+          <mat-card-title class="subttileOF">
+            Incluye entidades subordinadas:
+          </mat-card-title>
+        </mat-card>
+      </mat-tab>
+
+      <mat-tab label="Equipos sin No. de serie">
+
+        <ng-container *ngIf="data.data.length > 0">
+        <ai-normal-grid [data]="data"
+                        [tableFields]="tableFields"
+                        [tableTotal]="tableTotal"
+                        [tableSettings]="tableConfig"
+                        [partial]="partial"
+                        [customHeader]="customHeader"
+                        [customTotal]="customTotal"> 
+                      </ai-normal-grid>
+
+        </ng-container>
+
+      </mat-tab>
+    </mat-tab-group>
+  </mat-card-content>
+</mat-card>
