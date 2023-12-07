@@ -40,8 +40,6 @@ export class CountryService
       orSearchFields,
     };
 
-
-
     return this.apollo
       .watchQuery({
         query: FIND_ALL_PAGINATION_COUNTRY,
