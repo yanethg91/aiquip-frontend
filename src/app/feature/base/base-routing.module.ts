@@ -181,6 +181,13 @@ const routes: Routes = [
           },
         ],
       },
+      {
+        path: 'requests-for-transfers-downgrades',
+        loadChildren: () =>
+          import(
+            '../components/list-requests-for-transfers-downgrades/list-requests-for-transfers-downgrades.module'
+          ).then((m) => m.ListRequestsForTransfersDowngradesModule),
+      },
     ],
   },
 
