@@ -1,7 +1,7 @@
 export const environment = {
   production: false,
   // version: packagejson?.version,
-  url: 'http://localhost:3003/graphql',
+  url: 'https://equipos-test.aicros.cu/backend',
   SECRET_KEY_LS: 'secret',
   uom: 'https://aiumo.aicros.cu/backend/graphql',
   geolocation: 'https://aigeo.aicros.cu/backend/graphql',
