@@ -20,7 +20,7 @@ ENV TZ=America/Havana \
 
 WORKDIR /home/node/app
 
-#COPY .npmrc.example /root/.npmrc
+COPY .npmrc.example /root/.npmrc
 COPY package*.json linux-x64-83_binding.node ./
 
 # uncomment the line below and add node_modules to .dockerignore
