@@ -39,6 +39,8 @@ build-image-with-kaniko-and-push-job:
       dotenv: build.env
   rules:
     - if: $CI_COMMIT_SHORT_SHA
+    - changes:
+      - develop
 
 test-job:
   # Ejecutando las pruebas necesarias, aún se encuentra en implementación
@@ -48,6 +50,9 @@ test-job:
     - sleep 3
     - echo "LAS VARIABLES EXPORTADAS SERÁN [PROJECT_IMAGE = $PROJECT_IMAGE] y [PROJECT_IMAGE_NAME = ${LOCAL_REGISTRY_DNS_PROJECT_PATH}/${LOCAL_IMAGE_NAME}] ..."
     - echo "EJECUCIÓN DE LAS PRUEBAS TERMINADA ..."
+  only:
+    # Garantizar que este pipeline solo se ejecute en la rama específica definida del Repo
+    - develop
 
 trigger-job:
   stage: trigger
@@ -59,3 +64,6 @@ trigger-job:
   trigger:
     project: $LOCAL_PROJECT_DEPLOYMENT
     branch: main
+  only:
+    # Garantizar que este pipeline solo se ejecute en la rama específica definida del Repo
+    - develop
