@@ -38,9 +38,9 @@ build-image-with-kaniko-and-push-job:
     reports:
       dotenv: build.env
   rules:
-    - if: $CI_COMMIT_SHORT_SHA
-    - changes:
-      - develop
+    - exists:
+      - $CI_COMMIT_SHORT_SHA
+    - if: '$CI_COMMIT_BRANCH == "develop"'
 
 test-job:
   # Ejecutando las pruebas necesarias, aún se encuentra en implementación
