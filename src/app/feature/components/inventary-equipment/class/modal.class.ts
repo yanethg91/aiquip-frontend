@@ -16,7 +16,7 @@ export abstract class ModalComponent<T> {
   protected readonly dialogRef: MatDialogRef<T> = inject(MatDialogRef<T>);
 
   protected readonly service: InventaryEquipmentService = inject(
-    InventaryEquipmentService
+    InventaryEquipmentService,
   );
 
   protected readonly equipmentClassService: ClasEqService =

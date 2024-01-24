@@ -39,6 +39,6 @@ export class InventaryEquipmentUpdateDto {
     public currentSituation?: IActSit,
     public technicalState?: ITechStates,
     public legalPerson?: ILegalPerson,
-    public province?: IProvince
+    public province?: IProvince,
   ) {}
 }
