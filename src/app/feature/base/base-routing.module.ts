@@ -8,6 +8,13 @@ const routes: Routes = [
     component: BaseComponent,
     children: [
       {
+        path: 'inv-eq',
+        loadChildren: () =>
+          import(
+            '../components/inventary-equipment/inventary-equipment.module'
+          ).then((m) => m.InventaryEquipmentModule),
+      },
+      {
         path: 'nomenclators',
         children: [
           {
@@ -113,13 +120,7 @@ const routes: Routes = [
           },
         ],
       },
-      {
-        path: 'inv-eq',
-        loadChildren: () =>
-          import('../components/inv-eq/inv-eq.module').then(
-            (m) => m.InvEqModule,
-          ),
-      },
+
       {
         path: 'reports',
         children: [

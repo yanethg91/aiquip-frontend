@@ -62,11 +62,6 @@ export class MenuItems {
               iconName: '',
               route: 'nomenclators/equips/clas-eq',
             },
-            {
-              displayName: 'Tipos de combustibles',
-              iconName: '',
-              route: '',
-            },
           ],
         },
         {

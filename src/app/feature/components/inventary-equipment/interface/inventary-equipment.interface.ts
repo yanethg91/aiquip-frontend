@@ -1,0 +1,42 @@
+import { IActSit } from '@feature/components/act-sit/interfaces/act-sit.interface';
+import { IClasEq } from '@feature/components/clas-eq/interface/clas-eq.interface';
+import { ITechStates } from '@feature/components/tech-states/interfaces/tech-states.interface';
+import { IUom } from './uom.interface';
+import { ILegalPerson } from './legal-person.interface';
+import { IProvince } from './province.interface';
+
+export interface IInventaryEquipment {
+  readonly id: string;
+  readonly classifier: IClasEq;
+  readonly noInventary: number;
+  readonly original: boolean;
+  readonly vin: string;
+  readonly tuition: string;
+  readonly sNumber: string;
+  readonly fundamental?: number;
+  readonly uomPF?: IUom;
+  readonly manofactureYear: number;
+  readonly startUp: number;
+  readonly adqValue: number;
+  readonly weigth: number;
+  readonly uomW: IUom;
+  readonly useLife: number;
+  readonly price: number;
+  readonly weigthG: number;
+  readonly uomWG: IUom;
+  readonly observation: string;
+  readonly sNumberE?: string;
+  readonly brandModelE?: string;
+  readonly power?: number;
+  readonly powerUom?: IUom;
+  readonly extent?: string;
+  readonly rin?: number;
+  readonly quantityT?: number;
+  readonly voltage?: number;
+  readonly amperage?: number;
+  readonly quantityB?: number;
+  readonly currentSituation: IActSit;
+  readonly technicalState: ITechStates;
+  readonly legalPerson?: ILegalPerson;
+  readonly province?: IProvince;
+}
