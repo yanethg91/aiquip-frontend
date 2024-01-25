@@ -10,21 +10,21 @@
       </button>
 
 <mat-tab-group  animationDuration="0ms"  >
-  <mat-tab label="Carátula"> 
+  <mat-tab label="Carátula">
     <mat-card class="cardOF">
       <mat-card-title class="tittleOF">
         MICONS
-      </mat-card-title>  
+      </mat-card-title>
       <mat-card-title class="tittleOF">
         Dirección de Equipos
-      </mat-card-title>  
+      </mat-card-title>
       <mat-card-title class="tittleOF2">
         Tabla 406
-      </mat-card-title>  
+      </mat-card-title>
     </mat-card>
     <mat-card>
 
-      
+
       <mat-card-title class="subttileOF">
         Fecha:
       </mat-card-title>
@@ -36,111 +36,23 @@
       </mat-card-title>
 
     </mat-card>
-  
+
   </mat-tab>
   <mat-tab label="Tabla 406">
 
-  
-    
-      <ai-mat-data-table
-        #tabla
-        [verticalLine]="true"
-        
-      >
-        <ai-mat-column-table
-          title="Código/Tipo de Equipo"
-          matColumnDef="id"
-          type="string"
-          [sort]="true"
-          [filter]="false"
-          minWidth="50px"
-        >
-        </ai-mat-column-table>
+    <ng-container *ngIf="data.data.length > 0">
 
-        <ai-mat-column-table
-        title="Siglas"
-        matColumnDef="acronym"
-        type="string"
-        [sort]="true"
-        [filter]="false"
-        minWidth="50px"
-      >
-      </ai-mat-column-table>
 
-      <ai-mat-column-table
-          title="Marca"
-          matColumnDef="trademark"
-          type="string"
-          [sort]="true"
-          [filter]="false"
-          minWidth="50px"
-        >
-        </ai-mat-column-table>
+      <ai-normal-grid [data]="data"
+                      [tableFields]="tableFields"
+                      [tableTotal]="tableTotal"
+                      [tableSettings]="tableConfig"
+                      [partial]="partial"
+                      [customHeader]="customHeader"
+                      [customTotal]="customTotal"> </ai-normal-grid>
 
-         <ai-mat-column-table
-          title="Modelo"
-          matColumnDef="model"
-          type="string"
-          [sort]="true"
-          [filter]="false"
-          minWidth="50px"
-        >
-        </ai-mat-column-table>
+      </ng-container>
 
-       <ai-mat-column-table
-          title="No. inventario"
-          matColumnDef="serial"
-          type="string"
-          [sort]="true"
-          [filter]="false"
-          minWidth="50px"
-        >
-        </ai-mat-column-table>
-       
-         <ai-mat-column-table
-          title="País"
-          matColumnDef="country"
-          type="string"
-          [sort]="true"
-          [filter]="false"
-          minWidth="50px"
-        >
-        </ai-mat-column-table>
-
-        <ai-mat-column-table
-          title="Código"
-          matColumnDef="ccode"
-          type="string"
-          [sort]="true"
-          [filter]="false"
-          minWidth="50px"
-        >
-        </ai-mat-column-table>
-
-        <ai-mat-column-table
-        title="Matrícula"
-        matColumnDef="tuition"
-        type="string"
-        [sort]="true"
-        [filter]="false"
-        minWidth="50px"
-      >
-      </ai-mat-column-table>
-
-      <ai-mat-column-table
-      title="Estado técnico"
-      matColumnDef="state"
-      type="string"
-      [sort]="true"
-      [filter]="false"
-      minWidth="50px"
-    >
-    </ai-mat-column-table>
-      </ai-mat-data-table> 
-
-      
-      
-      
   </mat-tab>
 
 </mat-tab-group>
