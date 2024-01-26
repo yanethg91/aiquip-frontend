@@ -6,6 +6,6 @@ import { Report406RoutingModule } from './report406-routing.module';
 @NgModule({
   declarations: [],
   imports: [CommonModule, Report406RoutingModule],
-  providers: [Report406Service],
+  providers: [],
 })
 export class Report406Module {}

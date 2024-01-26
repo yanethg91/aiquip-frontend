@@ -19,6 +19,7 @@ import { TitleComponent } from '@shared/components/title/title.component';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatTabsModule } from '@angular/material/tabs';
 import { NormalGridModule } from '@shared/components/normal-grid/normal-grid.module';
+import { Report406Service } from '../report406.service';
 
 @NgModule({
   declarations: [ListComponent],
@@ -41,5 +42,6 @@ import { NormalGridModule } from '@shared/components/normal-grid/normal-grid.mod
     NormalGridModule,
   ],
   exports: [ListComponent],
+  providers: [Report406Service],
 })
 export class ListModule {}
