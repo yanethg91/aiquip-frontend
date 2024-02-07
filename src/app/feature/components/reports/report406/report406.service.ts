@@ -40,10 +40,6 @@ export class Report406Service {
         key: 'equipment.classifier',
         alias: 'classifier',
       },
-      {
-        key: 'equipment.code',
-        alias: 'code',
-      },
     ];
 
     return this.apollo

@@ -15,11 +15,7 @@ import {
   EQUIPMENT_TOTAL_ROW_CALC,
 } from '@feature/components/reports/report406/list/auxiliar/report406-auxiliar';
 import { EQUIPMENT_TABLE_CONFIG } from '@feature/components/reports/report406/list/auxiliar/report406-config';
-import { EXAMPLE_DATA } from '@feature/components/reports/report406/list/auxiliar/example.data';
-import {
-  IReport406Data,
-  IReport406Interface,
-} from '@feature/components/reports/report406/list/auxiliar/report406-interface';
+import { IReport406Interface } from '@feature/components/reports/report406/list/auxiliar/report406-interface';
 import { Report406Service } from '../report406.service';
 
 @Component({
@@ -63,6 +59,7 @@ export class ListComponent {
     this.reportService.findAllPagination(0, -1).subscribe((data) => {
       // Cuando tengan datos en la tabla equipo borren la línea de abajo. Es solo para que vean como queda
       // data.items = EXAMPLE_DATA;
+
 
       // Ojo, a la tabla no le van a pasar directamente el data, tienen que transformarlo a como van a mostrar la tabla. Pueden guiarse por los fields que pongan en el table header.
       // Les recomiendo hacer esto en vez de tirar todos los datos ya que les será más dificil acceder a los datos después.

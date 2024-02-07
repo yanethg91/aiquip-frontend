@@ -98,48 +98,48 @@ export class ModalPresenter extends FormGroup<ICreateFormEquipment> {
   ) {
     super({
       // Falta annadir validacion de campos Unicos
-      noInventary: new ENoIControl(),
-      original: new EOriginalControl(),
-      vin: new EVinControl(),
-      tuition: new ETuitionControl(),
-      sNumber: new ESNumberControl(),
-      fundamental: new EFundamentalControl(),
-      uomPF: new FormControl<IUom>({} as IUom, { nonNullable: true }),
-      manofactureYear: new EManofactureControl(),
-      startUp: new EStartUpControl(),
-      adqValue: new EAdqValueControl(),
-      weigth: new EWeigthControl(),
-      uomW: new FormControl<IUom>({} as IUom, { nonNullable: true }),
-      uselife: new EUseLifeControl(),
-      price: new EPriceControl(),
-      weigthG: new EWeigthGControl(),
-      uomWG: new FormControl<IUom>({} as IUom, { nonNullable: true }),
-      observation: new EObservationControl(),
-      sNumberE: new ESNumberEControl(),
-      brandModelE: new EBrandModelControl(),
-      power: new EPowerControl(),
-      powerUpm: new FormControl<IUom>({} as IUom, { nonNullable: true }),
-      extent: new EExtentControl(),
-      rin: new ERinControl(),
-      quantityT: new EQuantityTControl(),
-      voltage: new EVoltageControl(),
+      adqValue: new EAdqValueControl(), // valor de adquisición
       amperage: new EAmperageControl(),
-      quantityB: new EQuantityBControl(),
+      brandModelE: new EBrandModelControl(), // Marca
       classifier: new FormControl<IClasEq>({} as IClasEq, {
         nonNullable: true,
-      }),
+      }), // codigo
       currentSituation: new FormControl<IActSit>({} as IActSit, {
         nonNullable: true,
-      }),
-      technicalState: new FormControl<ITechStates>({} as ITechStates, {
-        nonNullable: true,
-      }),
-      province: new FormControl<IProvince>({} as IProvince, {
-        nonNullable: true,
-      }),
+      }), // situacion actual
+      extent: new EExtentControl(),
+      fundamental: new EFundamentalControl(), // parámetro fundamental
       legalPerson: new FormControl<ILegalPerson>({} as ILegalPerson, {
         nonNullable: true,
       }),
+      manofactureYear: new EManofactureControl(), // Año de referencia
+      noInventary: new ENoIControl(), // Numero de inventario
+      original: new EOriginalControl(), // Original
+      observation: new EObservationControl(), // Observaciones
+      price: new EPriceControl(), // Precio
+      power: new EPowerControl(),
+      powerUpm: new FormControl<IUom>({} as IUom, { nonNullable: true }),
+      province: new FormControl<IProvince>({} as IProvince, {
+        nonNullable: true,
+      }), // Provincia
+      quantityT: new EQuantityTControl(),
+      quantityB: new EQuantityBControl(),
+      rin: new ERinControl(),
+      startUp: new EStartUpControl(), // año de puesta en marcha
+      sNumber: new ESNumberControl(), // número de serie
+      sNumberE: new ESNumberEControl(),
+      tuition: new ETuitionControl(), // Matricula
+      technicalState: new FormControl<ITechStates>({} as ITechStates, {
+        nonNullable: true,
+      }), // estado técnico
+      uomPF: new FormControl<IUom>({} as IUom, { nonNullable: true }), // UM de provincia
+      uomW: new FormControl<IUom>({} as IUom, { nonNullable: true }), // UM
+      uomWG: new FormControl<IUom>({} as IUom, { nonNullable: true }),
+      uselife: new EUseLifeControl(), // vida util
+      vin: new EVinControl(), // VIN
+      voltage: new EVoltageControl(),
+      weigth: new EWeigthControl(), // Peso neto
+      weigthG: new EWeigthGControl(), // Peso bruto
     });
     this.loadClassifier();
   }
