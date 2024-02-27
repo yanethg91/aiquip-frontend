@@ -19,6 +19,7 @@ import { TitleComponent } from '@shared/components/title/title.component';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatRadioModule } from '@angular/material/radio';
 import { MatSelectModule } from '@angular/material/select';
+import { MatCheckboxModule } from '@angular/material/checkbox';
 
 @NgModule({
   declarations: [ListComponent],
@@ -39,6 +40,7 @@ import { MatSelectModule } from '@angular/material/select';
     MatFormFieldModule,
     MatRadioModule,
     MatSelectModule,
+    MatCheckboxModule,
   ],
   exports: [ListComponent],
 })
