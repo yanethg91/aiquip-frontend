@@ -50,7 +50,7 @@ export class ListComponent {
     this.dialog
       .open(CreateComponent, {
         disableClose: true,
-        width: '800px',
+        width: '900px',
         // height: '1500px',
       })
       .afterClosed()

@@ -6,6 +6,8 @@ import { AllowedOperation } from '@shared/components/data-grid/component/enum/pa
 import { ModalComponent } from '../class/modal.class';
 import { IInventaryEquipment } from '../interface/inventary-equipment.interface';
 import { SnackBarMessageEnum } from '@shared/enums/snack-bar-message.enum copy';
+import { GlobalFormInputsMessage } from '@shared/enums/globals-form-messages.enum';
+import { FormValidationErrorNameEnum } from '@shared/enums/form-validation-error-name.enum';
 
 @Component({
   selector: 'ai-inventary-equipment-modal',
@@ -19,6 +21,12 @@ export class EditComponent
   extends ModalComponent<EditComponent>
   implements OnInit
 {
+  // Mensajes para los inputs
+  globalFormInputsMessage = GlobalFormInputsMessage;
+  formValidationErrorNameEnum = FormValidationErrorNameEnum;
+  inputRequeried = GlobalFormInputsMessage.INPUT_REQUIERED;
+  nameMsg = GlobalFormInputsMessage.INPUT_BRAND;
+
   readonly type: CrudDialogTypeEnum = CrudDialogTypeEnum.EDIT;
 
   page: IPaginateDTO = {
@@ -118,7 +126,7 @@ export class EditComponent
         error: () => {
           this.snackBarService.openSnackBar(
             SnackBarMessageEnum.UPDATE_ERROR,
-            'error'
+            'error',
           );
         },
       });

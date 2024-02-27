@@ -1,6 +1,4 @@
-
-
- <ai-title
+<ai-title
   mat-dialog-title
   cdkDrag
   cdkDragHandle
@@ -12,350 +10,380 @@
 
 <div mat-dialog-content>
   <form class="container form-container" [formGroup]="formPresenter">
-  <mat-horizontal-stepper [@.disabled]="true" labelPosition="bottom" linear>
-    <mat-step label="Datos del clasificador">
-      <div
-        class="container form-container"
-        fxLayout="row"
-      >
-        <ai-auto-complete
-         (ngModelChange)="showEnable()"
-         style="padding-right: 10%"
-         class="required"
-         appearance="standard"
-         formControlName="classifier"
-         [datasource]="formPresenter.classifierDataSource"
-         [showExpr]="formPresenter.showExprC"
-         [label]="'Código:'"
-         [fields]="formPresenter.fieldsClassifier"
-         [(ngModel)]="formPresenter.fieldValueC">
-
-        </ai-auto-complete>
-        
-        <ai-auto-complete
-          style="padding-right: 10%"
-          class="required"
-          appearance="standard"
-          formControlName="brandModelE"
-          [datasource]="formPresenter.brandDataSource"
-          [showExpr]="formPresenter.showExprB"
-          [label]="'Marca:'"
-          [fields]="formPresenter.fieldsBrand"
-          [(ngModel)]="formPresenter.fieldValueB"
-        ></ai-auto-complete>
-
-        
-        <ai-auto-complete
-        
-          style="padding-right: 10%"
-          class="required"
-          appearance="standard"
-          [datasource]="formPresenter.modelDataSource"
-          [showExpr]="formPresenter.showExprMo"
-          [label]="'Modelo:'"
-          [fields]="formPresenter.fieldsModel"
-          [(ngModel)]="formPresenter.fieldValueMo"
-        ></ai-auto-complete>
-      </div>
-      <div
-        class="container form-container"
-        fxLayout="row"
-      >
-        <ai-auto-complete
-          style="padding-right: 10%"
-          class="required"
-          appearance="standard"
-          [datasource]="formPresenter.equipmentTypeDataSource"
-          [showExpr]="formPresenter.showExprE"
-          [label]="'Tipo de Equipo:'"
-          [fields]="formPresenter.fieldsEquipmentType"
-          [(ngModel)]="formPresenter.fieldValueE"
-        ></ai-auto-complete>
-
-        <ai-auto-complete
-          style="padding-right: 10%"
-          class="required"
-          appearance="standard"
-          formControlName="province"
-          [datasource]="formPresenter.countryDataSource"
-          [showExpr]="formPresenter.showExprCo"
-          [label]="'País'"
-          [fields]="formPresenter.fieldsCountry"
-          [(ngModel)]="formPresenter.fieldValueCo"
-        ></ai-auto-complete>
-
-        <ai-auto-complete
-          style="padding-right: 10%"
-          class="required"
-          appearance="standard"
-          [datasource]="formPresenter.machineryTypeDataSource"
-          [showExpr]="formPresenter.showExprMa"
-          [label]="'Tipo de Maquinaria:'"
-          [fields]="formPresenter.fieldsMachineryType"
-          [(ngModel)]="formPresenter.fieldValueMa"
-        >
-          <mat-select placeholder="Tipo de maquinaria">
-            <mat-option></mat-option>
-          </mat-select>
-        </ai-auto-complete>
-      </div>
-
-      <mat-card>
-        <mat-card-content>
-          <ai-mat-data-table
-            [selectAvailable]="true"
-            #tabla
-            [verticalLine]="true"
-          >
-            <ai-mat-select-footer-cell matColumnDef="select">
-              <td mat-footer-cell *matFooterCellDef></td>
-            </ai-mat-select-footer-cell>
-
-            <ai-mat-column-table
-              title="Clasificador de equipos"
-              matColumnDef="id"
-              type="string"
-              [sort]="true"
-              minWidth="50px"
-            >
-              <td mat-cell *matCellDef="let row" class="text-left"></td>
-            </ai-mat-column-table>
-
-            <ai-mat-column-table
-              title="Marca"
-              matColumnDef="trademark"
-              type="string"
-              [sort]="true"
-              minWidth="50px"
-            >
-              <td mat-cell *matCellDef="let row" class="text-left"></td>
-            </ai-mat-column-table>
-
-            <ai-mat-column-table
-              title="Modelo"
-              matColumnDef="model"
-              type="string"
-              [sort]="true"
-              minWidth="50px"
-            >
-              <td mat-cell *matCellDef="let row" class="text-left"></td>
-            </ai-mat-column-table>
-
-            <ai-mat-column-table
-              title="Tipo de equipo"
-              matColumnDef="typeEq"
-              type="string"
-              [sort]="true"
-              minWidth="50px"
-            >
-              <td mat-cell *matCellDef="let row" class="text-left"></td>
-            </ai-mat-column-table>
-
-            <ai-mat-column-table
-              title="País"
-              matColumnDef="country"
-              type="string"
-              [sort]="true"
-              minWidth="50px"
-            >
-              <td mat-cell *matCellDef="let row" class="text-left"></td>
-            </ai-mat-column-table>
-
-            <ai-mat-column-table
-              title="Tipo de maquinaria"
-              matColumnDef="machenary_type"
-              type="string"
-              [sort]="true"
-              minWidth="50px"
-            >
-              <td mat-cell *matCellDef="let row" class="text-left"></td>
-            </ai-mat-column-table>
-
-            <ai-mat-paginator-data-table> </ai-mat-paginator-data-table>
-
-            <ai-mat-error-data-table>
-              Existen problemas al cargar los datos.
-              <br />
-              <button
-                mat-raised-button
-                color="warn"
-                (click)="tabla.reloadData()"
-              >
-                Recargar
-              </button>
-            </ai-mat-error-data-table>
-          </ai-mat-data-table>
-        </mat-card-content>
-      </mat-card>
-    </mat-step>
-
-    <mat-step label="Datos primarios">
-      <div
-        class="container form-container"
-        fxLayout="row"
-      >
-        <div
-          class="container form-container"
-          fxLayout="column"
-          style="padding-right: 10%"
-        >
-          <mat-form-field appearance="standard" style="padding-right: 5%">
-            <mat-label class="required">No. inventario:</mat-label>
-            <input matInput formControlName="noInventary" type="text" />
-          </mat-form-field>
-
-          <mat-form-field appearance="standard" style="padding-right: 5%">
-            <mat-label class="required">Matrícula:</mat-label>
-            <input matInput formControlName="tuition" type="text" />
-          </mat-form-field>
-
-          <mat-form-field appearance="standard" style="padding-right: 5%">
-            <mat-label class="required">Año de fabricación:</mat-label>
-            <input matInput formControlName="manofactureYear" type="text" />
-          </mat-form-field>
-
-          <mat-form-field appearance="standard" style="padding-right: 5%">
-            <mat-label class="required">Año de puesta en marcha:</mat-label>
-            <input matInput formControlName="startUp" type="text" />
-          </mat-form-field>
-
-          <mat-form-field appearance="standard" style="padding-right: 5%">
-            <mat-label class="required">Valor inicial:</mat-label>
-            <input matInput formControlName="" type="text" /> 
-            <!-- Pendiente -->
-          </mat-form-field>
-        </div>
-        <div
-          class="container form-container"
-          fxLayout="column"
-          style="padding-right: 10%"
-        >
-          <mat-form-field appearance="standard" style="padding-right: 5%">
-            <mat-label>VIN:</mat-label>
-            <input matInput formControlName="vin" type="text" />
-          </mat-form-field>
-
-          <mat-form-field appearance="standard" style="padding-right: 5%">
-            <mat-label class="required">No. serie:</mat-label>
-            <input matInput formControlName="sNumber" type="text" />
-          </mat-form-field>
-
-          <mat-form-field formControlName="currentSituation" appearance="standard" style="padding-right: 5%">
-            <mat-select class="required" placeholder="Situación actual">
-              <mat-option></mat-option>
-            </mat-select>
-          </mat-form-field>
-
-          <mat-form-field appearance="standard" style="padding-right: 5%">
-            <mat-label class="required">Valor de adquisición:</mat-label>
-            <input matInput formControlName="adqValue" type="text" />
-          </mat-form-field>
-
-          <mat-form-field appearance="standard" style="padding-right: 5%">
-            <mat-label class="required">Precio:</mat-label>
-            <input matInput formControlName="price" type="text" />
-          </mat-form-field>
-        </div>
-
-        <div
-          class="container form-container"
-          fxLayout="column"
-          style="padding-right: 10%"
-        >
-          <mat-form-field formControlName="original" appearance="standard" style="padding-right: 5%">
-            <mat-select class="required" placeholder="Original:">
-              <mat-option></mat-option>
-            </mat-select>
-          </mat-form-field>
-
-          <mat-form-field appearance="standard" style="padding-right: 5%">
-            <mat-label class="required">Parámetro fundamental:</mat-label>
-            <input matInput formControlName="fundamental" type="text" />
-          </mat-form-field>
-
-          <mat-form-field formControlName="technicalState" appearance="standard" style="padding-right: 5%">
-            <mat-select class="required" placeholder="Estados ténicos:">
-              <mat-option></mat-option>
-            </mat-select>
-          </mat-form-field>
-
-          <mat-form-field appearance="standard" style="padding-right: 5%">
-            <mat-label class="required">Peso neto:</mat-label>
-            <input matInput formControlName="weigth" type="text" />
-          </mat-form-field>
-
-          <mat-form-field appearance="standard" style="padding-right: 5%">
-            <mat-label class="required">Peso bruto:</mat-label>
-            <input matInput formControlName="weigthG" type="text" />
-          </mat-form-field>
-        </div>
-
-        <div
-          class="container form-container"
-          fxLayout="column"
-          style="padding-right: 10%"
-        >
-        <mat-form-field appearance="standard" style="padding-right: 5%">
-          <mat-label class="required">Vida útil:</mat-label>
-          <input matInput formControlName="useLife" type="text" />
-        </mat-form-field>
-
-        <mat-form-field formControlName="uomW" appearance="standard" style="padding-right: 5%">
-          <mat-select class="required" placeholder="UM:">
-            <mat-option></mat-option>
-          </mat-select>
-        </mat-form-field>
-
-        
+    <mat-horizontal-stepper [@.disabled]="true" labelPosition="bottom" linear>
+      <mat-step label="Datos del clasificador">
+        <div class="container form-container" fxLayout="row">
           <ai-auto-complete
-          style="padding-right: 5%"
-          class="required"
-          appearance="standard"
-          formControlName="province"
-          [datasource]="formPresenter.provinceDataSource"
-          [showExpr]="formPresenter.showExprPr"
-          [label]="'Provincia'"
-          [fields]="formPresenter.fieldsProvince"
-          [(ngModel)]="formPresenter.fieldValuePr"
-        ></ai-auto-complete>
+            (ngModelChange)="showEnable()"
+            style="padding-right: 10%"
+            appearance="standard"
+            formControlName="classifier"
+            [datasource]="formPresenter.classifierDataSource"
+            [showExpr]="formPresenter.showExprC"
+            [label]="'Código:'"
+            [fields]="formPresenter.fieldsClassifier"
+            [(ngModel)]="formPresenter.fieldValueC"
+          >
+          </ai-auto-complete>
 
-        <mat-form-field formControlName="uomPF"  appearance="standard" style="padding-right: 5%">
-          <mat-select class="required" placeholder="UM:">
-            <mat-option></mat-option>
-          </mat-select>
+          <ai-auto-complete
+            style="padding-right: 10%"
+            appearance="standard"
+            formControlName="brandModelE"
+            [datasource]="formPresenter.brandDataSource"
+            [showExpr]="formPresenter.showExprB"
+            [label]="'Marca:'"
+            [fields]="formPresenter.fieldsBrand"
+            [(ngModel)]="formPresenter.fieldValueB"
+          ></ai-auto-complete>
+
+          <ai-auto-complete
+            style="padding-right: 10%"
+            appearance="standard"
+            [datasource]="formPresenter.modelDataSource"
+            [showExpr]="formPresenter.showExprMo"
+            [label]="'Modelo:'"
+            [fields]="formPresenter.fieldsModel"
+            [(ngModel)]="formPresenter.fieldValueMo"
+          ></ai-auto-complete>
+        </div>
+        <div class="container form-container" fxLayout="row">
+          <ai-auto-complete
+            style="padding-right: 10%"
+            appearance="standard"
+            [datasource]="formPresenter.equipmentTypeDataSource"
+            [showExpr]="formPresenter.showExprE"
+            [label]="'Tipo de Equipo:'"
+            [fields]="formPresenter.fieldsEquipmentType"
+            [(ngModel)]="formPresenter.fieldValueE"
+          ></ai-auto-complete>
+
+          <ai-auto-complete
+            style="padding-right: 10%"
+            appearance="standard"
+            formControlName="province"
+            [datasource]="formPresenter.countryDataSource"
+            [showExpr]="formPresenter.showExprCo"
+            [label]="'País'"
+            [fields]="formPresenter.fieldsCountry"
+            [(ngModel)]="formPresenter.fieldValueCo"
+          ></ai-auto-complete>
+
+          <ai-auto-complete
+            style="padding-right: 10%"
+            appearance="standard"
+            [datasource]="formPresenter.machineryTypeDataSource"
+            [showExpr]="formPresenter.showExprMa"
+            [label]="'Tipo de Maquinaria:'"
+            [fields]="formPresenter.fieldsMachineryType"
+            [(ngModel)]="formPresenter.fieldValueMa"
+          >
+            <mat-select placeholder="Tipo de maquinaria">
+              <mat-option></mat-option>
+            </mat-select>
+          </ai-auto-complete>
+        </div>
+
+        <mat-card>
+          <mat-card-content>
+            <ai-mat-data-table
+              [selectAvailable]="true"
+              #tabla
+              [verticalLine]="true"
+            >
+              <ai-mat-select-footer-cell matColumnDef="select">
+                <td mat-footer-cell *matFooterCellDef></td>
+              </ai-mat-select-footer-cell>
+
+              <ai-mat-column-table
+                title="Clasificador de equipos"
+                matColumnDef="id"
+                type="string"
+                [sort]="true"
+                minWidth="50px"
+              >
+                <td mat-cell *matCellDef="let row" class="text-left"></td>
+              </ai-mat-column-table>
+
+              <ai-mat-column-table
+                title="Marca"
+                matColumnDef="trademark"
+                type="string"
+                [sort]="true"
+                minWidth="50px"
+              >
+                <td mat-cell *matCellDef="let row" class="text-left"></td>
+              </ai-mat-column-table>
+
+              <ai-mat-column-table
+                title="Modelo"
+                matColumnDef="model"
+                type="string"
+                [sort]="true"
+                minWidth="50px"
+              >
+                <td mat-cell *matCellDef="let row" class="text-left"></td>
+              </ai-mat-column-table>
+
+              <ai-mat-column-table
+                title="Tipo de equipo"
+                matColumnDef="typeEq"
+                type="string"
+                [sort]="true"
+                minWidth="50px"
+              >
+                <td mat-cell *matCellDef="let row" class="text-left"></td>
+              </ai-mat-column-table>
+
+              <ai-mat-column-table
+                title="País"
+                matColumnDef="country"
+                type="string"
+                [sort]="true"
+                minWidth="50px"
+              >
+                <td mat-cell *matCellDef="let row" class="text-left"></td>
+              </ai-mat-column-table>
+
+              <ai-mat-column-table
+                title="Tipo de maquinaria"
+                matColumnDef="machenary_type"
+                type="string"
+                [sort]="true"
+                minWidth="50px"
+              >
+                <td mat-cell *matCellDef="let row" class="text-left"></td>
+              </ai-mat-column-table>
+
+              <ai-mat-paginator-data-table> </ai-mat-paginator-data-table>
+
+              <ai-mat-error-data-table>
+                Existen problemas al cargar los datos.
+                <br />
+                <button
+                  mat-raised-button
+                  color="warn"
+                  (click)="tabla.reloadData()"
+                >
+                  Recargar
+                </button>
+              </ai-mat-error-data-table>
+            </ai-mat-data-table>
+          </mat-card-content>
+        </mat-card>
+      </mat-step>
+
+      <mat-step label="Datos primarios">
+        <div class="container form-container" fxLayout="row">
+          <div
+            class="container form-container"
+            fxLayout="column"
+            style="padding-right: 3%;"
+          >
+            <mat-form-field appearance="standard">
+              <mat-label class="required">No. inventario:</mat-label>
+              <input matInput formControlName="noInventary" type="text"
+              appInputNoEmoji [placeholder]="globalFormInputsMessage.INPUT_CODE_S"
+              [maxlength]="10"/>
+            </mat-form-field>
+
+            <mat-form-field appearance="standard">
+              <mat-label class="required">Matrícula:</mat-label>
+              <input matInput formControlName="tuition" type="text"
+              appInputNoEmoji [placeholder]="globalFormInputsMessage.INPUT_TUITION"
+              [maxlength]="7"/>
+            </mat-form-field>
+
+            <mat-form-field appearance="standard">
+              <mat-label class="required">Año de fabricación:</mat-label>
+              <input matInput formControlName="manofactureYear" type="text"
+              appInputNoEmoji [placeholder]="globalFormInputsMessage.INPUT_YEAR"
+              [maxlength]="4"/>
+            </mat-form-field>
+
+            <mat-form-field appearance="standard">
+              <mat-label class="required">Año de puesta en marcha:</mat-label>
+              <input matInput formControlName="startUp" type="text"
+              appInputNoEmoji [placeholder]="globalFormInputsMessage.INPUT_YEAR"
+              [maxlength]="4"/>
+            </mat-form-field>
+
+            <mat-form-field appearance="standard">
+              <mat-label class="required">Valor inicial:</mat-label>
+              <input matInput formControlName="" type="text"
+              appInputNoEmoji [placeholder]="globalFormInputsMessage.INPUT_CODE_S"
+              [maxlength]="10"/>
+              <!-- Pendiente -->
+            </mat-form-field>
+          </div>
+          <div
+            class="container form-container"
+            fxLayout="column"
+            class="space"
+            style="padding-right: 3%;"
+          >
+            <mat-form-field appearance="standard">
+              <mat-label>VIN:</mat-label>
+              <input matInput formControlName="vin" type="text"
+              appInputNoEmoji [placeholder]="globalFormInputsMessage.INPUT_CODE_S"
+              [maxlength]="17"/>
+            </mat-form-field>
+
+            <mat-form-field appearance="standard">
+              <mat-label class="required">No. serie:</mat-label>
+              <input matInput formControlName="sNumber" type="text"
+              appInputNoEmoji [placeholder]="globalFormInputsMessage.INPUT_CODE_S"
+              [maxlength]="10"/>
+            </mat-form-field>
+
+            <mat-form-field
+              formControlName="currentSituation"
+              appearance="standard"
+            >
+              <mat-select class="required" placeholder="Situación actual">
+                <mat-option></mat-option>
+              </mat-select>
+            </mat-form-field>
+
+            <mat-form-field appearance="standard">
+              <mat-label class="required">Valor de adquisición:</mat-label>
+              <input matInput formControlName="adqValue" type="text"
+              appInputNoEmoji [placeholder]="globalFormInputsMessage.INPUT_CODE_S"
+              [maxlength]="10"/>
+            </mat-form-field>
+
+            <mat-form-field appearance="standard">
+              <mat-label class="required">Precio:</mat-label>
+              <input matInput formControlName="price" type="text"
+              appInputNoEmoji [placeholder]="globalFormInputsMessage.INPUT_CODE_S"
+              [maxlength]="10"/>
+            </mat-form-field>
+          </div>
+
+          <div
+            class="container form-container"
+            fxLayout="column"
+            style="padding-right: 3%;"
+          >
+            <mat-form-field
+              formControlName="original"
+              appearance="standard"
+            >
+              <mat-select class="required" placeholder="Original:">
+                <mat-option></mat-option>
+              </mat-select>
+            </mat-form-field>
+
+            <mat-form-field appearance="standard">
+              <mat-label class="required">Parámetro fundamental:</mat-label>
+              <input matInput formControlName="fundamental" type="text"
+              appInputNoEmoji [placeholder]="globalFormInputsMessage.INPUT_LETTERS"
+              [maxlength]="10"/>
+            </mat-form-field>
+
+            <mat-form-field
+              formControlName="technicalState"
+              appearance="standard"
+            >
+              <mat-select class="required" placeholder="Estados ténicos:">
+                <mat-option></mat-option>
+              </mat-select>
+            </mat-form-field>
+
+            <mat-form-field appearance="standard">
+              <mat-label class="required">Peso neto:</mat-label>
+              <input matInput formControlName="weigth" type="text"
+              appInputNoEmoji [placeholder]="globalFormInputsMessage.INPUT_CODE_S"
+              [maxlength]="10"/>
+            </mat-form-field>
+
+            <mat-form-field appearance="standard">
+              <mat-label class="required">Peso bruto:</mat-label>
+              <input matInput formControlName="weigthG" type="text"
+              appInputNoEmoji [placeholder]="globalFormInputsMessage.INPUT_CODE_S"
+              [maxlength]="10"/>
+            </mat-form-field>
+          </div>
+
+          <div
+            class="container form-container"
+            fxLayout="column"
+            style="padding-right: 3%;"
+          >
+            <mat-form-field appearance="standard">
+              <mat-label class="required">Vida útil:</mat-label>
+              <input matInput formControlName="useLife" type="text"
+              appInputNoEmoji [placeholder]="globalFormInputsMessage.INPUT_CODE_S"
+              [maxlength]="3"/>
+            </mat-form-field>
+
+            <mat-form-field
+              formControlName="uomW"
+              appearance="standard"
+            >
+              <mat-select class="required" placeholder="UM:">
+                <mat-option></mat-option>
+              </mat-select>
+            </mat-form-field>
+
+            <ai-auto-complete
+              appearance="standard"
+              formControlName="province"
+              [datasource]="formPresenter.provinceDataSource"
+              [showExpr]="formPresenter.showExprPr"
+              [label]="'Provincia'"
+              [fields]="formPresenter.fieldsProvince"
+              [(ngModel)]="formPresenter.fieldValuePr"
+            ></ai-auto-complete>
+
+            <mat-form-field
+              formControlName="uomPF"
+              appearance="standard"
+            >
+              <mat-select class="required" placeholder="UM:">
+                <mat-option></mat-option>
+              </mat-select>
+            </mat-form-field>
+
+            <mat-form-field
+              formControlName="uomW"
+              appearance="standard"
+            >
+              <mat-select class="required" placeholder="UM:">
+                <mat-option></mat-option>
+              </mat-select>
+            </mat-form-field>
+          </div>
+        </div>
+
+        <mat-form-field
+          formControlName="observation"
+          appearance="standard"
+          style="padding-right: 10%; width: 50%"
+        >
+          <mat-label class="required"
+            >Observaciones:</mat-label
+          >
+          <input matInput formControlName="observation" type="text"
+          appInputNoEmoji [placeholder]="globalFormInputsMessage.INPUT_LAE"
+          [maxlength]="100"/>
         </mat-form-field>
 
-        <!-- No se pq está esto aquí -->
-        <!-- <mat-form-field  appearance="standard" style="padding-right: 5%">
-          <mat-select class="required" placeholder="UM:">
-            <mat-option></mat-option>
-          </mat-select>
-        </mat-form-field> -->
+        <button mat-icon-button>
+          <mat-icon fontSet="material-icons-outlined">photo_camera</mat-icon>
+        </button>
+      </mat-step>
 
-      </div>
-    </div>
-
-
-          <mat-form-field formControlName="observation" appearance="standard" style="padding-right: 30%">
-            <mat-label class="required" style="width: 20%;">Observaciones:</mat-label>
-            <input matInput type="text" />
-          </mat-form-field>
-
-          <button mat-icon-button > 
-            <mat-icon fontSet="material-icons-outlined">photo_camera</mat-icon>
-          </button>
-       
-    </mat-step>
-
-    <mat-step label="Datos del componentes"> 
-      <div
+      <mat-step label="Datos del componentes">
+        <div
           class="container form-container"
-          fxLayout="row"
-          style="padding-bottom: 2%;">
-
-          
+          fxLayout="column"
+          style="padding-bottom: 2%"
+        >
           <mat-card>
-            <label style="font-weight: bold; font-size: 15px;">Datos de motor</label>
+            <label style="font-weight: bold; font-size: 15px"
+              >Datos de motor</label
+            >
             <mat-card-content>
               <ai-mat-data-table
                 [selectAvailable]="true"
@@ -365,7 +393,7 @@
                 <ai-mat-select-footer-cell matColumnDef="select">
                   <td mat-footer-cell *matFooterCellDef></td>
                 </ai-mat-select-footer-cell>
-    
+
                 <ai-mat-column-table
                   title="Tipo de motor"
                   matColumnDef="types_motor"
@@ -375,7 +403,7 @@
                 >
                   <td mat-cell *matCellDef="let row" class="text-left"></td>
                 </ai-mat-column-table>
-    
+
                 <ai-mat-column-table
                   title="No. serie"
                   matColumnDef="id"
@@ -385,7 +413,7 @@
                 >
                   <td mat-cell *matCellDef="let row" class="text-left"></td>
                 </ai-mat-column-table>
-    
+
                 <ai-mat-column-table
                   title="Marca-Modelo"
                   matColumnDef="model"
@@ -395,7 +423,7 @@
                 >
                   <td mat-cell *matCellDef="let row" class="text-left"></td>
                 </ai-mat-column-table>
-    
+
                 <ai-mat-column-table
                   title="Potencia"
                   matColumnDef="power"
@@ -405,7 +433,7 @@
                 >
                   <td mat-cell *matCellDef="let row" class="text-left"></td>
                 </ai-mat-column-table>
-    
+
                 <ai-mat-column-table
                   title="UM"
                   matColumnDef="um"
@@ -415,9 +443,9 @@
                 >
                   <td mat-cell *matCellDef="let row" class="text-left"></td>
                 </ai-mat-column-table>
-    
+
                 <ai-mat-option-table title="Opciones" matColumnDef="option">
-                  <td mat-cell *matCellDef="let row" style="padding-right: 0">
+                  <td mat-cell *matCellDef="let row">
                     <div style="text-align: center">
                       <div style="display: inline-flex">
                         <button
@@ -426,7 +454,9 @@
                           matTooltip="Eliminar"
                           matTooltipPosition="above"
                         >
-                          <mat-icon fontSet="material-icons-outlined">delete</mat-icon>
+                          <mat-icon fontSet="material-icons-outlined"
+                            >delete</mat-icon
+                          >
                         </button>
                       </div>
                     </div>
@@ -434,7 +464,7 @@
                 </ai-mat-option-table>
 
                 <ai-mat-paginator-data-table> </ai-mat-paginator-data-table>
-    
+
                 <ai-mat-error-data-table>
                   Existen problemas al cargar los datos.
                   <br />
@@ -449,16 +479,11 @@
               </ai-mat-data-table>
             </mat-card-content>
           </mat-card>
-          
-        </div>
 
-          <div
-          class="container form-container"
-          fxLayout="row"
-          style="padding-bottom: 2%;">
-
-          <mat-card>
-            <label style="font-weight: bold; font-size: 15px;">Datos de neumáticos</label>
+          <mat-card style="padding-top: 2%;">
+            <label style="font-weight: bold; font-size: 15px"
+              >Datos de neumáticos</label
+            >
             <mat-card-content>
               <ai-mat-data-table
                 [selectAvailable]="true"
@@ -468,7 +493,7 @@
                 <ai-mat-select-footer-cell matColumnDef="select">
                   <td mat-footer-cell *matFooterCellDef></td>
                 </ai-mat-select-footer-cell>
-    
+
                 <ai-mat-column-table
                   title="Medida"
                   matColumnDef="types_motor"
@@ -478,7 +503,7 @@
                 >
                   <td mat-cell *matCellDef="let row" class="text-left"></td>
                 </ai-mat-column-table>
-    
+
                 <ai-mat-column-table
                   title="Rin"
                   matColumnDef="id"
@@ -488,7 +513,7 @@
                 >
                   <td mat-cell *matCellDef="let row" class="text-left"></td>
                 </ai-mat-column-table>
-    
+
                 <ai-mat-column-table
                   title="Cantidad"
                   matColumnDef="model"
@@ -498,7 +523,7 @@
                 >
                   <td mat-cell *matCellDef="let row" class="text-left"></td>
                 </ai-mat-column-table>
-    
+
                 <ai-mat-option-table title="Opciones" matColumnDef="option">
                   <td mat-cell *matCellDef="let row" style="padding-right: 0">
                     <div style="text-align: center">
@@ -509,7 +534,9 @@
                           matTooltip="Eliminar"
                           matTooltipPosition="above"
                         >
-                          <mat-icon fontSet="material-icons-outlined">delete</mat-icon>
+                          <mat-icon fontSet="material-icons-outlined"
+                            >delete</mat-icon
+                          >
                         </button>
                       </div>
                     </div>
@@ -517,7 +544,87 @@
                 </ai-mat-option-table>
 
                 <ai-mat-paginator-data-table> </ai-mat-paginator-data-table>
-    
+
+                <ai-mat-error-data-table>
+                  Existen problemas al cargar los datos.
+                  <br />
+                  <button
+                    mat-raised-button
+                    color="warn"
+                    (click)="tabla.reloadData()"
+                  >
+                    Recargar
+                  </button>
+                </ai-mat-error-data-table>
+              </ai-mat-data-table>
+            </mat-card-content>
+          </mat-card>
+
+          <mat-card style="padding-top: 2%;">
+            <label style="font-weight: bold; font-size: 15px"
+              >Datos de batería</label
+            >
+            <mat-card-content>
+              <ai-mat-data-table
+                [selectAvailable]="true"
+                #tabla
+                [verticalLine]="true"
+              >
+                <ai-mat-select-footer-cell matColumnDef="select">
+                  <td mat-footer-cell *matFooterCellDef></td>
+                </ai-mat-select-footer-cell>
+
+                <ai-mat-column-table
+                  title="Voltaje"
+                  matColumnDef="types_motor"
+                  type="string"
+                  [sort]="true"
+                  minWidth="50px"
+                >
+                  <td mat-cell *matCellDef="let row" class="text-left"></td>
+                </ai-mat-column-table>
+
+                <ai-mat-column-table
+                  title="Amperaje"
+                  matColumnDef="id"
+                  type="string"
+                  [sort]="true"
+                  minWidth="50px"
+                >
+                  <td mat-cell *matCellDef="let row" class="text-left"></td>
+                </ai-mat-column-table>
+
+                <ai-mat-column-table
+                  title="Cantidad"
+                  matColumnDef="model"
+                  type="string"
+                  [sort]="true"
+                  minWidth="50px"
+                >
+                  <td mat-cell *matCellDef="let row" class="text-left"></td>
+                </ai-mat-column-table>
+
+                <ai-mat-option-table title="Opciones" matColumnDef="option">
+                  <td mat-cell *matCellDef="let row" style="padding-right: 0">
+                    <div style="text-align: center">
+                      <div style="display: inline-flex">
+                        <button
+                          mat-icon-button
+                          mat-button
+                          matTooltip="Eliminar"
+                          matTooltipPosition="above"
+                        >
+                          <mat-icon fontSet="material-icons-outlined"
+                            >delete</mat-icon
+                          >
+                        </button>
+                      </div>
+                    </div>
+                  </td>
+                </ai-mat-option-table>
+
+                <ai-mat-paginator-data-table> </ai-mat-paginator-data-table>
+
                 <ai-mat-error-data-table>
                   Existen problemas al cargar los datos.
                   <br />
@@ -533,92 +640,9 @@
             </mat-card-content>
           </mat-card>
         </div>
-
-    <div
-    class="container form-container"
-    fxLayout="row"
-    style="padding-bottom: 2%;">
-
-    <mat-card>
-      <label style="font-weight: bold; font-size: 15px;">Datos de batería</label>
-      <mat-card-content>
-        <ai-mat-data-table
-          [selectAvailable]="true"
-          #tabla
-          [verticalLine]="true"
-        >
-          <ai-mat-select-footer-cell matColumnDef="select">
-            <td mat-footer-cell *matFooterCellDef></td>
-          </ai-mat-select-footer-cell>
-
-          <ai-mat-column-table
-            title="Voltaje"
-            matColumnDef="types_motor"
-            type="string"
-            [sort]="true"
-            minWidth="50px"
-          >
-            <td mat-cell *matCellDef="let row" class="text-left"></td>
-          </ai-mat-column-table>
-
-          <ai-mat-column-table
-            title="Amperaje"
-            matColumnDef="id"
-            type="string"
-            [sort]="true"
-            minWidth="50px"
-          >
-            <td mat-cell *matCellDef="let row" class="text-left"></td>
-          </ai-mat-column-table>
-
-          <ai-mat-column-table
-            title="Cantidad"
-            matColumnDef="model"
-            type="string"
-            [sort]="true"
-            minWidth="50px"
-          >
-            <td mat-cell *matCellDef="let row" class="text-left"></td>
-          </ai-mat-column-table>
-
-          <ai-mat-option-table title="Opciones" matColumnDef="option">
-            <td mat-cell *matCellDef="let row" style="padding-right: 0">
-              <div style="text-align: center">
-                <div style="display: inline-flex">
-                  <button
-                    mat-icon-button
-                    mat-button
-                    matTooltip="Eliminar"
-                    matTooltipPosition="above"
-                  >
-                    <mat-icon fontSet="material-icons-outlined">delete</mat-icon>
-                  </button>
-                </div>
-              </div>
-            </td>
-          </ai-mat-option-table>
-
-          <ai-mat-paginator-data-table> </ai-mat-paginator-data-table>
-
-          <ai-mat-error-data-table>
-            Existen problemas al cargar los datos.
-            <br />
-            <button
-              mat-raised-button
-              color="warn"
-              (click)="tabla.reloadData()"
-            >
-              Recargar
-            </button>
-          </ai-mat-error-data-table>
-        </ai-mat-data-table>
-      </mat-card-content>
-    </mat-card>
-  </div>
-
-    </mat-step>
-  </mat-horizontal-stepper>
-</form>
+      </mat-step>
+    </mat-horizontal-stepper>
+  </form>
 </div>
 
 <div mat-dialog-actions align="end">
