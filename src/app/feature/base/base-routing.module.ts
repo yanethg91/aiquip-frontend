@@ -118,6 +118,13 @@ const routes: Routes = [
                 (m) => m.OpsModule,
               ),
           },
+          {
+            path: 'model_126254',
+            loadChildren: () =>
+              import(
+                '../components/exploitation/model-126254/model-126254.module'
+              ).then((m) => m.Model126254Module),
+          },
         ],
       },
 
