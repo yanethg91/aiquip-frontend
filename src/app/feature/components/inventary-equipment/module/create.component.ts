@@ -4,6 +4,8 @@ import { ModalComponent } from '../class/modal.class';
 import { SnackBarMessageEnum } from '@shared/enums/snack-bar-message.enum copy';
 import { MODAL_DEPENDENCIES } from './modal.dependencis';
 import { InventaryEquipmentCreateDto } from '../class/inventary-equipment-create.dto';
+import { GlobalFormInputsMessage } from '@shared/enums/globals-form-messages.enum';
+import { FormValidationErrorNameEnum } from '@shared/enums/form-validation-error-name.enum';
 
 @Component({
   selector: 'ai-inventary-equipment-modal',
@@ -17,6 +19,12 @@ export class CreateComponent
   extends ModalComponent<CreateComponent>
   implements OnInit
 {
+  // Mensajes para los inputs
+  globalFormInputsMessage = GlobalFormInputsMessage;
+  formValidationErrorNameEnum = FormValidationErrorNameEnum;
+  inputRequeried = GlobalFormInputsMessage.INPUT_REQUIERED;
+  nameMsg = GlobalFormInputsMessage.INPUT_BRAND;
+
   readonly type: CrudDialogTypeEnum = CrudDialogTypeEnum.CREATE;
   d: any;
   ngOnInit(): void {
@@ -43,7 +51,7 @@ export class CreateComponent
       error: () => {
         this.snackBarService.openSnackBar(
           SnackBarMessageEnum.CREATE_ERROR,
-          'error'
+          'error',
         );
       },
     });

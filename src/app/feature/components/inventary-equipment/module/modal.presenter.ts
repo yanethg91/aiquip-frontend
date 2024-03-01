@@ -88,6 +88,7 @@ export class ModalPresenter extends FormGroup<ICreateFormEquipment> {
     | undefined;
 
   fieldsMachineryType = ['machineryType.name'];
+
   constructor(
     private classifierService: ClasEqService,
     private countryService: CountryService,
