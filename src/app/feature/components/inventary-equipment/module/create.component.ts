@@ -1,9 +1,14 @@
+import { Component, ViewChild } from '@angular/core';
+import { MatStepper } from '@angular/material/stepper';
+import { DataGridComponent } from '@shared/components/data-grid/component/data-grid.component';
 import { CrudDialogTypeEnum } from '@shared/enums/dialog.enum';
-import { Component, OnInit } from '@angular/core';
-import { ModalComponent } from '../class/modal.class';
 import { SnackBarMessageEnum } from '@shared/enums/snack-bar-message.enum copy';
-import { MODAL_DEPENDENCIES } from './modal.dependencis';
 import { InventaryEquipmentCreateDto } from '../class/inventary-equipment-create.dto';
+import { ModalComponent } from '../class/modal.class';
+import { IBatteryData } from '../interface/battery-data.interface';
+import { IEngineData } from '../interface/engine-data.interface';
+import { IWheelData } from '../interface/wheel-data.interface';
+import { MODAL_DEPENDENCIES } from './modal.dependencis';
 
 @Component({
   selector: 'ai-inventary-equipment-modal',
@@ -13,39 +18,62 @@ import { InventaryEquipmentCreateDto } from '../class/inventary-equipment-create
   providers: MODAL_DEPENDENCIES.providers,
   imports: MODAL_DEPENDENCIES.imports,
 })
-export class CreateComponent
-  extends ModalComponent<CreateComponent>
-  implements OnInit
-{
+export class CreateComponent extends ModalComponent<CreateComponent> {
+  @ViewChild('stepper') stepper!: MatStepper;
+  @ViewChild('tablaEngine') tablaEngine!: DataGridComponent<IEngineData>;
+  @ViewChild('wheelTable') wheelTable!: DataGridComponent<IWheelData>;
+  @ViewChild('batteryTable') batteryTable!: DataGridComponent<IBatteryData>;
+
   readonly type: CrudDialogTypeEnum = CrudDialogTypeEnum.CREATE;
-  d: any;
-  ngOnInit(): void {
-    console.log('sdfsdf');
+
+  next() {
+    this.currentStep++;
+    if (this.stepper.selectedIndex == 0) {
+      this.setPrimaryData();
+    }
+    this.stepper.next();
+  }
+
+  back() {
+    this.currentStep--;
+    this.stepper.previous();
   }
 
   protected submit(): void {
     let create: InventaryEquipmentCreateDto = new InventaryEquipmentCreateDto();
 
+    console.log(this.formPresenter.equipmentDataForm.province);
+
     create = {
       ...this.formPresenter.equipmentDataForm,
-      classifier: (this.formPresenter.equipmentDataForm.classifier as any)[
+      classifier: (this.formPresenter.controls['classifier'] as any).value[
         'id'
       ],
-      province: (this.formPresenter.equipmentDataForm.province as any)['id'],
+      province: this.formPresenter.equipmentDataForm.province,
+      uomPF: this.formPresenter.equipmentDataForm.uomPF,
+      uomW: this.formPresenter.equipmentDataForm.uomW as any,
+      currentSituation: this.formPresenter.equipmentDataForm.currentSituation,
+      technicalState: this.formPresenter.equipmentDataForm.technicalState,
     };
 
-    console.table(create);
-
-    this.service.create(create).subscribe({
-      next: () => {
-        this.dialogRef.close(true);
-      },
-      error: () => {
-        this.snackBarService.openSnackBar(
-          SnackBarMessageEnum.CREATE_ERROR,
-          'error'
-        );
-      },
-    });
+    this.service
+      .create(
+        create,
+        this.wheelService.getAllData(),
+        this.engineService.getAllData(),
+        this.batteryService.getAllData(),
+      )
+      .subscribe({
+        next: () => {
+          console.log('created');
+          this.dialogRef.close(true);
+        },
+        error: () => {
+          this.snackBarService.openSnackBar(
+            SnackBarMessageEnum.CREATE_ERROR,
+            'error',
+          );
+        },
+      });
   }
 }

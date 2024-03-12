@@ -12,8 +12,13 @@ export const FIND_ALL_PAGINATION_EQUIPMENT = gql`
         classifier {
           id
           code
-          country {
-            id
+          brand {
+            name
+          }
+          model {
+            name
+          }
+          equipmentType {
             name
           }
         }
@@ -26,11 +31,6 @@ export const FIND_ALL_PAGINATION_EQUIPMENT = gql`
           id
           name
           description
-          uomSystem {
-            id
-            name
-            initials
-          }
         }
         manofactureYear
         startUp
@@ -40,45 +40,13 @@ export const FIND_ALL_PAGINATION_EQUIPMENT = gql`
           id
           name
           description
-          uomSystem {
-            id
-            name
-            initials
-          }
         }
         useLife
         price
         weigthG
-        uomWG {
-          id
-          name
-          description
-          uomSystem {
-            id
-            name
-            initials
-          }
-        }
+
         observation
-        sNumberE
-        brandModelE
-        power
-        powerUom {
-          id
-          name
-          description
-          uomSystem {
-            id
-            name
-            initials
-          }
-        }
-        extent
-        rin
-        quantityT
-        voltage
-        amperage
-        quantityB
+
         currentSituation {
           id
           name
@@ -88,18 +56,10 @@ export const FIND_ALL_PAGINATION_EQUIPMENT = gql`
           name
           initials
         }
-        legalPerson {
-          id
-          initials
-          name
-        }
+
         province {
           id
           name
-          country {
-            id
-            name
-          }
         }
       }
     }
@@ -210,8 +170,18 @@ export const FIND_ONE_BY_ID_EQUIPMENT = gql`
 `;
 
 export const CREATE_EQUIPMENT = gql`
-  mutation createEquipment($input: CreateEquipmentInput!) {
-    createEquipment(createEquipment: $input) {
+  mutation createEquipment(
+    $input: CreateEquipmentInput!
+    $equipmentWheel: [CreateEquipmentWheelInput!]!
+    $equipmentBattery: [CreateEquipmentBatteryInput!]!
+    $equipmentEngine: [CreateEquipmentEngineInput!]!
+  ) {
+    createEquipment(
+      createEquipment: $input
+      equipmentWheel: $equipmentWheel
+      equipmentBattery: $equipmentBattery
+      equipmentEngine: $equipmentEngine
+    ) {
       id
     }
   }

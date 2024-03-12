@@ -1,26 +1,29 @@
 import { Injectable } from '@angular/core';
 import { SnackBarService } from '@core/components/snack-bar/snack-bar.service';
 import {
+  IPaginateDTO,
+  IPaginateOutDTO,
+  ISearchFilter,
   IServeData,
   ISorting,
-  ISearchFilter,
-  IPaginateOutDTO,
-  IPaginateDTO,
 } from '@shared/components/data-grid/component/interface';
 import { SnackBarMessageEnum } from '@shared/enums/snack-bar-message.enum copy';
 import { IFindOneResourceService } from '@shared/interfaces/find-one-resource-service.interface';
 import { Apollo } from 'apollo-angular';
-import { Observable, take, map } from 'rxjs';
+import { Observable, map, take } from 'rxjs';
 import { InventaryEquipmentCreateDto } from './class/inventary-equipment-create.dto';
 import { InventaryEquipmentUpdateDto } from './class/inventary-equipment-update.dto';
+import { IBatteryData } from './interface/battery-data.interface';
+import { IEngineData } from './interface/engine-data.interface';
+import { IInventaryEquipment } from './interface/inventary-equipment.interface';
+import { IWheelData } from './interface/wheel-data.interface';
 import {
+  CREATE_EQUIPMENT,
   FIND_ALL_PAGINATION_EQUIPMENT,
   FIND_ONE_BY_ID_EQUIPMENT,
-  CREATE_EQUIPMENT,
-  UPDATE_EQUIPMENT,
   REMOVE_EQUIPMENT,
+  UPDATE_EQUIPMENT,
 } from './inventary-equipment.queries';
-import { IInventaryEquipment } from './interface/inventary-equipment.interface';
 
 @Injectable()
 export class InventaryEquipmentService
@@ -47,8 +50,9 @@ export class InventaryEquipmentService
         { key: 'equipment.currentSituation', alias: 'currentSituation' },
         { key: 'equipment.technicalState', alias: 'technicalState' },
         { key: 'equipment.classifier', alias: 'classifier' },
-        { key: 'equipment.legalPerson', alias: 'legalPerson' },
-        { key: 'equipment.powerUom', alias: 'powerUom' },
+        { key: 'classifier.brand', alias: 'brand' },
+        { key: 'classifier.equipmentType', alias: 'equipmentType' },
+        { key: 'classifier.model', alias: 'model' },
         { key: 'equipment.uomWG', alias: 'uomWG' },
         { key: 'equipment.uomW', alias: 'uomW' },
         { key: 'equipment.uomPF', alias: 'uomPF' },
@@ -115,12 +119,34 @@ export class InventaryEquipmentService
       );
   }
 
-  create(equipment: InventaryEquipmentCreateDto) {
+  create(
+    equipment: InventaryEquipmentCreateDto,
+    wheelData: IWheelData[],
+    engineData: IEngineData[],
+    batteryData: IBatteryData[],
+  ) {
     return this.apollo
       .mutate({
         mutation: CREATE_EQUIPMENT,
         variables: {
           input: equipment,
+          equipmentWheel: wheelData.map((data) => ({
+            measure: data.measure,
+            rin: data.rin,
+            amount: data.amount,
+          })),
+          equipmentBattery: batteryData.map((data) => ({
+            voltage: data.voltage,
+            amperage: data.amperage,
+            amount: data.amount,
+          })),
+          equipmentEngine: engineData.map((data) => ({
+            engineType: data.engineType.id,
+            serialNumber: data.serialNumber,
+            brandModel: data.brandModel,
+            power: data.power,
+            uom: data.uom.id,
+          })),
         },
       })
       .pipe(

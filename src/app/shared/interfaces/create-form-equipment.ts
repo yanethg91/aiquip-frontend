@@ -1,10 +1,9 @@
 import { AbstractControl, FormControl } from '@angular/forms';
 import { IActSit } from '@feature/components/act-sit/interfaces/act-sit.interface';
 import { IClasEq } from '@feature/components/clas-eq/interface/clas-eq.interface';
-import { ILegalPerson } from '@feature/components/equipment/interface/legal-person.interface';
-import { IProvince } from '@feature/components/equipment/interface/province.interface';
-import { IUom } from '@feature/components/equipment/interface/uom.interface';
 import { ITechStates } from '@feature/components/tech-states/interfaces/tech-states.interface';
+import { IProvince } from './province.interface';
+import { IUOM } from './uom.interface';
 
 export interface ICreateFormEquipment {
   [key: string]: AbstractControl<any, any>;
@@ -14,30 +13,30 @@ export interface ICreateFormEquipment {
   tuition: FormControl<string>;
   sNumber: FormControl<string>;
   fundamental: FormControl<number>;
-  uomPF: FormControl<IUom>;
+  uomPF: FormControl<IUOM>;
   manofactureYear: FormControl<number>;
   startUp: FormControl<number>;
   adqValue: FormControl<number>;
   weigth: FormControl<number>;
-  uomW: FormControl<IUom>;
+  uomW: FormControl<IUOM>;
   uselife: FormControl<number>;
   price: FormControl<number>;
   weigthG: FormControl<number>;
-  uomWG: FormControl<IUom>;
+  uomWG: FormControl<IUOM>;
   observation: FormControl<string>;
-  sNumberE: FormControl<string>;
-  brandModelE: FormControl<string>;
-  power: FormControl<number>;
-  powerUpm: FormControl<IUom>;
-  extent: FormControl<string>;
-  rin: FormControl<number>;
-  quantityT: FormControl<number>;
-  voltage: FormControl<number>;
-  amperage: FormControl<number>;
-  quantityB: FormControl<number>;
+  // sNumberE: FormControl<string>;
+  // brandModelE: FormControl<string>;
+  // power: FormControl<number>;
+  // powerUpm: FormControl<IUOM>;
+  // extent: FormControl<string>;
+  // rin: FormControl<number>;
+  // quantityT: FormControl<number>;
+  // voltage: FormControl<number>;
+  // amperage: FormControl<number>;
+  // quantityB: FormControl<number>;
   classifier: FormControl<IClasEq>;
   currentSituation: FormControl<IActSit>;
   technicalState: FormControl<ITechStates>;
   province: FormControl<IProvince>;
-  legalPerson: FormControl<ILegalPerson>;
+  // legalPerson: FormControl<ILegalPerson>;
 }

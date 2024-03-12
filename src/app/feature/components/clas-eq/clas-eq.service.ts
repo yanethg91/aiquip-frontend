@@ -1,5 +1,4 @@
 import { Injectable } from '@angular/core';
-import { Observable } from 'rxjs/internal/Observable';
 import {
   IPaginateDTO,
   IPaginateOutDTO,
@@ -7,9 +6,13 @@ import {
   IServeData,
   ISorting,
 } from '@shared/components/data-grid/component/interface';
+import { Observable } from 'rxjs/internal/Observable';
 
+import { SnackBarService } from '@core/components/snack-bar/snack-bar.service';
+import { SnackBarMessageEnum } from '@shared/enums/snack-bar-message.enum copy';
+import { IFindOneResourceService } from '@shared/interfaces/find-one-resource-service.interface';
+import { Apollo } from 'apollo-angular';
 import { map, take } from 'rxjs';
-import { IClasEq } from './interface/clas-eq.interface';
 import {
   CREATE_EQUIPMENT_CLASSIFIER,
   FIND_ALL_PAGINATION_EQUIMENT_CLASSIFIER,
@@ -17,12 +20,9 @@ import {
   REMOVE_EQUIPMENT_CLASSIFIER,
   UPDATE_EQUIPMENT_CLASSIFIER,
 } from './clas-eq.queries';
-import { IFindOneResourceService } from '@shared/interfaces/find-one-resource-service.interface';
-import { Apollo } from 'apollo-angular';
-import { SnackBarService } from '@core/components/snack-bar/snack-bar.service';
 import { ClassifierCreateDto } from './class/classifier-create.dto.class';
 import { ClassifierUpdateDto } from './class/classifier-update.dto.class';
-import { SnackBarMessageEnum } from '@shared/enums/snack-bar-message.enum copy';
+import { IClasEq } from './interface/clas-eq.interface';
 
 @Injectable()
 export class ClasEqService

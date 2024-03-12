@@ -1,12 +1,15 @@
-import { Component, OnInit } from '@angular/core';
-import { MODAL_DEPENDENCIES } from './modal.dependencis';
+import { Component, OnInit, ViewChild } from '@angular/core';
+import { MatStepper } from '@angular/material/stepper';
+import { DataGridComponent } from '@shared/components/data-grid/component/data-grid.component';
+import { AllowedOperation } from '@shared/components/data-grid/component/enum/paginate-operator.enum';
 import { IPaginateDTO } from '@shared/components/data-grid/component/interface';
 import { CrudDialogTypeEnum } from '@shared/enums/dialog.enum';
-import { AllowedOperation } from '@shared/components/data-grid/component/enum/paginate-operator.enum';
 import { ModalComponent } from '../class/modal.class';
+import { IBatteryData } from '../interface/battery-data.interface';
+import { IEngineData } from '../interface/engine-data.interface';
 import { IInventaryEquipment } from '../interface/inventary-equipment.interface';
-import { SnackBarMessageEnum } from '@shared/enums/snack-bar-message.enum copy';
-
+import { IWheelData } from '../interface/wheel-data.interface';
+import { MODAL_DEPENDENCIES } from './modal.dependencis';
 @Component({
   selector: 'ai-inventary-equipment-modal',
   templateUrl: './modal.component.html',
@@ -19,6 +22,11 @@ export class EditComponent
   extends ModalComponent<EditComponent>
   implements OnInit
 {
+  @ViewChild('stepper') stepper!: MatStepper;
+  @ViewChild('tablaEngine') tablaEngine!: DataGridComponent<IEngineData>;
+  @ViewChild('wheelTable') wheelTable!: DataGridComponent<IWheelData>;
+  @ViewChild('batteryTable') batteryTable!: DataGridComponent<IBatteryData>;
+
   readonly type: CrudDialogTypeEnum = CrudDialogTypeEnum.EDIT;
 
   page: IPaginateDTO = {
@@ -49,6 +57,14 @@ export class EditComponent
 
   ngOnInit(): void {
     console.log('dfgdfgdfg');
+  }
+
+  next() {
+    this.stepper.next();
+  }
+
+  back() {
+    this.stepper.previous();
   }
 
   chargeData(): Promise<void> {
@@ -102,25 +118,21 @@ export class EditComponent
   }
 
   protected submit(): void {
-    this.service
-      .edit({
-        id: this.id,
-        ...this.formPresenter.equipmentDataForm,
-        classifier: (this.formPresenter.equipmentDataForm.classifier as any)[
-          'id'
-        ],
-        province: (this.formPresenter.equipmentDataForm.province as any)['id'],
-      })
-      .subscribe({
-        next: () => {
-          this.dialogRef.close(true);
-        },
-        error: () => {
-          this.snackBarService.openSnackBar(
-            SnackBarMessageEnum.UPDATE_ERROR,
-            'error'
-          );
-        },
-      });
+    // this.service
+    //   .edit({
+    //     id: this.id,
+    //     ...this.formPresenter.equipmentDataForm,
+    //   })
+    //   .subscribe({
+    //     next: () => {
+    //       this.dialogRef.close(true);
+    //     },
+    //     error: () => {
+    //       this.snackBarService.openSnackBar(
+    //         SnackBarMessageEnum.UPDATE_ERROR,
+    //         'error',
+    //       );
+    //     },
+    //   });
   }
 }

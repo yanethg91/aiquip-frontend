@@ -1,51 +1,45 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { FormControl, FormGroup } from '@angular/forms';
-import { ICreateFormEquipment } from '@shared/interfaces/create-form-equipment';
-import { ILegalPerson } from '../interface/legal-person.interface';
-import { IProvince } from '../interface/province.interface';
-import { ITechStates } from '@feature/components/tech-states/interfaces/tech-states.interface';
+import { ActSitService } from '@feature/components/act-sit/act-sit.service';
 import { IActSit } from '@feature/components/act-sit/interfaces/act-sit.interface';
+import { IBrand } from '@feature/components/brands/interfaces/brands.interface';
 import { IClasEq } from '@feature/components/clas-eq/interface/clas-eq.interface';
-import { IUom } from '../interface/uom.interface';
-import { ENoIControl } from '@shared/controls/e-no-inventary.control';
-import { EOriginalControl } from '@shared/controls/e-original.control';
-import { EVinControl } from '@shared/controls/e-vin.control';
-import { ETuitionControl } from '@shared/controls/e-tuition.control';
-import { ESNumberControl } from '@shared/controls/e-snumber.control';
-import { EFundamentalControl } from '@shared/controls/e-fundamental.control';
-import { EAdqValueControl } from '@shared/controls/e-adq-value.control';
-import { EManofactureControl } from '@shared/controls/e-manofacture.control';
-import { EStartUpControl } from '@shared/controls/e-start-up.control';
-import { EWeigthControl } from '@shared/controls/e-weigth.control';
-import { EObservationControl } from '@shared/controls/e-observation.control';
-import { EPriceControl } from '@shared/controls/e-price.control';
-import { EWeigthGControl } from '@shared/controls/e-weigth-gross.contro';
-import { EUseLifeControl } from '@shared/controls/e-use-life.control';
-import { EBrandModelControl } from '@shared/controls/e-brand-model-engine.control';
-import { EPowerControl } from '@shared/controls/e-power.control';
-import { ESNumberEControl } from '@shared/controls/e-serial-number-engine.control';
-import { EAmperageControl } from '@shared/controls/e-amperage.control';
-import { EExtentControl } from '@shared/controls/e-extent.control';
-import { EQuantityBControl } from '@shared/controls/e-quantityb.control';
-import { EQuantityTControl } from '@shared/controls/e-quantityt.control';
-import { ERinControl } from '@shared/controls/e-rin.control';
-import { EVoltageControl } from '@shared/controls/e-voltage.control';
+import { ICountry } from '@feature/components/clas-eq/interface/country.interface';
+import { IEquipTypes } from '@feature/components/equip-types/interfaces/equip-types.interface';
+import { IGestModels } from '@feature/components/gest-models/interfaces/gest-models.interface';
+import { IMachineryType } from '@feature/components/machinery-type/interfaces/machinery-type.interface';
+import {
+  ICurrentSituation,
+  ITechnicalState,
+} from '@feature/components/reports/report-107/list/auxiliar/equipment-without-serial.interface';
+import { ITechStates } from '@feature/components/tech-states/interfaces/tech-states.interface';
+import { TechStatesService } from '@feature/components/tech-states/tech-states.service';
+import { ITypesMotor } from '@feature/components/types-motor/interfaces/types-motor.interface';
+import { TypesMotorService } from '@feature/components/types-motor/types-motor.service';
 import { IDatasourceAC } from '@shared/auto-complete/datasource-ac.interface';
 import {
   IPaginateDTO,
   IPaginateOutDTO,
 } from '@shared/components/data-grid/component/interface';
-import { ClasEqService } from '@feature/components/clas-eq/clas-eq.service';
-import { BrandService } from '@feature/components/brands/brands.service';
-import { IBrand } from '@feature/components/brands/interfaces/brands.interface';
-import { CountryService } from '@feature/components/clas-eq/country.service';
-import { ICountry } from '@feature/components/clas-eq/interface/country.interface';
-import { EquipTypesService } from '@feature/components/equip-types/equip-types.service';
-import { IEquipTypes } from '@feature/components/equip-types/interfaces/equip-types.interface';
-import { GestModelsService } from '@feature/components/gest-models/gest-models.service';
-import { IGestModels } from '@feature/components/gest-models/interfaces/gest-models.interface';
-import { IMachineryType } from '@feature/components/machinery-type/interfaces/machinery-type.interface';
-import { MachineryTypeService } from '@feature/components/machinery-type/machinery-type.service';
+import { EAdqValueControl } from '@shared/controls/e-adq-value.control';
+import { EFundamentalControl } from '@shared/controls/e-fundamental.control';
+import { EManofactureControl } from '@shared/controls/e-manofacture.control';
+import { ENoIControl } from '@shared/controls/e-no-inventary.control';
+import { EObservationControl } from '@shared/controls/e-observation.control';
+import { EOriginalControl } from '@shared/controls/e-original.control';
+import { EPriceControl } from '@shared/controls/e-price.control';
+import { ESNumberControl } from '@shared/controls/e-snumber.control';
+import { EStartUpControl } from '@shared/controls/e-start-up.control';
+import { ETuitionControl } from '@shared/controls/e-tuition.control';
+import { EUseLifeControl } from '@shared/controls/e-use-life.control';
+import { EVinControl } from '@shared/controls/e-vin.control';
+import { EWeigthGControl } from '@shared/controls/e-weigth-gross.contro';
+import { EWeigthControl } from '@shared/controls/e-weigth.control';
+import { ICreateFormEquipment } from '@shared/interfaces/create-form-equipment';
+import { IProvince } from '@shared/interfaces/province.interface';
+import { IUOM } from '@shared/interfaces/uom.interface';
+import { ProvinceService } from '@shared/services/province.service';
+import { UomService } from '@shared/services/uom.service';
 import { InventaryEquipmentCreateDto } from '../class/inventary-equipment-create.dto';
 import { IInventaryEquipment } from '../interface/inventary-equipment.interface';
 
@@ -53,6 +47,50 @@ import { IInventaryEquipment } from '../interface/inventary-equipment.interface'
 export class ModalPresenter extends FormGroup<ICreateFormEquipment> {
   fieldValueC = '';
   classifierDataSource: IDatasourceAC<IPaginateOutDTO<IClasEq>> | undefined;
+
+  /** Auto complete */
+
+  // Current situation
+  currentSituationDataSource:
+    | IDatasourceAC<IPaginateOutDTO<ICurrentSituation>>
+    | undefined;
+
+  fieldCurrentSituation = ['name', 'initials'];
+
+  valueCurrentSituation = '';
+
+  // Technical State
+  technicalStateDataSource:
+    | IDatasourceAC<IPaginateOutDTO<ITechStates>>
+    | undefined;
+
+  technicalStateFields = ['name', 'initials'];
+  technicalStateCurrentValue = '';
+
+  // Engine Type
+  typeMotorStateDataSource:
+    | IDatasourceAC<IPaginateOutDTO<ITypesMotor>>
+    | undefined;
+
+  typeMotorStateFields = ['name', 'initials'];
+  typeMotorCurrentValue = '';
+
+  // Province
+  provinceDataSource: IDatasourceAC<IPaginateOutDTO<IProvince>> | undefined;
+  provinceFields = ['province.name'];
+  provinceFieldValue = '';
+
+  // UOM 1
+  uomDataSource: IDatasourceAC<IPaginateOutDTO<IUOM>> | undefined;
+  uomBaseFields = ['uom.name'];
+
+  // UOM
+  uomBaseFieldValue = '';
+  uomNetWeightFieldValue = '';
+  uomGrossWeightFieldValue = '';
+  uomEngineFieldValue = '';
+
+  /** End Auto complete */
 
   fieldsClassifier = ['IClasEq.code'];
   fieldValueE = '';
@@ -66,11 +104,6 @@ export class ModalPresenter extends FormGroup<ICreateFormEquipment> {
   countryDataSource: IDatasourceAC<IPaginateOutDTO<ICountry>> | undefined;
 
   fieldsCountry = ['country.name'];
-
-  fieldValuePr = '';
-  provinceDataSource: IDatasourceAC<IPaginateOutDTO<IProvince>> | undefined;
-
-  fieldsProvince = ['province.name'];
 
   fieldValueMo = '';
   modelDataSource: IDatasourceAC<IPaginateOutDTO<IGestModels>> | undefined;
@@ -88,60 +121,80 @@ export class ModalPresenter extends FormGroup<ICreateFormEquipment> {
     | undefined;
 
   fieldsMachineryType = ['machineryType.name'];
-  constructor(
-    private classifierService: ClasEqService,
-    private countryService: CountryService,
-    private brandService: BrandService,
-    private modelService: GestModelsService,
-    private machineryTypeService: MachineryTypeService,
-    private equipmentTypeService: EquipTypesService, // private provinceService: ProvinceService
-  ) {
+
+  public currentSituationService: ActSitService = inject(ActSitService);
+
+  public technicalStateService: TechStatesService = inject(TechStatesService);
+
+  public provinceService: ProvinceService = inject(ProvinceService);
+
+  public uomService: UomService = inject(UomService);
+
+  public typeMotorService: TypesMotorService = inject(TypesMotorService);
+
+  constructor() {
     super({
-      // Falta annadir validacion de campos Unicos
-      adqValue: new EAdqValueControl(), // valor de adquisición
-      amperage: new EAmperageControl(),
-      brandModelE: new EBrandModelControl(), // Marca
+      // Classifier Data
       classifier: new FormControl<IClasEq>({} as IClasEq, {
         nonNullable: true,
-      }), // codigo
+      }),
+
+      // Equipment data part 1
+      noInventary: new ENoIControl(), // Numero de inventario
+      tuition: new ETuitionControl(), // Matricula
+      manofactureYear: new EManofactureControl(), // Año de referencia
+      startUp: new EStartUpControl(), // año de puesta en marcha
+      initialValue: new FormControl<number>(0),
+
+      // Equipment data part 2
+      vin: new EVinControl(), // VIN
+      sNumber: new ESNumberControl(), // número de serie
       currentSituation: new FormControl<IActSit>({} as IActSit, {
         nonNullable: true,
       }), // situacion actual
-      extent: new EExtentControl(),
-      fundamental: new EFundamentalControl(), // parámetro fundamental
-      legalPerson: new FormControl<ILegalPerson>({} as ILegalPerson, {
-        nonNullable: true,
-      }),
-      manofactureYear: new EManofactureControl(), // Año de referencia
-      noInventary: new ENoIControl(), // Numero de inventario
-      original: new EOriginalControl(), // Original
-      observation: new EObservationControl(), // Observaciones
+      adqValue: new EAdqValueControl(), // valor de adquisición
       price: new EPriceControl(), // Precio
-      power: new EPowerControl(),
-      powerUpm: new FormControl<IUom>({} as IUom, { nonNullable: true }),
-      province: new FormControl<IProvince>({} as IProvince, {
-        nonNullable: true,
-      }), // Provincia
-      quantityT: new EQuantityTControl(),
-      quantityB: new EQuantityBControl(),
-      rin: new ERinControl(),
-      startUp: new EStartUpControl(), // año de puesta en marcha
-      sNumber: new ESNumberControl(), // número de serie
-      sNumberE: new ESNumberEControl(),
-      tuition: new ETuitionControl(), // Matricula
+
+      // Equipment data part 3
+      original: new EOriginalControl(), // Original
+      fundamental: new EFundamentalControl(), // parámetro fundamental
       technicalState: new FormControl<ITechStates>({} as ITechStates, {
         nonNullable: true,
       }), // estado técnico
-      uomPF: new FormControl<IUom>({} as IUom, { nonNullable: true }), // UM de provincia
-      uomW: new FormControl<IUom>({} as IUom, { nonNullable: true }), // UM
-      uomWG: new FormControl<IUom>({} as IUom, { nonNullable: true }),
-      uselife: new EUseLifeControl(), // vida util
-      vin: new EVinControl(), // VIN
-      voltage: new EVoltageControl(),
       weigth: new EWeigthControl(), // Peso neto
       weigthG: new EWeigthGControl(), // Peso bruto
+
+      // Equipment data part 4
+      uselife: new EUseLifeControl(), // vida util
+      uomW: new FormControl<IUOM>({} as IUOM, { nonNullable: true }), // UM de peso
+      province: new FormControl<IProvince>({} as IProvince, {
+        nonNullable: true,
+      }), // Provincia
+      uomPF: new FormControl<IUOM>({} as IUOM, { nonNullable: true }), // UM de provincia
+      uomWG: new FormControl<IUOM>({} as IUOM, { nonNullable: true }), // UM de peso goma
+
+      // Equipoment 5
+      observation: new EObservationControl(), // Observaciones
+
+      // Falta annadir validacion de campos Unicos
+      // amperage: new EAmperageControl(),
+      // extent: new EExtentControl(),
+      // legalPerson: new FormControl<ILegalPerson>({} as ILegalPerson, {
+      //   nonNullable: true,
+      // }),
+      // power: new EPowerControl(),
+      // powerUpm: new FormControl<IUOM>({} as IUOM, { nonNullable: true }),
+      // quantityT: new EQuantityTControl(),
+      // quantityB: new EQuantityBControl(),
+      // rin: new ERinControl(),
+      // sNumberE: new ESNumberEControl(), // numero serie de equipo
+      // voltage: new EVoltageControl(),
     });
-    this.loadClassifier();
+    this.loadCurrentSituation();
+    this.loadTechnicalState();
+    this.loadProvince();
+    this.loadUom();
+    this.loadTypeMotor();
   }
 
   get equipmentDataForm(): InventaryEquipmentCreateDto {
@@ -159,10 +212,10 @@ export class ModalPresenter extends FormGroup<ICreateFormEquipment> {
     return this.controls[field].hasError(errorName);
   }
 
-  loadClassifier() {
-    this.classifierDataSource = {
+  loadCurrentSituation() {
+    this.currentSituationDataSource = {
       load: (options: IPaginateDTO) => {
-        return this.classifierService.findAllPagination(
+        return this.currentSituationService.findAllPagination(
           options.skip,
           options.take,
           options.sortField,
@@ -172,9 +225,76 @@ export class ModalPresenter extends FormGroup<ICreateFormEquipment> {
     };
   }
 
-  showExprC(classifier: IClasEq): string {
-    if (!classifier) return '';
-    return `${classifier?.code}`;
+  loadProvince() {
+    this.provinceDataSource = {
+      load: (options: IPaginateDTO) => {
+        return this.provinceService.findAllPagination(
+          options.skip,
+          options.take,
+          options.sortField,
+          options.orSearchFields,
+        );
+      },
+    };
+  }
+
+  loadTypeMotor() {
+    this.typeMotorStateDataSource = {
+      load: (options: IPaginateDTO) => {
+        return this.typeMotorService.findAllPagination(
+          options.skip,
+          options.take,
+          options.sortField,
+          options.orSearchFields,
+        );
+      },
+    };
+  }
+
+  loadTechnicalState() {
+    this.technicalStateDataSource = {
+      load: (options: IPaginateDTO) => {
+        return this.technicalStateService.findAllPagination(
+          options.skip,
+          options.take,
+          options.sortField,
+          options.orSearchFields,
+        );
+      },
+    };
+  }
+
+  loadUom() {
+    this.uomDataSource = {
+      load: (options: IPaginateDTO) => {
+        return this.uomService.findAllPagination(
+          options.skip,
+          options.take,
+          options.sortField,
+          options.orSearchFields,
+        );
+      },
+    };
+  }
+
+  technicalStateShowExpression(technicalState: ITechnicalState): string {
+    if (!technicalState) return '';
+    return `${technicalState?.name}`;
+  }
+
+  currentSituationShowExpression(currentSituation: ICurrentSituation): string {
+    if (!currentSituation) return '';
+    return `${currentSituation?.name}`;
+  }
+
+  uomShowExpression(uom: IUOM): string {
+    if (!uom) return '';
+    return `${uom?.name}`;
+  }
+
+  typeMotorShowExpression(typeMotor: ITypesMotor): string {
+    if (!typeMotor) return '';
+    return `${typeMotor?.initials} - ${typeMotor?.name}`;
   }
 
   showExprE(equipmentType: IEquipTypes): string {

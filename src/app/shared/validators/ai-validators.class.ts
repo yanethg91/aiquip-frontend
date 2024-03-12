@@ -6,14 +6,14 @@ import {
 import { Observable, of } from 'rxjs';
 import { catchError, map } from 'rxjs/operators';
 
-import { IPaginateDTO } from '@shared/components/data-grid/component/interface';
 import { AllowedOperation } from '@shared/components/data-grid/component/enum/paginate-operator.enum';
+import { IPaginateDTO } from '@shared/components/data-grid/component/interface';
 
 export class AiValidators {
   static noInitialSpaceValidator = (
     control: AbstractControl,
   ): ValidationErrors | null => {
-    return (control.value as string).trim().length === 0
+    return control.value && (control.value as string).trim().length === 0
       ? { noInitWhiteSpace: { value: control.value } }
       : null;
   };

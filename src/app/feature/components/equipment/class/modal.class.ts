@@ -1,12 +1,12 @@
 import { inject } from '@angular/core';
-import { ModalPresenter } from '../modal/modal.presenter';
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
-import { CreateDialogData } from '@shared/interfaces';
 import { SnackBarService } from '@core/components/snack-bar/snack-bar.service';
-import { CrudDialogTypeEnum } from '@shared/enums/dialog.enum';
-import { EquipmentService } from '../equipment.service';
-import { getLabelCreateDialog } from '@shared/constants/create-dialog.constant';
 import { ClasEqService } from '@feature/components/clas-eq/clas-eq.service';
+import { getLabelCreateDialog } from '@shared/constants/create-dialog.constant';
+import { CrudDialogTypeEnum } from '@shared/enums/dialog.enum';
+import { CreateDialogData } from '@shared/interfaces';
+import { EquipmentService } from '../equipment.service';
+import { ModalPresenter } from '../modal/modal.presenter';
 
 export abstract class ModalComponent<T> {
   public readonly formPresenter: ModalPresenter = inject(ModalPresenter);
@@ -21,6 +21,8 @@ export abstract class ModalComponent<T> {
     inject(ClasEqService);
 
   protected readonly snackBarService: SnackBarService = inject(SnackBarService);
+
+
 
   abstract readonly type: CrudDialogTypeEnum;
 
