@@ -263,10 +263,25 @@
                 <input
                   matInput
                   appInputNumber
+                  appInputNoInitialZero
+                  [formControlDirective]="
+                    this.formPresenter.controls['noInventary']
+                  "
                   formControlName="noInventary"
-                  type="number"
+                  type="string"
                 />
               </mat-form-field>
+              <ng-container
+                *ngIf="this.formPresenter.controls['noInventary'].invalid"
+              >
+                <div style="position: relative; top: -10px">
+                  <p style="color: red; font-size: 12px" mat-hint>
+                    {{
+                      this.formPresenter.controls['noInventary'].errors | json
+                    }}
+                  </p>
+                </div>
+              </ng-container>
 
               <mat-form-field appearance="standard" style="padding-right: 5%">
                 <mat-label class="required">Matrícula:</mat-label>
@@ -284,18 +299,29 @@
                 <input
                   matInput
                   appInputNumber
+                  appInputNoInitialZero
                   formControlName="manofactureYear"
-                  type="number"
+                  type="string"
                 />
               </mat-form-field>
+              <ng-container
+                *ngIf="this.formPresenter.controls['manofactureYear'].invalid"
+              >
+                <div style="position: relative; top: -10px">
+                  <p style="color: red; font-size: 12px" mat-hint>
+                    Las fechas deben ser iguales
+                  </p>
+                </div>
+              </ng-container>
 
               <mat-form-field appearance="standard" style="padding-right: 5%">
                 <mat-label class="required">Año de puesta en marcha:</mat-label>
                 <input
                   matInput
                   appInputNumber
+                  appInputNoInitialZero
                   formControlName="startUp"
-                  type="number"
+                  type="string"
                 />
               </mat-form-field>
 
@@ -304,8 +330,10 @@
                 <input
                   matInput
                   appInputNumber
+                  appFourDecimal
+                  [floatNumber]="true"
                   formControlName="initialValue"
-                  type="number"
+                  type="string"
                 />
               </mat-form-field>
             </div>
@@ -313,7 +341,12 @@
             <div class="container form-container" fxLayout="column">
               <mat-form-field appearance="standard" style="padding-right: 5%">
                 <mat-label>VIN:</mat-label>
-                <input matInput formControlName="vin" type="text" />
+                <input
+                  matInput
+                  appInputNoSpecialCharacters
+                  formControlName="vin"
+                  type="text"
+                />
               </mat-form-field>
 
               <mat-form-field appearance="standard" style="padding-right: 5%">
@@ -322,7 +355,7 @@
                   matInput
                   appInputNoEmoji
                   formControlName="sNumber"
-                  type="number"
+                  type="string"
                 />
               </mat-form-field>
 
@@ -343,18 +376,22 @@
                 <input
                   matInput
                   appInputNumber
+                  appFourDecimal
+                  [floatNumber]="true"
                   formControlName="adqValue"
-                  type="number"
+                  type="string"
                 />
               </mat-form-field>
 
               <mat-form-field appearance="standard" style="padding-right: 5%">
-                <mat-label class="required">Precio:</mat-label>
+                <mat-label>Precio:</mat-label>
                 <input
                   matInput
                   appInputNumber
+                  [floatNumber]="true"
+                  appFourDecimal
                   formControlName="price"
-                  type="number"
+                  type="string"
                 />
               </mat-form-field>
             </div>
@@ -376,8 +413,9 @@
                 <input
                   matInput
                   appInputNumber
+                  appInputNoInitialZero
                   formControlName="fundamental"
-                  type="number"
+                  type="string"
                 />
               </mat-form-field>
 
@@ -395,34 +433,39 @@
               </ai-auto-complete>
 
               <mat-form-field appearance="standard" style="padding-right: 5%">
-                <mat-label class="required">Peso neto:</mat-label>
+                <mat-label>Peso neto:</mat-label>
                 <input
                   matInput
                   appInputNumber
+                  appFourDecimal
+                  [floatNumber]="true"
                   formControlName="weigth"
-                  type="number"
+                  type="string"
                 />
               </mat-form-field>
 
               <mat-form-field appearance="standard" style="padding-right: 5%">
-                <mat-label class="required">Peso bruto:</mat-label>
+                <mat-label>Peso bruto:</mat-label>
                 <input
                   matInput
                   appInputNumber
+                  appFourDecimal
+                  [floatNumber]="true"
                   formControlName="weigthG"
-                  type="number"
+                  type="string"
                 />
               </mat-form-field>
             </div>
             <!-- Part 4 -->
             <div class="container form-container" fxLayout="column">
               <mat-form-field appearance="standard" style="padding-right: 5%">
-                <mat-label class="required">Vida útil:</mat-label>
+                <mat-label>Vida útil:</mat-label>
                 <input
                   matInput
                   appInputNumber
-                  formControlName="uselife"
-                  type="number"
+                  appInputNoInitialZero
+                  formControlName="useLife"
+                  type="string"
                 />
               </mat-form-field>
 
@@ -477,7 +520,7 @@
           </div>
           <div fxlayout="row" fxLayoutGap="5">
             <mat-form-field appearance="standard" style="width: 75%">
-              <mat-label class="required">Observaciones:</mat-label>
+              <mat-label>Observaciones:</mat-label>
               <input matInput type="text" formControlName="observation" />
             </mat-form-field>
 
@@ -1195,7 +1238,7 @@
                       <input
                         matInput
                         appInputNumber
-                        type="number"
+                        type="string"
                         formControlName="amountBattery"
                         #brigade_input_internal
                         #input_elements

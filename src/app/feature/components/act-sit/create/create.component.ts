@@ -1,5 +1,7 @@
-import { Component, Inject } from '@angular/core';
+import { DragDropModule } from '@angular/cdk/drag-drop';
 import { CommonModule } from '@angular/common';
+import { Component, Inject } from '@angular/core';
+import { FlexModule } from '@angular/flex-layout';
 import {
   FormControl,
   FormGroup,
@@ -7,37 +9,35 @@ import {
   ReactiveFormsModule,
   Validators,
 } from '@angular/forms';
-import { FlexModule } from '@angular/flex-layout';
-import { DragDropModule } from '@angular/cdk/drag-drop';
 
-import { MatCardModule } from '@angular/material/card';
 import { MatButtonModule } from '@angular/material/button';
-import { MatInputModule } from '@angular/material/input';
+import { MatCardModule } from '@angular/material/card';
 import {
   MAT_DIALOG_DATA,
   MatDialogModule,
   MatDialogRef,
 } from '@angular/material/dialog';
 import { MatIconModule } from '@angular/material/icon';
+import { MatInputModule } from '@angular/material/input';
 
 import { ActSitService } from '../act-sit.service';
 
-import { AiValidators } from '@shared/validators/ai-validators.class';
-import { CreateDialogData } from '@shared/interfaces/create-dialog-data.interface';
+import { MatSelectModule } from '@angular/material/select';
+import { SnackBarService } from '@core/components/snack-bar/snack-bar.service';
 import { TitleComponent } from '@shared/components/title/title.component';
 import { getLabelCreateDialog } from '@shared/constants/create-dialog.constant';
+import { AiDirectiveModule } from '@shared/directives/ai-directive.module';
 import { CrudDialogTypeEnum } from '@shared/enums/dialog.enum';
 import { FormMaxLengthEnum } from '@shared/enums/form-max-length.enum';
-import { MatSelectModule } from '@angular/material/select';
-import { GlobalFormInputsMessage } from '@shared/enums/globals-form-messages.enum';
-import { SnackBarService } from '@core/components/snack-bar/snack-bar.service';
-import { AiDirectiveModule } from '@shared/directives/ai-directive.module';
 import { FormValidationErrorNameEnum } from '@shared/enums/form-validation-error-name.enum';
+import { GlobalFormInputsMessage } from '@shared/enums/globals-form-messages.enum';
 import {
   createDialogIdFn,
   createFindOneResourceFnActSit,
 } from '@shared/functions';
+import { CreateDialogData } from '@shared/interfaces/create-dialog-data.interface';
 import { ICreateFormTypesMotor } from '@shared/interfaces/create-form-types-motor.interface';
+import { AiValidators } from '@shared/validators/ai-validators.class';
 
 @Component({
   selector: 'ai-technical-committees-modal',

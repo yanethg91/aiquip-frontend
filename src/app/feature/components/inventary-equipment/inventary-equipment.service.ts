@@ -20,6 +20,7 @@ import { IWheelData } from './interface/wheel-data.interface';
 import {
   CREATE_EQUIPMENT,
   FIND_ALL_PAGINATION_EQUIPMENT,
+  FIND_DUPLICATE_PAGINATION_EQUIPMENT,
   FIND_ONE_BY_ID_EQUIPMENT,
   REMOVE_EQUIPMENT,
   UPDATE_EQUIPMENT,
@@ -53,9 +54,16 @@ export class InventaryEquipmentService
         { key: 'classifier.brand', alias: 'brand' },
         { key: 'classifier.equipmentType', alias: 'equipmentType' },
         { key: 'classifier.model', alias: 'model' },
+        { key: 'classifier.country', alias: 'country' },
+        { key: 'classifier.machineryType', alias: 'machineryType' },
         { key: 'equipment.uomWG', alias: 'uomWG' },
         { key: 'equipment.uomW', alias: 'uomW' },
         { key: 'equipment.uomPF', alias: 'uomPF' },
+        { key: 'equipment.equipmentBattery', alias: 'equipmentBattery' },
+        { key: 'equipment.equipmentEngine', alias: 'equipmentEngine' },
+        { key: 'equipmentEngine.engineType', alias: 'engineTypeEquipment' },
+        { key: 'equipmentEngine.uom', alias: 'engineEquipmentUom' },
+        { key: 'equipment.equipmentWheel', alias: 'equipmentWheel' },
       ],
       searchFields,
       orSearchFields,
@@ -100,9 +108,10 @@ export class InventaryEquipmentService
   }
 
   findOneResource(page: IPaginateDTO): Observable<any> {
+    console.log(page);
     return this.apollo
       .watchQuery({
-        query: FIND_ALL_PAGINATION_EQUIPMENT,
+        query: FIND_DUPLICATE_PAGINATION_EQUIPMENT,
         variables: {
           page,
         },

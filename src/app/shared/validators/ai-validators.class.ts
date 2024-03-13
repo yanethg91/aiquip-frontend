@@ -2,6 +2,7 @@ import {
   AbstractControl,
   AsyncValidatorFn,
   ValidationErrors,
+  ValidatorFn,
 } from '@angular/forms';
 import { Observable, of } from 'rxjs';
 import { catchError, map } from 'rxjs/operators';
@@ -59,12 +60,44 @@ export class AiValidators {
       : null;
   };
 
+  /** FORM GROUP LEVEL */
+
+  static checkDatesDifference(
+    initialDateFieldName: string,
+    lastDateFieldName: string,
+    message: string,
+  ): ValidatorFn {
+    return (form: AbstractControl): ValidationErrors | null => {
+      if (
+        !form.get(initialDateFieldName)?.value ||
+        !form.get(lastDateFieldName)?.value
+      ) {
+        return null;
+      }
+
+      if (
+        +form.get(initialDateFieldName)?.value >
+        +form.get(lastDateFieldName)?.value
+      )
+        return {
+          dateError: message,
+        };
+
+      return null;
+    };
+  }
+
+  /** ASYNC */
+
   static uniqFieldAsyncValidator(
     field: string,
     searchFn: (input: IPaginateDTO) => Observable<unknown>,
     dialogIdFn: () => string | undefined,
   ): AsyncValidatorFn {
     return (control: AbstractControl): Observable<ValidationErrors | null> => {
+      if (!control.value) {
+        return of(null);
+      }
       const searchFields = [
         {
           field: field,
@@ -72,13 +105,37 @@ export class AiValidators {
           operation: 'EQUALS_IGNORE_CASE' as AllowedOperation,
         },
       ];
-      const id = dialogIdFn();
-      if (id)
-        searchFields.push({
-          field: 'id',
-          values: [id],
-          operation: 'DISTINCT' as AllowedOperation,
-        });
+      // const id = dialogIdFn();
+      // if (id)
+      //   searchFields.push({
+      //     field: 'id',
+      //     values: [id],
+      //     operation: 'DISTINCT' as AllowedOperation,
+      //   });
+
+      return searchFn({
+        searchFields,
+      }).pipe(
+        map((data) => {
+          return data ? { fieldExist: true } : null;
+        }),
+        catchError(() => of(null)),
+      );
+    };
+  }
+
+  static uniqFieldNumberAsyncValidator(
+    field: string,
+    searchFn: (input: IPaginateDTO) => Observable<unknown>,
+  ): AsyncValidatorFn {
+    return (control: AbstractControl): Observable<ValidationErrors | null> => {
+      const searchFields = [
+        {
+          field: field,
+          values: [control.value],
+          operation: 'EQUALS' as AllowedOperation,
+        },
+      ];
 
       return searchFn({
         searchFields,

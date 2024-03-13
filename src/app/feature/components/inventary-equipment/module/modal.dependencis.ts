@@ -29,7 +29,6 @@ import { AutoCompleteModule } from '@shared/auto-complete/auto-complete.module';
 import { DataGridModule } from '@shared/components/data-grid/data-grid.module';
 import { TitleComponent } from '@shared/components/title/title.component';
 import { AiDirectiveModule } from '@shared/directives/ai-directive.module';
-import { AiDirectiveModule as OlDirective } from '@shared/directives/old directives/ai-directive.module';
 import { ProvinceService } from '@shared/services/province.service';
 import { UomService } from '@shared/services/uom.service';
 import { BatteryDataService } from '../extra-data/battery-data.service';
@@ -64,7 +63,6 @@ export const MODAL_DEPENDENCIES = {
     MatStepperModule,
     MatTableModule,
     AiDirectiveModule,
-    OlDirective,
   ],
   providers: [
     InventaryEquipmentService,

@@ -14,8 +14,7 @@ import { Observable, map, take } from 'rxjs';
 @Injectable()
 export class UomService implements IServeData<IUOM> {
   constructor(
-    private apollo: Apollo,
-    // private readonly snackBarService: SnackBarService,
+    private apollo: Apollo, // private readonly snackBarService: SnackBarService,
   ) {}
 
   findAllPagination(

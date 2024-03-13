@@ -3,7 +3,9 @@ import { IClasEq } from '@feature/components/clas-eq/interface/clas-eq.interface
 import { ITechStates } from '@feature/components/tech-states/interfaces/tech-states.interface';
 import { IProvince } from '@shared/interfaces/province.interface';
 import { IUOM } from '@shared/interfaces/uom.interface';
-import { ILegalPerson } from './legal-person.interface';
+import { IBatteryData } from './battery-data.interface';
+import { IEngineData } from './engine-data.interface';
+import { IWheelData } from './wheel-data.interface';
 
 export interface IInventaryEquipment {
   readonly id: string;
@@ -19,6 +21,7 @@ export interface IInventaryEquipment {
   readonly startUp: number;
   readonly adqValue: number;
   readonly weigth: number;
+  readonly initialValue: number;
   readonly uomW: IUOM;
   readonly useLife: number;
   readonly price: number;
@@ -27,16 +30,19 @@ export interface IInventaryEquipment {
   readonly observation: string;
   readonly sNumberE?: string;
   readonly brandModelE?: string;
-  readonly power?: number;
-  readonly powerUom?: IUOM;
-  readonly extent?: string;
-  readonly rin?: number;
-  readonly quantityT?: number;
-  readonly voltage?: number;
-  readonly amperage?: number;
-  readonly quantityB?: number;
+  // readonly power?: number;
+  // readonly powerUom?: IUOM;
+  // readonly extent?: string;
+  // readonly rin?: number;
+  // readonly quantityT?: number;
+  // readonly voltage?: number;
+  // readonly amperage?: number;
+  // readonly quantityB?: number;
   readonly currentSituation: IActSit;
   readonly technicalState: ITechStates;
-  readonly legalPerson?: ILegalPerson;
+  // readonly legalPerson?: ILegalPerson;
   readonly province?: IProvince;
+  readonly equipmentBattery?: IBatteryData[];
+  readonly equipmentEngine?: IEngineData[];
+  readonly equipmentWheel?: IWheelData[];
 }

@@ -78,7 +78,7 @@ export class ListComponent {
       .open(EditComponent, {
         disableClose: true,
         width: '800px',
-        data: { createType: CrudDialogTypeEnum.EDIT },
+        data: { createType: CrudDialogTypeEnum.EDIT, id: id },
       })
       .afterClosed()
       .subscribe((result: boolean) => {

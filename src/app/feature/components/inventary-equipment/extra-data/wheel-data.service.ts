@@ -10,9 +10,7 @@ import { IWheelData } from '../interface/wheel-data.interface';
 
 @Injectable()
 export class WheelDataService implements IServeData<IWheelData> {
-  private _wheelData: IWheelData[] = [
-   
-  ];
+  private _wheelData: IWheelData[] = [];
 
   findAllPagination(
     skip?: number | undefined,

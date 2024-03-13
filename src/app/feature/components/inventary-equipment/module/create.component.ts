@@ -42,18 +42,16 @@ export class CreateComponent extends ModalComponent<CreateComponent> {
   protected submit(): void {
     let create: InventaryEquipmentCreateDto = new InventaryEquipmentCreateDto();
 
-    console.log(this.formPresenter.equipmentDataForm.province);
-
     create = {
       ...this.formPresenter.equipmentDataForm,
       classifier: (this.formPresenter.controls['classifier'] as any).value[
         'id'
       ],
-      province: this.formPresenter.equipmentDataForm.province,
-      uomPF: this.formPresenter.equipmentDataForm.uomPF,
-      uomW: this.formPresenter.equipmentDataForm.uomW as any,
-      currentSituation: this.formPresenter.equipmentDataForm.currentSituation,
-      technicalState: this.formPresenter.equipmentDataForm.technicalState,
+      // province: this.formPresenter.equipmentDataForm.province,
+      // uomPF: this.formPresenter.equipmentDataForm.uomPF,
+      // uomW: this.formPresenter.equipmentDataForm.uomW as any,
+      // currentSituation: this.formPresenter.equipmentDataForm.currentSituation,
+      // technicalState: this.formPresenter.equipmentDataForm.technicalState,
     };
 
     this.service

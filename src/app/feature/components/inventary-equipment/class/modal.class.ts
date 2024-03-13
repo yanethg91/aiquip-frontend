@@ -175,7 +175,6 @@ export abstract class ModalComponent<T> {
 
   setPrimaryData() {
     if (this.formPresenter.controls['classifier']) {
-
       !this.formPresenter.controls['classifier'].value['tuition']
         ? this.formPresenter.controls.tuition.disable()
         : this.formPresenter.controls.tuition.enable();

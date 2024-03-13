@@ -10,9 +10,7 @@ import { IBatteryData } from '../interface/battery-data.interface';
 
 @Injectable()
 export class BatteryDataService implements IServeData<IBatteryData> {
-  private _batteryData: IBatteryData[] = [
-   
-  ];
+  private _batteryData: IBatteryData[] = [];
 
   findAllPagination(
     skip?: number | undefined,
