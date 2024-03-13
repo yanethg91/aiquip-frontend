@@ -1,3 +1,5 @@
+import { MediaMatcher } from '@angular/cdk/layout';
+import { OverlayContainer } from '@angular/cdk/overlay';
 import {
   AfterContentChecked,
   ChangeDetectorRef,
@@ -6,8 +8,6 @@ import {
   Input,
   OnDestroy,
 } from '@angular/core';
-import { MediaMatcher } from '@angular/cdk/layout';
-import { OverlayContainer } from '@angular/cdk/overlay';
 import { MatIconRegistry } from '@angular/material/icon';
 import { DomSanitizer } from '@angular/platform-browser';
 
@@ -50,6 +50,7 @@ export class BaseComponent implements OnDestroy, AfterContentChecked {
 
   loadIcon(): void {
     this.iconRegistry('push_pin', 'assets/img/svg/push_pin_outline.svg');
+    this.iconRegistry('select_box', 'assets/img/svg/checkbox-selected.svg');
   }
 
   iconRegistry(iconName: string, url: string): void {

@@ -1,17 +1,17 @@
-import { DepreciationComponent } from '@feature/components/inv-eq/depreciation/depreciation.component';
-import { IInventaryEquipment } from '../interface/inventary-equipment.interface';
-import { InventaryEquipmentService } from '../inventary-equipment.service';
-import { CreateComponent } from '../module/create.component';
-import { EditComponent } from '../module/edit.component';
 import { Component, ViewChild } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { Router } from '@angular/router';
 import { DialogBasicComponent } from '@core/components/dialog-basic/dialog-basic.component';
 import { SnackBarService } from '@core/components/snack-bar/snack-bar.service';
+import { DepreciationComponent } from '@feature/components/inv-eq/depreciation/depreciation.component';
 import { PlanillaComponent } from '@feature/components/inv-eq/planilla/planilla.component';
 import { UnsubscribeComponent } from '@feature/components/inv-eq/unsubscribe/unsubscribe.component';
 import { DataGridComponent } from '@shared/components/data-grid/component/data-grid.component';
 import { CrudDialogTypeEnum } from '@shared/enums/dialog.enum';
+import { IInventaryEquipment } from '../interface/inventary-equipment.interface';
+import { InventaryEquipmentService } from '../inventary-equipment.service';
+import { CreateComponent } from '../module/create.component';
+import { EditComponent } from '../module/edit.component';
 
 @Component({
   selector: 'ai-list-equipment',
@@ -78,7 +78,7 @@ export class ListComponent {
       .open(EditComponent, {
         disableClose: true,
         width: '800px',
-        data: { createType: CrudDialogTypeEnum.EDIT },
+        data: { createType: CrudDialogTypeEnum.EDIT, id: id },
       })
       .afterClosed()
       .subscribe((result: boolean) => {

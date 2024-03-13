@@ -1,76 +1,81 @@
-import { IActSit } from '@feature/components/act-sit/interfaces/act-sit.interface';
-import { IClasEq } from '@feature/components/clas-eq/interface/clas-eq.interface';
-import { ITechStates } from '@feature/components/tech-states/interfaces/tech-states.interface';
 import { IInventaryEquipment } from '../interface/inventary-equipment.interface';
-import { ILegalPerson } from '../interface/legal-person.interface';
-import { IUom } from '../interface/uom.interface';
-import { IProvince } from '../interface/province.interface';
 
 export class InventaryEquipmentCreateDto {
-  public classifier?: IClasEq;
+  public classifier?: string; // OBJECT ID
   public noInventary: number;
   public original: boolean;
   public vin: string;
-  public tuition: string;
-  public sNumber: string;
+  public tuition: string | null;
+  public sNumber: string | null;
   public fundamental: number;
-  public uomPF?: IUom;
+  public uomPF?: string; // OBJECT ID
   public manofactureYear: number;
   public startUp: number;
   public adqValue: number;
-  public weigth: number;
-  public uomW?: IUom;
-  public useLife: number;
-  public price: number;
-  public weigthG: number;
-  public uomWG?: IUom;
-  public observation: string;
-  public sNumberE?: string;
-  public brandModelE?: string;
-  public power?: number;
-  public powerUom?: IUom;
-  public extent?: string;
-  public rin?: number;
-  public quantityT?: number;
-  public voltage?: number;
-  public amperage?: number;
-  public quantityB?: number;
-  public currentSituation?: IActSit;
-  public technicalState?: ITechStates;
-  public legalPerson?: ILegalPerson;
-  public province?: IProvince;
+  public weigth: number | null;
+  public uomW?: string; // OBJECT ID
+  public useLife?: number | null;
+  public price: number | null;
+  public weigthG: number | null;
+  public initialValue: number | null;
+  public uomWG?: string; // OBJECT ID
+  public observation?: string | null;
+  // public sNumberE?: string;
+  // public brandModelE?: string;
+  // public power?: number;
+  // public powerUom?: IUOM;
+  // public extent?: string;
+  // public rin?: number;
+  // public quantityT?: number;
+  // public voltage?: number;
+  // public amperage?: number;
+  // public quantityB?: number;
+  public currentSituation?: string; // OBJECT ID
+  public technicalState?: string; // OBJECT ID
+  // public legalPerson?: ILegalPerson;
+  public province?: string; // OBJECT ID
+
+  // Añadir equipmentType
+  // A;adir model
 
   constructor(element?: Partial<IInventaryEquipment>) {
-    this.classifier = element?.classifier;
-    this.noInventary = element?.noInventary ?? 0;
-    this.original = element?.original ?? false;
-    this.vin = element?.vin ?? '';
-    this.tuition = element?.tuition ?? '';
-    this.sNumber = element?.sNumber ?? '';
-    this.fundamental = element?.fundamental ?? 0;
-    this.uomPF = element?.uomPF;
-    this.manofactureYear = element?.manofactureYear ?? 0;
-    this.startUp = element?.startUp ?? 0;
-    this.adqValue = element?.adqValue ?? 0;
-    this.weigth = element?.weigth ?? 0;
-    this.uomW = element?.uomW;
-    this.useLife = element?.useLife ?? 0;
-    this.price = element?.price ?? 0;
-    this.weigthG = element?.weigthG ?? 0;
-    this.uomWG = element?.uomWG;
-    this.observation = element?.observation ?? '';
-    this.sNumberE = element?.sNumberE ?? '';
-    this.brandModelE = element?.brandModelE ?? '';
-    this.power = element?.power ?? 0;
-    this.extent = element?.extent ?? '';
-    this.rin = element?.rin ?? 0;
-    this.quantityT = element?.quantityT ?? 0;
-    this.voltage = element?.voltage ?? 0;
-    this.amperage = element?.amperage ?? 0;
-    this.quantityB = element?.quantityB ?? 0;
-    this.currentSituation = element?.currentSituation;
-    this.technicalState = element?.technicalState;
-    this.legalPerson = element?.legalPerson;
-    this.province = element?.province;
+    this.classifier = element?.classifier ? element?.classifier.id : undefined; // Clasificador
+    this.noInventary = element?.noInventary ? +element?.noInventary : 0; // Numero de inventario
+    this.original = element?.original ?? false; // ??
+    this.vin = element?.vin ?? ''; // VIN
+    this.initialValue = element?.initialValue ? +element?.initialValue : null; // VIN
+    this.tuition = element?.tuition ?? null; // Matricula
+    this.sNumber = element?.sNumber ?? null; // N'umero de serie 1
+    this.fundamental = element?.fundamental ? +element?.fundamental : 0; // ??
+    this.uomPF = element?.uomPF ? element?.uomPF.id : undefined; // Unidad de medida 1
+    this.manofactureYear = element?.manofactureYear
+      ? +element?.manofactureYear
+      : 0; // Anno de creacion
+    this.startUp = element?.startUp ? +element?.startUp : 0; // Inicio
+    this.adqValue = element?.adqValue ? +element?.adqValue : 0; // Valor de adquisición
+    this.weigth = element?.weigth ? +element?.weigth : null; // Peso
+    this.uomW = element?.uomW ? element?.uomW.id : undefined; // Unidad de medida del peso
+    this.useLife = element?.useLife ? +element?.useLife : null; // Vida util
+    this.price = element?.price ? +element?.price : null; // Precio
+    this.weigthG = element?.weigthG ? +element?.weigthG : null; // Segundo peso
+    this.uomWG = element?.uomWG ? element?.uomWG.id : undefined; // Unidad de medida del segundo peso
+    this.observation = element?.observation ?? null; // Observaciones
+    // this.sNumberE = element?.sNumberE ?? ''; // Numero de serie 2
+    // this.brandModelE = element?.brandModelE ?? ''; // Marca
+    // this.power = element?.power ?? 0; // Poder
+    // this.extent = element?.extent ?? ''; // ??
+    // this.rin = element?.rin ?? 0; // Llanta
+    // this.quantityT = element?.quantityT ?? 0; // ??
+    // this.voltage = element?.voltage ?? 0; // Voltaje
+    // this.amperage = element?.amperage ?? 0; // Amperage
+    // this.quantityB = element?.quantityB ?? 0; // ??
+    this.currentSituation = element?.currentSituation
+      ? element?.currentSituation.id
+      : undefined; // Situacion actual
+    this.technicalState = element?.technicalState
+      ? element?.technicalState.id
+      : undefined; // Estado tecnico
+    // this.legalPerson = element?.legalPerson; // Persona a cargo
+    this.province = element?.province ? element?.province.id : undefined; // Provincia
   }
 }

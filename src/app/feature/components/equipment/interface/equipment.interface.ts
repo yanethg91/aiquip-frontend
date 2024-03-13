@@ -1,9 +1,9 @@
 import { IActSit } from '@feature/components/act-sit/interfaces/act-sit.interface';
 import { IClasEq } from '@feature/components/clas-eq/interface/clas-eq.interface';
 import { ITechStates } from '@feature/components/tech-states/interfaces/tech-states.interface';
-import { IUom } from './uom.interface';
+import { IProvince } from '@shared/interfaces/province.interface';
 import { ILegalPerson } from './legal-person.interface';
-import { IProvince } from './province.interface';
+import { IUom } from './uom.interface';
 
 export interface IEquipment {
   readonly id: string;

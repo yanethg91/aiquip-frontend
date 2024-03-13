@@ -5,8 +5,22 @@
   <button class="btn-width" mat-raised-button color="primary" (click)="add()">
     Nuevo
   </button>
-  <button class="btn-width" mat-raised-button color="primary" [disabled]="!hasDataSelected">Imprimir</button>
-  <button class="btn-width" mat-raised-button color="primary" [disabled]="!hasDataSelected">Eliminar</button>
+  <button
+    class="btn-width"
+    mat-raised-button
+    color="primary"
+    [disabled]="!hasDataSelected"
+  >
+    Imprimir
+  </button>
+  <button
+    class="btn-width"
+    mat-raised-button
+    color="primary"
+    [disabled]="!hasDataSelected"
+  >
+    Eliminar
+  </button>
 </div>
 <mat-card>
   <mat-card-content>
@@ -23,123 +37,124 @@
 
       <ai-mat-column-table
         title="No. inventario"
-        matColumnDef="id"
-        type="string"
+        matColumnDef="inventary_number"
+        type="number"
+        defaultFilter="LESS_THAN"
         [sort]="true"
         minWidth="50px"
       >
         <td mat-cell *matCellDef="let row" class="text-left">
-          {{ row.id }}
+          {{ row.noInventary }}
         </td>
       </ai-mat-column-table>
 
       <ai-mat-column-table
         title="Matrícula"
-        matColumnDef="registration"
+        matColumnDef="equipment.tuition"
         type="string"
         [sort]="true"
         minWidth="50px"
       >
         <td mat-cell *matCellDef="let row" class="text-left">
-          {{ row.registration }}
+          {{ row.tuition ?? '-' }}
         </td>
       </ai-mat-column-table>
 
       <ai-mat-column-table
         title="Clasificador de Equipos"
-        matColumnDef="clasificator"
+        matColumnDef="classifier.code"
         type="string"
         [sort]="true"
         minWidth="50px"
       >
         <td mat-cell *matCellDef="let row" class="text-left">
-          {{ row.clasificator }}
+          {{ row.classifier.code }}
         </td>
       </ai-mat-column-table>
 
       <ai-mat-column-table
-      title="Tipo de equipo"
-      matColumnDef="typeEq"
-      type="string"
-      [sort]="true"
-      minWidth="50px"
-    >
-      <td mat-cell *matCellDef="let row" class="text-left">
-        {{ row.typeEq }}
-      </td>
-    </ai-mat-column-table>
+        title="Tipo de equipo"
+        matColumnDef="equipmentType.name"
+        type="string"
+        [sort]="true"
+        minWidth="50px"
+      >
+        <td mat-cell *matCellDef="let row" class="text-left">
+          {{ row.classifier.equipmentType.name }}
+        </td>
+      </ai-mat-column-table>
 
-    <ai-mat-column-table
-    title="Marca"
-    matColumnDef="trademark"
-    type="string"
-    [sort]="true"
-    minWidth="50px"
-  >
-    <td mat-cell *matCellDef="let row" class="text-left">
-      {{ row.trademark }}
-    </td>
-  </ai-mat-column-table>
+      <ai-mat-column-table
+        title="Marca"
+        matColumnDef="brand.name"
+        type="string"
+        [sort]="true"
+        minWidth="50px"
+      >
+        <td mat-cell *matCellDef="let row" class="text-left">
+          {{ row.classifier.brand.name }}
+        </td>
+      </ai-mat-column-table>
 
-  <ai-mat-column-table
-  title="Modelo"
-  matColumnDef="model"
-  type="string"
-  [sort]="true"
-  minWidth="50px"
->
-  <td mat-cell *matCellDef="let row" class="text-left">
-    {{ row.model }}
-  </td>
-</ai-mat-column-table>
+      <ai-mat-column-table
+        title="Modelo"
+        matColumnDef="model.name"
+        type="string"
+        [sort]="true"
+        minWidth="50px"
+      >
+        <td mat-cell *matCellDef="let row" class="text-left">
+          {{ row.classifier.model.name }}
+        </td>
+      </ai-mat-column-table>
 
-<ai-mat-column-table
-title="No. serie"
-matColumnDef="serial"
-type="string"
-[sort]="true"
-minWidth="50px"
->
-<td mat-cell *matCellDef="let row" class="text-left">
-  {{ row.serial }}
-</td>
-</ai-mat-column-table>
+      <ai-mat-column-table
+        title="No. serie"
+        matColumnDef="equipment.serial_number"
+        type="string"
+        [sort]="true"
+        minWidth="50px"
+      >
+        <td mat-cell *matCellDef="let row" class="text-left">
+          {{ row.sNumber }}
+        </td>
+      </ai-mat-column-table>
 
-<ai-mat-column-table
-title="S. Actual"
-matColumnDef="actualSit"
-type="string"
-[sort]="true"
-minWidth="50px"
->
-<td mat-cell *matCellDef="let row" class="text-left">
-  {{ row.actualSit }}
-</td>
-</ai-mat-column-table>
+      <ai-mat-column-table
+        title="S. Actual"
+        matColumnDef="currentSituation.name"
+        type="string"
+        [sort]="true"
+        minWidth="50px"
+      >
+        <td mat-cell *matCellDef="let row" class="text-left">
+          {{ row.currentSituation.name }}
+        </td>
+      </ai-mat-column-table>
 
-<ai-mat-column-table
-title="Estado"
-matColumnDef="state"
-type="string"
-[sort]="true"
-minWidth="50px"
->
-<td mat-cell *matCellDef="let row" class="text-left">
-  {{ row.state }}
-</td>
-</ai-mat-column-table>
+      <ai-mat-column-table
+        title="Estado"
+        matColumnDef="technicalState.name"
+        type="string"
+        [sort]="true"
+        minWidth="50px"
+      >
+        <td mat-cell *matCellDef="let row" class="text-left">
+          {{ row.technicalState.name }}
+        </td>
+      </ai-mat-column-table>
 
-<ai-mat-column-table
-title="Entidad"
-matColumnDef="entity"
-type="string"
-[sort]="true"
-minWidth="50px"
->
-<td mat-cell *matCellDef="let row" class="text-left">
-  {{ row.entity }}
-</td>
-</ai-mat-column-table>
+      <ai-mat-column-table
+        title="Entidad"
+        matColumnDef="entity"
+        type="string"
+        [sort]="true"
+        minWidth="50px"
+      >
+        <td mat-cell *matCellDef="let row" class="text-left">
+          {{ row.entity }}
+        </td>
+      </ai-mat-column-table>
 
       <ai-mat-option-table title="Opciones" matColumnDef="option">
         <td mat-cell *matCellDef="let row" style="padding-right: 0">
@@ -161,7 +176,9 @@ minWidth="50px"
                 matTooltip="Planilla"
                 matTooltipPosition="above"
               >
-                <mat-icon fontSet="material-icons-outlined">assignment</mat-icon>
+                <mat-icon fontSet="material-icons-outlined"
+                  >assignment</mat-icon
+                >
               </button>
               <button
                 (click)="$event.stopPropagation(); depreciation()"
@@ -179,7 +196,9 @@ minWidth="50px"
                 matTooltip="Dar Baja"
                 matTooltipPosition="above"
               >
-                <mat-icon fontSet="material-icons-outlined">subtitles_off</mat-icon>
+                <mat-icon fontSet="material-icons-outlined"
+                  >subtitles_off</mat-icon
+                >
               </button>
             </div>
           </div>

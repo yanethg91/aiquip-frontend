@@ -1,9 +1,8 @@
 import { IActSit } from '@feature/components/act-sit/interfaces/act-sit.interface';
 import { IClasEq } from '@feature/components/clas-eq/interface/clas-eq.interface';
 import { ITechStates } from '@feature/components/tech-states/interfaces/tech-states.interface';
-import { ILegalPerson } from '../interface/legal-person.interface';
+import { IProvince } from '@shared/interfaces/province.interface';
 import { IUom } from '../interface/uom.interface';
-import { IProvince } from '../interface/province.interface';
 
 export class InventaryEquipmentUpdateDto {
   constructor(
@@ -24,21 +23,9 @@ export class InventaryEquipmentUpdateDto {
     public useLife?: number,
     public price?: number,
     public weigthG?: number,
-    public uomWG?: IUom,
     public observation?: string,
-    public sNumberE?: string,
-    public brandModelE?: string,
-    public power?: number,
-    public powerUom?: IUom,
-    public extent?: string,
-    public rin?: number,
-    public quantityT?: number,
-    public voltage?: number,
-    public amperage?: number,
-    public quantityB?: number,
     public currentSituation?: IActSit,
     public technicalState?: ITechStates,
-    public legalPerson?: ILegalPerson,
     public province?: IProvince,
   ) {}
 }

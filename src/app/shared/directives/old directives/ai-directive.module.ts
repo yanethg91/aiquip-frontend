@@ -1,10 +1,8 @@
 import { NgModule } from '@angular/core';
-import { InputNumberDirective } from './input-number.directive';
-import { InputOnlyLettersDirective } from './input-only-letters.directive';
 import { InputOnlyLettersWithSpaceDirective } from './input-only-letters-with-space.directive';
+import { InputOnlyLettersDirective } from './input-only-letters.directive';
 
 const directives = [
-  InputNumberDirective,
   InputOnlyLettersDirective,
   InputOnlyLettersWithSpaceDirective,
 ];
