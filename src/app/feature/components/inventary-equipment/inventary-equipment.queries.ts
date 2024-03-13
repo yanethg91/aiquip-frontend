@@ -71,6 +71,12 @@ export const FIND_ALL_PAGINATION_EQUIPMENT = gql`
           description
         }
 
+        uomWG {
+          id
+          name
+          description
+        }
+
         currentSituation {
           id
           name
@@ -169,8 +175,18 @@ export const CREATE_EQUIPMENT = gql`
 `;
 
 export const UPDATE_EQUIPMENT = gql`
-  mutation updateEquipment($input: UpdateEquipmentInput!) {
-    updateEquipment(updateEquipment: $input) {
+  mutation updateEquipment(
+    $input: UpdateEquipmentInput!
+    $equipmentWheel: [CreateEquipmentWheelInput!]!
+    $equipmentBattery: [CreateEquipmentBatteryInput!]!
+    $equipmentEngine: [CreateEquipmentEngineInput!]!
+  ) {
+    updateEquipment(
+      updateEquipment: $input
+      equipmentWheel: $equipmentWheel
+      equipmentBattery: $equipmentBattery
+      equipmentEngine: $equipmentEngine
+    ) {
       id
     }
   }

@@ -23,7 +23,7 @@ export class EngineDataService implements IServeData<IEngineData> {
     return of<IPaginateOutDTO<IEngineData>>({
       count: this._engineData.length,
       items: this._engineData.slice(skipCopy, takeCopy),
-    }).pipe(delay(10));
+    }).pipe(delay(20));
   }
 
   filData(dataFromDatabase: IEngineData[]) {

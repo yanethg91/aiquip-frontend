@@ -9,10 +9,7 @@ import { AiValidators } from '@shared/validators/ai-validators.class';
 export class ETuitionControl extends FormControl {
   constructor() {
     super(null, {
-      validators: [
-        Validators.maxLength(7),
-        AiValidators.noInitialSpaceValidator,
-      ],
+      validators: [Validators.maxLength(7)],
       asyncValidators: [
         AiValidators.uniqFieldAsyncValidator(
           'tuition',

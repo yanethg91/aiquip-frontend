@@ -248,6 +248,7 @@
 
           <div
             class="container form-container"
+            style="overflow: auto;"
             fxLayout="row"
             fxLayout.lt-md="column"
             fxLayoutGap.gt-md="30px"
@@ -367,7 +368,6 @@
                 [showExpr]="this.formPresenter.currentSituationShowExpression"
                 [label]="'Situación actual'"
                 [fields]="formPresenter.fieldCurrentSituation"
-                [(ngModel)]="formPresenter.valueCurrentSituation"
               >
               </ai-auto-complete>
 
@@ -428,7 +428,6 @@
                 [showExpr]="this.formPresenter.technicalStateShowExpression"
                 [label]="'Estado Técnico'"
                 [fields]="formPresenter.technicalStateFields"
-                [(ngModel)]="formPresenter.technicalStateCurrentValue"
               >
               </ai-auto-complete>
 
@@ -478,7 +477,6 @@
                 [showExpr]="formPresenter.uomShowExpression"
                 [label]="'UM:'"
                 [fields]="formPresenter.uomBaseFields"
-                [(ngModel)]="formPresenter.uomBaseFieldValue"
               ></ai-auto-complete>
 
               <ai-auto-complete
@@ -490,7 +488,6 @@
                 [showExpr]="formPresenter.showExprPr"
                 [label]="'Provincia'"
                 [fields]="formPresenter.provinceFields"
-                [(ngModel)]="formPresenter.provinceFieldValue"
               ></ai-auto-complete>
 
               <ai-auto-complete
@@ -502,7 +499,6 @@
                 [showExpr]="formPresenter.uomShowExpression"
                 [label]="'UM:'"
                 [fields]="formPresenter.uomBaseFields"
-                [(ngModel)]="formPresenter.uomNetWeightFieldValue"
               ></ai-auto-complete>
 
               <ai-auto-complete
@@ -514,7 +510,6 @@
                 [showExpr]="formPresenter.uomShowExpression"
                 [label]="'UM:'"
                 [fields]="formPresenter.uomBaseFields"
-                [(ngModel)]="formPresenter.uomGrossWeightFieldValue"
               ></ai-auto-complete>
             </div>
           </div>
@@ -590,7 +585,6 @@
                       [showExpr]="formPresenter.typeMotorShowExpression"
                       [label]="'UM:'"
                       [fields]="formPresenter.typeMotorStateFields"
-                      [(ngModel)]="formPresenter.typeMotorCurrentValue"
                     ></ai-auto-complete>
                   </ng-template>
                 </ai-mat-column-table>
@@ -748,7 +742,6 @@
                       [showExpr]="formPresenter.uomShowExpression"
                       [label]="'UM:'"
                       [fields]="formPresenter.uomBaseFields"
-                      [(ngModel)]="formPresenter.uomEngineFieldValue"
                     ></ai-auto-complete>
                   </ng-template>
                 </ai-mat-column-table>
