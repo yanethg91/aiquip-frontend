@@ -23,61 +23,61 @@
 
       <ai-mat-column-table
         title="No. inventario"
-        matColumnDef="id"
+        matColumnDef="equipment.noInventary"
         type="string"
         [sort]="true"
         minWidth="50px"
       >
         <td mat-cell *matCellDef="let row" class="text-left">
-          {{ row.id }}
+          {{ row.noInventary }}
         </td>
       </ai-mat-column-table>
 
       <ai-mat-column-table
         title="Matrícula"
-        matColumnDef="registration"
+        matColumnDef="equipment.tuition"
         type="string"
         [sort]="true"
         minWidth="50px"
       >
         <td mat-cell *matCellDef="let row" class="text-left">
-          {{ row.registration }}
+          {{ row.tuition }}
         </td>
       </ai-mat-column-table>
 
       <ai-mat-column-table
         title="Clasificador de Equipos"
-        matColumnDef="clasificator"
+        matColumnDef="equipment.classifier"
         type="string"
         [sort]="true"
         minWidth="50px"
       >
         <td mat-cell *matCellDef="let row" class="text-left">
-          {{ row.clasificator }}
+          {{ row.classifier }}
         </td>
       </ai-mat-column-table>
 
       <ai-mat-column-table
       title="Tipo de equipo"
-      matColumnDef="typeEq"
+      matColumnDef="equipment.equipment_type"
       type="string"
       [sort]="true"
       minWidth="50px"
     >
       <td mat-cell *matCellDef="let row" class="text-left">
-        {{ row.typeEq }}
+        {{ row.equipment_type }}
       </td>
     </ai-mat-column-table>
 
     <ai-mat-column-table
     title="Marca"
-    matColumnDef="trademark"
+    matColumnDef="brand"
     type="string"
     [sort]="true"
     minWidth="50px"
   >
     <td mat-cell *matCellDef="let row" class="text-left">
-      {{ row.trademark }}
+      {{ row.brandModelE_brand }}
     </td>
   </ai-mat-column-table>
 
@@ -89,31 +89,31 @@
   minWidth="50px"
 >
   <td mat-cell *matCellDef="let row" class="text-left">
-    {{ row.model }}
+    {{ row.brandModelE_model }}
   </td>
 </ai-mat-column-table>
 
 <ai-mat-column-table
 title="No. serie"
-matColumnDef="serial"
+matColumnDef="sNumber"
 type="string"
 [sort]="true"
 minWidth="50px"
 >
 <td mat-cell *matCellDef="let row" class="text-left">
-  {{ row.serial }}
+  {{ row.sNumber }}
 </td>
 </ai-mat-column-table>
 
 <ai-mat-column-table
 title="S. Actual"
-matColumnDef="actualSit"
+matColumnDef="currentSituation"
 type="string"
 [sort]="true"
 minWidth="50px"
 >
 <td mat-cell *matCellDef="let row" class="text-left">
-  {{ row.actualSit }}
+  {{ row.currentSituation }}
 </td>
 </ai-mat-column-table>
 
@@ -131,13 +131,13 @@ minWidth="50px"
 
 <ai-mat-column-table
 title="Entidad"
-matColumnDef="entity"
+matColumnDef="legalPerson"
 type="string"
 [sort]="true"
 minWidth="50px"
 >
 <td mat-cell *matCellDef="let row" class="text-left">
-  {{ row.entity }}
+  {{ row.legalPerson }}
 </td>
 </ai-mat-column-table>
 

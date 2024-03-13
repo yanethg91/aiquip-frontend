@@ -2,6 +2,8 @@ import { Component, ViewChild } from '@angular/core';
 import { MatStepper } from '@angular/material/stepper';
 import { DataGridComponent } from '@shared/components/data-grid/component/data-grid.component';
 import { CrudDialogTypeEnum } from '@shared/enums/dialog.enum';
+import { FormValidationErrorNameEnum } from '@shared/enums/form-validation-error-name.enum';
+import { GlobalFormInputsMessage } from '@shared/enums/globals-form-messages.enum';
 import { SnackBarMessageEnum } from '@shared/enums/snack-bar-message.enum copy';
 import { InventaryEquipmentCreateDto } from '../class/inventary-equipment-create.dto';
 import { ModalComponent } from '../class/modal.class';
@@ -23,6 +25,12 @@ export class CreateComponent extends ModalComponent<CreateComponent> {
   @ViewChild('tablaEngine') tablaEngine!: DataGridComponent<IEngineData>;
   @ViewChild('wheelTable') wheelTable!: DataGridComponent<IWheelData>;
   @ViewChild('batteryTable') batteryTable!: DataGridComponent<IBatteryData>;
+
+  // Mensajes para los inputs
+  globalFormInputsMessage = GlobalFormInputsMessage;
+  formValidationErrorNameEnum = FormValidationErrorNameEnum;
+  inputRequeried = GlobalFormInputsMessage.INPUT_REQUIERED;
+  nameMsg = GlobalFormInputsMessage.INPUT_BRAND;
 
   readonly type: CrudDialogTypeEnum = CrudDialogTypeEnum.CREATE;
 

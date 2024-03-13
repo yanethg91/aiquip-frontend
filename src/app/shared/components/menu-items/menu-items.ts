@@ -98,8 +98,7 @@ export class MenuItems {
             },
             {
               displayName: 'Conceptos del Modelo 126254',
-              // route: 'exploitation/model_126254',
-              route: '',
+              route: 'exploitation/model_126254',
             },
           ],
         },

@@ -4,12 +4,15 @@ import { DataGridComponent } from '@shared/components/data-grid/component/data-g
 import { AllowedOperation } from '@shared/components/data-grid/component/enum/paginate-operator.enum';
 import { IPaginateDTO } from '@shared/components/data-grid/component/interface';
 import { CrudDialogTypeEnum } from '@shared/enums/dialog.enum';
+import { FormValidationErrorNameEnum } from '@shared/enums/form-validation-error-name.enum';
+import { GlobalFormInputsMessage } from '@shared/enums/globals-form-messages.enum';
 import { ModalComponent } from '../class/modal.class';
 import { IBatteryData } from '../interface/battery-data.interface';
 import { IEngineData } from '../interface/engine-data.interface';
 import { IInventaryEquipment } from '../interface/inventary-equipment.interface';
 import { IWheelData } from '../interface/wheel-data.interface';
 import { MODAL_DEPENDENCIES } from './modal.dependencis';
+
 @Component({
   selector: 'ai-inventary-equipment-modal',
   templateUrl: './modal.component.html',
@@ -26,6 +29,11 @@ export class EditComponent
   @ViewChild('tablaEngine') tablaEngine!: DataGridComponent<IEngineData>;
   @ViewChild('wheelTable') wheelTable!: DataGridComponent<IWheelData>;
   @ViewChild('batteryTable') batteryTable!: DataGridComponent<IBatteryData>;
+  // Mensajes para los inputs
+  globalFormInputsMessage = GlobalFormInputsMessage;
+  formValidationErrorNameEnum = FormValidationErrorNameEnum;
+  inputRequeried = GlobalFormInputsMessage.INPUT_REQUIERED;
+  nameMsg = GlobalFormInputsMessage.INPUT_BRAND;
 
   readonly type: CrudDialogTypeEnum = CrudDialogTypeEnum.EDIT;
 
