@@ -37,7 +37,7 @@ export class InventaryEquipmentUpdateDto {
   public province?: string; // OBJECT ID
 
   constructor(element?: Partial<IInventaryEquipment>) {
-    this.id = element!.id!;
+    this.id = element!.id!; 
     this.classifier = element?.classifier ? element?.classifier.id : undefined; // Clasificador
     this.noInventary = element?.noInventary ? +element?.noInventary : 0; // Numero de inventario
     this.original = element?.original ?? false; // ??
