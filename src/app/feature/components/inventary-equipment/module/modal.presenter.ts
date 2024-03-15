@@ -143,66 +143,45 @@ export class ModalPresenter extends FormGroup<ICreateFormEquipment> {
           validators: [AiValidators.isObjectValidator],
         }),
 
-        // Equipment data part 1
         noInventary: new ENoIControl(), // Numero de inventario
         tuition: new ETuitionControl(), // Matricula
         manofactureYear: new EManofactureControl(), // Año de referencia
         startUp: new EStartUpControl(), // año de puesta en marcha
         initialValue: new EInitialValueControl(),
-
-        // Equipment data part 2
         vin: new EVinControl(), // VIN
         sNumber: new ESNumberControl(), // número de serie
-        currentSituation: new FormControl<IActSit>({} as IActSit, {
+        currentSituation: new FormControl<IActSit | undefined>(undefined, {
           nonNullable: true,
+          validators: [AiValidators.isObjectValidator],
         }), // situacion actual
         adqValue: new EAdqValueControl(), // valor de adquisición
         price: new EPriceControl(), // Precio
-
-        // Equipment data part 3
         original: new EOriginalControl(), // Original
         fundamental: new EFundamentalControl(), // parámetro fundamental
-        technicalState: new FormControl<ITechStates>({} as ITechStates, {
+        technicalState: new FormControl<ITechStates | undefined>(undefined, {
           nonNullable: true,
           validators: [AiValidators.isObjectValidator],
         }), // estado técnico
         weigth: new EWeigthControl(), // Peso neto
         weigthG: new EWeigthGControl(), // Peso bruto
-
-        // Equipment data part 4
         useLife: new EUseLifeControl(), // vida util
-        uomW: new FormControl<IUOM>({} as IUOM, {
+        uomW: new FormControl<IUOM | undefined>(undefined, {
           nonNullable: true,
           validators: [AiValidators.isObjectValidator],
         }), // UM de peso
-        province: new FormControl<IProvince>({} as IProvince, {
+        province: new FormControl<IProvince | undefined>(undefined, {
           nonNullable: true,
+          validators: [AiValidators.isObjectValidator],
         }), // Provincia
-        uomPF: new FormControl<IUOM>({} as IUOM, {
+        uomPF: new FormControl<IUOM | undefined>(undefined, {
           nonNullable: true,
           validators: [AiValidators.isObjectValidator],
         }), // UM de provincia
-        uomWG: new FormControl<IUOM>({} as IUOM, {
+        uomWG: new FormControl<IUOM | undefined>(undefined, {
           nonNullable: true,
           validators: [AiValidators.isObjectValidator],
         }), // UM de peso goma
-
-        // Equipoment 5
         observation: new EObservationControl(), // Observaciones
-
-        // Falta annadir validacion de campos Unicos
-        // amperage: new EAmperageControl(),
-        // extent: new EExtentControl(),
-        // legalPerson: new FormControl<ILegalPerson>({} as ILegalPerson, {
-        //   nonNullable: true,
-        // }),
-        // power: new EPowerControl(),
-        // powerUpm: new FormControl<IUOM>({} as IUOM, { nonNullable: true }),
-        // quantityT: new EQuantityTControl(),
-        // quantityB: new EQuantityBControl(),
-        // rin: new ERinControl(),
-        // sNumberE: new ESNumberEControl(), // numero serie de equipo
-        // voltage: new EVoltageControl(),
       },
       {
         validators: AiValidators.checkDatesDifference(
@@ -224,32 +203,49 @@ export class ModalPresenter extends FormGroup<ICreateFormEquipment> {
   }
 
   fillData(data: IInventaryEquipment): void {
-    console.log('pos data');
-    console.log(data.initialValue);
+    this.controls['currentSituation'].setValue(data.currentSituation);
+    this.controls['technicalState'].patchValue(data.technicalState);
+    this.controls['uomW'].patchValue(data.uomW);
+    this.controls['province'].patchValue(data.province);
+    this.controls['uomPF'].patchValue(data.uomPF);
+    this.controls['uomWG'].patchValue(data.uomWG);
+    this.controls['original'].patchValue(data.original);
+
+    this.loadSecond(data);
+    this.loadFirst(data);
+    this.loadThird(data);
+
+    this.controls['tuition'].patchValue(data.tuition);
+
+    this.controls['startUp'].patchValue(data.startUp);
+    this.controls['adqValue'].patchValue(data.adqValue);
+
+    this.controls['initialValue'].setValue(data.initialValue);
+
+    this.controls['sNumber'].patchValue(data.sNumber);
+
+    this.controls['observation'].patchValue(data.observation);
+  }
+
+  loadFirst(data: IInventaryEquipment) {
     this.controls['classifier'].patchValue(data.classifier);
     this.controls['noInventary'].patchValue(data.noInventary);
-    this.controls['tuition'].patchValue(data.tuition);
+  }
+
+  loadSecond(data: IInventaryEquipment) {
+    this.controls['fundamental'].setValue(data.fundamental);
+    this.controls['price'].setValue(data.price);
+  }
+
+  loadThird(data: IInventaryEquipment) {
     this.controls['manofactureYear'].patchValue(data.manofactureYear);
-    this.controls['startUp'].patchValue(data.startUp);
-    this.controls['initialValue'].patchValue(data.initialValue);
     this.controls['vin'].patchValue(data.vin);
-    this.controls['sNumber'].patchValue(data.sNumber);
-    this.controls['currentSituation'].patchValue(data.currentSituation);
-    this.controls['adqValue'].patchValue(334);
-    this.controls['price'].patchValue(data.price);
-    this.controls['original'].patchValue(data.original);
-    this.controls['fundamental'].patchValue(data.fundamental);
-    this.controls['technicalState'].patchValue(data.technicalState);
+    this.controls['useLife'].patchValue(data.useLife);
     this.controls['weigth'].patchValue(data.weigth);
     this.controls['weigthG'].patchValue(data.weigthG);
-    this.controls['useLife'].patchValue(data.useLife);
-    this.controls['uomW'].patchValue(data.uomW);
-    this.controls['province'].patchValue(data.province!);
-    this.controls['uomPF'].patchValue(data.uomPF!);
-    this.controls['uomWG'].patchValue(data.uomWG);
-    this.controls['observation'].patchValue(data.observation);
-    this.patchValue(data);
   }
+
+  bruteForceFormClean() {}
 
   hasErrorByControl(
     field: keyof ICreateFormEquipment,

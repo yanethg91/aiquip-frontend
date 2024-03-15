@@ -22,8 +22,12 @@ export class AiValidators {
   static isObjectValidator = (
     control: AbstractControl,
   ): ValidationErrors | null => {
-    return control.value && typeof control.value !== 'object'
-      ? { isObject: { value: control.value } }
+    return control.value &&
+      control.value != null &&
+      (typeof control.value !== 'object' ||
+        (typeof control.value == 'object' &&
+          Object.keys(control.value as object).length == 0))
+      ? { isObject: 'error' }
       : null;
   };
 
@@ -78,11 +82,11 @@ export class AiValidators {
       if (
         +form.get(initialDateFieldName)?.value >
         +form.get(lastDateFieldName)?.value
-      )
+      ) {
         return {
           dateError: message,
         };
-
+      }
       return null;
     };
   }

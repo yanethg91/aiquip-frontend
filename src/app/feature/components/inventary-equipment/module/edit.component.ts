@@ -6,6 +6,7 @@ import { IPaginateDTO } from '@shared/components/data-grid/component/interface';
 import { CrudDialogTypeEnum } from '@shared/enums/dialog.enum';
 import { FormValidationErrorNameEnum } from '@shared/enums/form-validation-error-name.enum';
 import { GlobalFormInputsMessage } from '@shared/enums/globals-form-messages.enum';
+import { SnackBarMessageEnum } from '@shared/enums/snack-bar-message.enum copy';
 import { ModalComponent } from '../class/modal.class';
 import { IBatteryData } from '../interface/battery-data.interface';
 import { IEngineData } from '../interface/engine-data.interface';
@@ -36,7 +37,7 @@ export class EditComponent
   nameMsg = GlobalFormInputsMessage.INPUT_BRAND;
 
   readonly type: CrudDialogTypeEnum = CrudDialogTypeEnum.EDIT;
-
+  readonly isCreate = false;
   page: IPaginateDTO = {
     skip: 0,
     take: 1,
@@ -67,6 +68,7 @@ export class EditComponent
 
   back() {
     this.currentStep--;
+    console.log(this.formPresenter.valueCurrentSituation);
     this.stepper.previous();
   }
 
@@ -82,10 +84,6 @@ export class EditComponent
         )
         .subscribe((data) => {
           const equipmentData = data.items[0];
-
-          console.log('------ DATA ------');
-          console.log(equipmentData);
-
           if (equipmentData) {
             const newData: IInventaryEquipment = {
               id: equipmentData.id,
@@ -126,16 +124,17 @@ export class EditComponent
 
             this.formPresenter.fillData(newData);
 
-            equipmentData.equipmentBattery &&
-              this.batteryService.filData(equipmentData.equipmentBattery);
+            console.log(equipmentData.equipmentBattery);
 
-            equipmentData.equipmentEngine &&
-              this.engineService.filData(equipmentData.equipmentEngine);
+            this.batteryService.filData(equipmentData.equipmentBattery ?? []);
 
-            equipmentData.equipmentWheel &&
-              this.wheelService.filData(equipmentData.equipmentWheel);
+            this.engineService.filData(equipmentData.equipmentEngine ?? []);
 
-            this.formPresenter.enable();
+            this.wheelService.filData(equipmentData.equipmentWheel ?? []);
+
+            this.tablaEngine.reloadData();
+            this.wheelTable.reloadData();
+            this.batteryTable.reloadData();
           }
         });
       resolve();
@@ -143,6 +142,31 @@ export class EditComponent
   }
 
   protected submit(): void {
+    this.service
+      .edit(
+        {
+          id: this.id,
+          ...this.formPresenter.equipmentDataForm,
+          classifier: (this.formPresenter.controls['classifier'] as any).value[
+            'id'
+          ],
+        },
+        this.wheelService.getAllData(),
+        this.engineService.getAllData(),
+        this.batteryService.getAllData(),
+      )
+      .subscribe({
+        next: () => {
+          console.log('created');
+          this.dialogRef.close(true);
+        },
+        error: () => {
+          this.snackBarService.openSnackBar(
+            SnackBarMessageEnum.UPDATE_ERROR,
+            'error',
+          );
+        },
+      });
     // this.service
     //   .edit({
     //     id: this.id,

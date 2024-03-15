@@ -108,7 +108,6 @@ export class InventaryEquipmentService
   }
 
   findOneResource(page: IPaginateDTO): Observable<any> {
-    console.log(page);
     return this.apollo
       .watchQuery({
         query: FIND_DUPLICATE_PAGINATION_EQUIPMENT,
@@ -173,12 +172,36 @@ export class InventaryEquipmentService
       );
   }
 
-  edit(equipment: InventaryEquipmentUpdateDto) {
+  edit(
+    equipment: InventaryEquipmentUpdateDto,
+    wheelData: IWheelData[],
+    engineData: IEngineData[],
+    batteryData: IBatteryData[],
+  ) {
+    console.log('------------- equipment ----------------');
+    console.log(equipment);
     return this.apollo
       .mutate({
         mutation: UPDATE_EQUIPMENT,
         variables: {
           input: equipment,
+          equipmentWheel: wheelData.map((data) => ({
+            measure: data.measure,
+            rin: data.rin,
+            amount: data.amount,
+          })),
+          equipmentBattery: batteryData.map((data) => ({
+            voltage: data.voltage,
+            amperage: data.amperage,
+            amount: data.amount,
+          })),
+          equipmentEngine: engineData.map((data) => ({
+            engineType: data.engineType.id,
+            serialNumber: data.serialNumber,
+            brandModel: data.brandModel,
+            power: data.power,
+            uom: data.uom.id,
+          })),
         },
       })
       .pipe(
