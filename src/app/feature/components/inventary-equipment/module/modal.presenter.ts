@@ -142,6 +142,7 @@ export class ModalPresenter extends FormGroup<ICreateFormEquipment> {
           nonNullable: true,
           validators: [AiValidators.isObjectValidator],
         }),
+
         noInventary: new ENoIControl(), // Numero de inventario
         tuition: new ETuitionControl(), // Matricula
         manofactureYear: new EManofactureControl(), // Año de referencia
@@ -149,32 +150,34 @@ export class ModalPresenter extends FormGroup<ICreateFormEquipment> {
         initialValue: new EInitialValueControl(),
         vin: new EVinControl(), // VIN
         sNumber: new ESNumberControl(), // número de serie
-        currentSituation: new FormControl<IActSit>({} as IActSit, {
+        currentSituation: new FormControl<IActSit | undefined>(undefined, {
           nonNullable: true,
+          validators: [AiValidators.isObjectValidator],
         }), // situacion actual
         adqValue: new EAdqValueControl(), // valor de adquisición
         price: new EPriceControl(), // Precio
         original: new EOriginalControl(), // Original
         fundamental: new EFundamentalControl(), // parámetro fundamental
-        technicalState: new FormControl<ITechStates>({} as ITechStates, {
+        technicalState: new FormControl<ITechStates | undefined>(undefined, {
           nonNullable: true,
           validators: [AiValidators.isObjectValidator],
         }), // estado técnico
         weigth: new EWeigthControl(), // Peso neto
         weigthG: new EWeigthGControl(), // Peso bruto
         useLife: new EUseLifeControl(), // vida util
-        uomW: new FormControl<IUOM>({} as IUOM, {
+        uomW: new FormControl<IUOM | undefined>(undefined, {
           nonNullable: true,
           validators: [AiValidators.isObjectValidator],
         }), // UM de peso
-        province: new FormControl<IProvince>({} as IProvince, {
+        province: new FormControl<IProvince | undefined>(undefined, {
           nonNullable: true,
+          validators: [AiValidators.isObjectValidator],
         }), // Provincia
-        uomPF: new FormControl<IUOM>({} as IUOM, {
+        uomPF: new FormControl<IUOM | undefined>(undefined, {
           nonNullable: true,
           validators: [AiValidators.isObjectValidator],
         }), // UM de provincia
-        uomWG: new FormControl<IUOM>({} as IUOM, {
+        uomWG: new FormControl<IUOM | undefined>(undefined, {
           nonNullable: true,
           validators: [AiValidators.isObjectValidator],
         }), // UM de peso goma
@@ -203,8 +206,8 @@ export class ModalPresenter extends FormGroup<ICreateFormEquipment> {
     this.controls['currentSituation'].setValue(data.currentSituation);
     this.controls['technicalState'].patchValue(data.technicalState);
     this.controls['uomW'].patchValue(data.uomW);
-    this.controls['province'].patchValue(data.province!);
-    this.controls['uomPF'].patchValue(data.uomPF!);
+    this.controls['province'].patchValue(data.province);
+    this.controls['uomPF'].patchValue(data.uomPF);
     this.controls['uomWG'].patchValue(data.uomWG);
     this.controls['original'].patchValue(data.original);
 
@@ -241,6 +244,8 @@ export class ModalPresenter extends FormGroup<ICreateFormEquipment> {
     this.controls['weigth'].patchValue(data.weigth);
     this.controls['weigthG'].patchValue(data.weigthG);
   }
+
+  bruteForceFormClean() {}
 
   hasErrorByControl(
     field: keyof ICreateFormEquipment,

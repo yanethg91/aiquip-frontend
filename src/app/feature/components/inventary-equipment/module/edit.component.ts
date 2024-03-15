@@ -37,7 +37,7 @@ export class EditComponent
   nameMsg = GlobalFormInputsMessage.INPUT_BRAND;
 
   readonly type: CrudDialogTypeEnum = CrudDialogTypeEnum.EDIT;
-
+  readonly isCreate = false;
   page: IPaginateDTO = {
     skip: 0,
     take: 1,
@@ -68,6 +68,7 @@ export class EditComponent
 
   back() {
     this.currentStep--;
+    console.log(this.formPresenter.valueCurrentSituation);
     this.stepper.previous();
   }
 
@@ -83,7 +84,6 @@ export class EditComponent
         )
         .subscribe((data) => {
           const equipmentData = data.items[0];
-          console.log(equipmentData.uomWG);
           if (equipmentData) {
             const newData: IInventaryEquipment = {
               id: equipmentData.id,

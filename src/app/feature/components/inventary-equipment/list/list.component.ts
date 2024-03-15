@@ -50,7 +50,7 @@ export class ListComponent {
     this.dialog
       .open(CreateComponent, {
         disableClose: true,
-        width: '900px',
+        width: '40%',
         // height: '1500px',
       })
       .afterClosed()
@@ -64,7 +64,7 @@ export class ListComponent {
     this.dialog
       .open(UnsubscribeComponent, {
         disableClose: true,
-        width: '800px',
+        width: '40%',
       })
       .afterClosed()
       .subscribe((result: boolean) => {

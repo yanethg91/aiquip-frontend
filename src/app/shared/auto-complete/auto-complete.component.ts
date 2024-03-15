@@ -9,15 +9,15 @@ import {
   SimpleChanges,
 } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
-import { Observable, of } from 'rxjs';
-import { debounceTime } from 'rxjs/operators';
-import { IDatasourceAC } from './datasource-ac.interface';
+import { AllowedOperation } from '@shared/components/data-grid/component/enum/paginate-operator.enum';
 import {
   IPaginateDTO,
   IPaginateOutDTO,
   ISearchFilter,
 } from '@shared/components/data-grid/component/interface';
-import { AllowedOperation } from '@shared/components/data-grid/component/enum/paginate-operator.enum';
+import { Observable, of } from 'rxjs';
+import { debounceTime } from 'rxjs/operators';
+import { IDatasourceAC } from './datasource-ac.interface';
 
 @Component({
   selector: 'ai-auto-complete',
@@ -49,7 +49,14 @@ export class AutoCompleteComponent<T>
   isDisable = false;
   data: Observable<T[]> | undefined;
 
-  get value(): T | undefined {
+  get value(): T | '' | undefined {
+    if (
+      this.valuePrimary != null &&
+      typeof this.valuePrimary === 'object' &&
+      Object.keys(this.valuePrimary as object).length == 0
+    ) {
+      return '';
+    }
     return this.valuePrimary;
   }
 

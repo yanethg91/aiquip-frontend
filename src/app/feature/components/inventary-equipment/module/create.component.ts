@@ -32,10 +32,13 @@ export class CreateComponent extends ModalComponent<CreateComponent> {
   inputRequeried = GlobalFormInputsMessage.INPUT_REQUIERED;
   nameMsg = GlobalFormInputsMessage.INPUT_BRAND;
 
+  readonly isCreate = true;
+
   readonly type: CrudDialogTypeEnum = CrudDialogTypeEnum.CREATE;
 
   next() {
     this.currentStep++;
+    this.formPresenter.bruteForceFormClean();
     if (this.stepper.selectedIndex == 0) {
       this.setPrimaryData();
     }
@@ -55,11 +58,6 @@ export class CreateComponent extends ModalComponent<CreateComponent> {
       classifier: (this.formPresenter.controls['classifier'] as any).value[
         'id'
       ],
-      // province: this.formPresenter.equipmentDataForm.province,
-      // uomPF: this.formPresenter.equipmentDataForm.uomPF,
-      // uomW: this.formPresenter.equipmentDataForm.uomW as any,
-      // currentSituation: this.formPresenter.equipmentDataForm.currentSituation,
-      // technicalState: this.formPresenter.equipmentDataForm.technicalState,
     };
 
     this.service

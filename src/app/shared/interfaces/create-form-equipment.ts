@@ -13,17 +13,17 @@ export interface ICreateFormEquipment {
   tuition: FormControl<string>;
   sNumber: FormControl<string>;
   fundamental: FormControl<number | undefined>;
-  uomPF: FormControl<IUOM>;
+  uomPF: FormControl<IUOM | undefined>;
   manofactureYear: FormControl<number>;
   startUp: FormControl<number | undefined>;
   adqValue: FormControl<number | undefined>;
   weigth: FormControl<number | undefined>;
   initialValue: FormControl<number | undefined>;
-  uomW: FormControl<IUOM>;
+  uomW: FormControl<IUOM | undefined>;
   useLife: FormControl<number | undefined>;
   price: FormControl<number | undefined>;
   weigthG: FormControl<number | undefined>;
-  uomWG: FormControl<IUOM>;
+  uomWG: FormControl<IUOM | undefined>;
   observation: FormControl<string>;
   // sNumberE: FormControl<string>;
   // brandModelE: FormControl<string>;
@@ -36,8 +36,8 @@ export interface ICreateFormEquipment {
   // amperage: FormControl<number>;
   // quantityB: FormControl<number>;
   classifier: FormControl<IClasEq>;
-  currentSituation: FormControl<IActSit>;
-  technicalState: FormControl<ITechStates>;
-  province: FormControl<IProvince>;
+  currentSituation: FormControl<IActSit | undefined>;
+  technicalState: FormControl<ITechStates | undefined>;
+  province: FormControl<IProvince | undefined>;
   // legalPerson: FormControl<ILegalPerson>;
 }
