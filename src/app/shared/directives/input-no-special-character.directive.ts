@@ -14,7 +14,7 @@ export class InputNoSpecialCharacterDirective {
   @HostListener('keydown', ['$event'])
   notEmoji(event: KeyboardEvent): void {
     const eventTarget = event.target as HTMLInputElement;
-    console.log(NO_SPECIAL_CHARACTER.test(eventTarget.value))
+    console.log(NO_SPECIAL_CHARACTER.test(eventTarget.value));
     if (!NO_SPECIAL_CHARACTER.test(eventTarget.value)) {
       event.preventDefault();
       event.stopPropagation();
