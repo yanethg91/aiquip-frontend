@@ -31,7 +31,11 @@
               matInput
               disabled
               type="text"
-              [value]="formPresenter.controls['classifier'].value['code']"
+              [value]="
+                formPresenter.controls['classifier'].value['code'] !== undefined
+                  ? formPresenter.controls['classifier'].value['code']
+                  : ''
+              "
             />
           </mat-form-field>
 
@@ -457,6 +461,7 @@
                   matInput
                   appInputNoSpecialCharacters
                   formControlName="vin"
+                  maxlength="17"
                   type="text"
                 />
               </mat-form-field>
@@ -668,7 +673,9 @@
                 <div style="position: relative; top: -10px">
                   <p
                     *ngIf="
-                      this.formPresenter.controls['original'].hasError('required')
+                      this.formPresenter.controls['original'].hasError(
+                        'required'
+                      )
                     "
                     style="color: red; font-size: 12px"
                     mat-hint
@@ -683,11 +690,47 @@
                 <input
                   matInput
                   appInputNumber
-                  appInputNoInitialZero
                   formControlName="fundamental"
+                  maxlength="10"
                   type="string"
                 />
               </mat-form-field>
+              <ng-container
+                *ngIf="this.formPresenter.controls['fundamental'].invalid"
+              >
+                <div style="position: relative; top: -10px">
+                  <p
+                    *ngIf="
+                      this.formPresenter.controls['fundamental'].hasError(
+                        'required'
+                      )
+                    "
+                    style="color: red; font-size: 12px"
+                    mat-hint
+                  >
+                    {{ this.formMessages.INPUT_REQUIERED }}
+                  </p>
+                  <ng-container
+                    *ngIf="
+                      !this.formPresenter.controls['fundamental'].hasError(
+                        'required'
+                      )
+                    "
+                  >
+                    <p
+                      *ngIf="
+                        this.formPresenter.controls['fundamental'].hasError(
+                          'fieldExist'
+                        )
+                      "
+                      style="color: red; font-size: 12px"
+                      mat-hint
+                    >
+                      {{ this.formMessages.INPUT_FIELD_ALREADY_EXIST }}
+                    </p>
+                  </ng-container>
+                </div>
+              </ng-container>
 
               <!-- AutoComplete -->
               <ai-auto-complete
@@ -720,7 +763,7 @@
                     style="color: red; font-size: 12px"
                     mat-hint
                   >
-                    Debe seleccionar un valor de los permitidos
+                    {{ formMessages.INPUT_AUTO_SELECT_ERROR }}
                   </p>
                 </div>
               </ng-container>
@@ -731,11 +774,41 @@
                   matInput
                   appInputNumber
                   appFourDecimal
+                  maxlength="10"
                   [floatNumber]="true"
                   formControlName="weigth"
                   type="string"
                 />
               </mat-form-field>
+              <ng-container
+                *ngIf="this.formPresenter.controls['weigth'].invalid"
+              >
+                <div style="position: relative; top: -10px">
+                  <p
+                    *ngIf="
+                      this.formPresenter.controls['weigth'].hasError(
+                        'initialZeroNoFloat'
+                      )
+                    "
+                    style="color: red; font-size: 12px"
+                    mat-hint
+                  >
+                    {{ this.formMessages.INPUT_FLOAT_ERROR }}
+                  </p>
+
+                  <p
+                    *ngIf="
+                      this.formPresenter.controls['weigth'].hasError(
+                        'maxlength'
+                      )
+                    "
+                    style="color: red; font-size: 12px"
+                    mat-hint
+                  >
+                    {{ this.formMessages.INPUT_CODE }}
+                  </p>
+                </div>
+              </ng-container>
 
               <mat-form-field appearance="standard" style="padding-right: 5%">
                 <mat-label>Peso bruto:</mat-label>
@@ -748,6 +821,35 @@
                   type="string"
                 />
               </mat-form-field>
+              <ng-container
+                *ngIf="this.formPresenter.controls['weigthG'].invalid"
+              >
+                <div style="position: relative; top: -10px">
+                  <p
+                    *ngIf="
+                      this.formPresenter.controls['weigthG'].hasError(
+                        'initialZeroNoFloat'
+                      )
+                    "
+                    style="color: red; font-size: 12px"
+                    mat-hint
+                  >
+                    {{ this.formMessages.INPUT_FLOAT_ERROR }}
+                  </p>
+
+                  <p
+                    *ngIf="
+                      this.formPresenter.controls['weigthG'].hasError(
+                        'maxlength'
+                      )
+                    "
+                    style="color: red; font-size: 12px"
+                    mat-hint
+                  >
+                    {{ this.formMessages.INPUT_CODE }}
+                  </p>
+                </div>
+              </ng-container>
             </div>
             <!-- Part 4 -->
             <div class="container form-container" fxLayout="column">
@@ -756,6 +858,7 @@
                 <input
                   matInput
                   appInputNumber
+                  maxlength="3"
                   appInputNoInitialZero
                   formControlName="useLife"
                   type="string"
@@ -786,7 +889,7 @@
                     style="color: red; font-size: 12px"
                     mat-hint
                   >
-                    Debe seleccionar un valor de los permitidos
+                    {{ formMessages.INPUT_AUTO_SELECT_ERROR }}
                   </p>
                 </div>
               </ng-container>
@@ -819,7 +922,7 @@
                     style="color: red; font-size: 12px"
                     mat-hint
                   >
-                    Debe seleccionar un valor de los permitidos
+                    {{ formMessages.INPUT_AUTO_SELECT_ERROR }}
                   </p>
                 </div>
               </ng-container>
@@ -850,7 +953,7 @@
                     style="color: red; font-size: 12px"
                     mat-hint
                   >
-                    Debe seleccionar un valor de los permitidos
+                    {{ formMessages.INPUT_AUTO_SELECT_ERROR }}
                   </p>
                 </div>
               </ng-container>
@@ -881,7 +984,7 @@
                     style="color: red; font-size: 12px"
                     mat-hint
                   >
-                    Debe seleccionar un valor de los permitidos
+                    {{ formMessages.INPUT_AUTO_SELECT_ERROR }}
                   </p>
                 </div>
               </ng-container>
@@ -1169,6 +1272,7 @@
                           mat-button
                           matTooltip="Eliminar"
                           matTooltipPosition="above"
+                          (click)="this.engineService.remove(row.id)"
                         >
                           <mat-icon fontSet="material-icons-outlined"
                             >delete</mat-icon
@@ -1412,6 +1516,7 @@
                           mat-button
                           matTooltip="Eliminar"
                           matTooltipPosition="above"
+                          (click)="this.wheelService.remove(row.id)"
                         >
                           <mat-icon fontSet="material-icons-outlined"
                             >delete</mat-icon
@@ -1660,6 +1765,7 @@
                           mat-button
                           matTooltip="Eliminar"
                           matTooltipPosition="above"
+                          (click)="this.batteryService.remove(row.id)"
                         >
                           <mat-icon fontSet="material-icons-outlined"
                             >delete</mat-icon

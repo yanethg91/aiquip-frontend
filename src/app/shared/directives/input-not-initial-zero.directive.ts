@@ -15,6 +15,7 @@ export class InputNoInitialZeroDirective {
     const eventTarget = event.target as HTMLInputElement;
 
     if (eventTarget.value[0] === '0') {
+      console.log(eventTarget.value[0]);
       this.formControlDirective?.setValue('');
       event.preventDefault();
       event.stopPropagation();

@@ -60,6 +60,8 @@ export class CreateComponent extends ModalComponent<CreateComponent> {
       ],
     };
 
+    console.table(this.wheelService.getAllData());
+
     this.service
       .create(
         create,

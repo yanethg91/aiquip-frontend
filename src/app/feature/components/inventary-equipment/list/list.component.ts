@@ -55,7 +55,7 @@ export class ListComponent {
       })
       .afterClosed()
       .subscribe((result: boolean) => {
-        console.log(result);
+        this.tabla.reloadData();
       });
   }
 
@@ -77,12 +77,12 @@ export class ListComponent {
     this.dialog
       .open(EditComponent, {
         disableClose: true,
-        width: '800px',
+        width: '40%',
         data: { createType: CrudDialogTypeEnum.EDIT, id: id },
       })
       .afterClosed()
       .subscribe((result: boolean) => {
-        console.log(result);
+        this.tabla.reloadData();
       });
   }
 
