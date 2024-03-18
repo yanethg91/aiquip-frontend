@@ -34,16 +34,23 @@ export class AiValidators {
   static initialZeroNoFloat = (
     control: AbstractControl,
   ): ValidationErrors | null => {
-    if (control.value == null) {
+    if (
+      control.value === null ||
+      control.value === undefined ||
+      control.value.length < 0
+    ) {
       return null;
     }
+
+    console.log(control.value);
 
     if (control.value.toString() === '0') {
       return null;
     }
 
     return control.value.toString() === '0.' ||
-      (control.value[0].toString() === '0' &&
+      (control.value[0] &&
+        control.value[0].toString() === '0' &&
         control.value[1].toString() !== '.')
       ? { initialZeroNoFloat: true }
       : null;
@@ -111,16 +118,15 @@ export class AiValidators {
           dateError: message,
         };
       }
-
-      form.get(initialDateFieldName)?.hasError('badDate') &&
+      if (form.get(initialDateFieldName)?.hasError('badDate')) {
         delete form.get(initialDateFieldName)?.errors!['badDate'];
+        form.get(initialDateFieldName)?.updateValueAndValidity();
+      }
 
-      form.get(lastDateFieldName)?.hasError('badDate') &&
+      if (form.get(lastDateFieldName)?.hasError('badDate')) {
         delete form.get(lastDateFieldName)?.errors!['badDate'];
-
-      form.get(initialDateFieldName)?.updateValueAndValidity();
-      form.get(lastDateFieldName)?.updateValueAndValidity();
-
+        form.get(lastDateFieldName)?.updateValueAndValidity();
+      }
       return null;
     };
   }
