@@ -3,6 +3,7 @@ export enum GlobalFormInputsMessage {
   INPUT_FIELD_ALREADY_EXIST = 'El elemento ya existe',
 
   INPUT_CODE = 'Sólo permiten números hasta 10 caracteres.',
+  INPUT_VIN_LENGTH = 'Sólo permiten números hasta 17 caracteres.',
   INPUT_CODE_S = 'Sólo permiten números',
   INPUT_LETTERS = 'Sólo permiten letras',
   INPUT_TUITION = 'Sólo letras y números',
@@ -16,6 +17,10 @@ export enum GlobalFormInputsMessage {
   INPUT_BRAND = 'Sólo letras hasta 100 caracteres.',
   INPUT_DESCRIPTION = 'Sólo 255 caracteres.',
   INPUT_LAE = 'Sólo admite letras,acentos y espacio entre palabras',
+  INPUT_DATE_BEFORE = 'Las fechas de inicio debe ser menor que la fecha fin',
+  INPUT_DATE_AFTER = 'Las fechas fin debe ser mayor que la fecha de inicio',
+  INPUT_FLOAT_ERROR = 'El elemento no es un número decimal',
+  INPUT_AUTO_SELECT_ERROR = 'Debe seleccionar un elemento válido',
 
   CREATE_SUCCESSFUL = 'El elemento ha sido registrado satisfactoriamente.',
   CREATE_ERROR = 'Ocurrio un error al tratar de crear el archivo.',

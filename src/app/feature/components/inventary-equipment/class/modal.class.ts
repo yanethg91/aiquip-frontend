@@ -13,6 +13,7 @@ import { ITypesMotor } from '@feature/components/types-motor/interfaces/types-mo
 import { DataGridComponent } from '@shared/components/data-grid/component/data-grid.component';
 import { getLabelCreateDialog } from '@shared/constants/create-dialog.constant';
 import { CrudDialogTypeEnum } from '@shared/enums/dialog.enum';
+import { GlobalFormInputsMessage } from '@shared/enums/globals-form-messages.enum';
 import { CreateDialogData } from '@shared/interfaces';
 import { IUOM } from '@shared/interfaces/uom.interface';
 import { AiValidators } from '@shared/validators/ai-validators.class';
@@ -26,6 +27,10 @@ import { ModalPresenter } from '../module/modal.presenter';
 export abstract class ModalComponent<T> {
   public readonly formPresenter: ModalPresenter = inject(ModalPresenter);
   public currentStep = 0;
+
+  // Messages
+
+  formMessages = GlobalFormInputsMessage;
 
   // TableFormControl
   engineDataFormGroup: FormGroup = new FormGroup({
