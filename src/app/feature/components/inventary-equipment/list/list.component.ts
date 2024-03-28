@@ -50,7 +50,7 @@ export class ListComponent {
     this.dialog
       .open(CreateComponent, {
         disableClose: true,
-        width: '40%',
+        panelClass: 'full-width-dialog',
         // height: '1500px',
       })
       .afterClosed()
@@ -64,7 +64,7 @@ export class ListComponent {
     this.dialog
       .open(UnsubscribeComponent, {
         disableClose: true,
-        width: '40%',
+        panelClass: 'full-width-dialog',
       })
       .afterClosed()
       .subscribe((result: boolean) => {
@@ -77,7 +77,7 @@ export class ListComponent {
     this.dialog
       .open(EditComponent, {
         disableClose: true,
-        width: '40%',
+        panelClass: 'full-width-dialog',
         data: { createType: CrudDialogTypeEnum.EDIT, id: id },
       })
       .afterClosed()

@@ -31,6 +31,16 @@ export class AiValidators {
       : null;
   };
 
+  static isAutoCompleteRequired = (
+    control: AbstractControl,
+  ): ValidationErrors | null => {
+    if (control.value == null) {
+      return { isObject: 'error' };
+    } else {
+      return null;
+    }
+  };
+
   static initialZeroNoFloat = (
     control: AbstractControl,
   ): ValidationErrors | null => {

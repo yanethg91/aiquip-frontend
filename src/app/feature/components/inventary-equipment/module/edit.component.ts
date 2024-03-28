@@ -56,6 +56,7 @@ export class EditComponent
 
   ngOnInit(): void {
     this.chargeData();
+    this.initFormSubscription();
   }
 
   next() {
@@ -68,7 +69,6 @@ export class EditComponent
 
   back() {
     this.currentStep--;
-    console.log(this.formPresenter.valueCurrentSituation);
     this.stepper.previous();
   }
 
@@ -124,7 +124,6 @@ export class EditComponent
 
             this.formPresenter.fillData(newData);
 
-            console.log(equipmentData.equipmentBattery);
 
             this.batteryService.filData(equipmentData.equipmentBattery ?? []);
 
@@ -157,7 +156,6 @@ export class EditComponent
       )
       .subscribe({
         next: () => {
-          console.log('created');
           this.dialogRef.close(true);
         },
         error: () => {

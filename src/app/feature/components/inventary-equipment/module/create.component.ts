@@ -1,4 +1,4 @@
-import { Component, ViewChild } from '@angular/core';
+import { Component, OnInit, ViewChild } from '@angular/core';
 import { MatStepper } from '@angular/material/stepper';
 import { DataGridComponent } from '@shared/components/data-grid/component/data-grid.component';
 import { CrudDialogTypeEnum } from '@shared/enums/dialog.enum';
@@ -20,11 +20,15 @@ import { MODAL_DEPENDENCIES } from './modal.dependencis';
   providers: MODAL_DEPENDENCIES.providers,
   imports: MODAL_DEPENDENCIES.imports,
 })
-export class CreateComponent extends ModalComponent<CreateComponent> {
+export class CreateComponent
+  extends ModalComponent<CreateComponent>
+  implements OnInit
+{
   @ViewChild('stepper') stepper!: MatStepper;
   @ViewChild('tablaEngine') tablaEngine!: DataGridComponent<IEngineData>;
   @ViewChild('wheelTable') wheelTable!: DataGridComponent<IWheelData>;
   @ViewChild('batteryTable') batteryTable!: DataGridComponent<IBatteryData>;
+  @ViewChild('classifierTable') classifierTable!: DataGridComponent<IBatteryData>;
 
   // Mensajes para los inputs
   globalFormInputsMessage = GlobalFormInputsMessage;
@@ -35,6 +39,11 @@ export class CreateComponent extends ModalComponent<CreateComponent> {
   readonly isCreate = true;
 
   readonly type: CrudDialogTypeEnum = CrudDialogTypeEnum.CREATE;
+
+  ngOnInit(): void {
+    this.initFormSubscription();
+  }
+
 
   next() {
     this.currentStep++;
@@ -71,7 +80,6 @@ export class CreateComponent extends ModalComponent<CreateComponent> {
       )
       .subscribe({
         next: () => {
-          console.log('created');
           this.dialogRef.close(true);
         },
         error: () => {

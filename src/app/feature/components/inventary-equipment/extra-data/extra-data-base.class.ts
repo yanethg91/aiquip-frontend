@@ -6,8 +6,8 @@ import {
 } from '@shared/components/data-grid/component/interface';
 import { Observable, delay, of } from 'rxjs';
 
-export abstract class ExtraDataBase<T> implements IServeData<T> {
-  protected data: T[] = [];
+export class ExtraDataBase<T> implements IServeData<T> {
+  protected data: T[] = new Array<T>();
 
   findAllPagination(
     skip?: number | undefined,
@@ -35,5 +35,7 @@ export abstract class ExtraDataBase<T> implements IServeData<T> {
     return this.data;
   }
 
-  protected abstract remove(value: string): void;
+  remove(value: string): void {
+    this.data = this.data.filter((dat) => (dat as { id: string }).id !== value);
+  }
 }

@@ -21,6 +21,10 @@
     }
   }
 
+  .disable-input-text-color input{
+    color: mat.get-color-from-palette($f, primary-text) !important;
+  }
+
   .mat-raised-button:not([color]) {
     background-color: mat.get-color-from-palette($b, basic) !important;
   }
