@@ -11,11 +11,13 @@ export class InputNoSpecialCharacterDirective {
 
   constructor() {}
 
-  @HostListener('keydown', ['$event'])
+  @HostListener('input', ['$event'])
   notEmoji(event: KeyboardEvent): void {
     const eventTarget = event.target as HTMLInputElement;
-    console.log(NO_SPECIAL_CHARACTER.test(eventTarget.value));
     if (!NO_SPECIAL_CHARACTER.test(eventTarget.value)) {
+      this.formControlDirective?.setValue(
+        (this.formControlDirective.value as string).slice(0, -1),
+      );
       event.preventDefault();
       event.stopPropagation();
     }

@@ -152,7 +152,10 @@ export class ModalPresenter extends FormGroup<ICreateFormEquipment> {
         sNumber: new ESNumberControl(), // número de serie
         currentSituation: new FormControl<IActSit | undefined>(undefined, {
           nonNullable: true,
-          validators: [AiValidators.isObjectValidator],
+          validators: [
+            AiValidators.isObjectValidator,
+            AiValidators.isAutoCompleteRequired,
+          ],
         }), // situacion actual
         adqValue: new EAdqValueControl(), // valor de adquisición
         price: new EPriceControl(), // Precio
@@ -160,26 +163,35 @@ export class ModalPresenter extends FormGroup<ICreateFormEquipment> {
         fundamental: new EFundamentalControl(), // parámetro fundamental
         technicalState: new FormControl<ITechStates | undefined>(undefined, {
           nonNullable: true,
-          validators: [AiValidators.isObjectValidator],
+          validators: [
+            AiValidators.isObjectValidator,
+            AiValidators.isAutoCompleteRequired,
+          ],
         }), // estado técnico
         weigth: new EWeigthControl(), // Peso neto
         weigthG: new EWeigthGControl(), // Peso bruto
         useLife: new EUseLifeControl(), // vida util
         uomW: new FormControl<IUOM | undefined>(undefined, {
           nonNullable: true,
-          validators: [AiValidators.isObjectValidator],
+          validators: [
+            AiValidators.isObjectValidator,
+            AiValidators.isAutoCompleteRequired,
+          ],
         }), // UM de peso
         province: new FormControl<IProvince | undefined>(undefined, {
           nonNullable: true,
-          validators: [AiValidators.isObjectValidator],
+          validators: [
+            AiValidators.isObjectValidator,
+            AiValidators.isAutoCompleteRequired,
+          ],
         }), // Provincia
         uomPF: new FormControl<IUOM | undefined>(undefined, {
           nonNullable: true,
-          validators: [AiValidators.isObjectValidator],
+          validators: [],
         }), // UM de provincia
         uomWG: new FormControl<IUOM | undefined>(undefined, {
           nonNullable: true,
-          validators: [AiValidators.isObjectValidator],
+          validators: [],
         }), // UM de peso goma
         observation: new EObservationControl(), // Observaciones
       },

@@ -111,15 +111,59 @@ export abstract class ModalComponent<T> {
     if (obj.tuiton) this.formPresenter.controls['tuition']?.enable();
   }
 
+  initFormSubscription() {
+    const weigthValue = this.formPresenter.controls['weigth'].value;
+    const weigthGValue = this.formPresenter.controls['weigthG'].value;
+
+    this.enableOrDisableFormControl(
+      this.checkIfNumberEmpty(weigthValue),
+      'uomW',
+    );
+
+    this.enableOrDisableFormControl(
+      this.checkIfNumberEmpty(weigthGValue),
+      'uomWG',
+    );
+
+    this.formPresenter.controls['weigth'].valueChanges.subscribe((data) => {
+      this.enableOrDisableFormControl(this.checkIfNumberEmpty(data), 'uomW');
+    });
+    this.formPresenter.controls['weigthG'].valueChanges.subscribe((data) => {
+      this.enableOrDisableFormControl(this.checkIfNumberEmpty(data), 'uomWG');
+    });
+  }
+
+  checkIfNumberEmpty(data: number | undefined) {
+    return data === undefined || data === null || data.toString() === '';
+  }
+
+  enableOrDisableFormControl(enable: boolean, controlName: string) {
+    if (enable) {
+      this.formPresenter.controls[controlName].disable();
+      this.formPresenter.controls[controlName].clearValidators();
+    } else {
+      this.formPresenter.controls[controlName].enable();
+      this.formPresenter.controls[controlName].setValidators([
+        AiValidators.isObjectValidator,
+        AiValidators.isAutoCompleteRequired,
+      ]);
+    }
+  }
+
   disableStep() {
     if (
       this.currentStep == 0 &&
       this.formPresenter.controls['classifier'].value['brand'] == undefined
     ) {
+      this.formPresenter.markAsUntouched();
       return true;
     }
 
     if (this.currentStep == 1 && !this.formPresenter.valid) {
+      return true;
+    }
+
+    if (this.currentStep == 2) {
       return true;
     }
 
@@ -141,7 +185,6 @@ export abstract class ModalComponent<T> {
   }
 
   addElementToEngine(dataGrid: DataGridComponent<any>): void {
-    console.log('ZZZZ');
     this.engineService.addNewData({
       id: uuid.v4(),
       brandModel: this.engineDataFormGroup.controls['brandModel'].value,
@@ -155,7 +198,6 @@ export abstract class ModalComponent<T> {
   }
 
   addElementToWheel(dataGrid: DataGridComponent<any>): void {
-    console.log(this.wheelDataFormGroup.valid);
     this.wheelService.addNewData({
       id: uuid.v4(),
       amount: +this.wheelDataFormGroup.controls['amount'].value,
@@ -167,7 +209,6 @@ export abstract class ModalComponent<T> {
   }
 
   addElementToBattery(dataGrid: DataGridComponent<any>): void {
-    console.log('here');
     this.batteryService.addNewData({
       id: uuid.v4(),
       amount: +this.batteryDataFormGroup.controls['amountBattery'].value,
@@ -178,15 +219,48 @@ export abstract class ModalComponent<T> {
     dataGrid.reloadData();
   }
 
+  removeData(
+    dataGrid: DataGridComponent<any>,
+    id: string,
+    type: 'wheel' | 'engine' | 'battery',
+  ) {
+    switch (type) {
+      case 'wheel':
+        this.wheelService.remove(id);
+        break;
+      case 'engine':
+        this.engineService.remove(id);
+        break;
+      case 'battery':
+        this.batteryService.remove(id);
+        break;
+    }
+    dataGrid.reloadData();
+  }
+
   setPrimaryData() {
     if (this.formPresenter.controls['classifier']) {
-      !this.formPresenter.controls['classifier'].value['tuition']
-        ? this.formPresenter.controls.tuition.disable()
-        : this.formPresenter.controls.tuition.enable();
+      if (!this.formPresenter.controls['classifier'].value['tuition']) {
+        this.formPresenter.controls.tuition.disable();
+        this.formPresenter.controls.tuition.clearValidators();
+      } else {
+        this.formPresenter.controls.tuition.enable();
+        this.formPresenter.controls.tuition.setValidators([
+          Validators.maxLength(7),
+          Validators.required,
+        ]);
+      }
 
-      !this.formPresenter.controls['classifier'].value['serial']
-        ? this.formPresenter.controls.sNumber.disable()
-        : this.formPresenter.controls.sNumber.enable();
+      if (!this.formPresenter.controls['classifier'].value['serial']) {
+        this.formPresenter.controls.sNumber.disable();
+        this.formPresenter.controls.tuition.clearValidators();
+      } else {
+        this.formPresenter.controls.sNumber.enable();
+        this.formPresenter.controls.sNumber.setValidators([
+          Validators.maxLength(15),
+          Validators.required,
+        ]);
+      }
     }
   }
 

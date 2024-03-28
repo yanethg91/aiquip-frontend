@@ -6,7 +6,7 @@ import { AiValidators } from '@shared/validators/ai-validators.class';
 export class ESNumberControl extends FormControl {
   constructor() {
     super(null, {
-      validators: [Validators.required, Validators.maxLength(15)],
+      validators: [Validators.maxLength(15)],
       asyncValidators: [
         AiValidators.uniqFieldNumberAsyncValidator(
           'serial_number',

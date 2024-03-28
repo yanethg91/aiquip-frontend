@@ -33,6 +33,7 @@ import { ProvinceService } from '@shared/services/province.service';
 import { UomService } from '@shared/services/uom.service';
 import { BatteryDataService } from '../extra-data/battery-data.service';
 import { EngineDataService } from '../extra-data/engine-data.service';
+import { ExtraDataBase } from '../extra-data/extra-data-base.class';
 import { WheelDataService } from '../extra-data/wheel-data.service';
 import { InventaryEquipmentService } from '../inventary-equipment.service';
 import { ModalPresenter } from './modal.presenter';
@@ -65,6 +66,7 @@ export const MODAL_DEPENDENCIES = {
     AiDirectiveModule,
   ],
   providers: [
+    ExtraDataBase,
     InventaryEquipmentService,
     ModalPresenter,
     ClasEqService,
