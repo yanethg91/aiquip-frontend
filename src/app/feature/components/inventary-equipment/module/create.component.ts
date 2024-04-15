@@ -28,7 +28,8 @@ export class CreateComponent
   @ViewChild('tablaEngine') tablaEngine!: DataGridComponent<IEngineData>;
   @ViewChild('wheelTable') wheelTable!: DataGridComponent<IWheelData>;
   @ViewChild('batteryTable') batteryTable!: DataGridComponent<IBatteryData>;
-  @ViewChild('classifierTable') classifierTable!: DataGridComponent<IBatteryData>;
+  @ViewChild('classifierTable')
+  classifierTable!: DataGridComponent<IBatteryData>;
 
   // Mensajes para los inputs
   globalFormInputsMessage = GlobalFormInputsMessage;
@@ -43,7 +44,6 @@ export class CreateComponent
   ngOnInit(): void {
     this.initFormSubscription();
   }
-
 
   next() {
     this.currentStep++;

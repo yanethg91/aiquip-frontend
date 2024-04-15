@@ -9,6 +9,8 @@ import { CrudDialogTypeEnum } from '@shared/enums/dialog.enum';
 import { IStateLowComponents } from '../interfaces/state-low-components.interface';
 import { StateLowComponentsService } from '../state-low-components.service';
 import { CreateComponent } from '../create/create.component';
+import { DialogBasicComponent } from '@core/components/dialog-basic/dialog-basic.component';
+import { GlobalFormInputsMessage } from '@shared/enums/globals-form-messages.enum';
 
 @Component({
   selector: 'ai-list-equipment',
@@ -70,25 +72,25 @@ export class ListComponent {
 
   deleteMany() {
     const ids = this.tabla.selection.selected;
-    // this.dialog
-    //   .open(DialogBasicComponent, {
-    //     data: {
-    //       value: 1,
-    //     },
-    //   })
-    //   .afterClosed()
-    //   .subscribe((result: boolean) => {
-    //     if (result) {
-    //       if (result) {
-    //         this.service.deleteTechincalState(ids).subscribe(() => {
-    //           this.tabla.reloadData();
-    //           this.tabla.selection.clear();
-    //           this.snackBarService?.openSnackBar(
-    //             GlobalFormInputsMessage.DELETE_SUCCESSFUL
-    //           );
-    //         });
-    //       }
-    //     }
-    //   });
+    this.dialog
+      .open(DialogBasicComponent, {
+        data: {
+          value: 1,
+        },
+      })
+      .afterClosed()
+      .subscribe((result: boolean) => {
+        if (result) {
+          if (result) {
+            this.service.deleteLowComponents(ids).subscribe(() => {
+              this.tabla.reloadData();
+              this.tabla.selection.clear();
+              this.snackBarService?.openSnackBar(
+                GlobalFormInputsMessage.DELETE_SUCCESSFUL,
+              );
+            });
+          }
+        }
+      });
   }
 }

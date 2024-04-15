@@ -7,6 +7,4 @@ export class BatteryDataService extends ExtraDataBase<IBatteryData> {
   constructor() {
     super();
   }
-  
-  
 }
