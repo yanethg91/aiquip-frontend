@@ -19,7 +19,7 @@
       <mat-label class="required">Descripción:</mat-label>
       <textarea class="form-field__textarea--height" [maxlength]="255"
         formControlName="description" matInput appInputNoEmoji [formControlDirective]="this.createForm.get('description')"
-        appInputOnlyLettersWithSpace [placeholder]="globalFormInputsMessage.INPUT_DESCRIPTION"></textarea>
+        [placeholder]="globalFormInputsMessage.INPUT_DESCRIPTION"></textarea>
         <mat-error *ngIf="this.createForm.controls['description'].hasError(formValidationErrorNameEnum.REQUIRED)">
           {{globalFormInputsMessage.INPUT_REQUIERED}}
         </mat-error>
