@@ -52,33 +52,13 @@ export abstract class ModalComponent<T> {
         this.reloadFormCode();
       });
 
-    this.formPresenter.controls['machineryType'].valueChanges
+    this.formPresenter.controls['model'].valueChanges
       .pipe(takeUntil(this.$unsub))
       .subscribe((data) => {
         this.codM = data.name;
         this.reloadFormCode();
       });
   }
-
-  // codeEquipmentType(): void {
-  //   const obj: any = this.formPresenter.controls['equipmentType'].value;
-  //   this.codE = obj.code;
-  //   this.formPresenter.controls['code'].setValue(this.codG);
-  // }
-  //
-  // codeCountry(): void {
-  //   console.log('HERE')
-  //   console.log(this.formPresenter.controls['country'].value)
-  //   const obj: any = this.formPresenter.controls['country'].value;
-  //   this.codC = obj.code;
-  //   this.formPresenter.controls['code'].setValue(this.codG);
-  // }
-  //
-  // codeModel(): void {
-  //   const obj: any = this.formPresenter.controls['model'].value;
-  //   this.codM = obj.code;
-  //   this.formPresenter.controls['code'].setValue(this.codG);
-  // }
 
   accept(): void {
     // if (!this.formPresenter.valid) return;
