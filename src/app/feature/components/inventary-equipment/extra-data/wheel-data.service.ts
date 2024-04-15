@@ -7,6 +7,4 @@ export class WheelDataService extends ExtraDataBase<IWheelData> {
   constructor() {
     super();
   }
-
-
 }
