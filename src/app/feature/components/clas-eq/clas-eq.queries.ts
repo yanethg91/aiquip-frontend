@@ -31,6 +31,11 @@ export const FIND_ALL_PAGINATION_EQUIMENT_CLASSIFIER = gql`
           id
           name
         }
+        serial
+        tuition
+        c32
+        rutePaper
+        simpleRutePaper
       }
     }
   }
@@ -67,6 +72,11 @@ export const FIND_ONE_BY_ID_EQUIPMENT_CLASSIFIER = gql`
         id
         name
       }
+      serial
+      tuition
+      c32
+      rutePaper
+      simpleRutePaper
     }
   }
 `;
