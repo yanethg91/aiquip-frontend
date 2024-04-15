@@ -23,7 +23,5 @@ export const createFindOneResourceFnLowComponents = <
   token: ProviderToken<T>,
 ): FindOneResourceTypeLowComponents => {
   const service: T = inject(token);
-  console.log((input: IPaginateDTO) => service.findOneResource(input));
-
   return (input: IPaginateDTO) => service.findOneResource(input);
 };

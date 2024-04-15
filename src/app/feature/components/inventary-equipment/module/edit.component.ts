@@ -124,7 +124,6 @@ export class EditComponent
 
             this.formPresenter.fillData(newData);
 
-
             this.batteryService.filData(equipmentData.equipmentBattery ?? []);
 
             this.engineService.filData(equipmentData.equipmentEngine ?? []);

@@ -69,13 +69,13 @@ export class CreateComponent {
         Validators.maxLength(FormMaxLengthEnum.LARGE_SIZE),
         AiValidators.noInitialSpaceValidator,
       ],
-      asyncValidators: [
-        AiValidators.uniqFieldAsyncValidator(
-          'name',
-          createFindOneResourceFnEqGroups(EqGroupsService),
-          createDialogIdFn(),
-        ),
-      ],
+      // asyncValidators: [
+      //   AiValidators.uniqFieldAsyncValidator(
+      //     'name',
+      //     createFindOneResourceFnEqGroups(EqGroupsService),
+      //     createDialogIdFn(),
+      //   ),
+      // ],
     }),
     code: new FormControl('', {
       validators: [

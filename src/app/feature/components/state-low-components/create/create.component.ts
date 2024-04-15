@@ -88,12 +88,11 @@ export class CreateComponent {
     @Inject(MAT_DIALOG_DATA)
     public data: CreateDialogData,
   ) {
-    // if (this.data.createType === 1) {
-    //   this.createForm.setValue({
-    //     name: this.data.obj.name,
-    //     initials: this.data.obj.initials,
-    //   });
-    // }
+    if (this.data.createType === CrudDialogTypeEnum.EDIT) {
+      this.createForm.setValue({
+        name: this.data.obj.name,
+      });
+    }
   }
 
   get name() {
@@ -115,49 +114,45 @@ export class CreateComponent {
   }
 
   accept(): void {
-    // if (this.data.createType === 0) {
-    //   this.service
-    //     .createTechincalState({
-    //       name: this.createForm.controls['name'].value!,
-    //       initials: this.createForm.controls['initials'].value!.toUpperCase(),
-    //     })
-    //     .subscribe({
-    //       next: () => {
-    //         this.snackBarService?.openSnackBar(
-    //           GlobalFormInputsMessage.CREATE_SUCCESSFUL
-    //         );
-    //         this.dialogRef.close(false);
-    //       },
-    //       error: () => {
-    //         console.log('Entro aqui???');
-    //         this.snackBarService?.openSnackBar(
-    //           GlobalFormInputsMessage.CREATE_ERROR,
-    //           'error'
-    //         );
-    //       },
-    //     });
-    // } else {
-    //   this.service
-    //     .updateTechincalState({
-    //       id: this.data.obj.id,
-    //       name: this.createForm.controls['name'].value!,
-    //       initials: this.createForm.controls['initials'].value!.toUpperCase(),
-    //     })
-    //     .subscribe({
-    //       next: () => {
-    //         this.snackBarService?.openSnackBar(
-    //           GlobalFormInputsMessage.CREATE_SUCCESSFUL
-    //         );
-    //         this.dialogRef.close(false);
-    //       },
-    //       error: () => {
-    //         console.log('Entro aqui???');
-    //         this.snackBarService?.openSnackBar(
-    //           GlobalFormInputsMessage.CREATE_ERROR,
-    //           'error'
-    //         );
-    //       },
-    //     });
-    // }
+    if (this.data.createType === CrudDialogTypeEnum.CREATE) {
+      this.service
+        .createLowComponentState({
+          name: this.createForm.controls['name'].value!,
+        })
+        .subscribe({
+          next: () => {
+            this.snackBarService?.openSnackBar(
+              GlobalFormInputsMessage.CREATE_SUCCESSFUL,
+            );
+            this.dialogRef.close(false);
+          },
+          error: () => {
+            this.snackBarService?.openSnackBar(
+              GlobalFormInputsMessage.CREATE_ERROR,
+              'error',
+            );
+          },
+        });
+    } else {
+      this.service
+        .updateLowComponentsState({
+          id: this.data.obj.id,
+          name: this.createForm.controls['name'].value!,
+        })
+        .subscribe({
+          next: () => {
+            this.snackBarService?.openSnackBar(
+              GlobalFormInputsMessage.CREATE_SUCCESSFUL,
+            );
+            this.dialogRef.close(false);
+          },
+          error: () => {
+            this.snackBarService?.openSnackBar(
+              GlobalFormInputsMessage.CREATE_ERROR,
+              'error',
+            );
+          },
+        });
+    }
   }
 }
