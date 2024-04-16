@@ -11,6 +11,7 @@ import { IBrand } from '../interfaces/brands.interface';
 import { BrandService } from '../brands.service';
 import { CreateComponent } from '../create/create.component';
 import { GlobalFormInputsMessage } from '@shared/enums/globals-form-messages.enum';
+import { catchError, throwError } from 'rxjs';
 
 @Component({
   selector: 'ai-list-equipment',
@@ -70,7 +71,7 @@ export class ListComponent {
       });
   }
 
-  deleteMany() {
+  /*deleteMany() {
     const ids = this.tabla.selection.selected;
     this.dialog
       .open(DialogBasicComponent, {
@@ -90,6 +91,40 @@ export class ListComponent {
               );
             });
           }
+        }
+      });
+  }*/
+
+  deleteMany() {
+    const ids = this.tabla.selection.selected;
+    this.dialog
+      .open(DialogBasicComponent, {
+        data: {
+          value: 1,
+        },
+      })
+      .afterClosed()
+      .subscribe((result: boolean) => {
+        if (result) {
+          this.service
+            .deleteBrand(ids)
+            .pipe(
+              catchError((error) => {
+                // Aquí puedes manejar el error, por ejemplo, mostrando un mensaje de error
+                this.snackBarService?.openSnackBar(
+                  GlobalFormInputsMessage.DELETE_ERROR,
+                );
+                // Y luego re-lanza el error para que pueda ser capturado por otros operadores
+                return throwError(error);
+              }),
+            )
+            .subscribe(() => {
+              this.tabla.reloadData();
+              this.tabla.selection.clear();
+              this.snackBarService?.openSnackBar(
+                GlobalFormInputsMessage.DELETE_SUCCESSFUL,
+              );
+            });
         }
       });
   }
