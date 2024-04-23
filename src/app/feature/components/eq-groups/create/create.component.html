@@ -16,8 +16,10 @@
   >
     <mat-form-field appearance="standard">
       <mat-label class="required">Código:</mat-label>
-      <input matInput formControlName="code" type="text" appInputNoEmoji [formControlDirective]="this.createForm.get('code')"
-      appInputNumber [placeholder]="globalFormInputsMessage.INPUT_CODE" [maxlength]="10"/>
+      <input matInput formControlName="code" type="text" appInputNoEmoji
+             [formControlDirective]="this.createForm.get('code')"
+             appInputNumber appInputNoSpecialCharacters [placeholder]="globalFormInputsMessage.INPUT_CODE"
+             [maxlength]="10"/>
       <mat-error *ngIf="this.createForm.controls['code'].hasError(formValidationErrorNameEnum.REQUIRED)">
         {{globalFormInputsMessage.INPUT_REQUIERED}}
       </mat-error>
@@ -28,8 +30,9 @@
 
     <mat-form-field appearance="standard">
       <mat-label class="required">Nombre:</mat-label>
-      <input matInput formControlName="name" type="text" appInputNoEmoji [formControlDirective]="this.createForm.get('name')"
-      appInputOnlyLettersWithSpace [placeholder]="globalFormInputsMessage.INPUT_LAE" [maxlength]="100"/>
+      <input matInput formControlName="name" type="text" appInputNoEmoji
+             [formControlDirective]="this.createForm.get('name')"
+             appInputOnlyLettersWithSpace [placeholder]="globalFormInputsMessage.INPUT_LAE" [maxlength]="100"/>
       <mat-error *ngIf="this.createForm.controls['name'].hasError(formValidationErrorNameEnum.REQUIRED)">
         {{globalFormInputsMessage.INPUT_REQUIERED}}
       </mat-error>
@@ -41,7 +44,8 @@
     <mat-form-field appearance="standard">
       <mat-label class="required">Siglas:</mat-label>
       <input matInput formControlName="initials" type="text" appInputNoEmoji
-      [formControlDirective]="this.createForm.get('codeIsoAlpha3')" appInputAcronym [placeholder]="globalFormInputsMessage.INPUT_CODE" [maxlength]="10"/>
+             [formControlDirective]="this.createForm.get('codeIsoAlpha3')" appInputAcronym
+             [placeholder]="globalFormInputsMessage.INPUT_CODE" [maxlength]="10"/>
       <mat-error *ngIf="this.createForm.controls['initials'].hasError(formValidationErrorNameEnum.REQUIRED)">
         {{globalFormInputsMessage.INPUT_REQUIERED}}
       </mat-error>

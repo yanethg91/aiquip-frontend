@@ -84,7 +84,6 @@ export class LowComponentsService implements IServeData<ILowComponents> {
   }
 
   createLowComponents(lowComponent: ILowComponentsCreate): Observable<unknown> {
-    console.log('Este es el objeto', lowComponent);
     return this.apollo.mutate({
       mutation: CREATE_LOW_COMPONENTS,
       variables: {

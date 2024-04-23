@@ -126,31 +126,13 @@ export class BrandService implements IServeData<IBrand> {
       );
   }
 
-  // deleteBrand(brandsIds: string[]) {
-  //   console.log('Estos son los ids a eliminar', brandsIds);
-  //   return this.apollo.mutate({
-  //     mutation: REMOVE_BRAND,
-  //     variables: {
-  //       ids: brandsIds,
-  //     },
-  //   });
-  // }
-
-  deleteBrand(ids: string[]) {
-    return this.apollo
-      .mutate({
-        mutation: REMOVE_BRAND,
-        variables: {
-          ids,
-        },
-      })
-      .pipe(
-        take(1),
-        map(() => {
-          this.snackBarService.openSnackBar(
-            SnackBarMessageEnum.DELETE_SUCCESSFUL,
-          );
-        }),
-      );
+  deleteBrand(brandsIds: string[]) {
+    console.log('Estos son los ids a eliminar', brandsIds);
+    return this.apollo.mutate({
+      mutation: REMOVE_BRAND,
+      variables: {
+        ids: brandsIds,
+      },
+    });
   }
 }

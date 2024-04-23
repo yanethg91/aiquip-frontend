@@ -11,6 +11,8 @@ import { IEqGroups } from '../interfaces/eq-groups.interface';
 import { EqGroupsService } from '../eq-groups.service';
 import { CreateComponent } from '../create/create.component';
 import { GlobalFormInputsMessage } from '@shared/enums/globals-form-messages.enum';
+import { catchError } from 'rxjs/operators';
+import { throwError } from 'rxjs';
 
 @Component({
   selector: 'ai-list-equipment',
@@ -77,15 +79,24 @@ export class ListComponent {
       .afterClosed()
       .subscribe((result: boolean) => {
         if (result) {
-          if (result) {
-            this.service.deleteEqGroups(ids).subscribe(() => {
+          this.service
+            .deleteEqGroups(ids)
+            .pipe(
+              catchError((error) => {
+                this.snackBarService?.openSnackBar(
+                  GlobalFormInputsMessage.DELETE_ERROR,
+                );
+
+                return throwError(error);
+              }),
+            )
+            .subscribe(() => {
               this.tabla.reloadData();
               this.tabla.selection.clear();
               this.snackBarService?.openSnackBar(
                 GlobalFormInputsMessage.DELETE_SUCCESSFUL,
               );
             });
-          }
         }
       });
   }

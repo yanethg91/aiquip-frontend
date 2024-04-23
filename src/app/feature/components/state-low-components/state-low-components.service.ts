@@ -1,31 +1,25 @@
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs/internal/Observable';
 import {
+  IPaginateDTO,
   IPaginateOutDTO,
   ISearchFilter,
   IServeData,
   ISorting,
 } from '@shared/components/data-grid/component/interface';
 
-import { delay, of } from 'rxjs';
+import { delay, map, of, take } from 'rxjs';
 import { Apollo } from 'apollo-angular';
 import { SnackBarService } from '@core/components/snack-bar/snack-bar.service';
 import { IStateLowComponents } from './interfaces/state-low-components.interface';
-
-const fakeData: IStateLowComponents[] = [
-  {
-    id: '1',
-    name: 'Bueno',
-  },
-  {
-    id: '2',
-    name: 'Regular',
-  },
-  {
-    id: '3',
-    name: 'Defectuoso',
-  },
-];
+import { IStateLowComponentsCreate } from '@feature/components/state-low-components/interfaces/state-low-components-create.interface';
+import { IStateLowComponentsUpdate } from '@feature/components/state-low-components/interfaces/state-low-components-update.interface';
+import {
+  CREATE_LOW_COMPONENT_STATES,
+  GET_ALL_LOW_COMPONENT_STATES,
+  REMOVE_LOW_COMPONENT_STATES,
+  UPDATE_LOW_COMPONENT_STATES,
+} from '@feature/components/state-low-components/state-low-components.queries';
 
 @Injectable()
 export class StateLowComponentsService
@@ -39,102 +33,90 @@ export class StateLowComponentsService
   findAllPagination(
     skip?: number,
     take?: number | undefined,
-    sort?: ISorting | undefined,
-    dataFilter?: ISearchFilter[],
-    dataFilterAnd?: ISearchFilter[],
+    sortField?: ISorting | undefined,
+    searchFields?: ISearchFilter[],
+    orSearchFields?: ISearchFilter[],
   ): Observable<IPaginateOutDTO<IStateLowComponents>> {
-    return of({
-      count: 3,
-      items: fakeData,
-    }).pipe(delay(10));
+    const page: IPaginateDTO = {
+      skip,
+      take,
+      sortField,
+      searchFields,
+      orSearchFields,
+    };
+    return this.getLowComponentsState(page);
   }
 
-  // findAllPagination(
-  //   skip?: number,
-  //   take?: number | undefined,
-  //   sortField?: ISorting | undefined,
-  //   searchFields?: ISearchFilter[],
-  //   orSearchFields?: ISearchFilter[]
-  // ): Observable<IPaginateOutDTO<ITechStates>> {
-  //   const page: IPaginateDTO = {
-  //     skip,
-  //     take,
-  //     sortField,
-  //     searchFields,
-  //     orSearchFields,
-  //   };
-  //   return this.getTechincalState(page);
-  // }
+  findOneResource(
+    page: IPaginateDTO,
+  ): Observable<IStateLowComponents | undefined> {
+    return this.apollo
+      .watchQuery({
+        query: GET_ALL_LOW_COMPONENT_STATES,
+        variables: {
+          page,
+        },
+      })
+      .valueChanges.pipe(
+        take(1),
+        map((data) => {
+          return (
+            data.data as {
+              getLowComponentsState: IPaginateOutDTO<IStateLowComponents>;
+            }
+          ).getLowComponentsState.items[0];
+        }),
+      );
+  }
 
-  // findOneResource(page: IPaginateDTO): Observable<ITechStates | undefined> {
-  //   return this.apollo
-  //     .watchQuery({
-  //       query: GET_ALL_TECH_STATES,
-  //       variables: {
-  //         page,
-  //       },
-  //     })
-  //     .valueChanges.pipe(
-  //       take(1),
-  //       map((data) => {
-  //         return (
-  //           data.data as {
-  //             getTechnicalState: IPaginateOutDTO<ITechStates>;
-  //           }
-  //         ).getTechnicalState.items[0];
-  //       })
-  //     );
-  // }
+  getLowComponentsState(
+    page: IPaginateDTO,
+  ): Observable<IPaginateOutDTO<IStateLowComponents>> {
+    return this.apollo
+      .watchQuery<{
+        getDowngradeComponentState: IPaginateOutDTO<IStateLowComponents>;
+      }>({
+        query: GET_ALL_LOW_COMPONENT_STATES,
+        variables: {
+          page,
+        },
+      })
+      .valueChanges.pipe(
+        take(1),
+        map((data) => {
+          return data.data.getDowngradeComponentState;
+        }),
+      );
+  }
 
-  // getTechincalState(
-  //   page: IPaginateDTO
-  // ): Observable<IPaginateOutDTO<ITechStates>> {
-  //   return this.apollo
-  //     .watchQuery<{ getTechnicalState: IPaginateOutDTO<ITechStates> }>({
-  //       query: GET_ALL_TECH_STATES,
-  //       variables: {
-  //         page,
-  //       },
-  //     })
-  //     .valueChanges.pipe(
-  //       take(1),
-  //       map((data) => {
-  //         return data.data.getTechnicalState;
-  //       })
-  //     );
-  // }
+  createLowComponentState(
+    lowComponentState: IStateLowComponentsCreate,
+  ): Observable<unknown> {
+    return this.apollo.mutate({
+      mutation: CREATE_LOW_COMPONENT_STATES,
+      variables: {
+        input: lowComponentState,
+      },
+    });
+  }
 
-  // createTechincalState(
-  //   technicalSituation: ITechStatesCreate
-  // ): Observable<unknown> {
-  //   console.log('Este es el objeto', technicalSituation);
-  //   return this.apollo.mutate({
-  //     mutation: CREATE_TECH_STATES,
-  //     variables: {
-  //       input: technicalSituation,
-  //     },
-  //   });
-  // }
+  updateLowComponentsState(
+    lowComponentState: IStateLowComponentsUpdate,
+  ): Observable<unknown> {
+    return this.apollo.mutate({
+      mutation: UPDATE_LOW_COMPONENT_STATES,
+      variables: {
+        input: lowComponentState,
+      },
+    });
+  }
 
-  // updateTechincalState(
-  //   technicalSituation: ITechStatesUpdate
-  // ): Observable<unknown> {
-  //   console.log('Este es el objeto a actualizar', technicalSituation);
-  //   return this.apollo.mutate({
-  //     mutation: UPDATE_TECH_STATES,
-  //     variables: {
-  //       input: technicalSituation,
-  //     },
-  //   });
-  // }
-
-  // deleteTechincalState(technicalSituationIds: string[]) {
-  //   console.log('Estos son los ids a eliminar', technicalSituationIds);
-  //   return this.apollo.mutate({
-  //     mutation: REMOVE_TECH_STATES,
-  //     variables: {
-  //       ids: technicalSituationIds,
-  //     },
-  //   });
-  // }
+  deleteLowComponents(lowComponentStatesIds: string[]) {
+    return this.apollo.mutate({
+      mutation: REMOVE_LOW_COMPONENT_STATES,
+      variables: {
+        ids: lowComponentStatesIds,
+      },
+    });
+  }
 }
