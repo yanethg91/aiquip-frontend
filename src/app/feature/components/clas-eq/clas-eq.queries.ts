@@ -98,7 +98,7 @@ export const UPDATE_EQUIPMENT_CLASSIFIER = gql`
 `;
 
 export const REMOVE_EQUIPMENT_CLASSIFIER = gql`
-  mutation removeEquipment($ids: [String!]!) {
-    removeEquipment(ids: $ids)
+  mutation removeEquipmentClassifier($ids: [String!]!) {
+    removeEquipmentClassifier(ids: $ids)
   }
 `;
