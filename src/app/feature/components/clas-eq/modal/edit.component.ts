@@ -49,6 +49,7 @@ export class EditComponent
 
   ngOnInit(): void {
     this.chargeData();
+    this.subscribeToCodeChangers();
   }
 
   ngOnDestroy(): void {
