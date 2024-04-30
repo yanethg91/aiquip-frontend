@@ -72,6 +72,7 @@ export abstract class ClassifierListClass {
                 SnackBarMessageEnum.DELETE_ERROR,
                 'error',
               );
+              this.fullUpdateTable();
             },
           });
         }
