@@ -2,6 +2,7 @@ export enum GlobalFormInputsMessage {
   INPUT_REQUIERED = 'Campo requerido',
   INPUT_FIELD_ALREADY_EXIST = 'El elemento ya existe',
 
+  INPUT_ALL_CHARACTER = 'Admite todo tipo de caracteres.',
   INPUT_CODE = 'Sólo permiten números hasta 10 caracteres.',
   INPUT_VIN_LENGTH = 'Sólo permiten números hasta 17 caracteres.',
   INPUT_CODE_S = 'Sólo permiten números',

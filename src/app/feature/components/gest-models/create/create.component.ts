@@ -177,7 +177,7 @@ export class CreateComponent {
             this.dialogRef.close(false);
           },
           error: () => {
-            console.log('Entro aqui???');
+            console.log('Fallo');
             this.snackBarService?.openSnackBar(
               GlobalFormInputsMessage.CREATE_ERROR,
               'error',
@@ -200,7 +200,7 @@ export class CreateComponent {
             this.dialogRef.close(false);
           },
           error: () => {
-            console.log('Entro aqui???');
+            console.log('Fallo el update');
             this.snackBarService?.openSnackBar(
               GlobalFormInputsMessage.CREATE_ERROR,
               'error',

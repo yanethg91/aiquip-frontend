@@ -6,8 +6,8 @@
   <form class="container form-container" [formGroup]="createForm" fxLayout="column">
     <mat-form-field appearance="standard">
       <mat-label class="required">Código:</mat-label>
-      <input matInput formControlName="code" type="text" appInputNoEmoji
-        [formControlDirective]="this.createForm.get('codeM49')" appInputNumber [maxlength]="10"
+      <input matInput formControlName="code" type="text" appInputNoEmoji appInputNoSpecialCharacters
+        [formControlDirective]="this.createForm.get('code')" appInputNumber [maxlength]="10"
         [placeholder]="globalFormInputsMessage.INPUT_CODE" />
       <mat-error *ngIf="this.createForm.controls['code'].hasError(formValidationErrorNameEnum.REQUIRED)">
         {{globalFormInputsMessage.INPUT_REQUIERED}}
@@ -20,7 +20,7 @@
     <mat-form-field appearance="standard">
       <mat-label class="required">Nombre:</mat-label>
       <input matInput formControlName="name" type="text" appInputNoEmoji [formControlDirective]="this.createForm.get('name')"
-      appInputOnlyLettersWithSpace [maxlength]="100"
+      [maxlength]="100"
         [placeholder]="globalFormInputsMessage.INPUT_LAE" />
       <mat-error *ngIf="this.createForm.controls['name'].hasError(formValidationErrorNameEnum.REQUIRED)">
         {{globalFormInputsMessage.INPUT_REQUIERED}}
