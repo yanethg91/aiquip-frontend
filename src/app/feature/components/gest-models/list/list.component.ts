@@ -1,8 +1,5 @@
 import {
   Component,
-  EventEmitter,
-  Input,
-  Output,
   ViewChild,
 } from '@angular/core';
 import { Router } from '@angular/router';

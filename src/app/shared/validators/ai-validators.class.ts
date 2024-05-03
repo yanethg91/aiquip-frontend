@@ -152,20 +152,21 @@ export class AiValidators {
       if (!control.value) {
         return of(null);
       }
+      const valueFinal = String(control.value).trim();
       const searchFields = [
         {
           field: field,
-          values: [(control.value as string).trim()],
+          values: [valueFinal],
           operation: 'EQUALS_IGNORE_CASE' as AllowedOperation,
         },
       ];
-      // const id = dialogIdFn();
-      // if (id)
-      //   searchFields.push({
-      //     field: 'id',
-      //     values: [id],
-      //     operation: 'DISTINCT' as AllowedOperation,
-      //   });
+      const id = dialogIdFn();
+       if (id)
+         searchFields.push({
+           field: 'id',
+           values: [id],
+           operation: 'DISTINCT' as AllowedOperation,
+         });
 
       return searchFn({
         searchFields,
