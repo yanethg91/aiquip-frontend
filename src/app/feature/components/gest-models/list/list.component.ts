@@ -1,7 +1,4 @@
-import {
-  Component,
-  ViewChild,
-} from '@angular/core';
+import { Component, ViewChild } from '@angular/core';
 import { Router } from '@angular/router';
 
 import { MatDialog } from '@angular/material/dialog';
@@ -14,7 +11,7 @@ import { IGestModels } from '../interfaces/gest-models.interface';
 import { GestModelsService } from '../gest-models.service';
 import { CreateComponent } from '../create/create.component';
 import { GlobalFormInputsMessage } from '@shared/enums/globals-form-messages.enum';
-
+import { EditComponent } from '../edit/edit.component';
 @Component({
   selector: 'ai-list-equipment',
   templateUrl: './list.component.html',
@@ -67,7 +64,7 @@ export class ListComponent {
   edit(row: any): void {
     console.log('fila a editar', row);
     this.dialog
-      .open(CreateComponent, {
+      .open(EditComponent, {
         disableClose: true,
         width: '800px',
         data: { createType: CrudDialogTypeEnum.EDIT, obj: row },

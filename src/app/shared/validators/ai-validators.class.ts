@@ -1,6 +1,7 @@
 import {
   AbstractControl,
   AsyncValidatorFn,
+  FormControl,
   ValidationErrors,
   ValidatorFn,
 } from '@angular/forms';
@@ -11,6 +12,9 @@ import { AllowedOperation } from '@shared/components/data-grid/component/enum/pa
 import { IPaginateDTO } from '@shared/components/data-grid/component/interface';
 
 export class AiValidators {
+
+  
+ 
   static noInitialSpaceValidator = (
     control: AbstractControl,
   ): ValidationErrors | null => {
@@ -143,7 +147,9 @@ export class AiValidators {
 
   /** ASYNC */
 
-  static uniqFieldAsyncValidator(
+
+/*
+static uniqFieldAsyncValidator(
     field: string,
     searchFn: (input: IPaginateDTO) => Observable<unknown>,
     dialogIdFn: () => string | undefined,
@@ -178,6 +184,43 @@ export class AiValidators {
       );
     };
   }
+*/
+  static uniqFieldAsyncValidator(
+    field: string,
+    searchFn: (input: IPaginateDTO) => Observable<unknown>,
+    dialogIdFn: () => string | undefined,
+  ): AsyncValidatorFn {
+    return (control: AbstractControl): Observable<ValidationErrors | null> => {
+
+      if (!control.value) {
+        return of(null);
+      }
+    
+      const valueFinal = String(control.value).trim();
+      const searchFields = [
+        {
+          field: field,
+          values: [valueFinal],
+          operation: 'EQUALS_IGNORE_CASE' as AllowedOperation,
+        },
+      ];
+      const id = dialogIdFn();
+      if (control.value)
+        searchFields.push({
+          field: field,
+          values: [control.value],
+          operation: 'DISTINCT' as AllowedOperation,
+        });
+      return searchFn({
+        searchFields,
+      }).pipe(
+        map((data) => {
+          return data ? { fieldExist: true } : null;
+        }),
+        catchError(() => of(null)),
+      );
+    };
+  }
 
   static uniqFieldNumberAsyncValidator(
     field: string,
@@ -191,7 +234,6 @@ export class AiValidators {
           operation: 'EQUALS' as AllowedOperation,
         },
       ];
-
       return searchFn({
         searchFields,
       }).pipe(
@@ -202,4 +244,7 @@ export class AiValidators {
       );
     };
   }
+
+
+  
 }

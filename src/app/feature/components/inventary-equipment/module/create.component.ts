@@ -44,7 +44,6 @@ export class CreateComponent
     this.initFormSubscription();
   }
 
-
   next() {
     this.currentStep++;
     this.formPresenter.bruteForceFormClean();
@@ -84,7 +83,7 @@ export class CreateComponent
         },
         error: () => {
           this.snackBarService.openSnackBar(
-            SnackBarMessageEnum.CREATE_ERROR,
+            SnackBarMessageEnum.UPDATE_ERROR,
             'error',
           );
         },
