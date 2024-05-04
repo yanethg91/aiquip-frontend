@@ -22,6 +22,7 @@ export class AiValidators {
   static isObjectValidator = (
     control: AbstractControl,
   ): ValidationErrors | null => {
+
     return control.value &&
       control.value != null &&
       (typeof control.value !== 'object' ||
