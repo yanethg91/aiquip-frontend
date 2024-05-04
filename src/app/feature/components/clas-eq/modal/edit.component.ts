@@ -85,13 +85,19 @@ export class EditComponent
   }
 
   protected submit(): void {
-    const { country, ...classifierData } =
-      this.formPresenter.classifierDataForm;
     this.service
       .edit({
         id: this.id,
-        country: country?.id,
-        ...classifierData,
+        ...this.formPresenter.classifierDataForm,
+        country: (this.formPresenter.classifierDataForm.country as any)['id'],
+        equipmentType: (
+          this.formPresenter.classifierDataForm.equipmentType as any
+        )['id'],
+        machineryType: (
+          this.formPresenter.classifierDataForm.machineryType as any
+        )['id'],
+        brand: (this.formPresenter.classifierDataForm.brand as any)['id'],
+        model: (this.formPresenter.classifierDataForm.model as any)['id'],
       })
       .subscribe({
         next: () => {
