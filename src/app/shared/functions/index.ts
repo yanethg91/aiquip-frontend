@@ -10,3 +10,4 @@ export * from './create-inject-low-components.function';
 export * from './create-inject-gest-models.function';
 export * from './create-inject-people.function';
 export * from './create-inject-model-126254.function';
+export * from './create-inject-type-fuel.function';
