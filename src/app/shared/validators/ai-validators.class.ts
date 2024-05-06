@@ -52,8 +52,6 @@ export class AiValidators {
       return null;
     }
 
-    /* eslint-disable *//* eslint-disable */console.log(...oo_oo(`1945863700_58_24_58_86_4`,...oo_oo(`1094893938_56_4_56_30_4`,control.value)));
-
     if (control.value.toString() === '0') {
       return null;
     }
