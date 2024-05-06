@@ -46,8 +46,6 @@ export class CreateComponent
       model: (this.formPresenter.classifierDataForm.model as any)['id'],
     };
 
-    console.table(create);
-
     this.service.create(create).subscribe({
       next: () => {
         this.dialogRef.close(true);
