@@ -17,6 +17,7 @@ import { IEquipTypes } from '../interfaces/equip-types.interface';
 import { EquipTypesService } from '../equip-types.service';
 import { CreateComponent } from '../create/create.component';
 import { GlobalFormInputsMessage } from '@shared/enums/globals-form-messages.enum';
+import { catchError, of, throwError } from 'rxjs';
 
 @Component({
   selector: 'ai-list-equipment',
@@ -81,6 +82,31 @@ export class ListComponent {
         console.log(result);
       });
   }
+  // Elimina y no muestra  el mensaje
+  // deleteMany() {
+  //   const ids = this.tabla.selection.selected;
+  //   this.dialog
+  //     .open(DialogBasicComponent, {
+  //       data: {
+  //         value: 1,
+  //       },
+  //     })
+  //     .afterClosed()
+      
+  //     .subscribe((result: boolean) => {
+  //       if (result) {
+  //         if (result) {
+  //           this.service.deleteEquipType(ids).subscribe(() => {
+  //             this.tabla.reloadData();
+  //             this.tabla.selection.clear();
+  //             this.snackBarService?.openSnackBar(
+  //               GlobalFormInputsMessage.DELETE_SUCCESSFUL,
+  //             );
+  //           });
+  //         }
+  //       }
+  //     });
+  // }
 
   deleteMany() {
     const ids = this.tabla.selection.selected;
@@ -92,17 +118,27 @@ export class ListComponent {
       })
       .afterClosed()
       .subscribe((result: boolean) => {
-        if (result) {
-          if (result) {
-            this.service.deleteEquipType(ids).subscribe(() => {
-              this.tabla.reloadData();
-              this.tabla.selection.clear();
+        if (result) {  
+          this.service
+          .deleteEquipType(ids)
+            .pipe(
+              catchError((error) => {
               this.snackBarService?.openSnackBar(
-                GlobalFormInputsMessage.DELETE_SUCCESSFUL,
+                GlobalFormInputsMessage.DELETE_ERROR,
+                "error",
               );
-            });
-          }
+              return throwError(error);
+            })
+          ).subscribe(() => {
+               this.tabla.reloadData();
+               this.tabla.selection.clear();
+               this.snackBarService?.openSnackBar(
+                GlobalFormInputsMessage.DELETE_SUCCESSFUL,
+   
+              );
+          });
         }
       });
   }
+  
 }
