@@ -1,6 +1,6 @@
 import { gql } from 'apollo-angular';
 
-export const GET_ALL_EQ_GROUPS = gql`
+export const GET_ALL_EQUIPMENT_GROUPS = gql`
   query getAllEquipmentGroup($page: PaginateDTO!) {
     getEquipmentGroup(paginationDto: $page) {
       count
@@ -14,7 +14,7 @@ export const GET_ALL_EQ_GROUPS = gql`
   }
 `;
 
-export const CREATE_EQ_GROUPS = gql`
+export const CREATE_EQUIPMENT_GROUPS = gql`
   mutation createEquipmentGroup($input: CreateEquipmentGroupInput!) {
     createEquipmentGroup(createEquipmentGroup: $input) {
       id
@@ -25,7 +25,7 @@ export const CREATE_EQ_GROUPS = gql`
   }
 `;
 
-export const UPDATE_EQ_GROUPS = gql`
+export const UPDATE_EQUIPMENT_GROUPS = gql`
   mutation updateEquipmentGroup($input: UpdateEquipmentGroupInput!) {
     updateEquipmentGroup(updateEquipmentGroup: $input) {
       id
@@ -36,7 +36,7 @@ export const UPDATE_EQ_GROUPS = gql`
   }
 `;
 
-export const REMOVE_EQ_GROUPS = gql`
+export const REMOVE_EQUIPMENT_GROUPS = gql`
   mutation removeEquipmentGroup($ids: [String!]!) {
     removeEquipmentGroup(ids: $ids)
   }
