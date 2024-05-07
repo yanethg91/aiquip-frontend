@@ -157,7 +157,7 @@ export class CreateComponent {
         .subscribe({
           next: () => {
             this.snackBarService?.openSnackBar(
-              GlobalFormInputsMessage.CREATE_SUCCESSFUL,
+              GlobalFormInputsMessage.UPDATE_SUCCESSFUL,
             );
             this.dialogRef.close(false);
           },
