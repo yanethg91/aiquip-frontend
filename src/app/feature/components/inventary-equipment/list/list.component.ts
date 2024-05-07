@@ -51,6 +51,9 @@ export class ListComponent {
       .open(CreateComponent, {
         disableClose: true,
         panelClass: 'full-width-dialog',
+        data: {
+          createType: CrudDialogTypeEnum.CREATE,
+        },
         // height: '1500px',
       })
       .afterClosed()
