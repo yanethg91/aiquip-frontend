@@ -11,10 +11,10 @@ import {
 import { map, take } from 'rxjs';
 import { IEqGroups } from './interfaces/eq-groups.interface';
 import {
-  CREATE_EQ_GROUPS,
-  GET_ALL_EQ_GROUPS,
-  REMOVE_EQ_GROUPS,
-  UPDATE_EQ_GROUPS,
+  CREATE_EQUIPMENT_GROUPS,
+  GET_ALL_EQUIPMENT_GROUPS,
+  REMOVE_EQUIPMENT_GROUPS,
+  UPDATE_EQUIPMENT_GROUPS,
 } from './eq-groups.queries';
 import { SnackBarService } from '@core/components/snack-bar/snack-bar.service';
 import { Apollo } from 'apollo-angular';
@@ -48,7 +48,7 @@ export class EqGroupsService implements IServeData<IEqGroups> {
   findOneResource(page: IPaginateDTO): Observable<IEqGroups | undefined> {
     return this.apollo
       .watchQuery({
-        query: GET_ALL_EQ_GROUPS,
+        query: GET_ALL_EQUIPMENT_GROUPS,
         variables: {
           page,
         },
@@ -68,7 +68,7 @@ export class EqGroupsService implements IServeData<IEqGroups> {
   getEqGroups(page: IPaginateDTO): Observable<IPaginateOutDTO<IEqGroups>> {
     return this.apollo
       .watchQuery<{ getEquipmentGroup: IPaginateOutDTO<IEqGroups> }>({
-        query: GET_ALL_EQ_GROUPS,
+        query: GET_ALL_EQUIPMENT_GROUPS,
         variables: {
           page,
         },
@@ -83,7 +83,7 @@ export class EqGroupsService implements IServeData<IEqGroups> {
 
   createEqGroups(eqGroup: IEqGroupsCreate): Observable<unknown> {
     return this.apollo.mutate({
-      mutation: CREATE_EQ_GROUPS,
+      mutation: CREATE_EQUIPMENT_GROUPS,
       variables: {
         input: eqGroup,
       },
@@ -92,7 +92,7 @@ export class EqGroupsService implements IServeData<IEqGroups> {
 
   updateEqGroups(eqGroup: IEqGroupsUpdate): Observable<unknown> {
     return this.apollo.mutate({
-      mutation: UPDATE_EQ_GROUPS,
+      mutation: UPDATE_EQUIPMENT_GROUPS,
       variables: {
         input: eqGroup,
       },
@@ -101,7 +101,7 @@ export class EqGroupsService implements IServeData<IEqGroups> {
 
   deleteEqGroups(eqGroupsIds: string[]) {
     return this.apollo.mutate({
-      mutation: REMOVE_EQ_GROUPS,
+      mutation: REMOVE_EQUIPMENT_GROUPS,
       variables: {
         ids: eqGroupsIds,
       },

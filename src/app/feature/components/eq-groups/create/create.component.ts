@@ -37,7 +37,7 @@ import {
   createDialogIdFn,
   createFindOneResourceFnEqGroups,
 } from '@shared/functions';
-import { ICreateFormEqGroups } from '@shared/interfaces/create-form-eq-groups';
+import { ICreateFormEquipmentGroups } from '@shared/interfaces/create-form-eq-groups';
 
 @Component({
   selector: 'ai-technical-committees-modal',
@@ -62,20 +62,20 @@ import { ICreateFormEqGroups } from '@shared/interfaces/create-form-eq-groups';
   ],
 })
 export class CreateComponent {
-  createForm = new FormGroup<ICreateFormEqGroups>({
+  createForm = new FormGroup<ICreateFormEquipmentGroups>({
     name: new FormControl('', {
       validators: [
         Validators.required,
         Validators.maxLength(FormMaxLengthEnum.LARGE_SIZE),
         AiValidators.noInitialSpaceValidator,
       ],
-      // asyncValidators: [
-      //   AiValidators.uniqFieldAsyncValidator(
-      //     'name',
-      //     createFindOneResourceFnEqGroups(EqGroupsService),
-      //     createDialogIdFn(),
-      //   ),
-      // ],
+      asyncValidators: [
+        AiValidators.uniqFieldAsyncValidator(
+          'name',
+          createFindOneResourceFnEqGroups(EqGroupsService),
+          createDialogIdFn(),
+        ),
+      ],
     }),
     code: new FormControl('', {
       validators: [
