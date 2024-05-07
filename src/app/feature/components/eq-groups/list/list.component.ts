@@ -85,6 +85,7 @@ export class ListComponent {
               catchError((error) => {
                 this.snackBarService?.openSnackBar(
                   GlobalFormInputsMessage.DELETE_ERROR,
+                  'error',
                 );
 
                 return throwError(error);
