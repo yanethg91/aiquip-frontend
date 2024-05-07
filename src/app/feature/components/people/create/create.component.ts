@@ -164,7 +164,7 @@ export class CreateComponent {
           error: () => {
             console.log('Entro aqui???');
             this.snackBarService?.openSnackBar(
-              GlobalFormInputsMessage.CREATE_ERROR,
+              GlobalFormInputsMessage.UPDATE_ERROR,
               'error',
             );
           },
