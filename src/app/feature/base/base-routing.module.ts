@@ -125,6 +125,13 @@ const routes: Routes = [
                 '../components/exploitation/model-126254/model-126254.module'
               ).then((m) => m.Model126254Module),
           },
+          {
+            path: 'types_fuel',
+            loadChildren: () =>
+              import(
+                '../components/exploitation/type-fuel/fuel-type.module'
+              ).then((m) => m.FuelTypeModule),
+          },
         ],
       },
 

@@ -88,8 +88,7 @@ export class MenuItems {
             },
             {
               displayName: 'Tipos de combustibles',
-              // route: 'exploitation/types_fuel',
-              route: '',
+              route: 'exploitation/types_fuel',
             },
             {
               displayName: 'Normas de Equipos',

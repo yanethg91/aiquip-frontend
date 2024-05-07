@@ -10,3 +10,4 @@ export * from './find-one-resource-tech-states.type';
 export * from './find-one-resource-low-components.type';
 export * from './delete-resource.type';
 export * from './find-one-resource-model-126254.type';
+export * from './find-one-resource-type-fuel.type';

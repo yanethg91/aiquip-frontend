@@ -14,3 +14,5 @@ export * from './create-form-manage-documents';
 export * from './create-form-technical-committees';
 export * from './find-one-resource-service-model-126254.interface';
 export * from './create-form-model-126254.interface';
+export * from './create-form-type-fuel.interface';
+export * from './find-one-resource-service-type-fuel.interface';
