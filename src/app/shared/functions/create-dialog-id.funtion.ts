@@ -4,6 +4,7 @@ import { CreateDialogData } from '@shared/interfaces/create-dialog-data.interfac
 
 export const createDialogIdFn = () => {
   const data: CreateDialogData = inject<CreateDialogData>(MAT_DIALOG_DATA);
-
-  return () => data.id;
+    return () => data.id;
+  }
+  return () => data.obj.id;
 };

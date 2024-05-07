@@ -28,8 +28,9 @@ export abstract class ModalComponent<T> {
     return getLabelCreateDialog(this.type);
   }
 
+  //classifierCode = equipmentTypeCode + countryCode + modelCode
   changeCode() {
-    this.codG = (this.codC ?? '0') + (this.codE ?? '0') + (this.codM ?? '0');
+    this.codG = (this.codE ?? '0') + (this.codC ?? '0') + (this.codM ?? '0');
   }
 
   reloadFormCode() {
@@ -38,13 +39,6 @@ export abstract class ModalComponent<T> {
   }
 
   subscribeToCodeChangers() {
-    this.formPresenter.controls['country'].valueChanges
-      .pipe(takeUntil(this.$unsub))
-      .subscribe((data) => {
-        this.codC = data.code;
-        this.reloadFormCode();
-      });
-
     this.formPresenter.controls['equipmentType'].valueChanges
       .pipe(takeUntil(this.$unsub))
       .subscribe((data) => {
@@ -52,10 +46,17 @@ export abstract class ModalComponent<T> {
         this.reloadFormCode();
       });
 
+    this.formPresenter.controls['country'].valueChanges
+      .pipe(takeUntil(this.$unsub))
+      .subscribe((data) => {
+        this.codC = data.code;
+        this.reloadFormCode();
+      });
+
     this.formPresenter.controls['model'].valueChanges
       .pipe(takeUntil(this.$unsub))
       .subscribe((data) => {
-        this.codM = data.name;
+        this.codM = data.code;
         this.reloadFormCode();
       });
   }

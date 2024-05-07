@@ -2,13 +2,12 @@ import { Component, OnInit } from '@angular/core';
 
 import { CrudDialogTypeEnum } from '@shared/enums/dialog.enum';
 
-import { MODAL_DEPENDENCIES } from './modal.dependencis';
-import { ModalComponent } from '../class/modal.class';
-import { IPaginateDTO } from '@shared/components/data-grid/component/interface';
 import { AllowedOperation } from '@shared/components/data-grid/component/enum/paginate-operator.enum';
-import { IClasEq } from '../interface/clas-eq.interface';
+import { IPaginateDTO } from '@shared/components/data-grid/component/interface';
 import { SnackBarMessageEnum } from '@shared/enums/snack-bar-message.enum copy';
-import { Subject, takeUntil } from 'rxjs';
+import { ModalComponent } from '../class/modal.class';
+import { IClasEq } from '../interface/clas-eq.interface';
+import { MODAL_DEPENDENCIES } from './modal.dependencis';
 
 @Component({
   selector: 'ai-classifier-modal',
@@ -87,7 +86,19 @@ export class EditComponent
 
   protected submit(): void {
     this.service
-      .edit({ id: this.id, ...this.formPresenter.classifierDataForm })
+      .edit({
+        id: this.id,
+        ...this.formPresenter.classifierDataForm,
+        country: (this.formPresenter.classifierDataForm.country as any)['id'],
+        equipmentType: (
+          this.formPresenter.classifierDataForm.equipmentType as any
+        )['id'],
+        machineryType: (
+          this.formPresenter.classifierDataForm.machineryType as any
+        )['id'],
+        brand: (this.formPresenter.classifierDataForm.brand as any)['id'],
+        model: (this.formPresenter.classifierDataForm.model as any)['id'],
+      })
       .subscribe({
         next: () => {
           this.dialogRef.close(true);

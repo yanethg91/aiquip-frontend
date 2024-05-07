@@ -1,10 +1,9 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { CrudDialogTypeEnum } from '@shared/enums/dialog.enum';
-import { MODAL_DEPENDENCIES } from './modal.dependencis';
-import { ModalComponent } from '../class/modal.class';
 import { SnackBarMessageEnum } from '@shared/enums/snack-bar-message.enum copy';
 import { ClassifierCreateDto } from '../class/classifier-create.dto.class';
-import { Subject, takeUntil } from 'rxjs';
+import { ModalComponent } from '../class/modal.class';
+import { MODAL_DEPENDENCIES } from './modal.dependencis';
 
 @Component({
   selector: 'ai-classifier-modal',
@@ -46,8 +45,6 @@ export class CreateComponent
       brand: (this.formPresenter.classifierDataForm.brand as any)['id'],
       model: (this.formPresenter.classifierDataForm.model as any)['id'],
     };
-
-    console.table(create);
 
     this.service.create(create).subscribe({
       next: () => {

@@ -1,25 +1,26 @@
 import { Injectable } from '@angular/core';
-import { IClasEq } from '../interface/clas-eq.interface';
-import { FormControl, FormGroup } from '@angular/forms';
-import { ICountry } from '../interface/country.interface';
+import { FormControl, FormGroup, Validators } from '@angular/forms';
+import { BrandService } from '@feature/components/brands/brands.service';
 import { IBrand } from '@feature/components/brands/interfaces/brands.interface';
-import { ICreateFormClasEq } from '@shared/interfaces/create-form-clas-eq';
-import { ClassifierCreateDto } from '../class/classifier-create.dto.class';
+import { EquipTypesService } from '@feature/components/equip-types/equip-types.service';
 import { IEquipTypes } from '@feature/components/equip-types/interfaces/equip-types.interface';
-import { IMachineryType } from '@feature/components/machinery-type/interfaces/machinery-type.interface';
+import { GestModelsService } from '@feature/components/gest-models/gest-models.service';
 import { IGestModels } from '@feature/components/gest-models/interfaces/gest-models.interface';
-import { CCodeControl } from '@shared/controls/c-code.control';
-import { CBooleanControl } from '@shared/controls/c-boolean.control';
+import { IMachineryType } from '@feature/components/machinery-type/interfaces/machinery-type.interface';
+import { MachineryTypeService } from '@feature/components/machinery-type/machinery-type.service';
 import { IDatasourceAC } from '@shared/auto-complete/datasource-ac.interface';
 import {
   IPaginateDTO,
   IPaginateOutDTO,
 } from '@shared/components/data-grid/component/interface';
+import { CBooleanControl } from '@shared/controls/c-boolean.control';
+import { CCodeControl } from '@shared/controls/c-code.control';
+import { ICreateFormClasEq } from '@shared/interfaces/create-form-clas-eq';
+import { AiValidators } from '@shared/validators/ai-validators.class';
+import { ClassifierCreateDto } from '../class/classifier-create.dto.class';
 import { CountryService } from '../country.service';
-import { BrandService } from '@feature/components/brands/brands.service';
-import { GestModelsService } from '@feature/components/gest-models/gest-models.service';
-import { MachineryTypeService } from '@feature/components/machinery-type/machinery-type.service';
-import { EquipTypesService } from '@feature/components/equip-types/equip-types.service';
+import { IClasEq } from '../interface/clas-eq.interface';
+import { ICountry } from '../interface/country.interface';
 
 @Injectable()
 export class ModalPresenter extends FormGroup<ICreateFormClasEq> {
@@ -67,16 +68,23 @@ export class ModalPresenter extends FormGroup<ICreateFormClasEq> {
       simpleRutePaper: new CBooleanControl(),
       country: new FormControl<ICountry>({} as ICountry, {
         nonNullable: true,
+        validators: [Validators.required, AiValidators.isObjectValidator],
       }),
-      brand: new FormControl<IBrand>({} as IBrand, { nonNullable: true }),
+      brand: new FormControl<IBrand>({} as IBrand, {
+        nonNullable: true,
+        validators: [Validators.required, AiValidators.isObjectValidator],
+      }),
       equipmentType: new FormControl<IEquipTypes>({} as IEquipTypes, {
         nonNullable: true,
+        validators: [Validators.required, AiValidators.isObjectValidator],
       }),
       machineryType: new FormControl<IMachineryType>({} as IMachineryType, {
         nonNullable: true,
+        validators: [Validators.required, AiValidators.isObjectValidator],
       }),
       model: new FormControl<IGestModels>({} as IGestModels, {
         nonNullable: true,
+        validators: [Validators.required, AiValidators.isObjectValidator],
       }),
     });
     this.loadCountry();

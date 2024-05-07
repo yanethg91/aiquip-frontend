@@ -52,8 +52,6 @@ export class AiValidators {
       return null;
     }
 
-    console.log(control.value);
-
     if (control.value.toString() === '0') {
       return null;
     }
@@ -155,17 +153,17 @@ export class AiValidators {
       const searchFields = [
         {
           field: field,
-          values: [(control.value as string).trim()],
+          values: [String(control.value).trim()],
           operation: 'EQUALS_IGNORE_CASE' as AllowedOperation,
         },
       ];
-      // const id = dialogIdFn();
-      // if (id)
-      //   searchFields.push({
-      //     field: 'id',
-      //     values: [id],
-      //     operation: 'DISTINCT' as AllowedOperation,
-      //   });
+      const id = dialogIdFn();
+      if (id)
+        searchFields.push({
+          field: 'id',
+          values: [id],
+          operation: 'DISTINCT' as AllowedOperation,
+        });
 
       return searchFn({
         searchFields,
@@ -177,6 +175,43 @@ export class AiValidators {
       );
     };
   }
+
+  /*static uniqFieldAsyncValidator(
+    field: string,
+    searchFn: (input: IPaginateDTO) => Observable<unknown>,
+    dialogIdFn: () => string | undefined,
+  ): AsyncValidatorFn {
+    return (control: AbstractControl): Observable<ValidationErrors | null> => {
+
+      if (!control.value) {
+        return of(null);
+      }
+    
+      const valueFinal = String(control.value).trim();
+      const searchFields = [
+        {
+          field: field,
+          values: [valueFinal],
+          operation: 'EQUALS_IGNORE_CASE' as AllowedOperation,
+        },
+      ];
+      const id = dialogIdFn();
+      if (control.value)
+        searchFields.push({
+          field: field,
+          values: [control.value],
+          operation: 'DISTINCT' as AllowedOperation,
+        });
+      return searchFn({
+        searchFields,
+      }).pipe(
+        map((data) => {
+          return data ? { fieldExist: true } : null;
+        }),
+        catchError(() => of(null)),
+      );
+    };
+  }*/
 
   static uniqFieldNumberAsyncValidator(
     field: string,
@@ -190,7 +225,6 @@ export class AiValidators {
           operation: 'EQUALS' as AllowedOperation,
         },
       ];
-
       return searchFn({
         searchFields,
       }).pipe(

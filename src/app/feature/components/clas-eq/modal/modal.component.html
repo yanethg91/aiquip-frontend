@@ -26,6 +26,9 @@
       [(ngModel)]="formPresenter.fieldValueC"
       >
       </ai-auto-complete>
+      <ng-container *ngIf="formPresenter.get('country')?.invalid">
+        Algo salio mal
+      </ng-container>
 
       <ai-auto-complete
       style="display: inline; padding-left: 9%; padding-right: 5%;"

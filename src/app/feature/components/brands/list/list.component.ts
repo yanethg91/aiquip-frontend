@@ -113,6 +113,7 @@ export class ListComponent {
                 // Aquí puedes manejar el error, por ejemplo, mostrando un mensaje de error
                 this.snackBarService?.openSnackBar(
                   GlobalFormInputsMessage.DELETE_ERROR,
+                  'error',
                 );
                 // Y luego re-lanza el error para que pueda ser capturado por otros operadores
                 return throwError(error);
