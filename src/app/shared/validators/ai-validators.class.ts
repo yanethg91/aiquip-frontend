@@ -142,7 +142,7 @@ export class AiValidators {
   /** ASYNC */
 
 
-/*
+
 static uniqFieldAsyncValidator(
     field: string,
     searchFn: (input: IPaginateDTO) => Observable<unknown>,
@@ -152,11 +152,10 @@ static uniqFieldAsyncValidator(
       if (!control.value) {
         return of(null);
       }
-      const valueFinal = String(control.value).trim();
       const searchFields = [
         {
           field: field,
-          values: [valueFinal],
+          values: [(String(control.value).trim())],
           operation: 'EQUALS_IGNORE_CASE' as AllowedOperation,
         },
       ];
@@ -178,8 +177,8 @@ static uniqFieldAsyncValidator(
       );
     };
   }
-*/
-  static uniqFieldAsyncValidator(
+
+  /*static uniqFieldAsyncValidator(
     field: string,
     searchFn: (input: IPaginateDTO) => Observable<unknown>,
     dialogIdFn: () => string | undefined,
@@ -214,7 +213,7 @@ static uniqFieldAsyncValidator(
         catchError(() => of(null)),
       );
     };
-  }
+  }*/
 
   static uniqFieldNumberAsyncValidator(
     field: string,
