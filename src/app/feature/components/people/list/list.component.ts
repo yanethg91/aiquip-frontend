@@ -50,7 +50,6 @@ export class ListComponent {
       .afterClosed()
       .subscribe((result: boolean) => {
         this.tabla.reloadData();
-        console.log(result);
       });
   }
 
@@ -64,7 +63,6 @@ export class ListComponent {
       .afterClosed()
       .subscribe((result: boolean) => {
         this.tabla.reloadData();
-        console.log(result);
       });
   }
 
