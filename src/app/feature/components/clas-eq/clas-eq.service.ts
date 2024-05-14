@@ -156,9 +156,9 @@ export class ClasEqService
           );
           return (
             data.data as {
-              createEquipmentClassfier: IClasEq;
+              updateEquipmentClassfier: IClasEq;
             }
-          ).createEquipmentClassfier;
+          ).updateEquipmentClassfier;
         }),
       );
   }
