@@ -64,7 +64,6 @@ export class ListComponent {
       .afterClosed()
       .subscribe(() => {
         this.tabla.reloadData();
-
       });
   }
 
