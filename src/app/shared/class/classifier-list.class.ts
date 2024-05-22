@@ -1,15 +1,14 @@
-import { inject } from '@angular/core';
 import { ComponentType } from '@angular/cdk/overlay';
+import { inject } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 
 import { DialogBasicComponent } from '@core/components/dialog-basic/dialog-basic.component';
 import { SnackBarService } from '@core/components/snack-bar/snack-bar.service';
-import { DataGridComponent } from '@shared/components/data-grid/component/data-grid.component';
-import { CreateDialogData } from '@shared/interfaces';
 import { IClasEq } from '@feature/components/clas-eq/interface/clas-eq.interface';
-import { IDeleteResourceService } from '@shared/interfaces/delete-resource-service.interface';
+import { DataGridComponent } from '@shared/components/data-grid/component/data-grid.component';
+import { CrudDialogTypeEnum, WidthDialogEnum } from '@shared/enums/dialog.enum';
 import { SnackBarMessageEnum } from '@shared/enums/snack-bar-message.enum copy';
-import { WidthDialogEnum } from '@shared/enums/dialog.enum';
+import { IDeleteResourceService } from '@shared/interfaces/delete-resource-service.interface';
 
 export abstract class ClassifierListClass {
   protected snackBarService: SnackBarService = inject(SnackBarService);
@@ -29,21 +28,31 @@ export abstract class ClassifierListClass {
   }
 
   add(): void {
-    this.openDialog(this.createComponent);
+    this.openDialog(this.createComponent, undefined, CrudDialogTypeEnum.CREATE);
   }
 
   edit(id: string): void {
     console.log(id);
-    this.openDialog(this.editComponent, id);
+    this.openDialog(this.editComponent, id, CrudDialogTypeEnum.EDIT);
   }
 
-  openDialog(component: ComponentType<unknown>, id?: string): void {
+  openDialog(
+    component: ComponentType<unknown>,
+    id?: string,
+    type?: CrudDialogTypeEnum,
+  ): void {
     console.log(id);
     this.dialog
       .open(component, {
         disableClose: true,
         width: WidthDialogEnum.STANDARD,
-        data: new CreateDialogData(id),
+        data: {
+          createType: type,
+          id,
+          obj: {
+            id: id,
+          },
+        },
       })
       .afterClosed()
       .subscribe((result: boolean) => {
