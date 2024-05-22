@@ -11,6 +11,7 @@ import { ITechStates } from '../interfaces/tech-states.interface';
 import { TechStatesService } from '../tech-states.service';
 import { CreateComponent } from '../create/create.component';
 import { GlobalFormInputsMessage } from '@shared/enums/globals-form-messages.enum';
+import { catchError, throwError } from 'rxjs';
 
 @Component({
   selector: 'ai-list-equipment',
@@ -39,7 +40,6 @@ export class ListComponent {
   }
 
   add(): void {
-    console.log('openDialog button');
     this.dialog
       .open(CreateComponent, {
         disableClose: true,
@@ -49,14 +49,12 @@ export class ListComponent {
         },
       })
       .afterClosed()
-      .subscribe((result: boolean) => {
+      .subscribe(() => {
         this.tabla.reloadData();
-        console.log(result);
       });
   }
 
   edit(row: any): void {
-    console.log('fila a editar', row);
     this.dialog
       .open(CreateComponent, {
         disableClose: true,
@@ -64,9 +62,8 @@ export class ListComponent {
         data: { createType: CrudDialogTypeEnum.EDIT, obj: row },
       })
       .afterClosed()
-      .subscribe((result: boolean) => {
+      .subscribe(() => {
         this.tabla.reloadData();
-        console.log(result);
       });
   }
 
@@ -81,15 +78,26 @@ export class ListComponent {
       .afterClosed()
       .subscribe((result: boolean) => {
         if (result) {
-          if (result) {
-            this.service.deleteTechincalState(ids).subscribe(() => {
+          this.service
+            .deleteTechincalState(ids)
+            .pipe(
+              catchError((error) => {
+                // Aquí puedes manejar el error, por ejemplo, mostrando un mensaje de error
+                this.snackBarService?.openSnackBar(
+                  GlobalFormInputsMessage.DELETE_ERROR,
+                  'error',
+                );
+                // Y luego re-lanza el error para que pueda ser capturado por otros operadores
+                return throwError(error);
+              }),
+            )
+            .subscribe(() => {
               this.tabla.reloadData();
               this.tabla.selection.clear();
               this.snackBarService?.openSnackBar(
                 GlobalFormInputsMessage.DELETE_SUCCESSFUL,
               );
             });
-          }
         }
       });
   }
