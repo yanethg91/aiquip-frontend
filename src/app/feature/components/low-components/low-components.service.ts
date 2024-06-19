@@ -58,9 +58,9 @@ export class LowComponentsService implements IServeData<ILowComponents> {
         map((data) => {
           return (
             data.data as {
-              getTechnicalState: IPaginateOutDTO<ILowComponents>;
+              getDowngradeComponent: IPaginateOutDTO<ILowComponents>;
             }
-          ).getTechnicalState.items[0];
+          ).getDowngradeComponent.items[0];
         }),
       );
   }
