@@ -83,6 +83,14 @@ export class CreateComponent {
         Validators.maxLength(FormMaxLengthEnum.LONG_SIZE),
         AiValidators.noInitialSpaceValidator,
       ],
+
+      asyncValidators: [
+        AiValidators.uniqFieldAsyncValidator(
+          'description',
+          createFindOneResourceFnLowComponents(LowComponentsService),
+          createDialogIdFn(),
+        ),
+      ],
     }),
   });
 
