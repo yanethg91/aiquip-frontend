@@ -145,13 +145,13 @@ export class CreateComponent {
         .subscribe({
           next: () => {
             this.snackBarService?.openSnackBar(
-              GlobalFormInputsMessage.UPDATE_SUCCESSFUL,
+              GlobalFormInputsMessage.CREATE_SUCCESSFUL,
             );
             this.dialogRef.close(false);
           },
           error: () => {
             this.snackBarService?.openSnackBar(
-              GlobalFormInputsMessage.UPDATE_ERROR,
+              GlobalFormInputsMessage.CREATE_ERROR,
               'error',
             );
           },

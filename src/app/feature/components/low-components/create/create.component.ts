@@ -97,6 +97,8 @@ export class CreateComponent {
   // Mensajes para los inputs
   globalFormInputsMessage = GlobalFormInputsMessage;
   formValidationErrorNameEnum = FormValidationErrorNameEnum;
+  inputRequeried = GlobalFormInputsMessage.INPUT_REQUIERED;
+  nameMsg = GlobalFormInputsMessage.INPUT_BRAND;
 
   constructor(
     private service: LowComponentsService,
@@ -115,10 +117,6 @@ export class CreateComponent {
 
   get name() {
     return this.createForm.value.name;
-  }
-
-  get description() {
-    return this.createForm.value.description;
   }
 
   get labelTitle(): string {
@@ -167,13 +165,13 @@ export class CreateComponent {
         .subscribe({
           next: () => {
             this.snackBarService?.openSnackBar(
-              GlobalFormInputsMessage.UPDATE_SUCCESSFUL,
+              GlobalFormInputsMessage.CREATE_SUCCESSFUL,
             );
             this.dialogRef.close(false);
           },
           error: () => {
             this.snackBarService?.openSnackBar(
-              GlobalFormInputsMessage.UPDATE_ERROR,
+              GlobalFormInputsMessage.CREATE_ERROR,
               'error',
             );
           },
