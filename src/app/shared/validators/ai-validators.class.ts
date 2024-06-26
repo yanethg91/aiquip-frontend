@@ -158,7 +158,7 @@ export class AiValidators {
         },
       ];
       const id = dialogIdFn();
-      if (id)
+      if (id != undefined)
         searchFields.push({
           field: 'id',
           values: [id],
@@ -169,9 +169,13 @@ export class AiValidators {
         searchFields,
       }).pipe(
         map((data) => {
+          console.log(data);
           return data ? { fieldExist: true } : null;
         }),
-        catchError(() => of(null)),
+        catchError((e) => {
+          console.log(e);
+          return of(null);
+        }),
       );
     };
   }

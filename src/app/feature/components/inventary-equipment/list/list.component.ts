@@ -7,6 +7,7 @@ import { DepreciationComponent } from '@feature/components/inv-eq/depreciation/d
 import { PlanillaComponent } from '@feature/components/inv-eq/planilla/planilla.component';
 import { UnsubscribeComponent } from '@feature/components/inv-eq/unsubscribe/unsubscribe.component';
 import { DataGridComponent } from '@shared/components/data-grid/component/data-grid.component';
+import { UploadService } from '@shared/components/upload/upload.service';
 import { CrudDialogTypeEnum } from '@shared/enums/dialog.enum';
 import { IInventaryEquipment } from '../interface/inventary-equipment.interface';
 import { InventaryEquipmentService } from '../inventary-equipment.service';
@@ -30,6 +31,7 @@ export class ListComponent {
     public service: InventaryEquipmentService,
     private router: Router,
     private snackBarService: SnackBarService,
+    private uploadService: UploadService,
     public dialog: MatDialog,
   ) {}
 

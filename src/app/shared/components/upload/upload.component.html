@@ -1,0 +1,44 @@
+<div class="container_upload">
+  <input
+    *ngIf="allowUpload"
+    (change)="handleChange($event)"
+    [multiple]="multiple"
+    [accept]="allowedFormats"
+    #fileInput
+    type="file"
+    class="opacity-0 input-file"
+  />
+  <section *ngIf="files.length < 1" class="drop-section">
+    <mat-icon
+      class="icon"
+      fontSet="material-icons-outlined"
+      aria-hidden="false"
+      aria-label="upload"
+    >photo_camera</mat-icon>
+    <span *ngIf="showText" class="drop-text">
+      Presione sobre el recuadro <br />
+      o <br />
+      Arrastre y suelte el archivo<br />
+    </span>
+  </section>
+  <div class="file-section" *ngIf="files.length > 0">
+    <ng-container *ngFor="let file of files">
+      <div class="file-show">
+        <mat-icon
+          class="icon"
+          aria-hidden="false"
+          aria-label="file"
+          [fontIcon]="getIcon(file.type)"
+        ></mat-icon>
+        <span>{{ file.name.split('.')[0] }}</span>
+        <mat-icon
+          (click)="handleRemovesFile(file.name)"
+          class="clear-icon"
+          aria-hidden="false"
+          aria-label="close"
+          fontIcon="cancel"
+        ></mat-icon>
+      </div>
+    </ng-container>
+  </div>
+</div>
