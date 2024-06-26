@@ -21,6 +21,7 @@ import {
   IPaginateDTO,
   IPaginateOutDTO,
 } from '@shared/components/data-grid/component/interface';
+import { UploadService } from '@shared/components/upload/upload.service';
 import { EAdqValueControl } from '@shared/controls/e-adq-value.control';
 import { EFundamentalControl } from '@shared/controls/e-fundamental.control';
 import { EInitialValueControl } from '@shared/controls/e-initial-value.control';
@@ -42,6 +43,7 @@ import { IUOM } from '@shared/interfaces/uom.interface';
 import { ProvinceService } from '@shared/services/province.service';
 import { UomService } from '@shared/services/uom.service';
 import { AiValidators } from '@shared/validators/ai-validators.class';
+import { firstValueFrom } from 'rxjs';
 import { InventaryEquipmentCreateDto } from '../class/inventary-equipment-create.dto';
 import { IInventaryEquipment } from '../interface/inventary-equipment.interface';
 
@@ -133,6 +135,8 @@ export class ModalPresenter extends FormGroup<ICreateFormEquipment> {
   public uomService: UomService = inject(UomService);
 
   public typeMotorService: TypesMotorService = inject(TypesMotorService);
+
+  public uploadService: UploadService = inject(UploadService);
 
   constructor() {
     super(
@@ -379,5 +383,14 @@ export class ModalPresenter extends FormGroup<ICreateFormEquipment> {
   showExprPr(province: IProvince): string {
     if (!province) return '';
     return `${province?.name}`;
+  }
+
+  async test(): Promise<void> {
+    console.log(this.uploadService.getFileSub());
+    const data = await firstValueFrom(
+      this.uploadService.uploadFile(this.uploadService.getFileSub()[0]),
+    );
+
+    console.log(data);
   }
 }

@@ -1,0 +1,70 @@
+
+
+$icon-size: 50px;
+
+.opacity-0 {
+    opacity: 0;
+}
+
+.input-file {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.icon {
+    width: auto;
+    height: auto;
+    padding: 10px 10px 10px 10px;
+    align-self: center;
+    color: rgba($color: #000000, $alpha: 0.3);
+    font-size: $icon-size !important;
+}
+
+.drop-section {
+    display: flex;
+    flex-direction: column;
+}
+
+
+
+.file-section {
+    display: flex;
+    position: relative;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.file-show {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: fit-content;
+    align-items: center;
+    justify-content: center;
+    border: red solid 2px;
+}
+
+.file-show span {
+    text-align: center;
+    padding: 0px 5px 5px 5px;
+}
+
+.clear-icon {
+    position: absolute;
+    opacity: 0;
+    top: 0;
+    right: 0;
+    transition: all 0.5s;
+}
+
+.clear-icon:hover {
+    color: rgba($color: #880808, $alpha: 1);
+}
+
+.file-show:hover .clear-icon {
+    opacity: 1;
+}

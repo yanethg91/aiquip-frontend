@@ -1,0 +1,76 @@
+import { Injectable } from '@angular/core';
+import { Apollo } from 'apollo-angular';
+import { BehaviorSubject, map, take } from 'rxjs';
+import { DOWNLOAD_FILE, UPLOAD_FILE } from './upload.query';
+
+@Injectable()
+export class UploadService {
+  private _fileSub: BehaviorSubject<File[]> = new BehaviorSubject<File[]>([]);
+  private _clean: BehaviorSubject<boolean> = new BehaviorSubject<boolean>(
+    false,
+  );
+
+  constructor(private apollo: Apollo) {}
+
+  setNextClean(state: boolean) {
+    this._clean.next(state);
+  }
+
+  getCleanSub() {
+    return this._clean;
+  }
+
+  setNextFileSub(file: File[]) {
+    this._fileSub.next(file);
+  }
+
+  getFileSub(): File[] {
+    return this._fileSub.value;
+  }
+
+  uploadFile(file: any) {
+    return this.apollo
+      .use('storage')
+      .mutate({
+        mutation: UPLOAD_FILE,
+        variables: {
+          file: file,
+        },
+        context: {
+          useMultipart: true,
+        },
+      })
+      .pipe(
+        take(1),
+        map((data) => {
+          this.setNextClean(true);
+          return (
+            data.data as {
+              uploadFile: any;
+            }
+          ).uploadFile;
+        }),
+      );
+  }
+
+  downloadFile(id: string) {
+    return this.apollo
+      .use('storage')
+      .watchQuery({
+        query: DOWNLOAD_FILE,
+        variables: {
+          id,
+        },
+      })
+      .valueChanges.pipe(
+        take(1),
+        map((data) => {
+          return (
+            data.data as {
+              getMinioFile: any;
+            }
+          ).getMinioFile;
+        }),
+      );
+  }
+}

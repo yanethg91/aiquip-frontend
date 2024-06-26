@@ -6,6 +6,7 @@
 @use "../../components/snack-bar/snack-bar-theme" as snack-bar;
 @use "../../../shared/components/data-grid/component/data-grid.component-theme" as data-grid;
 @use "../../../shared/components/normal-grid/normal-grid" as normal-grid;
+@use '../../../shared/components/upload/upload.component.theme' as upload-component;
 
 @mixin all-custom-component-theme-colors($theme-or-color-config) {
   @include header.theme($theme-or-color-config);
@@ -15,4 +16,5 @@
   @include data-grid.theme($theme-or-color-config);
   @include global.theme($theme-or-color-config);
   @include normal-grid.theme($theme-or-color-config);
+  @include upload-component.theme($theme-or-color-config);
 }

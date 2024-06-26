@@ -28,6 +28,7 @@ import { TypesMotorService } from '@feature/components/types-motor/types-motor.s
 import { AutoCompleteModule } from '@shared/auto-complete/auto-complete.module';
 import { DataGridModule } from '@shared/components/data-grid/data-grid.module';
 import { TitleComponent } from '@shared/components/title/title.component';
+import { UploadModule } from '@shared/components/upload/upload.module';
 import { AiDirectiveModule } from '@shared/directives/ai-directive.module';
 import { ProvinceService } from '@shared/services/province.service';
 import { UomService } from '@shared/services/uom.service';
@@ -64,6 +65,7 @@ export const MODAL_DEPENDENCIES = {
     MatStepperModule,
     MatTableModule,
     AiDirectiveModule,
+    UploadModule,
   ],
   providers: [
     ExtraDataBase,

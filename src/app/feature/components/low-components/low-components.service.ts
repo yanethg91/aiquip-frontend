@@ -1,5 +1,4 @@
 import { Injectable } from '@angular/core';
-import { Observable } from 'rxjs/internal/Observable';
 import {
   IPaginateDTO,
   IPaginateOutDTO,
@@ -7,13 +6,14 @@ import {
   IServeData,
   ISorting,
 } from '@shared/components/data-grid/component/interface';
+import { Observable } from 'rxjs/internal/Observable';
 
-import { map, take } from 'rxjs';
-import { Apollo } from 'apollo-angular';
 import { SnackBarService } from '@core/components/snack-bar/snack-bar.service';
-import { ILowComponents } from './interfaces/low-components.interface';
+import { Apollo } from 'apollo-angular';
+import { map, take } from 'rxjs';
 import { ILowComponentsCreate } from './interfaces/low-components-create.interface';
 import { ILowComponentsUpdate } from './interfaces/low-components-update.interface';
+import { ILowComponents } from './interfaces/low-components.interface';
 import {
   CREATE_LOW_COMPONENTS,
   GET_ALL_LOW_COMPONENTS,
