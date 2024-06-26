@@ -89,8 +89,6 @@ export class CreateComponent {
   // Mensajes para los inputs
   globalFormInputsMessage = GlobalFormInputsMessage;
   formValidationErrorNameEnum = FormValidationErrorNameEnum;
-  inputRequeried = GlobalFormInputsMessage.INPUT_REQUIERED;
-  nameMsg = GlobalFormInputsMessage.INPUT_BRAND;
 
   constructor(
     private service: LowComponentsService,
@@ -140,7 +138,6 @@ export class CreateComponent {
             this.dialogRef.close(false);
           },
           error: () => {
-            console.log('Entro aqui???');
             this.snackBarService?.openSnackBar(
               GlobalFormInputsMessage.CREATE_ERROR,
               'error',
@@ -157,13 +154,13 @@ export class CreateComponent {
         .subscribe({
           next: () => {
             this.snackBarService?.openSnackBar(
-              GlobalFormInputsMessage.CREATE_SUCCESSFUL,
+              GlobalFormInputsMessage.UPDATE_SUCCESSFUL,
             );
             this.dialogRef.close(false);
           },
           error: () => {
             this.snackBarService?.openSnackBar(
-              GlobalFormInputsMessage.CREATE_ERROR,
+              GlobalFormInputsMessage.UPDATE_ERROR,
               'error',
             );
           },

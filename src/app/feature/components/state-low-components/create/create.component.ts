@@ -34,6 +34,11 @@ import { SnackBarService } from '@core/components/snack-bar/snack-bar.service';
 import { AiDirectiveModule } from '@shared/directives/ai-directive.module';
 import { FormValidationErrorNameEnum } from '@shared/enums/form-validation-error-name.enum';
 import { ICreateFormStateLowComponents } from '@shared/interfaces/create-form-state-low-components.interface';
+import {
+  createDialogIdFn,
+  createFindOneResourceFnTechStates,
+} from '@shared/functions';
+import { createFindOneResourceFnStateLowComponent } from '@shared/functions/create-inject-state-low-components.function';
 
 @Component({
   selector: 'ai-technical-committees-modal',
@@ -65,21 +70,19 @@ export class CreateComponent {
         Validators.maxLength(FormMaxLengthEnum.LARGE_SIZE),
         AiValidators.noInitialSpaceValidator,
       ],
-      // asyncValidators: [
-      //   AiValidators.uniqFieldAsyncValidator(
-      //     'name',
-      //     createFindOneResourceFnTechStates(TechStatesService),
-      //     createDialogIdFn()
-      //   ),
-      // ],
+      asyncValidators: [
+        AiValidators.uniqFieldAsyncValidator(
+          'name',
+          createFindOneResourceFnStateLowComponent(StateLowComponentsService),
+          createDialogIdFn(),
+        ),
+      ],
     }),
   });
 
   // Mensajes para los inputs
   globalFormInputsMessage = GlobalFormInputsMessage;
   formValidationErrorNameEnum = FormValidationErrorNameEnum;
-  inputRequeried = GlobalFormInputsMessage.INPUT_REQUIERED;
-  nameMsg = GlobalFormInputsMessage.INPUT_BRAND;
 
   constructor(
     private service: StateLowComponentsService,
@@ -142,13 +145,13 @@ export class CreateComponent {
         .subscribe({
           next: () => {
             this.snackBarService?.openSnackBar(
-              GlobalFormInputsMessage.CREATE_SUCCESSFUL,
+              GlobalFormInputsMessage.UPDATE_SUCCESSFUL,
             );
             this.dialogRef.close(false);
           },
           error: () => {
             this.snackBarService?.openSnackBar(
-              GlobalFormInputsMessage.CREATE_ERROR,
+              GlobalFormInputsMessage.UPDATE_ERROR,
               'error',
             );
           },

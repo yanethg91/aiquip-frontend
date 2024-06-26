@@ -62,9 +62,9 @@ export class StateLowComponentsService
         map((data) => {
           return (
             data.data as {
-              getLowComponentsState: IPaginateOutDTO<IStateLowComponents>;
+              getDowngradeComponentState: IPaginateOutDTO<IStateLowComponents>;
             }
-          ).getLowComponentsState.items[0];
+          ).getDowngradeComponentState.items[0];
         }),
       );
   }
