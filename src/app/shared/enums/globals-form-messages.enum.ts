@@ -16,7 +16,7 @@ export enum GlobalFormInputsMessage {
   INPUT_INITIALS = 'Sólo letras mayúsculas hasta 10 caracteres.',
   INPUT_INITIALS_MEDIUM = 'Sólo admite letras hasta 50 caracteres.',
   INPUT_BRAND = 'Sólo letras hasta 100 caracteres.',
-  INPUT_DESCRIPTION = 'Sólo 255 caracteres.',
+  INPUT_DESCRIPTION = 'Sólo 250 caracteres.',
   INPUT_LAE = 'Sólo admite letras,acentos y espacio entre palabras',
   INPUT_DATE_BEFORE = 'Las fechas de inicio debe ser menor que la fecha fin',
   INPUT_DATE_AFTER = 'Las fechas fin debe ser mayor que la fecha de inicio',
