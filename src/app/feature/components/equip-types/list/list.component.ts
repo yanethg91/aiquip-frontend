@@ -92,7 +92,7 @@ export class ListComponent {
   //       },
   //     })
   //     .afterClosed()
-      
+
   //     .subscribe((result: boolean) => {
   //       if (result) {
   //         if (result) {
@@ -118,27 +118,26 @@ export class ListComponent {
       })
       .afterClosed()
       .subscribe((result: boolean) => {
-        if (result) {  
+        if (result) {
           this.service
-          .deleteEquipType(ids)
+            .deleteEquipType(ids)
             .pipe(
               catchError((error) => {
+                this.snackBarService?.openSnackBar(
+                  GlobalFormInputsMessage.DELETE_ERROR,
+                  'error',
+                );
+                return throwError(error);
+              }),
+            )
+            .subscribe(() => {
+              this.tabla.reloadData();
+              this.tabla.selection.clear();
               this.snackBarService?.openSnackBar(
-                GlobalFormInputsMessage.DELETE_ERROR,
-                "error",
-              );
-              return throwError(error);
-            })
-          ).subscribe(() => {
-               this.tabla.reloadData();
-               this.tabla.selection.clear();
-               this.snackBarService?.openSnackBar(
                 GlobalFormInputsMessage.DELETE_SUCCESSFUL,
-   
               );
-          });
+            });
         }
       });
   }
-  
 }
