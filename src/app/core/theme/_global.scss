@@ -80,6 +80,16 @@
     box-shadow: mat.get-color-from-palette($b, sidenav-shadow) !important;
   }
 
+  // Manipulate initial background color
+.mdc-text-field--filled:not(.mdc-text-field--disabled) {
+  background-color: transparent  !important;
+}
+
+// Manipulate background color on hover and focus
+.mat-mdc-form-field-focus-overlay {
+  background-color: transparent !important;
+}
+
   .mat-form-field.mat-focused {
     .mat-form-field-ripple {
       background-color: mat.get-color-from-palette($f, text) !important;
