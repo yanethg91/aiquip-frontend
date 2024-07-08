@@ -26,7 +26,7 @@
           fxLayout.lt-lg="column"
           fxLayoutGap="10px"
         >
-          <mat-form-field appearance="standard">
+          <mat-form-field appearance="fill">
             <mat-label class="required">Código:</mat-label>
             <input
               matInput
@@ -40,7 +40,7 @@
             />
           </mat-form-field>
 
-          <mat-form-field appearance="standard">
+          <mat-form-field appearance="fill">
             <mat-label class="required">Marca:</mat-label>
             <input
               matInput
@@ -54,7 +54,7 @@
             />
           </mat-form-field>
 
-          <mat-form-field appearance="standard">
+          <mat-form-field appearance="fill">
             <mat-label class="required">Modelo:</mat-label>
             <input
               matInput
@@ -74,7 +74,7 @@
           fxLayout.lt-lg="column"
           fxLayoutGap="10px"
         >
-          <mat-form-field appearance="standard">
+          <mat-form-field appearance="fill">
             <mat-label class="required">Tipo de equipo:</mat-label>
             <input
               matInput
@@ -90,7 +90,7 @@
             />
           </mat-form-field>
 
-          <mat-form-field appearance="standard">
+          <mat-form-field appearance="fill">
             <mat-label class="required">País:</mat-label>
             <input
               matInput
@@ -106,7 +106,7 @@
             />
           </mat-form-field>
 
-          <mat-form-field appearance="standard">
+          <mat-form-field appearance="fill">
             <mat-label class="required">Tipo de maquinaria:</mat-label>
             <input
               matInput
@@ -285,7 +285,7 @@
               fxLayoutGap="10px"
             >
               <div fxFlex>
-                <mat-form-field appearance="standard" style="width: 100%">
+                <mat-form-field appearance="fill" style="width: 100%">
                   <mat-label class="required">No. inventario:</mat-label>
                   <input
                     matInput
@@ -320,7 +320,7 @@
               </div>
 
               <div fxFlex>
-                <mat-form-field style="width: 100%" appearance="standard">
+                <mat-form-field style="width: 100%" appearance="fill">
                   <mat-label>VIN:</mat-label>
                   <input
                     matInput
@@ -367,7 +367,7 @@
               </div>
 
               <div fxFlex>
-                <mat-form-field style="width: 100%" appearance="standard">
+                <mat-form-field style="width: 100%" appearance="fill">
                   <mat-select
                     formControlName="original"
                     class="required"
@@ -397,7 +397,7 @@
               </div>
 
               <div fxFlex>
-                <mat-form-field style="width: 100%" appearance="standard">
+                <mat-form-field style="width: 100%" appearance="fill">
                   <mat-label>Vida útil:</mat-label>
                   <input
                     matInput
@@ -418,7 +418,7 @@
               fxLayoutGap="10px"
             >
               <div fxFlex>
-                <mat-form-field style="width: 100%" appearance="standard">
+                <mat-form-field style="width: 100%" appearance="fill">
                   <mat-label class="required">Matrícula:</mat-label>
                   <input
                     matInput
@@ -433,7 +433,7 @@
               </div>
 
               <div fxFlex>
-                <mat-form-field style="width: 100%" appearance="standard">
+                <mat-form-field style="width: 100%" appearance="fill">
                   <mat-label class="required">No. serie:</mat-label>
                   <input
                     placeholder="Sólo admite números hasta 10 caracteres"
@@ -447,7 +447,7 @@
               </div>
 
               <div fxFlex>
-                <mat-form-field style="width: 100%" appearance="standard">
+                <mat-form-field style="width: 100%" appearance="fill">
                   <mat-label class="required">Parámetro fundamental:</mat-label>
                   <input
                     matInput
@@ -498,7 +498,7 @@
 
               <div fxFlex>
                 <ai-auto-complete
-                  appearance="standard"
+                  appearance="fill"
                   formControlName="uomPF"
                   [datasource]="formPresenter.uomDataSource"
                   [showExpr]="formPresenter.uomShowExpression"
@@ -539,7 +539,7 @@
               <div fxFlex>
                 <mat-form-field
                   style="width: 100% !important"
-                  appearance="standard"
+                  appearance="fill"
                 >
                   <mat-label class="required">Año de fabricación:</mat-label>
                   <input
@@ -587,7 +587,7 @@
               </div>
               <div fxFlex>
                 <ai-auto-complete
-                  appearance="standard"
+                  appearance="fill"
                   formControlName="currentSituation"
                   [datasource]="formPresenter.currentSituationDataSource"
                   [showExpr]="this.formPresenter.currentSituationShowExpression"
@@ -625,7 +625,7 @@
 
               <div fxFlex>
                 <ai-auto-complete
-                  appearance="standard"
+                  appearance="fill"
                   formControlName="technicalState"
                   [datasource]="formPresenter.technicalStateDataSource"
                   [showExpr]="this.formPresenter.technicalStateShowExpression"
@@ -661,7 +661,7 @@
 
               <div fxFlex>
                 <ai-auto-complete
-                  appearance="standard"
+                  appearance="fill"
                   formControlName="province"
                   [datasource]="formPresenter.provinceDataSource"
                   [showExpr]="formPresenter.showExprPr"
@@ -699,7 +699,7 @@
               fxLayoutGap="10px"
             >
               <div fxFlex>
-                <mat-form-field style="width: 100%" appearance="standard">
+                <mat-form-field style="width: 100%" appearance="fill">
                   <mat-label class="required"
                     >Año de puesta en marcha:</mat-label
                   >
@@ -747,7 +747,7 @@
               </div>
 
               <div fxFlex>
-                <mat-form-field style="width: 100%" appearance="standard">
+                <mat-form-field style="width: 100%" appearance="fill">
                   <mat-label class="required">Valor de adquisición:</mat-label>
                   <input
                     matInput
@@ -810,7 +810,7 @@
               </div>
 
               <div fxFlex>
-                <mat-form-field style="width: 100%" appearance="standard">
+                <mat-form-field style="width: 100%" appearance="fill">
                   <mat-label>Peso neto:</mat-label>
                   <input
                     matInput
@@ -857,7 +857,7 @@
               <div fxFlex>
                 <ai-auto-complete
                   style="width: 100% !important"
-                  appearance="standard"
+                  appearance="fill"
                   formControlName="uomW"
                   [datasource]="formPresenter.uomDataSource"
                   [showExpr]="formPresenter.uomShowExpression"
@@ -896,7 +896,7 @@
               fxLayoutGap="10px"
             >
               <div fxFlex>
-                <mat-form-field style="width: 100%" appearance="standard">
+                <mat-form-field style="width: 100%" appearance="fill">
                   <mat-label class="required">Valor inicial:</mat-label>
                   <input
                     matInput
@@ -958,7 +958,7 @@
               </div>
 
               <div fxFlex>
-                <mat-form-field style="width: 100%" appearance="standard">
+                <mat-form-field style="width: 100%" appearance="fill">
                   <mat-label>Precio:</mat-label>
                   <input
                     matInput
@@ -1022,7 +1022,7 @@
               </div>
 
               <div fxFlex>
-                <mat-form-field style="width: 100%" appearance="standard">
+                <mat-form-field style="width: 100%" appearance="fill">
                   <mat-label>Peso bruto:</mat-label>
                   <input
                     matInput
@@ -1069,7 +1069,7 @@
               <div fxFlex>
                 <ai-auto-complete
                   style="width: 100% !important"
-                  appearance="standard"
+                  appearance="fill"
                   formControlName="uomWG"
                   [datasource]="formPresenter.uomDataSource"
                   [showExpr]="formPresenter.uomShowExpression"
@@ -1103,7 +1103,7 @@
           </div>
 
           <div fxlayout="row" fxLayoutGap="5">
-            <mat-form-field appearance="standard" style="width: 75%">
+            <mat-form-field appearance="fill" style="width: 75%">
               <mat-label>Observaciones:</mat-label>
               <input matInput type="text" formControlName="observation" />
             </mat-form-field>
@@ -1168,7 +1168,7 @@
 
                   <ng-template #engine_type>
                     <ai-auto-complete
-                      appearance="standard"
+                      appearance="fill"
                       formControlName="engineType"
                       [datasource]="formPresenter.typeMotorStateDataSource"
                       [showExpr]="formPresenter.typeMotorShowExpression"
@@ -1323,7 +1323,7 @@
 
                   <ng-template #engine_uom>
                     <ai-auto-complete
-                      appearance="standard"
+                      appearance="fill"
                       formControlName="uomEngine"
                       [datasource]="formPresenter.uomDataSource"
                       [showExpr]="formPresenter.uomShowExpression"

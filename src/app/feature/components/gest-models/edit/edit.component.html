@@ -4,7 +4,7 @@
 
 <div mat-dialog-content>
   <form class="container form-container" [formGroup]="createForm" fxLayout="column">
-    <mat-form-field appearance="standard">
+    <mat-form-field appearance="fill">
       <mat-label class="required">Código:</mat-label>
       <input matInput formControlName="code" type="text" appInputNoEmoji
         [formControlDirective]="this.createForm.get('code')" appInputNumber appInputNoSpecialCharacters [maxlength]="10"
@@ -17,7 +17,7 @@
       </mat-error>
     </mat-form-field>
 
-    <mat-form-field appearance="standard">
+    <mat-form-field appearance="fill">
       <mat-label class="required">Nombre:</mat-label>
       <input matInput formControlName="name" type="text" appInputNoEmoji [formControlDirective]="this.createForm.get('name')"
        [placeholder]="globalFormInputsMessage.INPUT_ALL_CHARACTER" [maxlength]="100"/>
@@ -29,7 +29,7 @@
       </mat-error>
     </mat-form-field>
 
-    <mat-form-field appearance="standard" class="type_input">
+    <mat-form-field appearance="fill" class="type_input">
       <mat-label>Marcas:</mat-label>
       <mat-select [formControl]="selectData" name="fdata" (selectionChange)="loadFormControl()">
         <mat-option *ngFor="let fdata of myBrands" [value]="fdata.id">
