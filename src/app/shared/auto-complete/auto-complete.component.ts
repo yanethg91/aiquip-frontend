@@ -36,7 +36,7 @@ export class AutoCompleteComponent<T>
 {
   @Input() datasource: IDatasourceAC<IPaginateOutDTO<T>> | undefined;
   @Input() label: string | undefined;
-  @Input() appearance: 'standard' | 'fill' | 'outline' = 'standard';
+  @Input() appearance: 'fill' | 'outline' = 'fill';
   @Input() take = 20;
   @Input() fields: string[] = [];
   @Input() required = true;
