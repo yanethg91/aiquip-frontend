@@ -15,3 +15,13 @@
   @include mat.all-component-colors(dark-theme.$dark-theme);
   @include custom-colors.all-custom-component-theme-colors(dark-theme.$dark-theme);
 }
+
+// Manipulate initial background color
+.mdc-text-field--filled:not(.mdc-text-field--disabled) {
+  background-color: white !important;
+}
+
+// Manipulate background color on hover and focus
+.mat-mdc-form-field-focus-overlay {
+  background-color: transparent !important;
+}
