@@ -14,7 +14,7 @@
     [formGroup]="createForm"
     fxLayout="column"
   >
-    <mat-form-field appearance="standard">
+    <mat-form-field appearance="fill">
       <mat-label class="required">Nombre:</mat-label>
       <input matInput formControlName="name" type="text" appInputNoEmoji [formControlDirective]="this.createForm.get('name')" [maxlength]="100"[placeholder]="globalFormInputsMessage.INPUT_BRAND" 
       />

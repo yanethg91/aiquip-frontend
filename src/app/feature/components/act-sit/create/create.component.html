@@ -14,7 +14,7 @@
     [formGroup]="createForm"
     fxLayout="column"
   >
-    <mat-form-field appearance="standard">
+    <mat-form-field appearance="fill">
       <mat-label class="required">Nombre:</mat-label>
       <input matInput formControlName="name" type="text" appInputNoEmoji [formControlDirective]="this.createForm.get('name')"
       appInputOnlyLettersWithSpace [placeholder]="globalFormInputsMessage.INPUT_LAE" [maxlength]="100"/>
@@ -25,7 +25,7 @@
         {{globalFormInputsMessage.INPUT_FIELD_ALREADY_EXIST}}
       </mat-error>
     </mat-form-field>
-    <mat-form-field appearance="standard">
+    <mat-form-field appearance="fill">
       <mat-label class="required">Siglas:</mat-label>
       <input matInput formControlName="initials" type="text" appInputNoEmoji
       [formControlDirective]="this.createForm.get('initials')" appInputAcronym [placeholder]="globalFormInputsMessage.INPUT_INITIALS_MEDIUM" [maxlength]="50"/>

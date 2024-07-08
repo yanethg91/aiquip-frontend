@@ -14,7 +14,7 @@
     [formGroup]="createForm"
     fxLayout="column"
   >
-    <mat-form-field appearance="standard">
+    <mat-form-field appearance="fill">
       <mat-label class="required">Código:</mat-label>
       <input matInput formControlName="code" type="text" appInputNoEmoji
              [formControlDirective]="this.createForm.get('code')"
@@ -28,7 +28,7 @@
       </mat-error>
     </mat-form-field>
 
-    <mat-form-field appearance="standard">
+    <mat-form-field appearance="fill">
       <mat-label class="required">Nombre:</mat-label>
       <input matInput formControlName="name" type="text" appInputNoEmoji
              [formControlDirective]="this.createForm.get('name')"
@@ -41,7 +41,7 @@
       </mat-error>
     </mat-form-field>
 
-    <mat-form-field appearance="standard">
+    <mat-form-field appearance="fill">
       <mat-label class="required">Siglas:</mat-label>
       <input matInput formControlName="initials" type="text" appInputNoEmoji
              [formControlDirective]="this.createForm.get('codeIsoAlpha3')" appInputAcronym
