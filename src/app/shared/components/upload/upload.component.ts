@@ -7,7 +7,8 @@ import {
   OnInit,
   ViewChild,
 } from '@angular/core';
-import { firstValueFrom, lastValueFrom, Subject, takeUntil } from 'rxjs';
+import { DomSanitizer } from '@angular/platform-browser';
+import { Subject, takeUntil } from 'rxjs';
 import { UploadService } from './upload.service';
 
 @Component({
@@ -20,21 +21,40 @@ export class UploadComponent implements OnInit, OnDestroy {
 
   @Input() showText: boolean = true;
   @Input() multiple: boolean = false;
-  @Input() allowedFormats: string[] = ['image/jpeg', 'image/png'];
+  @Input() allowedFormats: string[] = [
+    'image/jpeg',
+    'image/png',
+    'application/pdf',
+  ];
+
+  @Input() initialValue: {
+    name: string;
+    url: any;
+    type: string;
+  }[] = [];
 
   uploadService: UploadService = inject(UploadService);
   allowUpload = true;
   files: File[] = [];
+  toShow: {
+    name: string;
+    url: any;
+    type: string;
+  }[] = [];
 
   unSubscribe: Subject<void> = new Subject<void>();
 
+  constructor(private domSanitizer: DomSanitizer) {}
+
   ngOnInit(): void {
+    this.toShow = this.initialValue;
     this.uploadService
       .getCleanSub()
       .pipe(takeUntil(this.unSubscribe))
       .subscribe((element) => {
         if (element) {
           this.files = [];
+          this.toShow = [];
           this.allowUpload = true;
           this.uploadService.setNextClean(false);
         }
@@ -49,6 +69,21 @@ export class UploadComponent implements OnInit, OnDestroy {
   handleChange(event: any) {
     const filesUpload = event.target.files as File[];
     this.files.push(...filesUpload);
+
+    for (const fil of filesUpload) {
+      let url: any = URL.createObjectURL(fil);
+
+      if (fil.type.includes('pdf')) {
+        url = this.domSanitizer.bypassSecurityTrustResourceUrl(url as string);
+      }
+
+      this.toShow.push({
+        name: fil.name,
+        type: fil.type,
+        url: url,
+      });
+    }
+
     this.handleSubChange();
     if (!this.multiple) {
       this.allowUpload = false;
@@ -57,6 +92,9 @@ export class UploadComponent implements OnInit, OnDestroy {
 
   handleRemovesFile(fileToRemove: string) {
     this.files = this.files.filter((element) => element.name !== fileToRemove);
+    this.toShow = this.toShow.filter(
+      (element) => element.name !== fileToRemove,
+    );
     this.handleSubChange();
     if (!this.multiple) {
       this.allowUpload = true;
@@ -77,19 +115,5 @@ export class UploadComponent implements OnInit, OnDestroy {
 
   getFiles() {
     return this.files;
-  }
-
-  async uploadMultipleFiles() {
-    const uploadPromise: any[] = [];
-    for (const file of this.getFiles()) {
-      uploadPromise.push(firstValueFrom(this.uploadService.uploadFile(file)));
-    }
-    return (await Promise.all(uploadPromise)).map((data) => data.id);
-  }
-
-  async uploadOneFile() {
-    return (
-      await lastValueFrom(this.uploadService.uploadFile(this.getFiles()[0]))
-    ).id;
   }
 }
