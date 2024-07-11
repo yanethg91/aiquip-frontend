@@ -9,6 +9,7 @@ import { MatInputModule } from '@angular/material/input';
 import { MatTableModule } from '@angular/material/table';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { PeopleService } from '@feature/components/people/people.service';
+import { ButtonWithLoadingModule } from '@shared/components/button-with-loading/button-with-loading.component';
 import { DataGridModule } from '@shared/components/data-grid/data-grid.module';
 import { TitleComponent } from '@shared/components/title/title.component';
 import { UploadModule } from '@shared/components/upload/upload.module';
@@ -33,6 +34,7 @@ import { ListComponent } from './list.component';
     ReactiveFormsModule,
     UploadModule,
     MatFormFieldModule,
+    ButtonWithLoadingModule,
   ],
   exports: [ListComponent],
   providers: [InventaryEquipmentService, PeopleService],
