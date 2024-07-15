@@ -6,12 +6,13 @@
   $b: map.get($color-config, background);
 
   table.vertical-line {
-    th.mat-header-cell,
-    td.mat-cell,
-    td.mat-footer-cell {
+    th.mat-mdc-header-cell,
+    td.mat-mdc-cell,
+    td.mat-mdc-footer-cell {
       border-right: 1px solid mat.get-color-from-palette($b, sidenav-line) !important;
     }
   }
+
 }
 
 @mixin theme($theme) {

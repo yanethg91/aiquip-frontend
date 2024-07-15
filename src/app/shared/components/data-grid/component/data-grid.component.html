@@ -43,6 +43,7 @@
                   mat-sort-header
                   [disabled]="!column.sort"
                   [arrowPosition]="column.arrowPosition"
+                 
                   [ngStyle]="{'min-width': column.minWidth, 'width': column.width}">
                 <div [formGroupName]="i" [ngClass]="{'table-header-data': column.filter}">
                   <div>{{ column.title }}</div>
@@ -66,34 +67,32 @@
           <!-- Generate Column Filter -->
           <ng-container matColumnDef="{{column.matColumnDef.name}}-filter">
             <th [hidden]="column.hidden" mat-header-cell *matHeaderCellDef>
-              <div [formGroupName]="i" [ngClass]="{'table-header-data': column.filter}">
-
+              <div [formGroupName]="i" style="height:45px;" [ngClass]="{'table-header-data': column.filter}">
                 @if (column.filter && optionColumn(i) !== '3') {
-                  <label (click)="$event.stopPropagation()" (keydown)="$event.stopPropagation()"
-                         class="mat-table-input">
-                    <mat-form-field class="search-field" appearance="fill">
-                      <input matInput formControlName="filterData" placeholder="">
+                 <div>
+                    <mat-form-field  class="search-field" appearance="fill">
+                      <input  matInput formControlName="filterData" placeholder="Filtro">
                       <button (click)="$event.stopPropagation()" matPrefix mat-icon-button class="icon-filter"
                               aria-label="Search icon" [matMenuTriggerFor]="menu"
                               [matMenuTriggerData]="{optionType: i}">
-                        <mat-icon>search</mat-icon>
+                        <mat-icon class="search-icon">search</mat-icon>
                       </button>
                     </mat-form-field>
                     @if (optionColumn(i) === '1' && filtersState.value[i]['optionFilterData'] === 'between') {
                       <mat-form-field *ngIf="filtersState.value[i]['optionFilterData']==='between'"
                                       class="search-field" appearance="fill">
-                        <input matInput formControlName="filterDataBetween" placeholder="">
+                        <input  matInput formControlName="filterDataBetween" placeholder="">
                       </mat-form-field>
                     }
-                  </label>
+                  </div>
                 }
 
                 @if (column.filter && optionColumn(i) === '3') {
-                    <label (click)="$event.stopPropagation()" (keydown)="$event.stopPropagation()"
+                    <div (click)="$event.stopPropagation()" (keydown)="$event.stopPropagation()"
                            class="mat-table-input">
                       <mat-form-field class="search-field" appearance="fill">
                         @if (filtersState.value[i]['optionFilterData']!=='7'){
-                          <input readonly (click)="picker.open()" matInput formControlName="filterData" placeholder=""
+                          <input readonly (click)="picker.open()" matInput formControlName="filterData" placeholder="Filtro"
                                  [matDatepicker]="picker">
                           <mat-datepicker #picker></mat-datepicker>
                         }
@@ -109,10 +108,10 @@
                         <button (click)="$event.stopPropagation()" matPrefix mat-icon-button class="icon-filter"
                                 aria-label="Search icon" [matMenuTriggerFor]="menu"
                                 [matMenuTriggerData]="{optionType: i}">
-                          <mat-icon>search</mat-icon>
+                          <mat-icon class="search-icon">search</mat-icon>
                         </button>
                       </mat-form-field>
-                    </label>
+                    </div>
                 }
               </div>
             </th>

@@ -14,25 +14,24 @@
 table {
   width: 100%;
 
-  ::ng-deep th.mat-header-cell,
-  ::ng-deep td.mat-cell,
-  ::ng-deep td.mat-footer-cell {
+  .mat-mdc-header-cell,
+  .mat-mdc-cell,
+  .mat-mdc-footer-cell {
     padding: 0 8px;
   }
 
   overflow: hidden;
 
-  tr.mat-header-row {
+  .mat-mdc-header-row {
     height: auto;
   }
 
-  th.mat-header-cell {
+  .mat-mdc-header-cell {
     border-bottom-color: transparent !important;
   }
-
 }
 
-:host ::ng-deep thead {
+thead {
   position: sticky;
   top: 0;
   z-index: 10;
@@ -63,7 +62,7 @@ table {
   text-align: center;
 }
 
-.mat-column-option {
+.mat-mdc-column-option {
   text-align: center;
   width: auto !important;
   padding-right: 0;
@@ -73,16 +72,16 @@ table {
   }
 }
 
-.mat-column-select {
+.mat-mdc-column-select {
   text-align: center;
   width: 34px !important;
 
-  ::ng-deep .mat-checkbox-inner-container-no-side-margin {
+  .mat-checkbox-inner-container-no-side-margin {
     margin-right: 10px !important;
     margin-left: 10px !important;
   }
 
-  ::ng-deep .mat-checkbox-layout {
+  .mat-checkbox-layout {
     margin-bottom: 0 !important;
   }
 }
@@ -95,8 +94,8 @@ mat-progress-bar {
 .table-header-data {
   text-align: left;
 
-  ::ng-deep .mat-form-field-infix {
-    width: auto !important;
+  .mat-mdc-form-field-infix {
+    width: 20px !important;
   }
 
   > label {
@@ -106,12 +105,12 @@ mat-progress-bar {
       min-width: 10rem;
     }
 
-    ::ng-deep .mat-form-field-wrapper {
+    .mat-mdc-form-field-wrapper {
       padding-bottom: 5px !important;
     }
 
-    ::ng-deep .mat-form-field-underline,
-    ::ng-deep .mat-form-field-subscript-wrapper {
+    .mat-mdc-form-field-underline,
+    .mat-mdc-form-field-subscript-wrapper {
       display: none;
     }
   }
@@ -125,12 +124,12 @@ mat-progress-bar {
   text-align: right !important;
 }
 
-:host ::ng-deep .mat-sort-header-container {
+.mat-mdc-sort-header-container {
   border-bottom: 0 !important;
   justify-content: space-between;
 }
 
-:host ::ng-deep .mat-sort-header-content {
+.mat-mdc-sort-header-content {
   width: 100% !important;
   display: inline;
 }
@@ -147,20 +146,21 @@ mat-progress-bar {
     line-height: normal;
     padding-top: 0.5rem;
     padding-bottom: 0.5rem;
+    padding-right: 1rem;
   }
 }
 
-.mat-row:hover,
-.mat-row.row-selected {
+.mat-mdc-row:hover,
+.mat-mdc-row.row-selected {
   background: rgba(172, 172, 172, 0.15);
 }
 
-:host ::ng-deep {
-  .mat-form-field-appearance-fill {
+
+  .mat-mdc-form-field-appearance-fill {
     width: 100%;
 
-    .mat-form-field-flex,
-    .mat-form-field-infix {
+    .mat-mdc-form-field-flex,
+    .mat-mdc-form-field-infix {
       padding: 0 !important;
       border-radius: 1rem;
     }
@@ -169,15 +169,13 @@ mat-progress-bar {
   .mat-input-element {
     vertical-align: super;
   }
+
+
+tr[mat-mdc-row] {
+  height: auto;
 }
 
-tr[mat-row] {
-  //height: auto;
-}
 
-.search-field input {
-  width: 100%;
-}
 
 .mat-paginator-sticky {
   bottom: 0;
@@ -191,11 +189,53 @@ tr[mat-row] {
   z-index: 100;
 }
 
-.mat-header-cell, :host ::ng-deep .mat-paginator-container {
+.mat-mdc-header-cell,
+.mat-mdc-paginator-container {
   font-size: 12px;
   font-weight: 500;
 }
 
 :host ::ng-deep .mat-paginator-page-size > .mat-paginator-page-size-select {
   margin: 0 4px 0 4px;
+}
+
+
+
+
+.search-field {
+  margin-top: -10px;
+  position: relative;
+  border-radius: 10px;
+  width: 100%;
+}
+
+
+.search-icon {
+  position: absolute;
+  left: 5px;
+  bottom: 5px;
+  z-index: 10000;
+  font-size: 18px !important;
+}
+
+.icon-filter {
+  position: relative;
+  width: 30px!important;
+  height: 30px !important;
+}
+
+.search-field input{
+  position: absolute;
+  bottom: 35%;
+  width: 100%;
+}
+
+.search-field::before{
+  position: absolute;
+  content: '';
+  top: 16%;
+  background: rgba(87, 117, 139, 0.2);
+  width: 100%;
+  height: 32px;
+  border-radius: 40px;
 }

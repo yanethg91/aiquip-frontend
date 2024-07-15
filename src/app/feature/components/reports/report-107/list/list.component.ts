@@ -1,14 +1,4 @@
 import { Component } from '@angular/core';
-import { ReportEquipWithoutSerialNumberService } from '@feature/components/reports/report-107/report-equip-without-serial-numberservice';
-import {
-  ITableFields,
-  ITablePartial,
-  ITableSettings,
-} from '@shared/components/normal-grid/interfaces/table-options.interface';
-import {
-  ITableDataInterface,
-  ITablePartialCalc,
-} from '@shared/components/normal-grid/interfaces/table-data.interface';
 import {
   EQUIPMENT_PARTIAL_ROW,
   EQUIPMENT_PARTIAL_ROW_CALC,
@@ -17,6 +7,16 @@ import {
 } from '@feature/components/reports/report-107/list/auxiliar/equipment-without-serial.auxiliar';
 import { EQUIPMENT_TABLE_CONFIG } from '@feature/components/reports/report-107/list/auxiliar/equipment-without-serial.config';
 import { IEquipmentReportData } from '@feature/components/reports/report-107/list/auxiliar/equipment-without-serial.interface';
+import { ReportEquipWithoutSerialNumberService } from '@feature/components/reports/report-107/report-equip-without-serial-numberservice';
+import {
+  ITableDataInterface,
+  ITablePartialCalc,
+} from '@shared/components/normal-grid/interfaces/table-data.interface';
+import {
+  ITableFields,
+  ITablePartial,
+  ITableSettings,
+} from '@shared/components/normal-grid/interfaces/table-options.interface';
 
 @Component({
   selector: 'ai-list-equipment',
