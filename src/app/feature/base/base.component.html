@@ -12,7 +12,7 @@
   <button mat-icon-button class="control-item favorite-icon" aria-label="icon-button with heart icon">
     <mat-icon fontSet="material-icons-outlined">notifications</mat-icon>
   </button>
-  <button mat-icon-button class="control-item" aria-label="icon-button with help outline icon">
+  <button (click)="this.test()" mat-icon-button class="control-item" aria-label="icon-button with help outline icon">
     <mat-icon fontSet="material-icons-outlined">help_outlined</mat-icon>
   </button>
   <button [matMenuTriggerFor]="menu" mat-icon-button class="control-item" aria-label="icon-button with account circle icon">

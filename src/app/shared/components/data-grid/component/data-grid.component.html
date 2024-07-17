@@ -42,8 +42,7 @@
                   *matHeaderCellDef
                   mat-sort-header
                   [disabled]="!column.sort"
-                  [arrowPosition]="column.arrowPosition"
-                 
+                  [arrowPosition]="column.arrowPosition"                
                   [ngStyle]="{'min-width': column.minWidth, 'width': column.width}">
                 <div [formGroupName]="i" [ngClass]="{'table-header-data': column.filter}">
                   <div>{{ column.title }}</div>
@@ -71,7 +70,7 @@
                 @if (column.filter && optionColumn(i) !== '3') {
                  <div>
                     <mat-form-field  class="search-field" appearance="fill">
-                      <input  matInput formControlName="filterData" placeholder="Filtro">
+                      <input  matInput formControlName="filterData" placeholder="">
                       <button (click)="$event.stopPropagation()" matPrefix mat-icon-button class="icon-filter"
                               aria-label="Search icon" [matMenuTriggerFor]="menu"
                               [matMenuTriggerData]="{optionType: i}">
@@ -92,7 +91,7 @@
                            class="mat-table-input">
                       <mat-form-field class="search-field" appearance="fill">
                         @if (filtersState.value[i]['optionFilterData']!=='7'){
-                          <input readonly (click)="picker.open()" matInput formControlName="filterData" placeholder="Filtro"
+                          <input readonly (click)="picker.open()" matInput formControlName="filterData" placeholder=""
                                  [matDatepicker]="picker">
                           <mat-datepicker #picker></mat-datepicker>
                         }
@@ -181,7 +180,7 @@
       <mat-progress-bar mode="indeterminate" [color]="colorProgressBar"></mat-progress-bar>
     }
 
-    <mat-paginator [length]="resultsLength" [showFirstLastButtons]="showFirstLastButtons" [color]="colorPaginator"
+    <mat-paginator appearance="fill"   [length]="resultsLength" [showFirstLastButtons]="showFirstLastButtons" [color]="colorPaginator"
                    [hidePageSize]="hidePageSize" [disabled]="disabledPaginator" [pageSizeOptions]="pageSizeOptions"
                    class="mat-paginator-sticky">
     </mat-paginator>
