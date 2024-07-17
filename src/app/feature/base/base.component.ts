@@ -10,6 +10,7 @@ import {
 } from '@angular/core';
 import { MatIconRegistry } from '@angular/material/icon';
 import { DomSanitizer } from '@angular/platform-browser';
+import { SnackBarService } from '@core/components/snack-bar/snack-bar.service';
 
 @Component({
   selector: 'ai-base',
@@ -29,6 +30,7 @@ export class BaseComponent implements OnDestroy, AfterContentChecked {
     private change: ChangeDetectorRef,
     private matIconRegistry: MatIconRegistry,
     private domSanitizer: DomSanitizer,
+    private snack: SnackBarService,
   ) {
     this.mobileQuery = media.matchMedia('(min-width: 768px)');
     this._mobileQueryListener = () => change.detectChanges();
@@ -39,6 +41,8 @@ export class BaseComponent implements OnDestroy, AfterContentChecked {
   ngAfterContentChecked(): void {
     this.change.detectChanges();
   }
+
+  test() {}
 
   ngOnDestroy(): void {
     this.mobileQuery.removeEventListener('change', this._mobileQueryListener);
