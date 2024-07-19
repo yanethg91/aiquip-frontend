@@ -9,9 +9,9 @@ import { CreateDialogData } from '@shared/interfaces';
 import { Subject, takeUntil } from 'rxjs';
 
 export abstract class ModalComponent<T> {
-  codC = '0';
-  codE = '0';
-  codM = '0';
+  codC = '';
+  codE = '';
+  codM = '';
   codG = this.codC + this.codE + this.codM;
   $unsub: Subject<void> = new Subject<void>();
 
@@ -30,7 +30,7 @@ export abstract class ModalComponent<T> {
 
   //classifierCode = equipmentTypeCode + countryCode + modelCode
   changeCode() {
-    this.codG = (this.codE ?? '0') + (this.codC ?? '0') + (this.codM ?? '0');
+    this.codG = (this.codE ?? '') + (this.codC ?? '') + (this.codM ?? '');
   }
 
   reloadFormCode() {
