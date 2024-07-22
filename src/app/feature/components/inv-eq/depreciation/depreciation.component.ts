@@ -1,6 +1,6 @@
 import { DragDropModule } from '@angular/cdk/drag-drop';
 import { CommonModule } from '@angular/common';
-import { Component, Inject } from '@angular/core';
+import { Component, Inject, OnInit } from '@angular/core';
 import { FlexModule } from '@angular/flex-layout';
 import {
   FormControl,
@@ -28,6 +28,10 @@ import { CreateDialogData } from '@shared/interfaces';
 import { getLabelCreateDialog } from '@shared/constants/create-dialog.constant';
 import { CrudDialogTypeEnum } from '@shared/enums/dialog.enum';
 import { ICreateFormDepreciation } from '@shared/interfaces/create-form-inv-eq-depreciation';
+import { MatGridList, MatGridTile } from '@angular/material/grid-list';
+import { SharedModule } from '@shared/shared.module';
+import { GlobalFormInputsMessage } from '@shared/enums/globals-form-messages.enum';
+import { FormValidationErrorNameEnum } from '@shared/enums/form-validation-error-name.enum';
 
 @Component({
   selector: 'ai-depreciation',
@@ -49,74 +53,17 @@ import { ICreateFormDepreciation } from '@shared/interfaces/create-form-inv-eq-d
     TitleComponent,
     MatSelectModule,
     MatFormFieldModule,
+    MatGridList,
+    MatGridTile,
+    SharedModule,
   ],
 })
-export class DepreciationComponent {
-  createForm = new FormGroup<ICreateFormDepreciation>({
-    id: new FormControl('', {
-      validators: [
-        Validators.required,
-        Validators.maxLength(FormMaxLengthEnum.MEDIUM_SIZE),
-        AiValidators.noInitialSpaceValidator,
-      ],
-    }),
-    registration: new FormControl('', {
-      validators: [
-        Validators.required,
-        Validators.maxLength(FormMaxLengthEnum.MEDIUM_SIZE),
-        AiValidators.noInitialSpaceValidator,
-      ],
-    }),
-    typeEq: new FormControl('', {
-      validators: [
-        Validators.required,
-        Validators.maxLength(FormMaxLengthEnum.MEDIUM_SIZE),
-        AiValidators.noInitialSpaceValidator,
-      ],
-    }),
-    trademark: new FormControl('', {
-      validators: [
-        Validators.required,
-        Validators.maxLength(FormMaxLengthEnum.MEDIUM_SIZE),
-        AiValidators.noInitialSpaceValidator,
-      ],
-    }),
-    model: new FormControl('', {
-      validators: [
-        Validators.required,
-        Validators.maxLength(FormMaxLengthEnum.MEDIUM_SIZE),
-        AiValidators.noInitialSpaceValidator,
-      ],
-    }),
-    serial: new FormControl('', {
-      validators: [
-        Validators.required,
-        Validators.maxLength(FormMaxLengthEnum.MEDIUM_SIZE),
-        AiValidators.noInitialSpaceValidator,
-      ],
-    }),
-    actualSit: new FormControl('', {
-      validators: [
-        Validators.required,
-        Validators.maxLength(FormMaxLengthEnum.MEDIUM_SIZE),
-        AiValidators.noInitialSpaceValidator,
-      ],
-    }),
-    state: new FormControl('', {
-      validators: [
-        Validators.required,
-        Validators.maxLength(FormMaxLengthEnum.MEDIUM_SIZE),
-        AiValidators.noInitialSpaceValidator,
-      ],
-    }),
-    entity: new FormControl('', {
-      validators: [
-        Validators.required,
-        Validators.maxLength(FormMaxLengthEnum.MEDIUM_SIZE),
-        AiValidators.noInitialSpaceValidator,
-      ],
-    }),
-  });
+export class DepreciationComponent implements OnInit {
+  initial: number = 0;
+  createForm!: FormGroup;
+
+  globalFormInputsMessage = GlobalFormInputsMessage;
+  formValidationErrorNameEnum = FormValidationErrorNameEnum;
 
   constructor(
     private service: InvEqService,
@@ -124,43 +71,81 @@ export class DepreciationComponent {
     @Inject(MAT_DIALOG_DATA)
     public data: CreateDialogData,
   ) {
-    console.log('Esta es la data:', data);
+    //console.log('Esta es la data:', data.obj.initialValue);
+    console.log(data.obj.initialValue);
+    this.createForm = new FormGroup<ICreateFormDepreciation>({
+      id: new FormControl('', {
+        validators: [
+          Validators.required,
+          Validators.maxLength(FormMaxLengthEnum.SMALL_SIZE),
+          AiValidators.noInitialSpaceValidator,
+        ],
+      }),
+      initialValue: new FormControl({
+        value: data.obj.initialValue,
+        disabled: true,
+      }),
+      bookValue: new FormControl(data.obj.initialValue, {
+        validators: [
+          Validators.required,
+          Validators.maxLength(FormMaxLengthEnum.SMALL_SIZE),
+        ],
+      }),
+      rateToDepreciate: new FormControl(null, {
+        validators: [
+          Validators.required,
+          Validators.maxLength(FormMaxLengthEnum.SMALL_SIZE),
+          AiValidators.noInitialSpaceValidator,
+        ],
+      }),
+      accumulatedDepreciation: new FormControl(
+        { value: null, disabled: true },
+        {
+          validators: [
+            Validators.required,
+            Validators.maxLength(FormMaxLengthEnum.SMALL_SIZE),
+            AiValidators.noInitialSpaceValidator,
+          ],
+        },
+      ),
+      residualValue: new FormControl(null, {
+        validators: [
+          Validators.required,
+          Validators.maxLength(FormMaxLengthEnum.SMALL_SIZE),
+          AiValidators.noInitialSpaceValidator,
+        ],
+      }),
+    });
+  }
+
+  ngOnInit(): void {
+    console.log('Levanta el modal.');
+    this.initial = this.data.obj.initialValue;
+    console.log(this.initial);
   }
 
   get id() {
     return this.createForm.value.id;
   }
 
-  get registration() {
-    return this.createForm.value.registration;
+  get initialValue() {
+    return this.createForm.value.initialValue;
   }
 
-  get typeEq() {
-    return this.createForm.value.typeEq;
+  get bookValue() {
+    return this.createForm.value.bookValue;
   }
 
-  get trademark() {
-    return this.createForm.value.trademark;
+  get rateToDepreciate() {
+    return this.createForm.value.rateToDepreciate;
   }
 
-  get model() {
-    return this.createForm.value.model;
+  get accumulatedDepreciation() {
+    return this.createForm.value.accumulatedDepreciation;
   }
 
-  get serial() {
-    return this.createForm.value.serial;
-  }
-
-  get actualSit() {
-    return this.createForm.value.actualSit;
-  }
-
-  get state() {
-    return this.createForm.value.state;
-  }
-
-  get entity() {
-    return this.createForm.value.entity;
+  get residualValue() {
+    return this.createForm.value.residualValue;
   }
 
   get labelTitle(): string {
