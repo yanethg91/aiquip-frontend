@@ -32,6 +32,8 @@ import { MatGridList, MatGridTile } from '@angular/material/grid-list';
 import { SharedModule } from '@shared/shared.module';
 import { GlobalFormInputsMessage } from '@shared/enums/globals-form-messages.enum';
 import { FormValidationErrorNameEnum } from '@shared/enums/form-validation-error-name.enum';
+import { DepreciationService } from '@feature/components/inv-eq/depreciation/depreciation.service';
+import { DepreciationCreateDto } from '@feature/components/inv-eq/depreciation/class/depreciation-create-dto';
 
 @Component({
   selector: 'ai-depreciation',
@@ -70,17 +72,11 @@ export class DepreciationComponent implements OnInit {
     public dialogRef: MatDialogRef<ICreateFormDepreciation>,
     @Inject(MAT_DIALOG_DATA)
     public data: CreateDialogData,
+    public depreciationService: DepreciationService,
   ) {
     //console.log('Esta es la data:', data.obj.initialValue);
     console.log(data.obj.initialValue);
     this.createForm = new FormGroup<ICreateFormDepreciation>({
-      id: new FormControl('', {
-        validators: [
-          Validators.required,
-          Validators.maxLength(FormMaxLengthEnum.SMALL_SIZE),
-          AiValidators.noInitialSpaceValidator,
-        ],
-      }),
       initialValue: new FormControl({
         value: data.obj.initialValue,
         disabled: true,
@@ -98,16 +94,7 @@ export class DepreciationComponent implements OnInit {
           AiValidators.noInitialSpaceValidator,
         ],
       }),
-      accumulatedDepreciation: new FormControl(
-        { value: null, disabled: true },
-        {
-          validators: [
-            Validators.required,
-            Validators.maxLength(FormMaxLengthEnum.SMALL_SIZE),
-            AiValidators.noInitialSpaceValidator,
-          ],
-        },
-      ),
+      accumulatedDepreciation: new FormControl({ value: null, disabled: true }),
       residualValue: new FormControl(null, {
         validators: [
           Validators.required,
@@ -118,51 +105,84 @@ export class DepreciationComponent implements OnInit {
     });
   }
 
+  onFocus() {
+    console.log('Residual value get the focus.');
+    const rateToDepreciate: number = this.rateToDepreciate / 100;
+    const bookValue = this.bookValue;
+    const accumulatedDepreciation: number = bookValue * rateToDepreciate;
+    console.log(accumulatedDepreciation);
+    this.createForm
+      .get('accumulatedDepreciation')
+      ?.setValue(accumulatedDepreciation);
+  }
+
   ngOnInit(): void {
     console.log('Levanta el modal.');
     this.initial = this.data.obj.initialValue;
     console.log(this.initial);
   }
 
+  // eslint-disable-next-line @typescript-eslint/member-ordering
   get id() {
     return this.createForm.value.id;
   }
 
+  // eslint-disable-next-line @typescript-eslint/member-ordering
   get initialValue() {
     return this.createForm.value.initialValue;
   }
 
+  // eslint-disable-next-line @typescript-eslint/member-ordering
   get bookValue() {
     return this.createForm.value.bookValue;
   }
 
+  // eslint-disable-next-line @typescript-eslint/member-ordering
   get rateToDepreciate() {
     return this.createForm.value.rateToDepreciate;
   }
 
+  // eslint-disable-next-line @typescript-eslint/member-ordering
   get accumulatedDepreciation() {
     return this.createForm.value.accumulatedDepreciation;
   }
 
+  // eslint-disable-next-line @typescript-eslint/member-ordering
   get residualValue() {
     return this.createForm.value.residualValue;
   }
 
+  // eslint-disable-next-line @typescript-eslint/member-ordering
   get labelTitle(): string {
     return getLabelCreateDialog(
       this.data?.createType ? this.data.createType : CrudDialogTypeEnum.CREATE,
     );
   }
 
+  // eslint-disable-next-line @typescript-eslint/member-ordering
   get labelCreate(): string {
     return getLabelCreateDialog(CrudDialogTypeEnum.CREATE);
   }
 
   cancel(): void {
+    console.log(this.createForm.status);
+    console.log(this.createForm.value);
     this.dialogRef.close(false);
   }
 
   accept(): void {
+    const depreciationCreateDto: DepreciationCreateDto =
+      new DepreciationCreateDto({
+        initialValue: this.createForm.controls['initialValue'].value,
+        bookValue: this.createForm.controls['bookValue'].value,
+        rateToDepreciate: this.createForm.controls['rateToDepreciate'].value,
+        residualValue: this.createForm.controls['residualValue'].value,
+        accumulatedDepreciation:
+          this.createForm.controls['accumulatedDepreciation'].value,
+        equipment: this.data.obj.id,
+      });
+    console.log('Antes de enviar al servicio: ', depreciationCreateDto);
+    this.depreciationService.create(depreciationCreateDto);
     this.dialogRef.close(false);
   }
 }

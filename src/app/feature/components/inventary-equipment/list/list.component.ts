@@ -126,7 +126,7 @@ export class ListComponent {
         disableClose: true,
         width: '800px',
         data: {
-          creaType: CrudDialogTypeEnum.EDIT,
+          creaType: CrudDialogTypeEnum.CREATE,
           obj: row,
         },
       })

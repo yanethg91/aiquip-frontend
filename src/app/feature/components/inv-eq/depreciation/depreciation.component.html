@@ -41,15 +41,12 @@ Actualizar depreciación
         <mat-form-field appearance="fill" class="depreciation-form-field">
           <mat-label>Depreciación acumulada</mat-label>
           <input matInput formControlName="accumulatedDepreciation" type="text" appInputNumber appInputNoInitialZero [formControlDirective]="createForm.get('accumulatedDepreciation')" placeholder="Depreciación acumulada">
-          <mat-error *ngIf="createForm.controls['accumulatedDepreciation'].hasError(formValidationErrorNameEnum.REQUIRED)">
-            {{ globalFormInputsMessage.INPUT_REQUIERED }}
-          </mat-error>
         </mat-form-field>
       </mat-grid-tile>
       <mat-grid-tile>
         <mat-form-field appearance="fill" class="depreciation-form-field">
           <mat-label>Valor residual</mat-label>
-          <input matInput formControlName="residualValue" type="text" appInputNumber appInputNoInitialZero [formControlDirective]="createForm.get('residualValue')" placeholder="Valor residual">
+          <input matInput formControlName="residualValue" type="text" appInputNumber appInputNoInitialZero [formControlDirective]="createForm.get('residualValue')" placeholder="Valor residual" (focus)="onFocus()">
           <mat-error *ngIf="createForm.controls['residualValue'].hasError(formValidationErrorNameEnum.REQUIRED)">
             {{ globalFormInputsMessage.INPUT_REQUIERED }}
           </mat-error>
