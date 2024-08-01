@@ -119,12 +119,16 @@ export class ListComponent {
       });
   }
 
-  depreciation(): void {
+  depreciation(row: any): void {
     console.log('openDialog button');
     this.dialog
       .open(DepreciationComponent, {
         disableClose: true,
         width: '800px',
+        data: {
+          creaType: CrudDialogTypeEnum.CREATE,
+          obj: row,
+        },
       })
       .afterClosed()
       .subscribe((result: boolean) => {

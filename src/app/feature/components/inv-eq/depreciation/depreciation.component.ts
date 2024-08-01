@@ -1,6 +1,6 @@
 import { DragDropModule } from '@angular/cdk/drag-drop';
 import { CommonModule } from '@angular/common';
-import { Component, Inject } from '@angular/core';
+import { Component, Inject, OnInit } from '@angular/core';
 import { FlexModule } from '@angular/flex-layout';
 import {
   FormControl,
@@ -28,6 +28,12 @@ import { CreateDialogData } from '@shared/interfaces';
 import { getLabelCreateDialog } from '@shared/constants/create-dialog.constant';
 import { CrudDialogTypeEnum } from '@shared/enums/dialog.enum';
 import { ICreateFormDepreciation } from '@shared/interfaces/create-form-inv-eq-depreciation';
+import { MatGridList, MatGridTile } from '@angular/material/grid-list';
+import { SharedModule } from '@shared/shared.module';
+import { GlobalFormInputsMessage } from '@shared/enums/globals-form-messages.enum';
+import { FormValidationErrorNameEnum } from '@shared/enums/form-validation-error-name.enum';
+import { DepreciationService } from '@feature/components/inv-eq/depreciation/depreciation.service';
+import { DepreciationCreateDto } from '@feature/components/inv-eq/depreciation/class/depreciation-create-dto';
 
 @Component({
   selector: 'ai-depreciation',
@@ -49,135 +55,134 @@ import { ICreateFormDepreciation } from '@shared/interfaces/create-form-inv-eq-d
     TitleComponent,
     MatSelectModule,
     MatFormFieldModule,
+    MatGridList,
+    MatGridTile,
+    SharedModule,
   ],
 })
-export class DepreciationComponent {
-  createForm = new FormGroup<ICreateFormDepreciation>({
-    id: new FormControl('', {
-      validators: [
-        Validators.required,
-        Validators.maxLength(FormMaxLengthEnum.MEDIUM_SIZE),
-        AiValidators.noInitialSpaceValidator,
-      ],
-    }),
-    registration: new FormControl('', {
-      validators: [
-        Validators.required,
-        Validators.maxLength(FormMaxLengthEnum.MEDIUM_SIZE),
-        AiValidators.noInitialSpaceValidator,
-      ],
-    }),
-    typeEq: new FormControl('', {
-      validators: [
-        Validators.required,
-        Validators.maxLength(FormMaxLengthEnum.MEDIUM_SIZE),
-        AiValidators.noInitialSpaceValidator,
-      ],
-    }),
-    trademark: new FormControl('', {
-      validators: [
-        Validators.required,
-        Validators.maxLength(FormMaxLengthEnum.MEDIUM_SIZE),
-        AiValidators.noInitialSpaceValidator,
-      ],
-    }),
-    model: new FormControl('', {
-      validators: [
-        Validators.required,
-        Validators.maxLength(FormMaxLengthEnum.MEDIUM_SIZE),
-        AiValidators.noInitialSpaceValidator,
-      ],
-    }),
-    serial: new FormControl('', {
-      validators: [
-        Validators.required,
-        Validators.maxLength(FormMaxLengthEnum.MEDIUM_SIZE),
-        AiValidators.noInitialSpaceValidator,
-      ],
-    }),
-    actualSit: new FormControl('', {
-      validators: [
-        Validators.required,
-        Validators.maxLength(FormMaxLengthEnum.MEDIUM_SIZE),
-        AiValidators.noInitialSpaceValidator,
-      ],
-    }),
-    state: new FormControl('', {
-      validators: [
-        Validators.required,
-        Validators.maxLength(FormMaxLengthEnum.MEDIUM_SIZE),
-        AiValidators.noInitialSpaceValidator,
-      ],
-    }),
-    entity: new FormControl('', {
-      validators: [
-        Validators.required,
-        Validators.maxLength(FormMaxLengthEnum.MEDIUM_SIZE),
-        AiValidators.noInitialSpaceValidator,
-      ],
-    }),
-  });
+export class DepreciationComponent implements OnInit {
+  initial: number = 0;
+  createForm!: FormGroup;
+
+  globalFormInputsMessage = GlobalFormInputsMessage;
+  formValidationErrorNameEnum = FormValidationErrorNameEnum;
 
   constructor(
     private service: InvEqService,
     public dialogRef: MatDialogRef<ICreateFormDepreciation>,
     @Inject(MAT_DIALOG_DATA)
     public data: CreateDialogData,
+    public depreciationService: DepreciationService,
   ) {
-    console.log('Esta es la data:', data);
+    //console.log('Esta es la data:', data.obj.initialValue);
+    console.log(data.obj.initialValue);
+    this.createForm = new FormGroup<ICreateFormDepreciation>({
+      initialValue: new FormControl({
+        value: data.obj.initialValue,
+        disabled: true,
+      }),
+      bookValue: new FormControl(data.obj.initialValue, {
+        validators: [
+          Validators.required,
+          Validators.maxLength(FormMaxLengthEnum.SMALL_SIZE),
+        ],
+      }),
+      rateToDepreciate: new FormControl(null, {
+        validators: [
+          Validators.required,
+          Validators.maxLength(FormMaxLengthEnum.SMALL_SIZE),
+          AiValidators.noInitialSpaceValidator,
+        ],
+      }),
+      accumulatedDepreciation: new FormControl({ value: null, disabled: true }),
+      residualValue: new FormControl(null, {
+        validators: [
+          Validators.required,
+          Validators.maxLength(FormMaxLengthEnum.SMALL_SIZE),
+          AiValidators.noInitialSpaceValidator,
+        ],
+      }),
+    });
   }
 
+  onFocus() {
+    console.log('Residual value get the focus.');
+    const rateToDepreciate: number = this.rateToDepreciate / 100;
+    const bookValue = this.bookValue;
+    const accumulatedDepreciation: number = bookValue * rateToDepreciate;
+    console.log(accumulatedDepreciation);
+    this.createForm
+      .get('accumulatedDepreciation')
+      ?.setValue(accumulatedDepreciation);
+  }
+
+  ngOnInit(): void {
+    console.log('Levanta el modal.');
+    this.initial = this.data.obj.initialValue;
+    console.log(this.initial);
+  }
+
+  // eslint-disable-next-line @typescript-eslint/member-ordering
   get id() {
     return this.createForm.value.id;
   }
 
-  get registration() {
-    return this.createForm.value.registration;
+  // eslint-disable-next-line @typescript-eslint/member-ordering
+  get initialValue() {
+    return this.createForm.value.initialValue;
   }
 
-  get typeEq() {
-    return this.createForm.value.typeEq;
+  // eslint-disable-next-line @typescript-eslint/member-ordering
+  get bookValue() {
+    return this.createForm.value.bookValue;
   }
 
-  get trademark() {
-    return this.createForm.value.trademark;
+  // eslint-disable-next-line @typescript-eslint/member-ordering
+  get rateToDepreciate() {
+    return this.createForm.value.rateToDepreciate;
   }
 
-  get model() {
-    return this.createForm.value.model;
+  // eslint-disable-next-line @typescript-eslint/member-ordering
+  get accumulatedDepreciation() {
+    return this.createForm.value.accumulatedDepreciation;
   }
 
-  get serial() {
-    return this.createForm.value.serial;
+  // eslint-disable-next-line @typescript-eslint/member-ordering
+  get residualValue() {
+    return this.createForm.value.residualValue;
   }
 
-  get actualSit() {
-    return this.createForm.value.actualSit;
-  }
-
-  get state() {
-    return this.createForm.value.state;
-  }
-
-  get entity() {
-    return this.createForm.value.entity;
-  }
-
+  // eslint-disable-next-line @typescript-eslint/member-ordering
   get labelTitle(): string {
     return getLabelCreateDialog(
       this.data?.createType ? this.data.createType : CrudDialogTypeEnum.CREATE,
     );
   }
 
+  // eslint-disable-next-line @typescript-eslint/member-ordering
   get labelCreate(): string {
     return getLabelCreateDialog(CrudDialogTypeEnum.CREATE);
   }
 
   cancel(): void {
+    console.log(this.createForm.status);
+    console.log(this.createForm.value);
     this.dialogRef.close(false);
   }
 
   accept(): void {
+    const depreciationCreateDto: DepreciationCreateDto =
+      new DepreciationCreateDto({
+        initialValue: this.createForm.controls['initialValue'].value,
+        bookValue: this.createForm.controls['bookValue'].value,
+        rateToDepreciate: this.createForm.controls['rateToDepreciate'].value,
+        residualValue: this.createForm.controls['residualValue'].value,
+        accumulatedDepreciation:
+          this.createForm.controls['accumulatedDepreciation'].value,
+        equipment: this.data.obj.id,
+      });
+    console.log('Antes de enviar al servicio: ', depreciationCreateDto);
+    this.depreciationService.create(depreciationCreateDto);
     this.dialogRef.close(false);
   }
 }

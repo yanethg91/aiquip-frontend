@@ -163,7 +163,6 @@
               <button
                 (click)="$event.stopPropagation(); edit(row.id)"
                 mat-icon-button
-                mat-button
                 matTooltip="Editar"
                 matTooltipPosition="above"
               >
@@ -172,7 +171,6 @@
               <button
                 (click)="$event.stopPropagation(); planilla()"
                 mat-icon-button
-                mat-button
                 matTooltip="Planilla"
                 matTooltipPosition="above"
               >
@@ -181,9 +179,8 @@
                 >
               </button>
               <button
-                (click)="$event.stopPropagation(); depreciation()"
+                (click)="$event.stopPropagation(); depreciation(row)"
                 mat-icon-button
-                mat-button
                 matTooltip="Actualizar depreciación"
                 matTooltipPosition="above"
               >
@@ -192,7 +189,6 @@
               <button
                 (click)="$event.stopPropagation(); darBaja()"
                 mat-icon-button
-                mat-button
                 matTooltip="Dar Baja"
                 matTooltipPosition="above"
               >
