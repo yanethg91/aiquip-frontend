@@ -106,12 +106,12 @@ export class ListComponent {
       });
   }
 
-  planilla(): void {
-    console.log('openDialog button');
+  planilla(row: any): void {
     this.dialog
       .open(PlanillaComponent, {
         disableClose: true,
         width: '2000px',
+        data: { id: row.id, obj: row },
       })
       .afterClosed()
       .subscribe((result: boolean) => {

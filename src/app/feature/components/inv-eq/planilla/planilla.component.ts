@@ -1,4 +1,4 @@
-import { Component, Inject } from '@angular/core';
+import { Component, Inject, OnInit } from '@angular/core';
 import {
   FormControl,
   FormGroup,
@@ -9,7 +9,6 @@ import {
 import { FormMaxLengthEnum } from '@shared/enums/form-max-length.enum';
 import { ICreateFormPlanillaInv } from '@shared/interfaces/create-form-inv-eq-planilla';
 import { AiValidators } from '@shared/validators/ai-validators.class';
-import { InvEqService } from '../inv-eq.service';
 import {
   MAT_DIALOG_DATA,
   MatDialogModule,
@@ -28,13 +27,16 @@ import { DragDropModule } from '@angular/cdk/drag-drop';
 import { TitleComponent } from '@shared/components/title/title.component';
 import { MatRadioModule } from '@angular/material/radio';
 import { MatCheckboxModule } from '@angular/material/checkbox';
+import { InventaryEquipmentService } from '@feature/components/inventary-equipment/inventary-equipment.service';
+import { IInventaryEquipment } from '@feature/components/inventary-equipment/interface/inventary-equipment.interface';
+import { Observable } from 'rxjs';
 
 @Component({
   selector: 'ai-planilla',
   templateUrl: './planilla.component.html',
   styleUrls: ['./planilla.component.scss'],
   standalone: true,
-  providers: [InvEqService],
+  providers: [InventaryEquipmentService],
   imports: [
     CommonModule,
     FormsModule,
@@ -51,126 +53,124 @@ import { MatCheckboxModule } from '@angular/material/checkbox';
     MatCheckboxModule,
   ],
 })
-export class PlanillaComponent {
-  createForm = new FormGroup<ICreateFormPlanillaInv>({
-    id: new FormControl('', {
-      validators: [
-        Validators.required,
-        Validators.maxLength(FormMaxLengthEnum.MEDIUM_SIZE),
-        AiValidators.noInitialSpaceValidator,
-      ],
-    }),
-    registration: new FormControl('', {
-      validators: [
-        Validators.required,
-        Validators.maxLength(FormMaxLengthEnum.MEDIUM_SIZE),
-        AiValidators.noInitialSpaceValidator,
-      ],
-    }),
-    typeEq: new FormControl('', {
-      validators: [
-        Validators.required,
-        Validators.maxLength(FormMaxLengthEnum.MEDIUM_SIZE),
-        AiValidators.noInitialSpaceValidator,
-      ],
-    }),
-    trademark: new FormControl('', {
-      validators: [
-        Validators.required,
-        Validators.maxLength(FormMaxLengthEnum.MEDIUM_SIZE),
-        AiValidators.noInitialSpaceValidator,
-      ],
-    }),
-    model: new FormControl('', {
-      validators: [
-        Validators.required,
-        Validators.maxLength(FormMaxLengthEnum.MEDIUM_SIZE),
-        AiValidators.noInitialSpaceValidator,
-      ],
-    }),
-    serial: new FormControl('', {
-      validators: [
-        Validators.required,
-        Validators.maxLength(FormMaxLengthEnum.MEDIUM_SIZE),
-        AiValidators.noInitialSpaceValidator,
-      ],
-    }),
-    actualSit: new FormControl('', {
-      validators: [
-        Validators.required,
-        Validators.maxLength(FormMaxLengthEnum.MEDIUM_SIZE),
-        AiValidators.noInitialSpaceValidator,
-      ],
-    }),
-    state: new FormControl('', {
-      validators: [
-        Validators.required,
-        Validators.maxLength(FormMaxLengthEnum.MEDIUM_SIZE),
-        AiValidators.noInitialSpaceValidator,
-      ],
-    }),
-    entity: new FormControl('', {
-      validators: [
-        Validators.required,
-        Validators.maxLength(FormMaxLengthEnum.MEDIUM_SIZE),
-        AiValidators.noInitialSpaceValidator,
-      ],
-    }),
-  });
+export class PlanillaComponent implements OnInit {
+  //Form
+  createForm!: FormGroup;
+
+  //System-Date
+  fechaActual: Date;
+  fechaFormateada: string;
+
+  //Data
+  equipmentType: string = '';
+  country: string = '';
+  province: string = '';
+  brand: string = '';
+  model: string = '';
+  serial: string = '';
+  tuition: string = '';
+  manofactureYear: string = '';
+  startUp: string = '';
+  noInventary: string = '';
+  fundamental: string = '';
+  uomPF: string = '';
+  original!: boolean;
+  technicalState: string = '';
+  currentSituation: string = '';
+
+  //Checkbox
+  isCheckedT1 = false;
+  isCheckedT2 = false;
+  isCheckedT3 = false;
+  isCheckedS1 = false;
+  isCheckedS2 = false;
+  isCheckedS3 = false;
 
   constructor(
-    private service: InvEqService,
+    private service: InventaryEquipmentService,
     public dialogRef: MatDialogRef<ICreateFormPlanillaInv>,
     @Inject(MAT_DIALOG_DATA)
     public data: CreateDialogData,
   ) {
-    console.log('Esta es la data:', data);
+    //Date and format
+    this.fechaActual = new Date();
+    this.fechaFormateada = this.fechaActual.toLocaleDateString('es-ES', {
+      weekday: 'long', // nombre del día de la semana
+      day: '2-digit', // día del mes
+      month: '2-digit', // nombre del mes
+      year: 'numeric', // año
+    });
+
+    //Form
+    this.createForm = new FormGroup<ICreateFormPlanillaInv>({
+      id: new FormControl('', {
+        validators: [
+          Validators.required,
+          Validators.maxLength(FormMaxLengthEnum.MEDIUM_SIZE),
+          AiValidators.noInitialSpaceValidator,
+        ],
+      }),
+      person: new FormControl('', {
+        validators: [
+          Validators.required,
+          Validators.maxLength(FormMaxLengthEnum.MEDIUM_SIZE),
+          AiValidators.noInitialSpaceValidator,
+        ],
+      }),
+      position: new FormControl('', {
+        validators: [
+          Validators.required,
+          Validators.maxLength(FormMaxLengthEnum.MEDIUM_SIZE),
+          AiValidators.noInitialSpaceValidator,
+        ],
+      }),
+    });
   }
 
-  get id() {
-    return this.createForm.value.id;
+  ngOnInit() {
+    this.chargeData();
   }
 
-  get registration() {
-    return this.createForm.value.registration;
-  }
+  chargeData() {
+    this.equipmentType = this.data.obj.classifier.equipmentType.name;
+    this.country = this.data.obj.classifier.country.name;
+    this.province = this.data.obj.province.name;
+    this.brand = this.data.obj.classifier.brand.name;
+    this.model = this.data.obj.classifier.model.name;
+    this.serial = this.data.obj.sNumber;
+    this.manofactureYear = this.data.obj.manofactureYear;
+    this.startUp = this.data.obj.startUp;
+    this.tuition = this.data.obj.tuition;
+    this.noInventary = this.data.obj.noInventary;
+    this.fundamental = this.data.obj.fundamental;
+    this.uomPF = this.data.obj.uomPF.name;
+    this.original = this.data.obj.original;
+    this.technicalState = this.data.obj.technicalState.name;
+    this.currentSituation = this.data.obj.currentSituation.name;
 
-  get typeEq() {
-    return this.createForm.value.typeEq;
-  }
+    if (this.data.obj.technicalState.name == 'Bueno') {
+      this.isCheckedT1 = true;
+    }
 
-  get trademark() {
-    return this.createForm.value.trademark;
-  }
+    if (this.data.obj.technicalState.name == 'Regular') {
+      this.isCheckedT2 = true;
+    }
 
-  get model() {
-    return this.createForm.value.model;
-  }
+    if (this.data.obj.technicalState.name == 'Malo') {
+      this.isCheckedT3 = true;
+    }
 
-  get serial() {
-    return this.createForm.value.serial;
-  }
+    if (this.data.obj.currentSituation.name == 'Producción') {
+      this.isCheckedS1 = true;
+    }
 
-  get actualSit() {
-    return this.createForm.value.actualSit;
-  }
+    if (this.data.obj.currentSituation.name == 'Conservación ') {
+      this.isCheckedS2 = true;
+    }
 
-  get state() {
-    return this.createForm.value.state;
-  }
-
-  get entity() {
-    return this.createForm.value.entity;
-  }
-
-  get labelTitle(): string {
-    return getLabelCreateDialog(
-      this.data?.createType ? this.data.createType : CrudDialogTypeEnum.CREATE,
-    );
-  }
-
-  get labelCreate(): string {
-    return getLabelCreateDialog(CrudDialogTypeEnum.CREATE);
+    if (this.data.obj.currentSituation.name == 'Proceso de Baja') {
+      this.isCheckedS3 = true;
+    }
   }
 
   cancel(): void {
