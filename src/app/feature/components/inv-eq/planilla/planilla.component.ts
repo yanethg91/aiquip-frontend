@@ -53,8 +53,7 @@ import { Observable } from 'rxjs';
     MatCheckboxModule,
   ],
 })
-export class PlanillaComponent implements OnInit{
-
+export class PlanillaComponent implements OnInit {
   //Form
   createForm!: FormGroup;
 
@@ -93,7 +92,6 @@ export class PlanillaComponent implements OnInit{
     @Inject(MAT_DIALOG_DATA)
     public data: CreateDialogData,
   ) {
-
     //Date and format
     this.fechaActual = new Date();
     this.fechaFormateada = this.fechaActual.toLocaleDateString('es-ES', {
@@ -150,30 +148,29 @@ export class PlanillaComponent implements OnInit{
     this.technicalState = this.data.obj.technicalState.name;
     this.currentSituation = this.data.obj.currentSituation.name;
 
-    if (this.data.obj.technicalState.name == "Bueno") {
+    if (this.data.obj.technicalState.name == 'Bueno') {
       this.isCheckedT1 = true;
     }
 
-    if (this.data.obj.technicalState.name == "Regular") {
+    if (this.data.obj.technicalState.name == 'Regular') {
       this.isCheckedT2 = true;
     }
 
-    if (this.data.obj.technicalState.name == "Malo") {
+    if (this.data.obj.technicalState.name == 'Malo') {
       this.isCheckedT3 = true;
     }
 
-    if (this.data.obj.currentSituation.name == "Producción") {
+    if (this.data.obj.currentSituation.name == 'Producción') {
       this.isCheckedS1 = true;
     }
 
-    if (this.data.obj.currentSituation.name == "Conservación ") {
+    if (this.data.obj.currentSituation.name == 'Conservación ') {
       this.isCheckedS2 = true;
     }
 
-    if (this.data.obj.currentSituation.name == "Proceso de Baja") {
+    if (this.data.obj.currentSituation.name == 'Proceso de Baja') {
       this.isCheckedS3 = true;
     }
-
   }
 
   cancel(): void {
