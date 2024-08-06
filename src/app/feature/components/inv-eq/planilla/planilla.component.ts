@@ -15,8 +15,6 @@ import {
   MatDialogRef,
 } from '@angular/material/dialog';
 import { CreateDialogData } from '@shared/interfaces';
-import { getLabelCreateDialog } from '@shared/constants/create-dialog.constant';
-import { CrudDialogTypeEnum } from '@shared/enums/dialog.enum';
 import { CommonModule } from '@angular/common';
 import { MatIconModule } from '@angular/material/icon';
 import { FlexModule } from '@angular/flex-layout';
@@ -28,15 +26,18 @@ import { TitleComponent } from '@shared/components/title/title.component';
 import { MatRadioModule } from '@angular/material/radio';
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import { InventaryEquipmentService } from '@feature/components/inventary-equipment/inventary-equipment.service';
-import { IInventaryEquipment } from '@feature/components/inventary-equipment/interface/inventary-equipment.interface';
-import { Observable } from 'rxjs';
+import { MatSelectModule} from "@angular/material/select";
+import {IPeople} from "@feature/components/people/interfaces/people.interface";
+import {PeopleService} from "@feature/components/people/people.service";
+import {IPaginateOutDTO} from "@shared/components/data-grid/component/interface";
+import {map, Observable} from "rxjs";
 
 @Component({
   selector: 'ai-planilla',
   templateUrl: './planilla.component.html',
   styleUrls: ['./planilla.component.scss'],
   standalone: true,
-  providers: [InventaryEquipmentService],
+  providers: [InventaryEquipmentService, PeopleService],
   imports: [
     CommonModule,
     FormsModule,
@@ -51,6 +52,7 @@ import { Observable } from 'rxjs';
     TitleComponent,
     MatRadioModule,
     MatCheckboxModule,
+    MatSelectModule,
   ],
 })
 export class PlanillaComponent implements OnInit {
@@ -77,6 +79,7 @@ export class PlanillaComponent implements OnInit {
   original!: boolean;
   technicalState: string = '';
   currentSituation: string = '';
+  initialValue: string = '';
 
   //Checkbox
   isCheckedT1 = false;
@@ -85,9 +88,17 @@ export class PlanillaComponent implements OnInit {
   isCheckedS1 = false;
   isCheckedS2 = false;
   isCheckedS3 = false;
+  isOriginal = false;
+  isConverted = false;
+
+  people!: Observable<IPaginateOutDTO<IPeople>>;
+  peopleList: IPeople[] = [];
+  selectedPosition1: string = '';
+  selectedPosition2: string = '';
 
   constructor(
     private service: InventaryEquipmentService,
+    private peopleService: PeopleService,
     public dialogRef: MatDialogRef<ICreateFormPlanillaInv>,
     @Inject(MAT_DIALOG_DATA)
     public data: CreateDialogData,
@@ -147,6 +158,12 @@ export class PlanillaComponent implements OnInit {
     this.original = this.data.obj.original;
     this.technicalState = this.data.obj.technicalState.name;
     this.currentSituation = this.data.obj.currentSituation.name;
+    this.initialValue = this.data.obj.initialValue;
+
+    this.peopleService.findAllPagination().subscribe(paginateOutDTO => {
+      this.peopleList = paginateOutDTO.items;
+    });
+
 
     if (this.data.obj.technicalState.name == 'Bueno') {
       this.isCheckedT1 = true;
@@ -164,13 +181,27 @@ export class PlanillaComponent implements OnInit {
       this.isCheckedS1 = true;
     }
 
-    if (this.data.obj.currentSituation.name == 'Conservación ') {
+    if (this.data.obj.currentSituation.name == 'Conservación') {
       this.isCheckedS2 = true;
     }
 
     if (this.data.obj.currentSituation.name == 'Proceso de Baja') {
       this.isCheckedS3 = true;
     }
+
+    if (this.data.obj.original == true) {
+      this.isOriginal = true;
+    } else {
+      this.isConverted = true;
+    }
+  }
+
+  onPersonSelected1(person: IPeople) {
+    this.selectedPosition1 = person.position;
+  }
+
+  onPersonSelected2(person: IPeople) {
+    this.selectedPosition2 = person.position;
   }
 
   cancel(): void {
