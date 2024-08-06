@@ -14,8 +14,7 @@
 
 FROM node:18 AS installer
 
-ENV TZ=America/Havana \
-	COMPOSE_HTTP_TIMEOUT=200 \
+ENV COMPOSE_HTTP_TIMEOUT=200 \
 	SASS_BINARY_PATH=/home/node/app/linux-x64-83_binding.node
 
 WORKDIR /home/node/app

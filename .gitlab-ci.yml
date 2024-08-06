@@ -6,7 +6,7 @@ stages:
 
 image:
   # Usando la imagen de Kaniko.
-  name: kaniko-project/executor:v1.21.0-debug
+  name: kaniko-project/executor:v1.23.2-debug
   entrypoint: [""]
 
 variables:
@@ -29,11 +29,10 @@ build-image-with-kaniko-and-push-job:
     - /kaniko/executor
       $KANIKO_CACHE_ARGS
       --registry-mirror 10.20.10.194
+      --insecure-registry 10.20.10.194
       --context "$CI_PROJECT_DIR"
       --dockerfile "$CI_PROJECT_DIR/Dockerfile.example"
       --destination "$PROJECT_IMAGE"
-      --skip-tls-verify
-      --skip-tls-verify-pull
     - echo "EXPORTANDO EL NOMBRE COMPLETO DE LA IMÁGEN PARA EL DESPLIEGUE ..."
     - PROJECT_IMAGE=${LOCAL_REGISTRY_DNS_PROJECT_PATH}/${LOCAL_IMAGE_NAME}:$PROJECT_IMAGE_TAG
     - echo "PROJECT_IMAGE=$PROJECT_IMAGE" >> build.env
