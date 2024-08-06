@@ -113,8 +113,12 @@ Planilla
     <td colspan="3" style="text-align: left; color: whitesmoke">UNIDAD DE MEDIDA: {{uomPF}}</td>
   </tr>
   <tr>
-    <td colspan="4" style="text-align: left; color: whitesmoke">ORIGINAL:</td>
-    <td colspan="4" style="text-align: left; color: whitesmoke">CONVERTIDO:</td>
+    <td colspan="4" style="text-align: left; color: whitesmoke">ORIGINAL: <mat-checkbox [checked]="isOriginal" [disabled]="true" style="align-items: center">
+
+    </mat-checkbox></td>
+    <td colspan="4" style="text-align: left; color: whitesmoke">CONVERTIDO: <mat-checkbox [checked]="isConverted" [disabled]="true" style="align-items: center">
+
+    </mat-checkbox></td>
   </tr>
   <tr>
     <td colspan="1" style="text-align: left; color: whitesmoke">ESTADO TÉCNICO:</td>
@@ -187,20 +191,31 @@ Planilla
         <tr>
 
         <tr>
-            <td colspan="6" style="text-align: left; color: whitesmoke">VALOR INICIAL:</td>
+            <td colspan="6" style="text-align: left; color: whitesmoke">VALOR INICIAL: {{initialValue}}</td>
             <td colspan="2" style="text-align: left; color: whitesmoke">DEPRECIACIÓN(ACUMULADA):</td>
         <tr>
         <tr>
-            <td colspan="8" style="text-align: left; color: whitesmoke">OBSERVACIONES:</td>
+            <td colspan="8" style="text-align: left; color: whitesmoke">OBSERVACIONES: </td>
         <tr>
 
   <tr>
-    <td colspan="8" style="text-align: left color: whitesmoke;">NOMBRES DE LOS EJECUTANTES DE LA TOMA:
-        <br> <br> <br> <br> <br> </td>
+    <td colspan="8" style="text-align: left; color: whitesmoke;">NOMBRES DE LOS EJECUTANTES DE LA TOMA:
+      <mat-form-field style="width: 100%;">
+        <textarea matInput placeholder="Ingrese el nombre los ejecutantes de la toma"></textarea>
+      </mat-form-field> </td>
   </tr>
   <tr>
-    <td colspan="4" style="text-align: left; color: whitesmoke">CONFECCIONADO:</td>
-    <td colspan="4" style="text-align: left; color: whitesmoke">CODIFICADO Y COMPUTADO:</td>
+    <td colspan="4" style="text-align: center; color: whitesmoke">CONFECCIONADO:
+    <mat-form-field style="width: 100%;">
+      <input matInput placeholder="Confeccionado por" >
+    </mat-form-field>
+    </td>
+
+    <td colspan="4" style="text-align: center; color: whitesmoke">CODIFICADO Y COMPUTADO:
+      <mat-form-field style="width: 100%;">
+        <input matInput placeholder="Codificado y computado por" >
+      </mat-form-field>
+    </td>
  <tr>
   <tr>
     <td colspan="4" style="text-align: center; color: whitesmoke">NOMBRE Y APELLIDOS:</td>
@@ -209,14 +224,22 @@ Planilla
   <tr>
     <td colspan="4" style="text-align: center; color: whitesmoke">
       <mat-form-field style="width: 100%;">
-        <mat-label class="required">Inserte el nombre</mat-label>
-        <input matInput type="text"/>
+        <mat-label>Selecciona una persona</mat-label>
+        <mat-select (selectionChange)="onPersonSelected1($event.value)">
+          <mat-option *ngFor="let person of peopleList" [value]="person">
+            {{ person.name }}
+          </mat-option>
+        </mat-select>
       </mat-form-field>
     </td>
     <td colspan="4" style="text-align: center; color: whitesmoke">
         <mat-form-field style="width: 100%;">
-          <mat-label class="required">Inserte el nombre</mat-label>
-          <input matInput type="text"/>
+          <mat-label>Selecciona una persona</mat-label>
+          <mat-select (selectionChange)="onPersonSelected2($event.value)">
+            <mat-option *ngFor="let person of peopleList" [value]="person">
+              {{ person.name }}
+            </mat-option>
+          </mat-select>
         </mat-form-field>
     </td>
    </tr>
@@ -228,14 +251,14 @@ Planilla
       <tr>
         <td colspan="4" style="text-align: center; color: whitesmoke">
           <mat-form-field style="width: 100%;">
-            <mat-label class="required">Inserte el cargo</mat-label>
-            <input matInput type="text"/>
+            <mat-label>Cargo</mat-label>
+            <input matInput [value]="selectedPosition1" readonly>
           </mat-form-field>
         </td>
         <td colspan="4" style="text-align: center; color: whitesmoke">
             <mat-form-field style="width: 100%;">
-              <mat-label class="required">Inserte el cargo</mat-label>
-              <input matInput type="text"/>
+              <mat-label>Cargo</mat-label>
+              <input matInput [value]="selectedPosition2" readonly>
             </mat-form-field>
             </td>
         </tr>
@@ -245,3 +268,6 @@ Planilla
         <td colspan="4" style="text-align: left; color: whitesmoke">FIRMA:</td>
     </tr>
 
+    </table>
+  </form>
+</div>
