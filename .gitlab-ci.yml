@@ -6,7 +6,7 @@ stages:
 
 image:
   # Usando la imagen de Kaniko.
-  name: kaniko-project/executor:v1.23.2-debug
+  name: 10.20.10.194/library/kaniko-project/executor:v1.23.2-debug
   entrypoint: [""]
 
 variables:
