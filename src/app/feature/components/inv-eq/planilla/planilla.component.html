@@ -7,7 +7,7 @@
 >
   <div mat-dialog-actions align="end">
     <button
-    (click)="accept()"
+    (click)="print()"
     class="left-space btn-width"
     mat-icon-button
     type="submit"
@@ -32,7 +32,7 @@ Planilla
     class="container form-container"
     fxLayout="column"
 >
-<table>
+<table id="Planilla">
   <tr>
     <th colspan="3" rowspan="1" style="text-align: center; color: whitesmoke">MINISTERIO DE LA CONSTRUCIÓN</th>
     <th colspan="3" rowspan="1" style="text-align: center; color: whitesmoke">INVENTARIO DE EQUIPOS</th>
@@ -96,8 +96,8 @@ Planilla
     <td colspan="5" style="text-align: left; color: whitesmoke">MODELO: {{model}}</td>
   </tr>
   <tr>
-    <td colspan="5" style="text-align: left; color: whitesmoke">SERIE: {{serial}}</td>
-    <td colspan="3" style="text-align: left; color: whitesmoke">AÑO DE FABRICACIÓN: {{manofactureYear}}</td>
+    <td colspan="4" style="text-align: left; color: whitesmoke">SERIE: {{serial}}</td>
+    <td colspan="4" style="text-align: left; color: whitesmoke">AÑO DE FABRICACIÓN: {{manofactureYear}}</td>
   </tr>
   <tr>
     <td colspan="8" style="text-align: left; color: whitesmoke">AÑO DE PUESTA EN MARCHA: {{startUp}}</td>
@@ -201,19 +201,26 @@ Planilla
   <tr>
     <td colspan="8" style="text-align: left; color: whitesmoke;">NOMBRES DE LOS EJECUTANTES DE LA TOMA:
       <mat-form-field style="width: 100%;">
-        <textarea matInput placeholder="Ingrese el nombre los ejecutantes de la toma"></textarea>
+        <textarea matInput placeholder="Ingrese el nombre los ejecutantes de la toma"
+        [(ngModel)] ="performersNames"
+        name="performersNames"
+        ></textarea>
       </mat-form-field> </td>
   </tr>
   <tr>
     <td colspan="4" style="text-align: center; color: whitesmoke">CONFECCIONADO:
     <mat-form-field style="width: 100%;">
-      <input matInput placeholder="Confeccionado por" >
+      <input matInput placeholder="Confeccionado por" [(ngModel)] ="madeBy"
+             name="madeBy">
     </mat-form-field>
     </td>
 
     <td colspan="4" style="text-align: center; color: whitesmoke">CODIFICADO Y COMPUTADO:
       <mat-form-field style="width: 100%;">
-        <input matInput placeholder="Codificado y computado por" >
+        <input matInput placeholder="Codificado y computado por"
+               [(ngModel)] ="codedBy"
+               name="codedBy"
+        >
       </mat-form-field>
     </td>
  <tr>
