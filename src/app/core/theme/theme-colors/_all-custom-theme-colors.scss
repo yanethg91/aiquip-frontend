@@ -7,6 +7,7 @@
 @use "../../../shared/components/data-grid/component/data-grid.component-theme" as data-grid;
 @use "../../../shared/components/normal-grid/normal-grid" as normal-grid;
 @use '../../../shared/components/upload/upload.component.theme' as upload-component;
+@use '../../../feature/components/inv-eq/planilla/plantilla-mat.component' as plantilla;
 
 @mixin all-custom-component-theme-colors($theme-or-color-config) {
   @include header.theme($theme-or-color-config);
@@ -17,4 +18,5 @@
   @include global.theme($theme-or-color-config);
   @include normal-grid.theme($theme-or-color-config);
   @include upload-component.theme($theme-or-color-config);
+  @include plantilla.theme($theme-or-color-config);
 }

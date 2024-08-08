@@ -14,6 +14,7 @@ $bg-black-800: #292929;
 
 // Background palette for dark themes.
 $dark-theme-background-palette: (
+  base: black,
   status-bar: black,
   app-bar: $bg-black-800,
   background: mat.get-color-from-palette(mat.define-palette(mat.$grey-palette, 900)),
@@ -54,6 +55,8 @@ $dark-theme-background-palette: (
 
   stripped: #555555,
   upload-border: rgba(248, 15, 15, 0.3),
+
+
 
 );
 

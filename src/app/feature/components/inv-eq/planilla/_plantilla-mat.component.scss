@@ -1,0 +1,36 @@
+@use 'sass:map';
+@use '../../../../../../node_modules/@angular/material/index' as mat;
+
+@mixin color($theme) {
+  $color-config: mat.get-color-config($theme);
+  $f: map.get($color-config, foreground);
+
+  .miTable {
+    color: mat.get-color-from-palette($f, base) !important;
+  }
+
+  .miTable input::placeholder {
+    color: mat.get-color-from-palette($f, base) !important;
+  }
+
+  .miTable textarea::placeholder {
+    color: mat.get-color-from-palette($f, base) !important;
+  }
+
+  .miTable label {
+    color: mat.get-color-from-palette($f, base) !important;
+  }
+
+  .template-options{
+    color: mat.get-color-from-palette($f, base) !important;
+  }
+
+ 
+}
+
+@mixin theme($theme) {
+  $color-config: mat.get-color-config($theme);
+  @if $color-config != null {
+    @include color($theme);
+  }
+}
