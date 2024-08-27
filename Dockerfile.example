@@ -12,10 +12,9 @@
 #   Building stage
 #----------------------
 
-FROM node:18 AS installer
+FROM 10.20.10.194/library/node:20-alpine AS installer
 
-ENV TZ=America/Havana \
-	COMPOSE_HTTP_TIMEOUT=200 \
+ENV COMPOSE_HTTP_TIMEOUT=200 \
 	SASS_BINARY_PATH=/home/node/app/linux-x64-83_binding.node
 
 WORKDIR /home/node/app
@@ -40,7 +39,7 @@ RUN ["yarn", "build:prod"]
 #   Production stage
 #----------------------
 
-FROM nginx:alpine as production
+FROM 10.20.10.194/library/nginx:alpine as production
 
 COPY --from=building /home/node/app/dist /var/www/html
 COPY ./nginx/default.conf /etc/nginx/conf.d/default.conf
