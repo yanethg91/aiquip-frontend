@@ -30,7 +30,12 @@ import { MatSelectModule } from '@angular/material/select';
 import { IPeople } from '@feature/components/people/interfaces/people.interface';
 import { PeopleService } from '@feature/components/people/people.service';
 import { IPaginateOutDTO } from '@shared/components/data-grid/component/interface';
-import { Observable } from 'rxjs';
+import { Observable, tap } from 'rxjs';
+import { ClasEqService } from '@feature/components/clas-eq/clas-eq.service';
+import { CountryService } from '@feature/components/clas-eq/country.service';
+import { BrandService } from '@feature/components/brands/brands.service';
+import { GestModelsService } from '@feature/components/gest-models/gest-models.service';
+import { EquipTypesService } from '@feature/components/equip-types/equip-types.service';
 
 //PDFMake
 import pdfMake from 'pdfmake/build/pdfmake';
@@ -43,7 +48,15 @@ pdfMake.vfs = pdfFonts.pdfMake.vfs;
   templateUrl: './planilla.component.html',
   styleUrls: ['./planilla.component.scss'],
   standalone: true,
-  providers: [InventaryEquipmentService, PeopleService],
+  providers: [
+    InventaryEquipmentService,
+    PeopleService,
+    EquipTypesService,
+    CountryService,
+    BrandService,
+    GestModelsService,
+    ClasEqService,
+  ],
   imports: [
     CommonModule,
     FormsModule,
@@ -71,9 +84,12 @@ export class PlanillaComponent implements OnInit {
 
   //Data
   equipmentType: string = '';
+  equipmentTypeCode: string = '';
   country: string = '';
+  countryCode: string = '';
   province: string = '';
   brand: string = '';
+  brandModelCode: string = '';
   model: string = '';
   serial: string = '';
   tuition: string = '';
@@ -97,21 +113,11 @@ export class PlanillaComponent implements OnInit {
   isOriginal = false;
   isConverted = false;
 
+  //PersonPosition
   people!: Observable<IPaginateOutDTO<IPeople>>;
   peopleList: IPeople[] = [];
   selectedPosition1: string = '';
   selectedPosition2: string = '';
-
-  originalX: string = '';
-  convertedX: string = '';
-
-  buenoX: string = '';
-  regularX: string = '';
-  maloX: string = '';
-
-  prodX: string = '';
-  consX: string = '';
-  bajaX: string = '';
 
   performersNames: string = '';
   madeBy: string = '';
@@ -122,8 +128,25 @@ export class PlanillaComponent implements OnInit {
   personPosition1: string = '';
   personPosition2: string = '';
 
+  //Original/Converted
+  originalX: string = '';
+  convertedX: string = '';
+
+  //Technical State
+  buenoX: string = '';
+  regularX: string = '';
+  maloX: string = '';
+
+  //Current Situation
+  prodX: string = '';
+  consX: string = '';
+  bajaX: string = '';
+
   constructor(
     private peopleService: PeopleService,
+    private eqTypeService: EquipTypesService,
+    private countryService: CountryService,
+    private modelService: GestModelsService,
     public dialogRef: MatDialogRef<ICreateFormPlanillaInv>,
     @Inject(MAT_DIALOG_DATA)
     public data: CreateDialogData,
@@ -171,11 +194,37 @@ export class PlanillaComponent implements OnInit {
   }
 
   chargeData() {
+    console.log('Este es el id del equipo', this.data.obj.id);
+    console.log('Este es el equipo', this.data.obj);
     this.equipmentType = this.data.obj.classifier.equipmentType.name;
+    this.eqTypeService
+      .getEquipmentTypeCodeByName(this.equipmentType)
+      .pipe(
+        tap((code) => {
+          this.equipmentTypeCode = code;
+        }),
+      )
+      .subscribe();
     this.country = this.data.obj.classifier.country.name;
+    this.countryService
+      .getCountryCodeByName(this.country)
+      .pipe(
+        tap((code) => {
+          this.countryCode = code;
+        }),
+      )
+      .subscribe();
     this.province = this.data.obj.province.name;
     this.brand = this.data.obj.classifier.brand.name;
     this.model = this.data.obj.classifier.model.name;
+    this.modelService
+      .getModelCodeByName(this.model)
+      .pipe(
+        tap((code) => {
+          this.brandModelCode = code;
+        }),
+      )
+      .subscribe();
     this.serial = this.data.obj.sNumber;
     this.manofactureYear = this.data.obj.manofactureYear;
     this.startUp = this.data.obj.startUp;
@@ -235,14 +284,6 @@ export class PlanillaComponent implements OnInit {
     this.personName2 = person.name;
   }
 
-  cancel(): void {
-    this.dialogRef.close(false);
-  }
-
-  accept(): void {
-    this.dialogRef.close(false);
-  }
-
   originalValue() {
     if (this.isOriginal) {
       this.originalX = 'X';
@@ -273,6 +314,10 @@ export class PlanillaComponent implements OnInit {
     if (this.technicalState == 'Proceso de Baja') {
       this.bajaX = 'X';
     }
+  }
+
+  cancel(): void {
+    this.dialogRef.close(false);
   }
 
   print() {

@@ -12,17 +12,17 @@ import { map, take } from 'rxjs';
 import { IEquipTypes } from './interfaces/equip-types.interface';
 import {
   CREATE_EQUIP_TYPES,
-  GET_ALL_EQUIPMENT_GROUP,
   GET_ALL_EQUIPMENT_TYPE,
   GET_ALL_EQUIPMENT_TYPE_WITHOUT_EQUIP_GROUP,
+  GET_EQUIPMENT_TYPE_CODE_BY_NAME,
   REMOVE_EQUIP_TYPES,
   UPDATE_EQUIP_TYPES,
 } from './equip-types.queries';
 import { Apollo } from 'apollo-angular';
 import { SnackBarService } from '@core/components/snack-bar/snack-bar.service';
-import { IEqGroups } from '../eq-groups/interfaces/eq-groups.interface';
 import { IEquipTypeCreate } from './interfaces/equip-types-create.interface';
 import { IEquipTypesUpdate } from './interfaces/equip-types-update.interface';
+import { ApolloQueryResult } from '@apollo/client';
 
 @Injectable()
 export class EquipTypesService implements IServeData<IEquipTypes> {
@@ -116,5 +116,21 @@ export class EquipTypesService implements IServeData<IEquipTypes> {
         ids: equipTypesIds,
       },
     });
+  }
+
+  getEquipmentTypeCodeByName(name: string): Observable<string> {
+    return this.apollo
+      .watchQuery<{ getEquipmentTypeCodeByName: string }>({
+        query: GET_EQUIPMENT_TYPE_CODE_BY_NAME,
+        variables: {
+          name: name,
+        },
+      })
+      .valueChanges.pipe(
+        map(
+          (result: ApolloQueryResult<{ getEquipmentTypeCodeByName: string }>) =>
+            result.data.getEquipmentTypeCodeByName,
+        ),
+      );
   }
 }
