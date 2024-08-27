@@ -12,7 +12,7 @@ import { Apollo } from 'apollo-angular';
 import { map, Observable, take } from 'rxjs';
 import {
   FIND_ALL_PAGINATION_COUNTRY,
-  FIND_ONE_BY_ID_COUNTRY,
+  FIND_ONE_BY_ID_COUNTRY, GET_COUNTRY_CODE_BY_NAME,
 } from './country.queries';
 import { ICountry } from './interface/country.interface';
 
@@ -96,6 +96,19 @@ export class CountryService
             }
           ).getCountry.items[0];
         }),
+      );
+  }
+
+  getCountryCodeByName(name: string): Observable<string> {
+    return this.apollo
+      .watchQuery({
+        query: GET_COUNTRY_CODE_BY_NAME,
+        variables: {
+          name: name
+        }
+      })
+      .valueChanges.pipe(
+        map((result: any) => result?.data?.getCountryCodeByName)
       );
   }
 }
