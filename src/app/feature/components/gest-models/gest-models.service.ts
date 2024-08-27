@@ -15,14 +15,15 @@ import {
   GET_ALL_BRANDS,
   GET_ALL_MODELS,
   GET_ALL_MODELS_WITHOUT_BRAND,
+  GET_MODEL_CODE_BY_NAME,
   REMOVE_MODEL,
   UPDATE_MODEL,
 } from './gest-models.queries';
 import { Apollo } from 'apollo-angular';
 import { SnackBarService } from '@core/components/snack-bar/snack-bar.service';
-import { IBrand } from '../brands/interfaces/brands.interface';
 import { IGestModelsCreate } from './interfaces/gest-models-create.interface';
 import { IGestModelsUpdate } from './interfaces/gest-models-update.interface';
+import { ApolloQueryResult } from '@apollo/client';
 
 @Injectable()
 export class GestModelsService implements IServeData<IGestModels> {
@@ -114,5 +115,21 @@ export class GestModelsService implements IServeData<IGestModels> {
         ids: modelIds,
       },
     });
+  }
+
+  getModelCodeByName(name: string): Observable<string> {
+    return this.apollo
+      .watchQuery<{ getModelCodeByName: string }>({
+        query: GET_MODEL_CODE_BY_NAME,
+        variables: {
+          name: name,
+        },
+      })
+      .valueChanges.pipe(
+        map(
+          (result: ApolloQueryResult<{ getModelCodeByName: string }>) =>
+            result.data.getModelCodeByName,
+        ),
+      );
   }
 }
