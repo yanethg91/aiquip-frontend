@@ -74,3 +74,9 @@ export const GET_ALL_EQUIPMENT_GROUP = gql`
     }
   }
 `;
+
+export const GET_EQUIPMENT_TYPE_CODE_BY_NAME = gql`
+  query getEquipmentTypeCodeByName($name: String!) {
+    getEquipmentTypeCodeByName(name: $name)
+  }
+`;
