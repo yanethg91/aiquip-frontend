@@ -30,12 +30,17 @@ import { MatSelectModule } from '@angular/material/select';
 import { IPeople } from '@feature/components/people/interfaces/people.interface';
 import { PeopleService } from '@feature/components/people/people.service';
 import { IPaginateOutDTO } from '@shared/components/data-grid/component/interface';
-import { Observable } from 'rxjs';
+import { Observable, tap } from 'rxjs';
+import { ClasEqService } from '@feature/components/clas-eq/clas-eq.service';
+import { CountryService } from '@feature/components/clas-eq/country.service';
+import { BrandService } from '@feature/components/brands/brands.service';
+import { GestModelsService } from '@feature/components/gest-models/gest-models.service';
+import { EquipTypesService } from '@feature/components/equip-types/equip-types.service';
 
 //PDFMake
-import pdfMake from "pdfmake/build/pdfmake";
-import pdfFonts from "pdfmake/build/vfs_fonts";
-import {PageSize} from "pdfmake/interfaces";
+import pdfMake from 'pdfmake/build/pdfmake';
+import pdfFonts from 'pdfmake/build/vfs_fonts';
+import { PageSize } from 'pdfmake/interfaces';
 pdfMake.vfs = pdfFonts.pdfMake.vfs;
 
 @Component({
@@ -43,7 +48,15 @@ pdfMake.vfs = pdfFonts.pdfMake.vfs;
   templateUrl: './planilla.component.html',
   styleUrls: ['./planilla.component.scss'],
   standalone: true,
-  providers: [InventaryEquipmentService, PeopleService],
+  providers: [
+    InventaryEquipmentService,
+    PeopleService,
+    EquipTypesService,
+    CountryService,
+    BrandService,
+    GestModelsService,
+    ClasEqService,
+  ],
   imports: [
     CommonModule,
     FormsModule,
@@ -71,9 +84,12 @@ export class PlanillaComponent implements OnInit {
 
   //Data
   equipmentType: string = '';
+  equipmentTypeCode: string = '';
   country: string = '';
+  countryCode: string = '';
   province: string = '';
   brand: string = '';
+  brandModelCode: string = '';
   model: string = '';
   serial: string = '';
   tuition: string = '';
@@ -97,21 +113,11 @@ export class PlanillaComponent implements OnInit {
   isOriginal = false;
   isConverted = false;
 
+  //PersonPosition
   people!: Observable<IPaginateOutDTO<IPeople>>;
   peopleList: IPeople[] = [];
   selectedPosition1: string = '';
   selectedPosition2: string = '';
-
-  originalX:string= '';
-  convertedX:string= '';
-
-  buenoX:string= '';
-  regularX:string= '';
-  maloX:string= '';
-
-  prodX:string= '';
-  consX:string= '';
-  bajaX:string= '';
 
   performersNames: string = '';
   madeBy: string = '';
@@ -122,10 +128,25 @@ export class PlanillaComponent implements OnInit {
   personPosition1: string = '';
   personPosition2: string = '';
 
+  //Original/Converted
+  originalX: string = '';
+  convertedX: string = '';
 
+  //Technical State
+  buenoX: string = '';
+  regularX: string = '';
+  maloX: string = '';
+
+  //Current Situation
+  prodX: string = '';
+  consX: string = '';
+  bajaX: string = '';
 
   constructor(
     private peopleService: PeopleService,
+    private eqTypeService: EquipTypesService,
+    private countryService: CountryService,
+    private modelService: GestModelsService,
     public dialogRef: MatDialogRef<ICreateFormPlanillaInv>,
     @Inject(MAT_DIALOG_DATA)
     public data: CreateDialogData,
@@ -173,11 +194,37 @@ export class PlanillaComponent implements OnInit {
   }
 
   chargeData() {
+    console.log('Este es el id del equipo', this.data.obj.id);
+    console.log('Este es el equipo', this.data.obj);
     this.equipmentType = this.data.obj.classifier.equipmentType.name;
+    this.eqTypeService
+      .getEquipmentTypeCodeByName(this.equipmentType)
+      .pipe(
+        tap((code) => {
+          this.equipmentTypeCode = code;
+        }),
+      )
+      .subscribe();
     this.country = this.data.obj.classifier.country.name;
+    this.countryService
+      .getCountryCodeByName(this.country)
+      .pipe(
+        tap((code) => {
+          this.countryCode = code;
+        }),
+      )
+      .subscribe();
     this.province = this.data.obj.province.name;
     this.brand = this.data.obj.classifier.brand.name;
     this.model = this.data.obj.classifier.model.name;
+    this.modelService
+      .getModelCodeByName(this.model)
+      .pipe(
+        tap((code) => {
+          this.brandModelCode = code;
+        }),
+      )
+      .subscribe();
     this.serial = this.data.obj.sNumber;
     this.manofactureYear = this.data.obj.manofactureYear;
     this.startUp = this.data.obj.startUp;
@@ -224,6 +271,7 @@ export class PlanillaComponent implements OnInit {
       this.isConverted = true;
     }
   }
+
   onPersonSelected1(person: IPeople) {
     this.selectedPosition1 = person.position;
     this.personPosition1 = person.position;
@@ -236,14 +284,6 @@ export class PlanillaComponent implements OnInit {
     this.personName2 = person.name;
   }
 
-  cancel(): void {
-    this.dialogRef.close(false);
-  }
-
-  accept(): void {
-    this.dialogRef.close(false);
-  }
-
   originalValue() {
     if (this.isOriginal) {
       this.originalX = 'X';
@@ -252,30 +292,33 @@ export class PlanillaComponent implements OnInit {
     }
   }
 
-    technicalStateValue() {
-      if(this.technicalState == 'Bueno'){
-        this.buenoX = 'X';
-      }
-      if(this.technicalState == 'Regular'){
-        this.regularX = 'X';
-      }
-      if(this.technicalState == 'Malo'){
-        this.maloX = 'X';
-      }
-}
+  technicalStateValue() {
+    if (this.technicalState == 'Bueno') {
+      this.buenoX = 'X';
+    }
+    if (this.technicalState == 'Regular') {
+      this.regularX = 'X';
+    }
+    if (this.technicalState == 'Malo') {
+      this.maloX = 'X';
+    }
+  }
 
   currentSituationValue() {
-    if(this.currentSituation == 'Producción'){
+    if (this.currentSituation == 'Producción') {
       this.prodX = 'X';
     }
-    if(this.technicalState == 'Conservación'){
+    if (this.technicalState == 'Conservación') {
       this.consX = 'X';
     }
-    if(this.technicalState == 'Proceso de Baja'){
+    if (this.technicalState == 'Proceso de Baja') {
       this.bajaX = 'X';
     }
   }
 
+  cancel(): void {
+    this.dialogRef.close(false);
+  }
 
   print() {
     console.log(this.performersNames);
@@ -286,7 +329,7 @@ export class PlanillaComponent implements OnInit {
       content: [
         {
           text: 'Planilla',
-          style: 'header'
+          style: 'header',
         },
         {
           table: {
@@ -295,167 +338,569 @@ export class PlanillaComponent implements OnInit {
             body: [
               //GENERAL
               [
-                { text: 'MINISTERIO DE LA CONSTRUCCIÓN', colSpan: 3, alignment: 'center', margin: [0, 10, 0, 10], bold: true }, {}, {},
-                { text: 'INVENTARIO DE EQUIPOS', colSpan: 3, alignment: 'center', margin: [0, 10, 0, 10], bold: true }, {}, {},
-                { text: 'FECHA', colSpan: 2, alignment: 'center', margin: [0, 10, 0, 10], bold: true }, {}
+                {
+                  text: 'MINISTERIO DE LA CONSTRUCCIÓN',
+                  colSpan: 3,
+                  alignment: 'center',
+                  margin: [0, 10, 0, 10],
+                  bold: true,
+                },
+                {},
+                {},
+                {
+                  text: 'INVENTARIO DE EQUIPOS',
+                  colSpan: 3,
+                  alignment: 'center',
+                  margin: [0, 10, 0, 10],
+                  bold: true,
+                },
+                {},
+                {},
+                {
+                  text: 'FECHA',
+                  colSpan: 2,
+                  alignment: 'center',
+                  margin: [0, 10, 0, 10],
+                  bold: true,
+                },
+                {},
               ],
               [
-                { text: 'DIRECCIÓN DE EQUIPOS', colSpan: 3, rowSpan: 2, alignment: 'center', margin: [0, 15, 0, 15], bold: true }, {}, {},
-                { text: 'DATOS PRIMARIOS', colSpan: 3, rowSpan: 2, alignment: 'center', margin: [0, 15, 0, 15], bold: true }, {}, {},
-                { text: 'D | M | A', colSpan: 2, alignment: 'center', bold: true }, {}
+                {
+                  text: 'DIRECCIÓN DE EQUIPOS',
+                  colSpan: 3,
+                  rowSpan: 2,
+                  alignment: 'center',
+                  margin: [0, 15, 0, 15],
+                  bold: true,
+                },
+                {},
+                {},
+                {
+                  text: 'DATOS PRIMARIOS',
+                  colSpan: 3,
+                  rowSpan: 2,
+                  alignment: 'center',
+                  margin: [0, 15, 0, 15],
+                  bold: true,
+                },
+                {},
+                {},
+                {
+                  text: 'D | M | A',
+                  colSpan: 2,
+                  alignment: 'center',
+                  bold: true,
+                },
+                {},
               ],
               [
-                {}, {}, {}, {}, {}, {}, { text: this.fechaFormateada, colSpan: 2, alignment: 'center', margin: [0, 5, 0, 0] }, {},
+                {},
+                {},
+                {},
+                {},
+                {},
+                {},
+                {
+                  text: this.fechaFormateada,
+                  colSpan: 2,
+                  alignment: 'center',
+                  margin: [0, 5, 0, 0],
+                },
+                {},
               ],
               //UBICACIÓN DEL EQUIPO
               [
-                { text: 'UBICACIÓN DEL EQUIPO', colSpan: 8, alignment: 'center', bold: true }
+                {
+                  text: 'UBICACIÓN DEL EQUIPO',
+                  colSpan: 8,
+                  alignment: 'center',
+                  bold: true,
+                },
               ],
               [
-                { text: 'UNIDAD EMPRESARIAL:', colSpan: 4, rowSpan: 1, alignment: 'left',}, {}, {}, {},
-                { text: 'CÓDIGO:', colSpan: 4, rowSpan: 1, alignment: 'left',}, {}, {}, {},
+                {
+                  text: 'UNIDAD EMPRESARIAL:',
+                  colSpan: 4,
+                  rowSpan: 1,
+                  alignment: 'left',
+                },
+                {},
+                {},
+                {},
+                { text: 'CÓDIGO:', colSpan: 4, rowSpan: 1, alignment: 'left' },
+                {},
+                {},
+                {},
               ],
               [
-                { text: 'EMPRESA:', colSpan: 4, rowSpan: 1, alignment: 'left',}, {}, {}, {},
-                { text: 'CÓDIGO:', colSpan: 4, rowSpan: 1, alignment: 'left',}, {}, {}, {},
+                { text: 'EMPRESA:', colSpan: 4, rowSpan: 1, alignment: 'left' },
+                {},
+                {},
+                {},
+                { text: 'CÓDIGO:', colSpan: 4, rowSpan: 1, alignment: 'left' },
+                {},
+                {},
+                {},
               ],
               [
-                { text: 'GRUPO EMPRESARIAL:', colSpan: 4, rowSpan: 1, alignment: 'left',}, {}, {}, {},
-                { text: 'CÓDIGO:', colSpan: 4, rowSpan: 1, alignment: 'left',}, {}, {}, {},
+                {
+                  text: 'GRUPO EMPRESARIAL:',
+                  colSpan: 4,
+                  rowSpan: 1,
+                  alignment: 'left',
+                },
+                {},
+                {},
+                {},
+                { text: 'CÓDIGO:', colSpan: 4, rowSpan: 1, alignment: 'left' },
+                {},
+                {},
+                {},
               ],
               [
-                { text: 'PROVINCIA: ' + this.province, colSpan: 4, rowSpan: 1, alignment: 'left',}, {}, {}, {},
-                { text: 'CÓDIGO:', colSpan: 4, rowSpan: 1, alignment: 'left',}, {}, {}, {},
+                {
+                  text: 'PROVINCIA: ' + this.province,
+                  colSpan: 4,
+                  rowSpan: 1,
+                  alignment: 'left',
+                },
+                {},
+                {},
+                {},
+                { text: 'CÓDIGO:', colSpan: 4, rowSpan: 1, alignment: 'left' },
+                {},
+                {},
+                {},
               ],
               //TIPO DE ACTUALIZACIÓN
               [
-                { text: 'TIPO DE ACTUALIZACIÓN', colSpan: 8, alignment: 'center', bold: true }
+                {
+                  text: 'TIPO DE ACTUALIZACIÓN',
+                  colSpan: 8,
+                  alignment: 'center',
+                  bold: true,
+                },
               ],
               [
-                { text: 'TOMA:' , colSpan: 2, rowSpan: 1, alignment: 'left',}, {},
-                { text: 'ALTA:' , colSpan: 3, rowSpan: 1, alignment: 'left',}, {}, {},
-                { text: 'BAJA:' , colSpan: 3, rowSpan: 1, alignment: 'left',}, {}, {},
+                { text: 'TOMA:', colSpan: 2, rowSpan: 1, alignment: 'left' },
+                {},
+                { text: 'ALTA:', colSpan: 3, rowSpan: 1, alignment: 'left' },
+                {},
+                {},
+                { text: 'BAJA:', colSpan: 3, rowSpan: 1, alignment: 'left' },
+                {},
+                {},
               ],
               //EQUIPO
+              [{ text: 'EQUIPO', colSpan: 8, alignment: 'center', bold: true }],
               [
-                { text: 'EQUIPO', colSpan: 8, alignment: 'center', bold: true }
+                {
+                  text: 'TIPO DE EQUIPO: ' + this.equipmentType,
+                  colSpan: 4,
+                  rowSpan: 1,
+                  alignment: 'left',
+                },
+                {},
+                {},
+                {},
+                { text: 'CÓDIGO:', colSpan: 4, rowSpan: 1, alignment: 'left' },
+                {},
+                {},
+                {},
               ],
               [
-                { text: 'TIPO DE EQUIPO: ' + this.equipmentType, colSpan: 4, rowSpan: 1, alignment: 'left',}, {}, {}, {},
-                { text: 'CÓDIGO:', colSpan: 4, rowSpan: 1, alignment: 'left',}, {}, {}, {},
+                {
+                  text: 'PAÍS: ' + this.country,
+                  colSpan: 4,
+                  rowSpan: 1,
+                  alignment: 'left',
+                },
+                {},
+                {},
+                {},
+                { text: 'CÓDIGO:', colSpan: 4, rowSpan: 1, alignment: 'left' },
+                {},
+                {},
+                {},
               ],
               [
-                { text: 'PAÍS: ' + this.country, colSpan: 4, rowSpan: 1, alignment: 'left',}, {}, {}, {},
-                { text: 'CÓDIGO:', colSpan: 4, rowSpan: 1, alignment: 'left',}, {}, {}, {},
+                {
+                  text: 'MARCA: ' + this.brand,
+                  colSpan: 4,
+                  rowSpan: 1,
+                  alignment: 'left',
+                },
+                {},
+                {},
+                {},
+                {
+                  text: 'CÓDIGO:',
+                  colSpan: 4,
+                  rowSpan: 2,
+                  alignment: 'left',
+                  margin: [0, 10, 0, 10],
+                },
+                {},
+                {},
+                {},
               ],
               [
-                { text: 'MARCA: ' + this.brand, colSpan: 4, rowSpan: 1, alignment: 'left',}, {}, {}, {},
-                { text: 'CÓDIGO:', colSpan: 4, rowSpan: 2, alignment: 'left',  margin: [0, 10, 0, 10]}, {}, {}, {},
+                {
+                  text: 'MODELO: ' + this.model,
+                  colSpan: 4,
+                  rowSpan: 1,
+                  alignment: 'left',
+                },
+                {},
+                {},
+                {},
               ],
               [
-                { text: 'MODELO: ' + this.model, colSpan: 4, rowSpan: 1, alignment: 'left',}, {}, {}, {},
+                {
+                  text: 'SERIE: ' + this.serial,
+                  colSpan: 4,
+                  rowSpan: 1,
+                  alignment: 'left',
+                },
+                {},
+                {},
+                {},
+                {
+                  text: 'AÑO DE FABRICACIÓN: ' + this.manofactureYear,
+                  colSpan: 4,
+                  rowSpan: 1,
+                  alignment: 'left',
+                },
+                {},
+                {},
+                {},
               ],
               [
-                { text: 'SERIE: ' + this.serial, colSpan: 4, rowSpan: 1, alignment: 'left',}, {}, {}, {},
-                { text: 'AÑO DE FABRICACIÓN: ' + this.manofactureYear, colSpan: 4, rowSpan: 1, alignment: 'left',}, {}, {}, {},
+                {
+                  text: 'AÑO DE PUESTA EN MARCHA: ' + this.startUp,
+                  colSpan: 8,
+                  alignment: 'left',
+                },
               ],
               [
-                { text: 'AÑO DE PUESTA EN MARCHA: ' + this.startUp, colSpan: 8, alignment: 'left' },
-                ],
-              [
-                { text: 'MATRÍCULA(CHAPA) DE CIRCULACIÓN: ' + this.tuition, colSpan: 8, alignment: 'left' },
+                {
+                  text: 'MATRÍCULA(CHAPA) DE CIRCULACIÓN: ' + this.tuition,
+                  colSpan: 8,
+                  alignment: 'left',
+                },
               ],
               [
-
-                { text: 'NÚMERO DE INVENTARIO: ' + this.noInventary, colSpan: 8, alignment: 'left' },
+                {
+                  text: 'NÚMERO DE INVENTARIO: ' + this.noInventary,
+                  colSpan: 8,
+                  alignment: 'left',
+                },
               ],
               [
-
-                { text: 'PARÁMETRO FUNDAMENTAL: ' + this.fundamental, colSpan: 8, alignment: 'left' },
+                {
+                  text: 'PARÁMETRO FUNDAMENTAL: ' + this.fundamental,
+                  colSpan: 8,
+                  alignment: 'left',
+                },
               ],
               [
-                { text: 'ORIGINAL: ' + this.originalX, colSpan: 4, rowSpan: 1, alignment: 'left',}, {}, {}, {},
-                { text: 'CONVERTIDO: ' + this.convertedX, colSpan: 4, rowSpan: 1, alignment: 'left',}, {}, {}, {},
+                {
+                  text: 'ORIGINAL: ' + this.originalX,
+                  colSpan: 4,
+                  rowSpan: 1,
+                  alignment: 'left',
+                },
+                {},
+                {},
+                {},
+                {
+                  text: 'CONVERTIDO: ' + this.convertedX,
+                  colSpan: 4,
+                  rowSpan: 1,
+                  alignment: 'left',
+                },
+                {},
+                {},
+                {},
               ],
               [
-                { text: 'ESTADO TÉCNICO: ', colSpan: 2, rowSpan: 1, alignment: 'left',}, {},
-                { text: 'Bueno: ' + this.buenoX, colSpan: 2, rowSpan: 1, alignment: 'left',}, {},
-                { text: 'Regular: ' + this.regularX, colSpan: 2, rowSpan: 1, alignment: 'left',}, {},
-                { text: 'Malo: ' + this.maloX, colSpan: 2, rowSpan: 1, alignment: 'left',}, {},
+                {
+                  text: 'ESTADO TÉCNICO: ',
+                  colSpan: 2,
+                  rowSpan: 1,
+                  alignment: 'left',
+                },
+                {},
+                {
+                  text: 'Bueno: ' + this.buenoX,
+                  colSpan: 2,
+                  rowSpan: 1,
+                  alignment: 'left',
+                },
+                {},
+                {
+                  text: 'Regular: ' + this.regularX,
+                  colSpan: 2,
+                  rowSpan: 1,
+                  alignment: 'left',
+                },
+                {},
+                {
+                  text: 'Malo: ' + this.maloX,
+                  colSpan: 2,
+                  rowSpan: 1,
+                  alignment: 'left',
+                },
+                {},
               ],
               [
-                { text: 'SITUACIÓN ACTUAL: ', colSpan: 2, rowSpan: 1, alignment: 'left',}, {},
-                { text: 'Producción: ' + this.prodX, colSpan: 2, rowSpan: 1, alignment: 'left',}, {},
-                { text: 'Conservación: ' + this.consX, colSpan: 2, rowSpan: 1, alignment: 'left',}, {},
-                { text: 'Proceso de Baja: ' + this.bajaX, colSpan: 2, rowSpan: 1, alignment: 'left',}, {},
+                {
+                  text: 'SITUACIÓN ACTUAL: ',
+                  colSpan: 2,
+                  rowSpan: 1,
+                  alignment: 'left',
+                },
+                {},
+                {
+                  text: 'Producción: ' + this.prodX,
+                  colSpan: 2,
+                  rowSpan: 1,
+                  alignment: 'left',
+                },
+                {},
+                {
+                  text: 'Conservación: ' + this.consX,
+                  colSpan: 2,
+                  rowSpan: 1,
+                  alignment: 'left',
+                },
+                {},
+                {
+                  text: 'Proceso de Baja: ' + this.bajaX,
+                  colSpan: 2,
+                  rowSpan: 1,
+                  alignment: 'left',
+                },
+                {},
               ],
               //MOTOR ACTUAL
               [
-                { text: 'MOTOR ACTUAL', colSpan: 8, alignment: 'center', bold: true }
+                {
+                  text: 'MOTOR ACTUAL',
+                  colSpan: 8,
+                  alignment: 'center',
+                  bold: true,
+                },
               ],
               [
-                { text: 'GASOLINA: ', colSpan: 1, rowSpan: 1, alignment: 'left',},
-                { text: 'DIESEL: ', colSpan: 1, rowSpan: 1, alignment: 'left',},
-                { text: 'ELÉCTRICO: ', colSpan: 1, rowSpan: 1, alignment: 'left',},
-                { text: 'NEUMÁTICO: ', colSpan: 2, rowSpan: 1, alignment: 'left',},{},
-                { text: 'HIDRÁULICO: ', colSpan: 2, rowSpan: 1, alignment: 'left',},{},
-                { text: 'OTROS: ', colSpan: 1, rowSpan: 1, alignment: 'left',},
+                {
+                  text: 'GASOLINA: ',
+                  colSpan: 1,
+                  rowSpan: 1,
+                  alignment: 'left',
+                },
+                { text: 'DIESEL: ', colSpan: 1, rowSpan: 1, alignment: 'left' },
+                {
+                  text: 'ELÉCTRICO: ',
+                  colSpan: 1,
+                  rowSpan: 1,
+                  alignment: 'left',
+                },
+                {
+                  text: 'NEUMÁTICO: ',
+                  colSpan: 2,
+                  rowSpan: 1,
+                  alignment: 'left',
+                },
+                {},
+                {
+                  text: 'HIDRÁULICO: ',
+                  colSpan: 2,
+                  rowSpan: 1,
+                  alignment: 'left',
+                },
+                {},
+                { text: 'OTROS: ', colSpan: 1, rowSpan: 1, alignment: 'left' },
+              ],
+              [{ text: 'MARCA/MODELO MOTOR', colSpan: 8, alignment: 'left' }],
+              [{ text: 'No.MOTOR', colSpan: 8, alignment: 'left' }],
+              [
+                {
+                  text: 'NEUMÁTICOS: ',
+                  colSpan: 3,
+                  rowSpan: 1,
+                  alignment: 'left',
+                  bold: true,
+                },
+                {},
+                {},
+                {
+                  text: 'CANTIDAD: ',
+                  colSpan: 2,
+                  rowSpan: 1,
+                  alignment: 'left',
+                },
+                {},
+                {
+                  text: 'MEDIDAS: ',
+                  colSpan: 3,
+                  rowSpan: 1,
+                  alignment: 'left',
+                },
+                {},
+                {},
               ],
               [
-                { text: 'MARCA/MODELO MOTOR', colSpan: 8, alignment: 'left' }
-              ],
-              [
-                { text: 'No.MOTOR', colSpan: 8, alignment: 'left' }
-              ],
-              [
-                { text: 'NEUMÁTICOS: ', colSpan: 3, rowSpan: 1, alignment: 'left', bold: true }, {}, {},
-                { text: 'CANTIDAD: ', colSpan: 2, rowSpan: 1, alignment: 'left' }, {},
-                { text: 'MEDIDAS: ', colSpan: 3, rowSpan: 1, alignment: 'left' }, {}, {},
-              ],
-              [
-                { text: 'BATERÍAS: ', colSpan: 3, rowSpan: 1, alignment: 'left', bold: true }, {}, {},
-                { text: 'CANTIDAD: ', colSpan: 2, rowSpan: 1, alignment: 'left' }, {},
-                { text: 'MEDIDAS: ', colSpan: 3, rowSpan: 1, alignment: 'left' }, {}, {},
+                {
+                  text: 'BATERÍAS: ',
+                  colSpan: 3,
+                  rowSpan: 1,
+                  alignment: 'left',
+                  bold: true,
+                },
+                {},
+                {},
+                {
+                  text: 'CANTIDAD: ',
+                  colSpan: 2,
+                  rowSpan: 1,
+                  alignment: 'left',
+                },
+                {},
+                {
+                  text: 'MEDIDAS: ',
+                  colSpan: 3,
+                  rowSpan: 1,
+                  alignment: 'left',
+                },
+                {},
+                {},
               ],
               //COSTOS
+              [{ text: 'COSTOS', colSpan: 8, alignment: 'center', bold: true }],
               [
-                { text: 'COSTOS', colSpan: 8, alignment: 'center', bold: true }
+                {
+                  text: 'VALOR INICIAL: ' + this.initialValue,
+                  colSpan: 4,
+                  alignment: 'left',
+                },
+                {},
+                {},
+                {},
+                {
+                  text: 'DEPRECIACIÓN(ACUMULADA): ',
+                  colSpan: 4,
+                  alignment: 'left',
+                },
+                {},
+                {},
+                {},
+              ],
+              [{ text: 'OBSERVACIONES: ', colSpan: 8, alignment: 'left' }],
+              [
+                {
+                  text: 'NOMBRES DE LOS EJECUTANTES: ' + this.performersNames,
+                  colSpan: 8,
+                  alignment: 'left',
+                  bold: true,
+                },
+                {},
+                {},
+                {},
+                {},
+                {},
+                {},
+                {},
               ],
               [
-                { text: 'VALOR INICIAL: ' + this.initialValue, colSpan: 4, alignment: 'left'}, {}, {}, {},
-                { text: 'DEPRECIACIÓN(ACUMULADA): ', colSpan: 4, alignment: 'left'}, {}, {}, {},
+                {
+                  text: '',
+                  colSpan: 8,
+                  rowSpan: 3,
+                  alignment: 'left',
+                  border: [false, false, false, false],
+                },
+                {},
+                {},
+                {},
+                {},
+                {},
+                {},
+                {},
+              ],
+              [{}, {}, {}, {}, {}, {}, {}, {}],
+              [{}, {}, {}, {}, {}, {}, {}, {}],
+              [
+                {
+                  text: 'CONFECCIONADO POR: ' + this.madeBy,
+                  colSpan: 4,
+                  alignment: 'left',
+                  bold: true,
+                },
+                {},
+                {},
+                {},
+                {
+                  text: 'CODIFICADO Y COMPUTADO POR: ' + this.codedBy,
+                  colSpan: 4,
+                  alignment: 'left',
+                  bold: true,
+                },
+                {},
+                {},
+                {},
               ],
               [
-                { text: 'OBSERVACIONES: ', colSpan: 8, alignment: 'left' }
+                {
+                  text: 'NOMBRE Y APELLIDOS: ' + this.personName1,
+                  colSpan: 4,
+                  alignment: 'left',
+                  bold: true,
+                },
+                {},
+                {},
+                {},
+                {
+                  text: 'NOMBRE Y APELLIDOS: ' + this.personName2,
+                  colSpan: 4,
+                  alignment: 'left',
+                  bold: true,
+                },
+                {},
+                {},
+                {},
               ],
               [
-                { text: 'NOMBRES DE LOS EJECUTANTES: ' + this.performersNames, colSpan: 8, alignment: 'left', bold: true }, {}, {}, {}, {}, {}, {}, {}
+                {
+                  text: 'CARGO: ' + this.personPosition1,
+                  colSpan: 4,
+                  alignment: 'left',
+                  bold: true,
+                },
+                {},
+                {},
+                {},
+                {
+                  text: 'CARGO: ' + this.personPosition2,
+                  colSpan: 4,
+                  alignment: 'left',
+                  bold: true,
+                },
+                {},
+                {},
+                {},
               ],
               [
-                { text: '', colSpan: 8, rowSpan: 3, alignment: 'left', border: [false, false, false, false] }, {}, {}, {}, {}, {}, {}, {}
+                { text: 'FIRMA: ', colSpan: 4, alignment: 'left', bold: true },
+                {},
+                {},
+                {},
+                { text: 'FIRMA: ', colSpan: 4, alignment: 'left', bold: true },
+                {},
+                {},
+                {},
               ],
-              [
-                {}, {}, {}, {}, {}, {}, {}, {}
-              ],
-              [
-                {}, {}, {}, {}, {}, {}, {}, {}
-              ],
-              [
-                { text: 'CONFECCIONADO POR: ' + this.madeBy, colSpan: 4, alignment: 'left', bold: true }, {}, {}, {},
-                { text: 'CODIFICADO Y COMPUTADO POR: ' + this.codedBy, colSpan: 4, alignment: 'left', bold: true }, {}, {}, {}
-              ],
-              [
-                { text: 'NOMBRE Y APELLIDOS: ' + this.personName1, colSpan: 4, alignment: 'left', bold: true }, {}, {}, {},
-                { text: 'NOMBRE Y APELLIDOS: ' + this.personName2, colSpan: 4, alignment: 'left', bold: true }, {}, {}, {}
-              ],
-              [
-                { text: 'CARGO: ' + this.personPosition1, colSpan: 4, alignment: 'left', bold: true }, {}, {}, {},
-                { text: 'CARGO: ' + this.personPosition2, colSpan: 4, alignment: 'left', bold: true }, {}, {}, {}
-              ],
-              [
-                { text: 'FIRMA: ', colSpan: 4, alignment: 'left', bold: true }, {}, {}, {},
-                { text: 'FIRMA: ', colSpan: 4, alignment: 'left', bold: true }, {}, {}, {}
-              ]
             ],
           },
           layout: {
@@ -464,19 +909,18 @@ export class PlanillaComponent implements OnInit {
             },
             vLineWidth: function (i: number, node: any) {
               return 1;
-            }
-          }
-        }
+            },
+          },
+        },
       ],
       styles: {
         header: {
           fontSize: 18,
-          bold: true
-        }
-      }
+          bold: true,
+        },
+      },
     };
 
     pdfMake.createPdf(docDefinition).open();
   }
-
 }
