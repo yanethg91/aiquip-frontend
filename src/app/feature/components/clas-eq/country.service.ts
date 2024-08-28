@@ -12,7 +12,8 @@ import { Apollo } from 'apollo-angular';
 import { map, Observable, take } from 'rxjs';
 import {
   FIND_ALL_PAGINATION_COUNTRY,
-  FIND_ONE_BY_ID_COUNTRY, GET_COUNTRY_CODE_BY_NAME,
+  FIND_ONE_BY_ID_COUNTRY,
+  GET_COUNTRY_CODE_BY_NAME,
 } from './country.queries';
 import { ICountry } from './interface/country.interface';
 
@@ -104,11 +105,17 @@ export class CountryService
       .watchQuery({
         query: GET_COUNTRY_CODE_BY_NAME,
         variables: {
-          name: name
-        }
+          name: name,
+        },
       })
       .valueChanges.pipe(
-        map((result: any) => result?.data?.getCountryCodeByName)
+        map((result) => {
+          return (
+            result.data as {
+              getCountryCodeByName: ICountry;
+            }
+          ).getCountryCodeByName.code;
+        }),
       );
   }
 }
