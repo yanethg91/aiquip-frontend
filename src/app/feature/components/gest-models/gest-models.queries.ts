@@ -66,3 +66,9 @@ export const REMOVE_MODEL = gql`
     removeModel(ids: $ids)
   }
 `;
+
+export const GET_MODEL_CODE_BY_NAME = gql`
+  query getModelCodeByName($name: String!) {
+    getModelCodeByName(name: $name)
+  }
+`;
