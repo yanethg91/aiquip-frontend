@@ -1,29 +1,28 @@
 import { Injectable } from '@angular/core';
-import { Observable } from 'rxjs/internal/Observable';
 import {
-  ISearchFilter,
-  ISorting,
-  IPaginateOutDTO,
-  IServeData,
   IPaginateDTO,
+  IPaginateOutDTO,
+  ISearchFilter,
+  IServeData,
+  ISorting,
 } from '@shared/components/data-grid/component/interface';
+import { Observable } from 'rxjs/internal/Observable';
 
+import { ApolloQueryResult } from '@apollo/client/core';
+import { SnackBarService } from '@core/components/snack-bar/snack-bar.service';
+import { Apollo } from 'apollo-angular';
 import { map, take } from 'rxjs';
-import { IGestModels } from './interfaces/gest-models.interface';
 import {
   CREATE_MODEL,
-  GET_ALL_BRANDS,
   GET_ALL_MODELS,
   GET_ALL_MODELS_WITHOUT_BRAND,
   GET_MODEL_CODE_BY_NAME,
   REMOVE_MODEL,
   UPDATE_MODEL,
 } from './gest-models.queries';
-import { Apollo } from 'apollo-angular';
-import { SnackBarService } from '@core/components/snack-bar/snack-bar.service';
 import { IGestModelsCreate } from './interfaces/gest-models-create.interface';
 import { IGestModelsUpdate } from './interfaces/gest-models-update.interface';
-import { ApolloQueryResult } from '@apollo/client';
+import { IGestModels } from './interfaces/gest-models.interface';
 
 @Injectable()
 export class GestModelsService implements IServeData<IGestModels> {
