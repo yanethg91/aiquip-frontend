@@ -74,40 +74,73 @@ export class DepreciationComponent implements OnInit {
     public data: CreateDialogData,
     public depreciationService: DepreciationService,
   ) {
-    //console.log('Esta es la data:', data.obj.initialValue);
-    console.log(data.obj.initialValue);
-    this.createForm = new FormGroup<ICreateFormDepreciation>({
-      initialValue: new FormControl({
-        value: data.obj.initialValue,
-        disabled: true,
-      }),
-      bookValue: new FormControl(data.obj.initialValue, {
-        validators: [
-          Validators.required,
-          Validators.maxLength(FormMaxLengthEnum.SMALL_SIZE),
-        ],
-      }),
-      rateToDepreciate: new FormControl(null, {
-        validators: [
-          Validators.required,
-          Validators.maxLength(FormMaxLengthEnum.SMALL_SIZE),
-          AiValidators.noInitialSpaceValidator,
-        ],
-      }),
-      accumulatedDepreciation: new FormControl({ value: null, disabled: true }),
-      residualValue: new FormControl(null, {
-        validators: [
-          Validators.required,
-          Validators.maxLength(FormMaxLengthEnum.SMALL_SIZE),
-          AiValidators.noInitialSpaceValidator,
-        ],
-      }),
-    });
+    console.log(data.obj.depreciation);
+    if (data.obj.depreciation) {
+      this.createForm = new FormGroup<ICreateFormDepreciation>({
+        initialValue: new FormControl({
+          value: data.obj.depreciation.initialValue,
+          disabled: true,
+        }),
+        bookValue: new FormControl(data.obj.depreciation.initialValue, {
+          validators: [
+            Validators.required,
+            Validators.maxLength(FormMaxLengthEnum.SMALL_SIZE),
+          ],
+        }),
+        rateToDepreciate: new FormControl(
+          data.obj.depreciation.rateDepreciation,
+          {
+            validators: [
+              Validators.required,
+              Validators.maxLength(FormMaxLengthEnum.SMALL_SIZE),
+            ],
+          },
+        ),
+        accumulatedDepreciation: new FormControl({
+          value: data.obj.depreciation.accumulatedDepreciation,
+          disabled: true,
+        }),
+        residualValue: new FormControl(data.obj.depreciation.residualValue, {
+          validators: [
+            Validators.required,
+            Validators.maxLength(FormMaxLengthEnum.SMALL_SIZE),
+          ],
+        }),
+      });
+    } else {
+      this.createForm = new FormGroup<ICreateFormDepreciation>({
+        initialValue: new FormControl({
+          value: data.obj.row.initialValue,
+          disabled: true,
+        }),
+        bookValue: new FormControl(data.obj.row.initialValue, {
+          validators: [
+            Validators.required,
+            Validators.maxLength(FormMaxLengthEnum.SMALL_SIZE),
+          ],
+        }),
+        rateToDepreciate: new FormControl(null, {
+          validators: [
+            Validators.required,
+            Validators.maxLength(FormMaxLengthEnum.SMALL_SIZE),
+          ],
+        }),
+        accumulatedDepreciation: new FormControl({
+          value: null,
+          disabled: true,
+        }),
+        residualValue: new FormControl(null, {
+          validators: [
+            Validators.required,
+            Validators.maxLength(FormMaxLengthEnum.SMALL_SIZE),
+          ],
+        }),
+      });
+    }
   }
 
   onFocus() {
-    console.log('Residual value get the focus.');
-    const rateToDepreciate: number = this.rateToDepreciate / 100;
+    const rateToDepreciate: number = this.rateToDepreciate;
     const bookValue = this.bookValue;
     const accumulatedDepreciation: number = bookValue * rateToDepreciate;
     console.log(accumulatedDepreciation);
@@ -117,9 +150,7 @@ export class DepreciationComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    console.log('Levanta el modal.');
     this.initial = this.data.obj.initialValue;
-    console.log(this.initial);
   }
 
   // eslint-disable-next-line @typescript-eslint/member-ordering
@@ -139,7 +170,7 @@ export class DepreciationComponent implements OnInit {
 
   // eslint-disable-next-line @typescript-eslint/member-ordering
   get rateToDepreciate() {
-    return this.createForm.value.rateToDepreciate;
+    return Number(this.createForm.value.rateToDepreciate) / 12;
   }
 
   // eslint-disable-next-line @typescript-eslint/member-ordering
@@ -165,21 +196,25 @@ export class DepreciationComponent implements OnInit {
   }
 
   cancel(): void {
-    console.log(this.createForm.status);
-    console.log(this.createForm.value);
     this.dialogRef.close(false);
   }
 
   accept(): void {
+    const rateDepreciation =
+      Number(this.createForm.controls['rateToDepreciate'].value) / 12;
+    console.log('Tasa de depreciación: ', rateDepreciation);
+
     const depreciationCreateDto: DepreciationCreateDto =
       new DepreciationCreateDto({
         initialValue: this.createForm.controls['initialValue'].value,
         bookValue: this.createForm.controls['bookValue'].value,
-        rateToDepreciate: this.createForm.controls['rateToDepreciate'].value,
-        residualValue: this.createForm.controls['residualValue'].value,
-        accumulatedDepreciation:
+        rateDepreciation: rateDepreciation,
+        residualValue: Number(this.createForm.controls['residualValue'].value),
+        accumulatedDepreciation: Number(
           this.createForm.controls['accumulatedDepreciation'].value,
+        ),
         equipment: this.data.obj.id,
+        equipmentId: this.data.obj.id,
       });
     console.log('Antes de enviar al servicio: ', depreciationCreateDto);
     this.depreciationService.create(depreciationCreateDto);

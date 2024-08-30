@@ -201,6 +201,20 @@ const routes: Routes = [
                 '../components/reports/report110/report-equipments-with-same-registration.module'
               ).then((m) => m.ReportEquipmentsWithSameRegistrationModule),
           },
+          {
+            path: 'report-depreciation',
+            loadChildren: () =>
+              import(
+                '../components/reports/report-depreciation/report-depreciation.module'
+              ).then((m) => m.ReportDepreciationModule),
+          },
+          {
+            path: 'report-equipments-by-engine-type',
+            loadChildren: () =>
+              import(
+                '../components/reports/report-equipment-by-engine-type/report-equipment-by-engine-type.module'
+              ).then((m) => m.ReportEquipmentByEngineTypeModule),
+          },
         ],
       },
       {
