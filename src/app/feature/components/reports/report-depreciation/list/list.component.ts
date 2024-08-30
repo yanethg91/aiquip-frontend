@@ -1,0 +1,118 @@
+import { Component } from '@angular/core';
+import {
+  ITableFields,
+  ITablePartial,
+  ITableSettings,
+} from '@shared/components/normal-grid/interfaces/table-options.interface';
+import {
+  DEPRECIATION_PARTIAL_ROW,
+  DEPRECIATION_PARTIAL_ROW_CALC,
+  DEPRECIATION_TABLE_FIELDS,
+  DEPRECIATION_TOTAL_ROW_CALC,
+} from '@feature/components/reports/report-depreciation/auxiliar/depreciation.auxiliar';
+import { DEPRECIATION_TABLE_CONFIG } from '@feature/components/reports/report-depreciation/auxiliar/depreciation.config';
+import {
+  ITableDataInterface,
+  ITablePartialCalc,
+} from '@shared/components/normal-grid/interfaces/table-data.interface';
+import { IDepreciationInterface } from '@feature/components/reports/report-depreciation/auxiliar/depreciation.interface';
+import { EQUIPMENT_TABLE_CONFIG } from '@feature/components/reports/report-107/list/auxiliar/equipment-without-serial.config';
+import { ReportDepreciationService } from '@feature/components/reports/report-depreciation/report-depreciation.service';
+
+@Component({
+  selector: 'ai-list-depreciation',
+  templateUrl: './list.component.html',
+  styleUrl: './list.component.scss',
+})
+export class ListComponent {
+  lastValueInTable = new Set<string>();
+  tableFields: ITableFields[] = DEPRECIATION_TABLE_FIELDS;
+  tableTotal: ITablePartial[] = DEPRECIATION_PARTIAL_ROW;
+  tableConfig: Partial<ITableSettings> = DEPRECIATION_TABLE_CONFIG;
+
+  data: ITableDataInterface = {
+    data: [],
+  };
+
+  partial: ITablePartialCalc = {
+    totalPartial: DEPRECIATION_PARTIAL_ROW_CALC(
+      this.data.data as IDepreciationInterface[],
+    ),
+    tableTotal: DEPRECIATION_TOTAL_ROW_CALC(
+      this.data.data as IDepreciationInterface[],
+    ),
+  };
+
+  constructor(private readonly reportService: ReportDepreciationService) {
+    this.reportService.findAllPagination(0, -1).subscribe((data) => {
+      for (const dataum of data.items) {
+        this.data.data.push({
+          noInventory: dataum.equipment.sNumber,
+          brand: dataum.equipment.classifier.brand.name,
+          model: dataum.equipment.classifier.model.name,
+          equipmentType: dataum.equipment.classifier.equipmentType.name,
+          initialValue: dataum.initialValue,
+          bookValue: dataum.bookValue,
+          rateDepreciation: dataum.rateDepreciation,
+          accumulatedDepreciation: dataum.accumulatedDepreciation,
+          residualValue: dataum.residualValue,
+        });
+      }
+
+      if (this.data.data.length === 0) {
+        this.data.data.push({
+          noInventory: 'Sin datos',
+          brand: 'Sin datos',
+          model: 'Sin datos',
+          equipmentType: 'Sin datos',
+          initialValue: 'Sin datos',
+          bookValue: 'Sin datos',
+          rateDepreciation: 'Sin datos',
+          accumulatedDepreciation: 'Sin datos',
+          residualValue: 'Sin datos',
+        });
+      }
+
+      this.partial = {
+        totalPartial: DEPRECIATION_PARTIAL_ROW_CALC(
+          this.data.data as IDepreciationInterface[],
+        ),
+        tableTotal: DEPRECIATION_TOTAL_ROW_CALC(
+          this.data.data as IDepreciationInterface[],
+        ),
+      };
+    });
+  }
+
+  customHeader(index: number, data: any) {
+    if (!this.lastValueInTable) {
+      this.lastValueInTable = new Set<string>();
+    }
+    if (
+      !this.lastValueInTable.has(
+        data[EQUIPMENT_TABLE_CONFIG.groupByField!] as string,
+      )
+    ) {
+      this.lastValueInTable.add(
+        data[EQUIPMENT_TABLE_CONFIG.groupByField!] as string,
+      );
+      return true;
+    } else {
+      return false;
+    }
+  }
+
+  customTotal = (index: number, data: any) => {
+    if (this.data.data[index + 1] == undefined) {
+      return true;
+    }
+    if (
+      this.data.data[index + 1][EQUIPMENT_TABLE_CONFIG.groupByField!] ==
+      data[EQUIPMENT_TABLE_CONFIG.groupByField!]
+    ) {
+      return false;
+    } else {
+      return true;
+    }
+  };
+}

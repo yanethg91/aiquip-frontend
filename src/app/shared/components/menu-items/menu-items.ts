@@ -154,6 +154,14 @@ export class MenuItems {
               displayName: 'Equipos con matrícula repetida',
               route: 'reports/report110',
             },
+            {
+              displayName: 'Listado de depreciación de equipos',
+              route: 'reports/report-depreciation',
+            },
+            {
+              displayName: 'Equipos por tipo de maquinaria',
+              route: 'reports/report-equipments-by-engine-type',
+            },
           ],
         },
       ],
