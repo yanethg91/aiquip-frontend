@@ -26,7 +26,7 @@
 
 
       <mat-card-title class="subttileOF">
-        Fecha:
+        Fecha: {{fechaFormateada}}
       </mat-card-title>
       <mat-card-title class="subttileOF">
         Entidades:
@@ -42,13 +42,16 @@
     <ng-container *ngIf="data.data.length > 0">
 
 
-      <ai-normal-grid [data]="data"
-                      [tableFields]="tableFields"
-                      [tableTotal]="tableTotal"
-                      [tableSettings]="tableConfig"
-                      [partial]="partial"
-                      [customHeader]="customHeader"
-                      [customTotal]="customTotal"> </ai-normal-grid>
+      <ai-normal-grid
+        [data]="data"
+        [tableFields]="tableFields"
+        [tableTotal]="tableTotal"
+        [tableSettings]="tableConfig"
+        [partial]="partial"
+        [customHeader]="customHeader"
+        [customTotal]="customTotal"
+      >
+      </ai-normal-grid>
 
       </ng-container>
 
