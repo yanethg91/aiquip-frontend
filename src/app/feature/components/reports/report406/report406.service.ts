@@ -1,24 +1,20 @@
 import { Injectable } from '@angular/core';
 import { Apollo } from 'apollo-angular';
-import { SnackBarService } from '@core/components/snack-bar/snack-bar.service';
 import {
   IPaginateDTO,
   IPaginateOutDTO,
   ISearchFilter,
   ISorting,
 } from '@shared/components/data-grid/component/interface';
-import { map, take } from 'rxjs';
-import { IEquipment } from '@feature/components/inv-eq/interface/equipment.interface';
-import { GET_ALL_EQUIPMENT } from '@feature/components/reports/report-motor-without-serial-number/report-motor-without-serial-number.queries';
-import { Observable } from 'rxjs/internal/Observable';
-import { IReport406Data } from './list/auxiliar/report406-interface';
+import { map } from 'rxjs';
+import { IReport406Interface } from '@feature/components/reports/report406/auxiliar/report406-interface';
+import { GET_ALL_EQUIPMENTS_BY_EQUIPMENT_TYPE } from '@feature/components/reports/report406/report406.queries';
 
-@Injectable()
+@Injectable({
+  providedIn: 'root',
+})
 export class Report406Service {
-  constructor(
-    private apollo: Apollo,
-    private readonly snackBarService: SnackBarService,
-  ) {}
+  constructor(private apollo: Apollo) {}
 
   findAllPagination(
     skip?: number,
@@ -26,25 +22,30 @@ export class Report406Service {
     sortField?: ISorting | undefined,
     searchFields?: ISearchFilter[],
     orSearchFields?: ISearchFilter[],
-  ): Observable<IPaginateOutDTO<IReport406Data>> {
+  ) {
     const page: IPaginateDTO = {
       skip,
       take,
       sortField,
       searchFields,
       orSearchFields,
+      select: [
+        { key: 'equipment.classifier', alias: 'classifier' },
+        { key: 'classifier.equipmentType', alias: 'equipmentType' },
+        { key: 'classifier.brand', alias: 'brand' },
+        { key: 'classifier.model', alias: 'model' },
+        { key: 'classifier.country', alias: 'country' },
+        { key: 'equipment.currentSituation', alias: 'currentSituation' },
+        { key: 'equipment.technicalState', alias: 'technicalState' },
+        { key: 'equipment.legalPerson', alias: 'legalPerson' },
+      ],
     };
 
-    page.select = [
-      {
-        key: 'equipment.classifier',
-        alias: 'classifier',
-      },
-    ];
-
     return this.apollo
-      .watchQuery<{ getEquipment: IPaginateOutDTO<IReport406Data> }>({
-        query: GET_ALL_EQUIPMENT,
+      .watchQuery<{
+        getEquipment: IPaginateOutDTO<IReport406Interface>;
+      }>({
+        query: GET_ALL_EQUIPMENTS_BY_EQUIPMENT_TYPE,
         variables: {
           page,
         },

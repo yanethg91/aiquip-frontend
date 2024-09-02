@@ -1,6 +1,3 @@
-// Method to get a specific total value from a column
-import { IReport406Data } from './report406-interface';
-
 export function getTotal<T>(field: string, originalData: T[]) {
   let total = 0;
   for (const element of originalData) {
