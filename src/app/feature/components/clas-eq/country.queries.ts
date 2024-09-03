@@ -25,10 +25,6 @@ export const FIND_ONE_BY_ID_COUNTRY = gql`
 
 export const GET_COUNTRY_CODE_BY_NAME = gql`
   query getCountryCodeByName($name: String!) {
-    getCountryCodeByName(name: $name) {
-      id
-      name
-      code
-    }
+    getCountryCodeByName(name: $name)
   }
 `;

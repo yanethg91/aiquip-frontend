@@ -102,6 +102,7 @@ export class PlanillaComponent implements OnInit {
   technicalState: string = '';
   currentSituation: string = '';
   initialValue: string = '';
+  legalPerson: string = '';
 
   //Checkbox
   isCheckedT1 = false;
@@ -194,8 +195,6 @@ export class PlanillaComponent implements OnInit {
   }
 
   chargeData() {
-    console.log('Este es el id del equipo', this.data.obj.id);
-    console.log('Este es el equipo', this.data.obj);
     this.equipmentType = this.data.obj.classifier.equipmentType.name;
     this.eqTypeService
       .getEquipmentTypeCodeByName(this.equipmentType)
@@ -236,6 +235,7 @@ export class PlanillaComponent implements OnInit {
     this.technicalState = this.data.obj.technicalState.name;
     this.currentSituation = this.data.obj.currentSituation.name;
     this.initialValue = this.data.obj.initialValue;
+    this.legalPerson = this.data.obj.legalPerson.name;
 
     this.peopleService.findAllPagination().subscribe((paginateOutDTO) => {
       this.peopleList = paginateOutDTO.items;
@@ -434,11 +434,16 @@ export class PlanillaComponent implements OnInit {
                 {},
               ],
               [
-                { text: 'EMPRESA:', colSpan: 4, rowSpan: 1, alignment: 'left' },
+                {
+                  text: 'EMPRESA: ' + this.legalPerson,
+                  colSpan: 4,
+                  rowSpan: 1,
+                  alignment: 'left',
+                },
                 {},
                 {},
                 {},
-                { text: 'CÓDIGO:', colSpan: 4, rowSpan: 1, alignment: 'left' },
+                { text: 'CÓDIGO: ', colSpan: 4, rowSpan: 1, alignment: 'left' },
                 {},
                 {},
                 {},
@@ -504,7 +509,12 @@ export class PlanillaComponent implements OnInit {
                 {},
                 {},
                 {},
-                { text: 'CÓDIGO:', colSpan: 4, rowSpan: 1, alignment: 'left' },
+                {
+                  text: 'CÓDIGO: ' + this.equipmentTypeCode,
+                  colSpan: 4,
+                  rowSpan: 1,
+                  alignment: 'left',
+                },
                 {},
                 {},
                 {},
@@ -519,7 +529,12 @@ export class PlanillaComponent implements OnInit {
                 {},
                 {},
                 {},
-                { text: 'CÓDIGO:', colSpan: 4, rowSpan: 1, alignment: 'left' },
+                {
+                  text: 'CÓDIGO: ' + this.countryCode,
+                  colSpan: 4,
+                  rowSpan: 1,
+                  alignment: 'left',
+                },
                 {},
                 {},
                 {},
@@ -535,7 +550,7 @@ export class PlanillaComponent implements OnInit {
                 {},
                 {},
                 {
-                  text: 'CÓDIGO:',
+                  text: 'CÓDIGO: ' + this.brandModelCode,
                   colSpan: 4,
                   rowSpan: 2,
                   alignment: 'left',

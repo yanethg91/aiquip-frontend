@@ -16,6 +16,7 @@ import {
   GET_COUNTRY_CODE_BY_NAME,
 } from './country.queries';
 import { ICountry } from './interface/country.interface';
+import { ApolloQueryResult } from '@apollo/client';
 
 @Injectable()
 export class CountryService
@@ -102,20 +103,17 @@ export class CountryService
 
   getCountryCodeByName(name: string): Observable<string> {
     return this.apollo
-      .watchQuery({
+      .watchQuery<{ getCountryCodeByName: string }>({
         query: GET_COUNTRY_CODE_BY_NAME,
         variables: {
           name: name,
         },
       })
       .valueChanges.pipe(
-        map((result) => {
-          return (
-            result.data as {
-              getCountryCodeByName: ICountry;
-            }
-          ).getCountryCodeByName.code;
-        }),
+        map(
+          (result: ApolloQueryResult<{ getCountryCodeByName: string }>) =>
+            result.data.getCountryCodeByName,
+        ),
       );
   }
 }
