@@ -31,6 +31,9 @@ export const FIND_ALL_LIST_PAGINATION_EQUIPMENT = gql`
           name
           initials
         }
+        legalPerson {
+          name
+        }
       }
     }
   }
@@ -148,6 +151,10 @@ export const FIND_ALL_PAGINATION_EQUIPMENT = gql`
           rin
           measure
           amount
+        }
+
+        legalPerson {
+          name
         }
       }
     }
