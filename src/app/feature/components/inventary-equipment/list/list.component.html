@@ -146,13 +146,13 @@
 
       <ai-mat-column-table
         title="Entidad"
-        matColumnDef="entity"
+        matColumnDef="legalPerson.name"
         type="string"
         [sort]="true"
         minWidth="50px"
       >
         <td mat-cell *matCellDef="let row" class="text-left">
-          {{ row.entity }}
+          {{ row.legalPerson.name }}
         </td>
       </ai-mat-column-table>
 
