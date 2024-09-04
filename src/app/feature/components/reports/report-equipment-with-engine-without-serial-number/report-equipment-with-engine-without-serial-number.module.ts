@@ -7,8 +7,8 @@ import { ReportEquipmentWithEngineWithoutSerialNumberService } from '@feature/co
   declarations: [],
   imports: [
     CommonModule,
-    ReportEquipmentWithEngineWithoutSerialNumberRoutingModule
+    ReportEquipmentWithEngineWithoutSerialNumberRoutingModule,
   ],
-  providers: [ReportEquipmentWithEngineWithoutSerialNumberService]
+  providers: [ReportEquipmentWithEngineWithoutSerialNumberService],
 })
-export class ReportEquipmentWithEngineWithoutSerialNumberModule { }
+export class ReportEquipmentWithEngineWithoutSerialNumberModule {}
