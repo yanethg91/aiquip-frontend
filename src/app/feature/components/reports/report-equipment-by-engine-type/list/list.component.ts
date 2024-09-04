@@ -8,7 +8,7 @@ import {
   EQUIPMENT_BY_ENGINE_TYPE_PARTIAL_ROW,
   EQUIPMENT_BY_ENGINE_TYPE_PARTIAL_ROW_CALC,
   EQUIPMENT_BY_ENGINE_TYPE_TABLE_FIELDS,
-  EQUIPMENT_BY_ENGINE_TYPE_TOTAL_ROW_CALC,
+  equipmentByMachineryTypePartialCalc,
 } from '@feature/components/reports/report-equipment-by-engine-type/auxiliar/equipment-by-engine-type.auxiliar';
 import { EQUIPMENT_BY_ENGINE_TYPE_TABLE_CONFIG } from '@feature/components/reports/report-equipment-by-engine-type/auxiliar/equipment-by-engine-type.config';
 import { IEquipmentByEngineTypeInterface } from '@feature/components/reports/report-equipment-by-engine-type/auxiliar/equipment-by-engine-type.interface';
@@ -37,16 +37,21 @@ export class ListComponent {
     totalPartial: EQUIPMENT_BY_ENGINE_TYPE_PARTIAL_ROW_CALC(
       this.data.data as IEquipmentByEngineTypeInterface[],
     ),
-    tableTotal: EQUIPMENT_BY_ENGINE_TYPE_TOTAL_ROW_CALC(
-      this.data.data as IEquipmentByEngineTypeInterface[],
-    ),
+    tableTotal: {
+      machineryType: () => {
+        const emptyArray: never[] = [];
+        return this.getTotal(emptyArray);
+      },
+    },
   };
 
   constructor(
     private readonly reportService: ReportEquipmentByEngineTypeService,
   ) {
     this.reportService.findAllPagination(0, -1).subscribe((data) => {
+      let dataTemp: any;
       for (const dataum of data.items) {
+        dataTemp = dataum;
         this.data.data.push({
           noInventary: dataum.noInventary,
           brand: dataum.classifier.brand.name,
@@ -57,6 +62,7 @@ export class ListComponent {
             : 'Sin datos',
         });
       }
+
       if (this.data.data.length === 0) {
         this.data.data.push({
           noInventary: 'Sin datos',
@@ -67,13 +73,19 @@ export class ListComponent {
         });
       }
 
+      const entitiesGrouped = equipmentByMachineryTypePartialCalc(data.items);
+
       this.partial = {
-        totalPartial: EQUIPMENT_BY_ENGINE_TYPE_PARTIAL_ROW_CALC(
-          this.data.data as IEquipmentByEngineTypeInterface[],
-        ),
-        tableTotal: EQUIPMENT_BY_ENGINE_TYPE_TOTAL_ROW_CALC(
-          this.data.data as IEquipmentByEngineTypeInterface[],
-        ),
+        totalPartial: {
+          machineryTypeCalc: () => {
+            return this.getPartial(dataTemp, data.items);
+          },
+        },
+        tableTotal: {
+          machineryTypeCalcTotal: () => {
+            return this.getTotal(entitiesGrouped);
+          },
+        },
       };
     });
   }
@@ -110,4 +122,23 @@ export class ListComponent {
       return true;
     }
   };
+
+  getPartial(object: any, entities: IEquipmentByEngineTypeInterface[]) {
+    return entities
+      .filter(
+        (item) =>
+          item.classifier.machineryType.name ==
+          object.classifier.machineryType.name,
+      )
+      .length.toString();
+  }
+
+  getTotal(originalData: any) {
+    let total = 0;
+    for (const item of originalData) {
+      total += item.count;
+    }
+    console.log(total);
+    return total.toString();
+  }
 }

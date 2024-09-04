@@ -1,3 +1,5 @@
+import { IEquipmentByEngineTypeInterface } from '@feature/components/reports/report-equipment-by-engine-type/auxiliar/equipment-by-engine-type.interface';
+
 export function getTotal<T>(field: string, originalData: T[]) {
   let total = 0;
   for (const element of originalData) {

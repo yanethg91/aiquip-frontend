@@ -47,7 +47,7 @@ export const EQUIPMENT_BY_ENGINE_TYPE_TABLE_FIELDS: ITableFields[] = [
     position: 'center',
   },
   {
-    field: 'entity',
+    field: 'legalPerson',
     label: 'Entidad',
     sort: false,
     filter: false,
@@ -57,7 +57,31 @@ export const EQUIPMENT_BY_ENGINE_TYPE_TABLE_FIELDS: ITableFields[] = [
   },
 ];
 
-export const EQUIPMENT_BY_ENGINE_TYPE_PARTIAL_ROW: ITablePartial[] = [];
+export const EQUIPMENT_BY_ENGINE_TYPE_PARTIAL_ROW: ITablePartial[] = [
+  { field: 'noInventaryCalc', label: 'noInventaryCalc' },
+  { field: 'brandCalc', label: 'brandCalc' },
+  { field: 'modelCalc', label: 'modelCalc' },
+  { field: 'machineryTypeCalc', label: 'machineryType' },
+];
+
+// Método para agrupar los equipos de un arreglo por tipo de maquinaria y contar la cantidad de cada grupo.
+// Devuelve un arreglo de objetos, cada objeto tiene dos propiedades: machinery y count.
+export function equipmentByMachineryTypePartialCalc(
+  originalData: IEquipmentByEngineTypeInterface[],
+): { machinery: string; count: number }[] {
+  const entityCountMap = new Map<string, number>();
+
+  originalData.forEach((item) => {
+    const currentCount =
+      entityCountMap.get(item.classifier.machineryType.name) || 0;
+    entityCountMap.set(item.classifier.machineryType.name, currentCount + 1);
+  });
+
+  return Array.from(entityCountMap.entries()).map(([machinery, count]) => ({
+    machinery,
+    count,
+  }));
+}
 
 export const EQUIPMENT_BY_ENGINE_TYPE_PARTIAL_ROW_CALC = (
   originalData: IEquipmentByEngineTypeInterface[],
@@ -66,17 +90,6 @@ export const EQUIPMENT_BY_ENGINE_TYPE_PARTIAL_ROW_CALC = (
     return getPartial<IEquipmentByEngineTypeInterface>(
       data,
       'count',
-      EQUIPMENT_BY_ENGINE_TYPE_TABLE_CONFIG.groupByField!,
-      originalData,
-    ).toString();
-  },
-});
-
-export const EQUIPMENT_BY_ENGINE_TYPE_TOTAL_ROW_CALC = (
-  originalData: IEquipmentByEngineTypeInterface[],
-) => ({
-  countCalcTotal: (data: any) => {
-    return getTotal<IEquipmentByEngineTypeInterface>(
       EQUIPMENT_BY_ENGINE_TYPE_TABLE_CONFIG.groupByField!,
       originalData,
     ).toString();
