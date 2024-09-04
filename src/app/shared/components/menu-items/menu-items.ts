@@ -162,6 +162,11 @@ export class MenuItems {
               displayName: 'Equipos por tipo de maquinaria',
               route: 'reports/report-equipments-by-engine-type',
             },
+            {
+              displayName: 'Equipos con motor sin número de serie',
+              route:
+                'reports/report-equipments-with-engine-without-serial-number',
+            },
           ],
         },
       ],

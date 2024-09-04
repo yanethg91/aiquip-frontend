@@ -215,6 +215,15 @@ const routes: Routes = [
                 '../components/reports/report-equipment-by-engine-type/report-equipment-by-engine-type.module'
               ).then((m) => m.ReportEquipmentByEngineTypeModule),
           },
+          {
+            path: 'report-equipments-with-engine-without-serial-number',
+            loadChildren: () =>
+              import(
+                '../components/reports/report-equipment-with-engine-without-serial-number/report-equipment-with-engine-without-serial-number.module'
+              ).then(
+                (m) => m.ReportEquipmentWithEngineWithoutSerialNumberModule,
+              ),
+          },
         ],
       },
       {

@@ -108,12 +108,13 @@ export class DepreciationComponent implements OnInit {
         }),
       });
     } else {
+      console.log(data.obj);
       this.createForm = new FormGroup<ICreateFormDepreciation>({
         initialValue: new FormControl({
-          value: data.obj.row.initialValue,
+          value: data.obj.initialValue,
           disabled: true,
         }),
-        bookValue: new FormControl(data.obj.row.initialValue, {
+        bookValue: new FormControl(data.obj.initialValue, {
           validators: [
             Validators.required,
             Validators.maxLength(FormMaxLengthEnum.SMALL_SIZE),
