@@ -13,11 +13,10 @@ interface ILegalPerson {
   styleUrls: ['./list.component.scss'],
 })
 export class ListComponent implements OnInit {
+  @ViewChild('allSelected') allSelected!: MatOption;
   legalPersonControl = new FormControl<ILegalPerson | null>(null);
   selectFormControl = new FormControl('');
   selectedOptions: any[] = [];
-
-  @ViewChild('allSelected') allSelected!: MatOption;
   formGroup!: FormGroup;
 
   legalPersons: ILegalPerson[] = [

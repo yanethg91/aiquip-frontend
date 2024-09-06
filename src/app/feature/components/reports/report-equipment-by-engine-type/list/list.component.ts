@@ -6,7 +6,8 @@ import {
 } from '@shared/components/normal-grid/interfaces/table-options.interface';
 import {
   EQUIPMENT_BY_ENGINE_TYPE_PARTIAL_ROW,
-  EQUIPMENT_BY_ENGINE_TYPE_PARTIAL_ROW_CALC, EQUIPMENT_BY_ENGINE_TYPE_ROW_CALC,
+  EQUIPMENT_BY_ENGINE_TYPE_PARTIAL_ROW_CALC,
+  EQUIPMENT_BY_ENGINE_TYPE_ROW_CALC,
   EQUIPMENT_BY_ENGINE_TYPE_TABLE_FIELDS,
   equipmentByMachineryTypePartialCalc,
 } from '@feature/components/reports/report-equipment-by-engine-type/auxiliar/equipment-by-engine-type.auxiliar';
