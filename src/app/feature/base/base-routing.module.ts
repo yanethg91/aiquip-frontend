@@ -1,6 +1,9 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import { BaseComponent } from './base.component';
+import {
+  ReportUnsuscribeRequestModule
+} from "@feature/components/reports/report-unsuscribe-request/report-unsuscribe-request.module";
 
 const routes: Routes = [
   {
@@ -181,18 +184,18 @@ const routes: Routes = [
               ).then((m) => m.ReportMotorWithoutSerialNumberModule),
           },
           {
-            path: 'report-equip-without-serial-number',
+            path: 'report-equipment-without-serial-number',
             loadChildren: () =>
               import(
-                '../components/reports/report-107/report-equip-without-serial-number.module'
-              ).then((m) => m.ReportEquipWithoutSerialNumberModule),
+                '../components/reports/report-equipment-without-serial-number/report-equipment-without-serial-number.module'
+              ).then((m) => m.ReportEquipmentWithoutSerialNumberModule),
           },
           {
             path: 'report-unregistered-equipment',
             loadChildren: () =>
               import(
                 '../components/reports/report-unregistered-equipment/report-unregistered-equipment.module'
-              ).then((m) => m.ReportUnregisteredEquipment),
+              ).then((m) => m.ReportUnregisteredEquipmentModule),
           },
           {
             path: 'report110',
@@ -223,6 +226,13 @@ const routes: Routes = [
               ).then(
                 (m) => m.ReportEquipmentWithEngineWithoutSerialNumberModule,
               ),
+          },
+          {
+            path: 'report-unsuscribe-request',
+            loadChildren: () =>
+              import(
+                '../components/reports/report-unsuscribe-request/report-unsuscribe-request.module'
+              ).then((m) => m.ReportUnsuscribeRequestModule),
           },
         ],
       },

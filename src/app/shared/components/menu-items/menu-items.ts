@@ -140,7 +140,7 @@ export class MenuItems {
             },
             {
               displayName: 'Equipos sin No. Serie',
-              route: 'reports/report-equip-without-serial-number',
+              route: 'reports/report-equipment-without-serial-number',
             },
             {
               displayName: 'Equipos sin matrícula',
@@ -162,6 +162,11 @@ export class MenuItems {
               displayName: 'Equipos con motor sin núm. de serie',
               route:
                 'reports/report-equipments-with-engine-without-serial-number',
+            },
+            {
+              displayName: 'Solicitud de bajas y traslados atrasados',
+              route:
+                'reports/report-unsuscribe-request',
             },
           ],
         },
