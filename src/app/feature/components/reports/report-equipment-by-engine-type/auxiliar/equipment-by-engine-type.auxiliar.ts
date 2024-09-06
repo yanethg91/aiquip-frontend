@@ -3,10 +3,6 @@ import {
   ITablePartial,
 } from '@shared/components/normal-grid/interfaces/table-options.interface';
 import { IEquipmentByEngineTypeInterface } from '@feature/components/reports/report-equipment-by-engine-type/auxiliar/equipment-by-engine-type.interface';
-import {
-  getPartial,
-  getTotal,
-} from '@feature/components/reports/report-equipment-by-engine-type/auxiliar/equipment-by-engine-type.methods';
 import { EQUIPMENT_BY_ENGINE_TYPE_TABLE_CONFIG } from '@feature/components/reports/report-equipment-by-engine-type/auxiliar/equipment-by-engine-type.config';
 
 export const EQUIPMENT_BY_ENGINE_TYPE_TABLE_FIELDS: ITableFields[] = [
@@ -81,6 +77,38 @@ export function equipmentByMachineryTypePartialCalc(
     machinery,
     count,
   }));
+}
+
+export const EQUIPMENT_BY_ENGINE_TYPE_ROW_CALC = (
+  originalData: IEquipmentByEngineTypeInterface[],
+) => ({
+  machineryTypeCalc: (data: any) => {
+    return getPartial<IEquipmentByEngineTypeInterface>(
+      data,
+      'machineryType',
+      EQUIPMENT_BY_ENGINE_TYPE_TABLE_CONFIG.groupByField!,
+      originalData,
+    ).toString();
+  },
+});
+
+function getPartial<T>(
+  data: any,
+  field: string,
+  checkField: string,
+  originalData: T[],
+) {
+  let index = originalData.indexOf(data as T);
+  let total = 0;
+
+  while (
+    index >= 0 &&
+    (originalData as any)[index][checkField] == data[checkField]
+  ) {
+    total += 1;
+    index--;
+  }
+  return total;
 }
 
 export const EQUIPMENT_BY_ENGINE_TYPE_PARTIAL_ROW_CALC = (

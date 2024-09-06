@@ -6,7 +6,7 @@ import {
 } from '@shared/components/normal-grid/interfaces/table-options.interface';
 import {
   EQUIPMENT_BY_ENGINE_TYPE_PARTIAL_ROW,
-  EQUIPMENT_BY_ENGINE_TYPE_PARTIAL_ROW_CALC,
+  EQUIPMENT_BY_ENGINE_TYPE_PARTIAL_ROW_CALC, EQUIPMENT_BY_ENGINE_TYPE_ROW_CALC,
   EQUIPMENT_BY_ENGINE_TYPE_TABLE_FIELDS,
   equipmentByMachineryTypePartialCalc,
 } from '@feature/components/reports/report-equipment-by-engine-type/auxiliar/equipment-by-engine-type.auxiliar';
@@ -29,6 +29,9 @@ export class ListComponent {
   tableTotal: ITablePartial[] = EQUIPMENT_BY_ENGINE_TYPE_PARTIAL_ROW;
   tableConfig: Partial<ITableSettings> = EQUIPMENT_BY_ENGINE_TYPE_TABLE_CONFIG;
 
+  fechaActual: Date;
+  fechaFormateada: string;
+
   data: ITableDataInterface = {
     data: [],
   };
@@ -48,10 +51,16 @@ export class ListComponent {
   constructor(
     private readonly reportService: ReportEquipmentByEngineTypeService,
   ) {
+    this.fechaActual = new Date();
+    this.fechaFormateada = this.fechaActual.toLocaleDateString('es-ES', {
+      weekday: 'long', //día de la semana
+      day: 'numeric', // día del mes
+      month: 'long', // mes
+      year: 'numeric', // año
+    });
+
     this.reportService.findAllPagination(0, -1).subscribe((data) => {
-      let dataTemp: any;
       for (const dataum of data.items) {
-        dataTemp = dataum;
         this.data.data.push({
           noInventary: dataum.noInventary,
           brand: dataum.classifier.brand.name,
@@ -74,19 +83,18 @@ export class ListComponent {
       }
 
       const entitiesGrouped = equipmentByMachineryTypePartialCalc(data.items);
-
       this.partial = {
-        totalPartial: {
-          machineryTypeCalc: () => {
-            return this.getPartial(dataTemp, data.items);
-          },
-        },
+        totalPartial: EQUIPMENT_BY_ENGINE_TYPE_ROW_CALC(
+          this.data.data as IEquipmentByEngineTypeInterface[],
+        ),
         tableTotal: {
           machineryTypeCalcTotal: () => {
             return this.getTotal(entitiesGrouped);
           },
         },
       };
+
+      console.log(this.partial);
     });
   }
 
@@ -138,7 +146,6 @@ export class ListComponent {
     for (const item of originalData) {
       total += item.count;
     }
-    console.log(total);
     return total.toString();
   }
 }
