@@ -1,9 +1,7 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import { BaseComponent } from './base.component';
-import {
-  ReportUnsuscribeRequestModule
-} from "@feature/components/reports/report-unsuscribe-request/report-unsuscribe-request.module";
+import { ReportUnsuscribeRequestModule } from '@feature/components/reports/report-unsuscribe-request/report-unsuscribe-request.module';
 
 const routes: Routes = [
   {

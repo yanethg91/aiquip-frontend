@@ -165,8 +165,7 @@ export class MenuItems {
             },
             {
               displayName: 'Solicitud de bajas y traslados atrasados',
-              route:
-                'reports/report-unsuscribe-request',
+              route: 'reports/report-unsuscribe-request',
             },
           ],
         },
