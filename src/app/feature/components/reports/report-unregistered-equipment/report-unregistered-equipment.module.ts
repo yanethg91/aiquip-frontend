@@ -8,4 +8,4 @@ import { ReportUnregisteredEquipmentService } from './report-unregistered-equipm
   imports: [CommonModule, ReportUnregisteredEquipmentRoutingModule],
   providers: [ReportUnregisteredEquipmentService],
 })
-export class ReportUnregisteredEquipment {}
+export class ReportUnregisteredEquipmentModule {}
