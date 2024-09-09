@@ -143,10 +143,6 @@ export class MenuItems {
               route: 'reports/report-equipment-without-serial-number',
             },
             {
-              displayName: 'Equipos con Motor sin no. Serie',
-              route: 'reports/report-motor-without-serial-number',
-            },
-            {
               displayName: 'Equipos sin matrícula',
               route: 'reports/report-unregistered-equipment',
             },
@@ -163,14 +159,13 @@ export class MenuItems {
               route: 'reports/report-equipments-by-engine-type',
             },
             {
-              displayName: 'Equipos con motor sin número de serie',
+              displayName: 'Equipos con motor sin núm. de serie',
               route:
                 'reports/report-equipments-with-engine-without-serial-number',
             },
             {
               displayName: 'Solicitud de bajas y traslados atrasados',
-              route:
-                'reports/report-unsuscribe-request',
+              route: 'reports/report-unsuscribe-request',
             },
           ],
         },
