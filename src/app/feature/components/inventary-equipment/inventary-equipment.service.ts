@@ -21,7 +21,7 @@ import {
   CREATE_EQUIPMENT,
   FIND_ALL_PAGINATION_EQUIPMENT,
   FIND_DUPLICATE_PAGINATION_EQUIPMENT,
-  FIND_ONE_BY_ID_EQUIPMENT,
+  FIND_EQUIPMENT_BY_ID,
   REMOVE_EQUIPMENT,
   UPDATE_EQUIPMENT,
 } from './inventary-equipment.queries';
@@ -47,15 +47,15 @@ export class InventaryEquipmentService
       take: takeData,
       sortField,
       select: [
-        { key: 'equipment.province', alias: 'province' },
-        { key: 'equipment.currentSituation', alias: 'currentSituation' },
-        { key: 'equipment.technicalState', alias: 'technicalState' },
         { key: 'equipment.classifier', alias: 'classifier' },
         { key: 'classifier.brand', alias: 'brand' },
-        { key: 'classifier.equipmentType', alias: 'equipmentType' },
         { key: 'classifier.model', alias: 'model' },
-        { key: 'classifier.country', alias: 'country' },
+        { key: 'classifier.equipmentType', alias: 'equipmentType' },
         { key: 'classifier.machineryType', alias: 'machineryType' },
+        { key: 'classifier.country', alias: 'country' },
+        { key: 'equipment.currentSituation', alias: 'currentSituation' },
+        { key: 'equipment.technicalState', alias: 'technicalState' },
+        { key: 'equipment.province', alias: 'province' },
         { key: 'equipment.uomWG', alias: 'uomWG' },
         { key: 'equipment.uomW', alias: 'uomW' },
         { key: 'equipment.uomPF', alias: 'uomPF' },
@@ -65,6 +65,7 @@ export class InventaryEquipmentService
         { key: 'equipmentEngine.uom', alias: 'engineEquipmentUom' },
         { key: 'equipment.equipmentWheel', alias: 'equipmentWheel' },
         { key: 'equipment.legalPerson', alias: 'legalPerson' },
+        // { key: 'equipment.depreciation', alias: 'depreciation' },
       ],
       searchFields,
       orSearchFields,
@@ -91,7 +92,7 @@ export class InventaryEquipmentService
   findOneById(id: string) {
     return this.apollo
       .watchQuery({
-        query: FIND_ONE_BY_ID_EQUIPMENT,
+        query: FIND_EQUIPMENT_BY_ID,
         variables: {
           id,
         },
