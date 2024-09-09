@@ -30,17 +30,21 @@ import { MatSelectModule } from '@angular/material/select';
 import { IPeople } from '@feature/components/people/interfaces/people.interface';
 import { PeopleService } from '@feature/components/people/people.service';
 import { IPaginateOutDTO } from '@shared/components/data-grid/component/interface';
-import { Observable, tap } from 'rxjs';
+import { Observable } from 'rxjs';
 import { ClasEqService } from '@feature/components/clas-eq/clas-eq.service';
 import { CountryService } from '@feature/components/clas-eq/country.service';
 import { BrandService } from '@feature/components/brands/brands.service';
 import { GestModelsService } from '@feature/components/gest-models/gest-models.service';
 import { EquipTypesService } from '@feature/components/equip-types/equip-types.service';
+import { IEngineData } from '@feature/components/inventary-equipment/interface/engine-data.interface';
+import { IWheelData } from '@feature/components/inventary-equipment/interface/wheel-data.interface';
+import { IBatteryData } from '@feature/components/inventary-equipment/interface/battery-data.interface';
 
 //PDFMake
 import pdfMake from 'pdfmake/build/pdfmake';
 import pdfFonts from 'pdfmake/build/vfs_fonts';
 import { PageSize } from 'pdfmake/interfaces';
+
 pdfMake.vfs = pdfFonts.pdfMake.vfs;
 
 @Component({
@@ -82,7 +86,7 @@ export class PlanillaComponent implements OnInit {
   fechaActual: Date;
   fechaFormateada: string;
 
-  //Data
+  //Equipment General Data
   equipmentType: string = '';
   equipmentTypeCode: string = '';
   country: string = '';
@@ -103,6 +107,19 @@ export class PlanillaComponent implements OnInit {
   currentSituation: string = '';
   initialValue: string = '';
   legalPerson: string = '';
+  observations: string = '';
+
+  //Engine Data
+  lastEquipmentEngine!: IEngineData;
+  equipmentEngineType: string = '';
+  equipmentEngineBrandModel: string = '';
+  equipmentEngineSerialNumber: string = '';
+  lastEquipmentWheel!: IWheelData;
+  equipmentWheelCant: string = '';
+  equipmentWheelMeasure: string = '';
+  equipmentBatteryCant: string = '';
+  lastEquipmentBattery!: IBatteryData;
+  equipmentBatteryMeasure: string = '';
 
   //Checkbox
   isCheckedT1 = false;
@@ -113,6 +130,20 @@ export class PlanillaComponent implements OnInit {
   isCheckedS3 = false;
   isOriginal = false;
   isConverted = false;
+  isEquipmentEngineTypeChecked1 = false;
+  isEquipmentEngineTypeChecked2 = false;
+  isEquipmentEngineTypeChecked3 = false;
+  isEquipmentEngineTypeChecked4 = false;
+  isEquipmentEngineTypeChecked5 = false;
+  isEquipmentEngineTypeChecked6 = false;
+
+  //EquipmentEngineType
+  petrol: string = '';
+  diesel: string = '';
+  electric: string = '';
+  pneumatic: string = '';
+  hydraulic: string = '';
+  other: string = '';
 
   //PersonPosition
   people!: Observable<IPaginateOutDTO<IPeople>>;
@@ -145,9 +176,6 @@ export class PlanillaComponent implements OnInit {
 
   constructor(
     private peopleService: PeopleService,
-    private eqTypeService: EquipTypesService,
-    private countryService: CountryService,
-    private modelService: GestModelsService,
     public dialogRef: MatDialogRef<ICreateFormPlanillaInv>,
     @Inject(MAT_DIALOG_DATA)
     public data: CreateDialogData,
@@ -192,38 +220,20 @@ export class PlanillaComponent implements OnInit {
     this.originalValue();
     this.technicalStateValue();
     this.currentSituationValue();
+    this.equipmentEngineTypeFunction();
   }
 
   chargeData() {
+    console.log(this.data.obj);
+    //Equipment General Data
     this.equipmentType = this.data.obj.classifier.equipmentType.name;
-    this.eqTypeService
-      .getEquipmentTypeCodeByName(this.equipmentType)
-      .pipe(
-        tap((code) => {
-          this.equipmentTypeCode = code;
-        }),
-      )
-      .subscribe();
+    this.equipmentTypeCode = this.data.obj.classifier.equipmentType.code;
     this.country = this.data.obj.classifier.country.name;
-    this.countryService
-      .getCountryCodeByName(this.country)
-      .pipe(
-        tap((code) => {
-          this.countryCode = code;
-        }),
-      )
-      .subscribe();
+    this.countryCode = this.data.obj.classifier.country.code;
     this.province = this.data.obj.province.name;
     this.brand = this.data.obj.classifier.brand.name;
     this.model = this.data.obj.classifier.model.name;
-    this.modelService
-      .getModelCodeByName(this.model)
-      .pipe(
-        tap((code) => {
-          this.brandModelCode = code;
-        }),
-      )
-      .subscribe();
+    this.brandModelCode = this.data.obj.classifier.model.code;
     this.serial = this.data.obj.sNumber;
     this.manofactureYear = this.data.obj.manofactureYear;
     this.startUp = this.data.obj.startUp;
@@ -236,34 +246,38 @@ export class PlanillaComponent implements OnInit {
     this.currentSituation = this.data.obj.currentSituation.name;
     this.initialValue = this.data.obj.initialValue;
     this.legalPerson = this.data.obj.legalPerson.name;
+    this.observations = this.data.obj.observation;
 
+    //Engine Data
+    this.lastEquipmentEngine = this.data.obj.equipmentEngine.at(
+      this.data.obj.equipmentEngine.lenght - 1,
+    );
+    this.lastEquipmentWheel = this.data.obj.equipmentWheel.at(
+      this.data.obj.equipmentWheel.lenght - 1,
+    );
+    this.lastEquipmentBattery = this.data.obj.equipmentBattery.at(
+      this.data.obj.equipmentBattery.lenght - 1,
+    );
+
+    this.equipmentWheelCant = this.data.obj.equipmentWheel.length;
+    this.equipmentBatteryCant = this.data.obj.equipmentBattery.length;
+
+    if (
+      this.data.obj.equipmentEngine.length !== 0 &&
+      this.data.obj.equipmentWheel.length !== 0 &&
+      this.data.obj.equipmentBattery.length !== 0
+    ) {
+      this.equipmentEngineBrandModel = this.lastEquipmentEngine.brandModel;
+      this.equipmentEngineSerialNumber = this.lastEquipmentEngine.serialNumber;
+      this.equipmentEngineType = this.lastEquipmentEngine.engineType.name;
+      this.equipmentWheelMeasure = this.lastEquipmentWheel.measure;
+      // this.equipmentBatteryMeasure = this.lastEquipmentBattery.
+    }
+
+    //People Data
     this.peopleService.findAllPagination().subscribe((paginateOutDTO) => {
       this.peopleList = paginateOutDTO.items;
     });
-
-    if (this.data.obj.technicalState.name == 'Bueno') {
-      this.isCheckedT1 = true;
-    }
-
-    if (this.data.obj.technicalState.name == 'Regular') {
-      this.isCheckedT2 = true;
-    }
-
-    if (this.data.obj.technicalState.name == 'Malo') {
-      this.isCheckedT3 = true;
-    }
-
-    if (this.data.obj.currentSituation.name == 'Producción') {
-      this.isCheckedS1 = true;
-    }
-
-    if (this.data.obj.currentSituation.name == 'Conservación') {
-      this.isCheckedS2 = true;
-    }
-
-    if (this.data.obj.currentSituation.name == 'Proceso de Baja') {
-      this.isCheckedS3 = true;
-    }
 
     if (this.data.obj.original == true) {
       this.isOriginal = true;
@@ -294,25 +308,53 @@ export class PlanillaComponent implements OnInit {
 
   technicalStateValue() {
     if (this.technicalState == 'Bueno') {
+      this.isCheckedT1 = true;
       this.buenoX = 'X';
     }
     if (this.technicalState == 'Regular') {
+      this.isCheckedT2 = true;
       this.regularX = 'X';
     }
     if (this.technicalState == 'Malo') {
+      this.isCheckedT3 = true;
       this.maloX = 'X';
     }
   }
 
   currentSituationValue() {
     if (this.currentSituation == 'Producción') {
+      this.isCheckedS1 = true;
       this.prodX = 'X';
     }
     if (this.technicalState == 'Conservación') {
+      this.isCheckedS2 = true;
       this.consX = 'X';
     }
     if (this.technicalState == 'Proceso de Baja') {
+      this.isCheckedS3 = true;
       this.bajaX = 'X';
+    }
+  }
+
+  equipmentEngineTypeFunction() {
+    if (this.equipmentEngineType.toLowerCase() === 'gasolina') {
+      this.isEquipmentEngineTypeChecked1 = true;
+      this.petrol = 'X';
+    } else if (this.equipmentEngineType.toLowerCase() === 'diesel') {
+      this.isEquipmentEngineTypeChecked2 = true;
+      this.diesel = 'X';
+    } else if (this.equipmentEngineType.toLowerCase() === 'eléctrico') {
+      this.isEquipmentEngineTypeChecked3 = true;
+      this.electric = 'X';
+    } else if (this.equipmentEngineType.toLowerCase() === 'neumático') {
+      this.isEquipmentEngineTypeChecked4 = true;
+      this.pneumatic = 'X';
+    } else if (this.equipmentEngineType.toLowerCase() === 'hidraúlico') {
+      this.isEquipmentEngineTypeChecked5 = true;
+      this.hydraulic = 'X';
+    } else if (this.equipmentEngineType.toLowerCase() !== '') {
+      this.isEquipmentEngineTypeChecked6 = true;
+      this.other = 'X';
     }
   }
 
@@ -710,36 +752,53 @@ export class PlanillaComponent implements OnInit {
               ],
               [
                 {
-                  text: 'GASOLINA: ',
+                  text: 'GASOLINA: ' + this.petrol,
                   colSpan: 1,
                   rowSpan: 1,
                   alignment: 'left',
                 },
                 { text: 'DIESEL: ', colSpan: 1, rowSpan: 1, alignment: 'left' },
                 {
-                  text: 'ELÉCTRICO: ',
+                  text: 'ELÉCTRICO: ' + this.electric,
                   colSpan: 1,
                   rowSpan: 1,
                   alignment: 'left',
                 },
                 {
-                  text: 'NEUMÁTICO: ',
+                  text: 'NEUMÁTICO: ' + this.pneumatic,
                   colSpan: 2,
                   rowSpan: 1,
                   alignment: 'left',
                 },
                 {},
                 {
-                  text: 'HIDRÁULICO: ',
+                  text: 'HIDRÁULICO: ' + this.hydraulic,
                   colSpan: 2,
                   rowSpan: 1,
                   alignment: 'left',
                 },
                 {},
-                { text: 'OTROS: ', colSpan: 1, rowSpan: 1, alignment: 'left' },
+                {
+                  text: 'OTROS: ' + this.other,
+                  colSpan: 1,
+                  rowSpan: 1,
+                  alignment: 'left',
+                },
               ],
-              [{ text: 'MARCA/MODELO MOTOR', colSpan: 8, alignment: 'left' }],
-              [{ text: 'No.MOTOR', colSpan: 8, alignment: 'left' }],
+              [
+                {
+                  text: 'MARCA/MODELO MOTOR: ' + this.equipmentEngineBrandModel,
+                  colSpan: 8,
+                  alignment: 'left',
+                },
+              ],
+              [
+                {
+                  text: 'No.MOTOR: ' + this.equipmentEngineSerialNumber,
+                  colSpan: 8,
+                  alignment: 'left',
+                },
+              ],
               [
                 {
                   text: 'NEUMÁTICOS: ',
@@ -751,14 +810,14 @@ export class PlanillaComponent implements OnInit {
                 {},
                 {},
                 {
-                  text: 'CANTIDAD: ',
+                  text: 'CANTIDAD: ' + this.equipmentWheelCant,
                   colSpan: 2,
                   rowSpan: 1,
                   alignment: 'left',
                 },
                 {},
                 {
-                  text: 'MEDIDAS: ',
+                  text: 'MEDIDAS: ' + this.equipmentWheelMeasure,
                   colSpan: 3,
                   rowSpan: 1,
                   alignment: 'left',
@@ -777,14 +836,14 @@ export class PlanillaComponent implements OnInit {
                 {},
                 {},
                 {
-                  text: 'CANTIDAD: ',
+                  text: 'CANTIDAD: ' + this.equipmentBatteryCant,
                   colSpan: 2,
                   rowSpan: 1,
                   alignment: 'left',
                 },
                 {},
                 {
-                  text: 'MEDIDAS: ',
+                  text: 'MEDIDAS: ' + this.equipmentBatteryMeasure,
                   colSpan: 3,
                   rowSpan: 1,
                   alignment: 'left',
@@ -812,7 +871,13 @@ export class PlanillaComponent implements OnInit {
                 {},
                 {},
               ],
-              [{ text: 'OBSERVACIONES: ', colSpan: 8, alignment: 'left' }],
+              [
+                {
+                  text: 'OBSERVACIONES: ' + this.observations,
+                  colSpan: 8,
+                  alignment: 'left',
+                },
+              ],
               [
                 {
                   text: 'NOMBRES DE LOS EJECUTANTES: ' + this.performersNames,
