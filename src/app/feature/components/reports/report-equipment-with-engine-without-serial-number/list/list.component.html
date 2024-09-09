@@ -1,1 +1,43 @@
-<p>list works!</p>
+<mat-card>
+  <mat-card-content>
+    <div style="padding-left: 98%;">
+      <button mat-icon-button color="primary" class="left-space btn-width">
+        <mat-icon>print</mat-icon>
+      </button>
+    </div>
+
+    <mat-tab-group mat-stretch-tabs="false" mat-align-tabs="start" animationDuration="0ms">
+      <mat-tab label="Carátula">
+        <mat-card class="cardOF">
+          <p></p>
+          <mat-card-title class="tittleOF">MICONS</mat-card-title>
+          <mat-card-title class="tittleOF">Dirección de Equipos</mat-card-title>
+          <mat-card-title class="tittleOF2">Equipos por motor sin no. de serie</mat-card-title>
+        </mat-card>
+
+        <mat-card>
+          <mat-card-title class="subttileOF"> Fecha: {{ formattedCurrentDate }} </mat-card-title>
+          <mat-card-title class="subttileOF"> Entidades: </mat-card-title>
+          <mat-card-title class="subttileOF">
+            Incluye entidades subordinadas:
+          </mat-card-title>
+        </mat-card>
+      </mat-tab>
+      <mat-tab label="Equipos por motor sin no. de serie">
+        <p></p>
+        <ng-container *ngIf="data.data.length > 0">
+          <ai-normal-grid
+            [data]="data"
+            [tableFields]="tableFields"
+            [tableTotal]="tableTotal"
+            [tableSettings]="tableConfig"
+            [partial]="partial"
+            [customHeader]="customHeader"
+            [customTotal]="customTotal"
+          >
+          </ai-normal-grid>
+        </ng-container>
+      </mat-tab>
+    </mat-tab-group>
+  </mat-card-content>
+</mat-card>

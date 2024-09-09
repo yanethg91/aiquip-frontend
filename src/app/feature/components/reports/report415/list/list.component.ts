@@ -205,6 +205,7 @@ export class ListComponent {
 
   // Same as above but use in partial calcs
   getPartial(data: any, field: string, checkField: string) {
+    console.log(data);
     let index = this.exampleData.data.indexOf(data);
     let total = 0;
     while (

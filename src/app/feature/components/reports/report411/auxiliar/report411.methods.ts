@@ -12,7 +12,7 @@ export function getPartial<T>(
   while (
     index >= 0 &&
     (originalData as any)[index][checkField] == data[checkField]
-    ) {
+  ) {
     total += 1;
     index--;
   }
@@ -31,7 +31,7 @@ export function getMany<T>(
   while (
     index >= 0 &&
     (originalData as any)[index][checkField] == data[checkField]
-    ) {
+  ) {
     total += (originalData as any)[index].count;
     index--;
   }
