@@ -15,8 +15,8 @@ import {
   EQUIPMENT_BY_EQUIPMENT_TYPE_TOTAL_ROW_CALC,
 } from '@feature/components/reports/report406/auxiliar/report406-auxiliar';
 import { EQUIPMENT_BY_EQUIPMENT_TYPE_TABLE_CONFIG } from '@feature/components/reports/report406/auxiliar/report406-config';
-import { IReport406Interface } from '@feature/components/reports/report406/auxiliar/report406-interface';
 import { Report406Service } from '../report406.service';
+import { IReport406FieldsInterface } from '@feature/components/reports/report406/auxiliar/report406-interface';
 
 @Component({
   selector: 'ai-list-equipment',
@@ -40,11 +40,11 @@ export class ListComponent {
 
   partial: ITablePartialCalc = {
     totalPartial: EQUIPMENT_BY_EQUIPMENT_TYPE_PARTIAL_ROW_CALC(
-      this.data.data as IReport406Interface[],
+      this.data.data as IReport406FieldsInterface[],
     ),
 
     tableTotal: EQUIPMENT_BY_EQUIPMENT_TYPE_TOTAL_ROW_CALC(
-      this.data.data as IReport406Interface[],
+      this.data.data as IReport406FieldsInterface[],
     ),
   };
 
@@ -107,10 +107,10 @@ export class ListComponent {
 
       this.partial = {
         totalPartial: EQUIPMENT_BY_EQUIPMENT_TYPE_PARTIAL_ROW_CALC(
-          this.data.data as IReport406Interface[],
+          this.data.data as IReport406FieldsInterface[],
         ),
         tableTotal: EQUIPMENT_BY_EQUIPMENT_TYPE_TOTAL_ROW_CALC(
-          this.data.data as IReport406Interface[],
+          this.data.data as IReport406FieldsInterface[],
         ),
       };
     });
