@@ -7,8 +7,8 @@ import {
   ISorting,
 } from '@shared/components/data-grid/component/interface';
 import { map } from 'rxjs';
-import { IReport406Interface } from '@feature/components/reports/report406/auxiliar/report406-interface';
 import { GET_ALL_EQUIPMENTS_BY_EQUIPMENT_TYPE } from '@feature/components/reports/report406/report406.queries';
+import { IReport406Data } from '@feature/components/reports/report406/auxiliar/report406-interface';
 
 @Injectable({
   providedIn: 'root',
@@ -43,7 +43,7 @@ export class Report406Service {
 
     return this.apollo
       .watchQuery<{
-        getEquipment: IPaginateOutDTO<IReport406Interface>;
+        getEquipment: IPaginateOutDTO<IReport406Data>;
       }>({
         query: GET_ALL_EQUIPMENTS_BY_EQUIPMENT_TYPE,
         variables: {
