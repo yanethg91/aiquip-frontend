@@ -1,1 +1,9 @@
 @use "../../report415/list/list.component";
+
+.mat-tab-header {
+  border: none !important;
+}
+
+.example-stretched-tabs {
+  max-width: 800px;
+}

@@ -16,7 +16,6 @@ import {
   ITablePartialCalc,
 } from '@shared/components/normal-grid/interfaces/table-data.interface';
 import { IDepreciationInterface } from '@feature/components/reports/report-depreciation/auxiliar/depreciation.interface';
-import { EQUIPMENT_TABLE_CONFIG } from '@feature/components/reports/report-107/list/auxiliar/equipment-without-serial.config';
 import { ReportDepreciationService } from '@feature/components/reports/report-depreciation/report-depreciation.service';
 
 @Component({
@@ -29,6 +28,9 @@ export class ListComponent {
   tableFields: ITableFields[] = DEPRECIATION_TABLE_FIELDS;
   tableTotal: ITablePartial[] = DEPRECIATION_PARTIAL_ROW;
   tableConfig: Partial<ITableSettings> = DEPRECIATION_TABLE_CONFIG;
+
+  currentDate: Date;
+  formattedCurrentDate: string;
 
   data: ITableDataInterface = {
     data: [],
@@ -44,6 +46,14 @@ export class ListComponent {
   };
 
   constructor(private readonly reportService: ReportDepreciationService) {
+    this.currentDate = new Date();
+    this.formattedCurrentDate = this.currentDate.toLocaleDateString('es-ES', {
+      weekday: 'long', //día de la semana
+      day: 'numeric', // día del mes
+      month: 'long', // mes
+      year: 'numeric', // año
+    });
+
     this.reportService.findAllPagination(0, -1).subscribe((data) => {
       for (const dataum of data.items) {
         this.data.data.push({
@@ -90,11 +100,11 @@ export class ListComponent {
     }
     if (
       !this.lastValueInTable.has(
-        data[EQUIPMENT_TABLE_CONFIG.groupByField!] as string,
+        data[DEPRECIATION_TABLE_CONFIG.groupByField!] as string,
       )
     ) {
       this.lastValueInTable.add(
-        data[EQUIPMENT_TABLE_CONFIG.groupByField!] as string,
+        data[DEPRECIATION_TABLE_CONFIG.groupByField!] as string,
       );
       return true;
     } else {
@@ -107,8 +117,8 @@ export class ListComponent {
       return true;
     }
     if (
-      this.data.data[index + 1][EQUIPMENT_TABLE_CONFIG.groupByField!] ==
-      data[EQUIPMENT_TABLE_CONFIG.groupByField!]
+      this.data.data[index + 1][DEPRECIATION_TABLE_CONFIG.groupByField!] ==
+      data[DEPRECIATION_TABLE_CONFIG.groupByField!]
     ) {
       return false;
     } else {

@@ -42,3 +42,46 @@ mat-select {
 .full-width {
   width: 100%;
 }
+
+.legalperson-chip-list {
+  width: 100%;
+}
+
+.mat-chip-grid {
+  margin-top: 8px;
+}
+
+/* Optional: Style the chips */
+.mat-chip {
+  background-color: #e0e0e0;
+  color: rgba(0, 0, 0, 0.87);
+  font-size: 14px;
+  height: 32px;
+  padding-left: 12px;
+  padding-right: 12px;
+}
+
+.scrollable-chip-grid {
+  max-height: 200px; // Adjust this value based on your needs
+  overflow-y: auto;
+  border: none;
+  padding: 10px;
+  margin-bottom: 20px;
+}
+
+.scrollable-chip-grid::-webkit-scrollbar {
+  width: 8px;
+}
+
+.scrollable-chip-grid::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+.scrollable-chip-grid::-webkit-scrollbar-thumb {
+  background: #888;
+  border-radius: 4px;
+}
+
+.scrollable-chip-grid::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}

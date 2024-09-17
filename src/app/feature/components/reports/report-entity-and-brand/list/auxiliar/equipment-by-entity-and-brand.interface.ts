@@ -6,6 +6,7 @@ export interface IEquipmentByEntityAndBrandInterface {
 
 export interface IEquipmentReportData {
   legalPerson: {
+    registryCode: string;
     name: string;
   };
   classifier: {

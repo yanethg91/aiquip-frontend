@@ -232,6 +232,13 @@ const routes: Routes = [
                 '../components/reports/report-unsuscribe-request/report-unsuscribe-request.module'
               ).then((m) => m.ReportUnsuscribeRequestModule),
           },
+          {
+            path: 'report-filtered-fields',
+            loadChildren: () =>
+              import(
+                '../components/reports/report-filtered-fields/report-filtered-fields.module'
+              ).then((m) => m.ReportFilteredFieldsModule),
+          },
         ],
       },
       {

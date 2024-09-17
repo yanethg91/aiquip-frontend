@@ -256,6 +256,23 @@ export class DataGridComponent<T extends { id: string }>
     return numSelected === this.resultsLength;
   }
 
+  // Method for put data in filter
+  addDataToFilter(key: string, item: any, remove = false) {
+    let dataIndex = -1;
+    this.displayedColumns.forEach((data, index) => {
+      if (data.includes(key) && dataIndex == -1) {
+        dataIndex = index - (this.selectColumn ? 1 : 0);
+      }
+    });
+    if (dataIndex >= 0) {
+      const tableData = this.filtersState.controls[dataIndex].value;
+      this.filtersState.controls[dataIndex].setValue({
+        ...tableData,
+        filterData: !remove ? item : '',
+      });
+    }
+  }
+
   /** Whether the number of selected elements matches the total number of rows in actually page. */
   isAllSelectedInActuallyPage(): boolean {
     for (const i of this.data) {

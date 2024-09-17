@@ -1,11 +1,23 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
+import {
+  Component,
+  ElementRef,
+  inject,
+  OnInit,
+  ViewChild,
+} from '@angular/core';
+import { ReportFilteringPresenterService } from '@feature/components/reports/reports-filtering/presenter/report-filtering.presenter.service';
+import { ReportFilteringService } from '@feature/components/reports/reports-filtering/report-filtering.service';
+import { ILegalPersonInterface } from '@feature/components/reports/reports-filtering/interface/i-legal-person.interface';
+import { COMMA, ENTER } from '@angular/cdk/keycodes';
 import { FormBuilder, FormControl, FormGroup } from '@angular/forms';
-import { MatOption } from '@angular/material/autocomplete';
-
-interface ILegalPerson {
-  id: string;
-  name: string;
-}
+import { Observable } from 'rxjs/internal/Observable';
+import { startWith } from 'rxjs/operators';
+import { map } from 'rxjs';
+import { LiveAnnouncer } from '@angular/cdk/a11y';
+import { MatChipInputEvent } from '@angular/material/chips';
+import { MatAutocompleteSelectedEvent } from '@angular/material/autocomplete';
+import { Router } from '@angular/router';
+import { ReportEquipmentWithEngineWithoutSerialNumberService } from '@feature/components/reports/report-equipment-with-engine-without-serial-number/report-equipment-with-engine-without-serial-number.service';
 
 @Component({
   selector: 'ai-list-equipment',
@@ -13,55 +25,147 @@ interface ILegalPerson {
   styleUrls: ['./list.component.scss'],
 })
 export class ListComponent implements OnInit {
-  @ViewChild('allSelected') allSelected!: MatOption;
-  legalPersonControl = new FormControl<ILegalPerson | null>(null);
-  selectFormControl = new FormControl('');
-  selectedOptions: any[] = [];
-  formGroup!: FormGroup;
+  allLegalPersons: ILegalPersonInterface[] = [];
 
-  legalPersons: ILegalPerson[] = [
-    {
-      id: '00044039-8380-4be6-8f25-3c3ba0457205',
-      name: 'COOPERATIVA LA CASONA DE 17',
-    },
-    { id: '0014881a-085c-45f4-9a11-4e82c9fd025a', name: 'Virturo Acosta' },
-    {
-      id: '00161398-23ca-4642-b51e-9b3177ef5981',
-      name: 'COOPERATIVA LA BODEGA',
-    },
-    {
-      id: '001f12ad-9507-4812-9df0-2bb5eab1c2ce',
-      name: 'EMPRESA PROVINCIAL DE SUMINISTROS DE ALIMENTOS DE CIUDAD DE LA HABANA',
-    },
-    { id: '00255453-477e-4dbe-8fff-98099185fe27', name: 'MARIO ALARCON' },
-  ];
+  separatorKeysCodes: number[] = [ENTER, COMMA];
+  legalPersonCtrl = new FormControl('');
 
-  constructor(private fb: FormBuilder) {}
+  filteredLegalPersons: Observable<ILegalPersonInterface[]> | undefined;
+  initialLegalPersons: ILegalPersonInterface[] = [];
 
-  ngOnInit(): void {
-    this.formGroup = this.fb.group({
-      selectedOptions: [[]],
+  @ViewChild('legalPersonInput')
+  legalPersonInput!: ElementRef<HTMLInputElement>;
+
+  announcer = inject(LiveAnnouncer);
+
+  public readonly formPresenter: ReportFilteringPresenterService = inject(
+    ReportFilteringPresenterService,
+  );
+
+  reportForm: FormGroup;
+  checkFormGroup: FormGroup;
+
+  constructor(
+    private service: ReportFilteringService,
+    private router: Router,
+    private fb: FormBuilder,
+    private serviceEqWithoutSerialNum: ReportEquipmentWithEngineWithoutSerialNumberService,
+  ) {
+    this.formPresenter.loadLegalPerson();
+    this.service.findAllPagination(0, -1).subscribe((data) => {
+      this.allLegalPersons = data.items;
+    });
+    this.reportForm = this.fb.group({
+      selectedReport: [''],
+    });
+    this.checkFormGroup = this.fb.group({
+      includeSubordinateEntities: false,
     });
   }
 
-  toggleAllSelection() {
-    if (this.allSelected.selected) {
-      this.formGroup.get('selectedOptions')?.setValue([...this.legalPersons]);
-    } else {
-      this.formGroup
-        .get('selectedOptions')
-        ?.setValue([...this.selectedOptions]);
+  ngOnInit(): void {
+    this.filteredLegalPersons = this.legalPersonCtrl.valueChanges.pipe(
+      startWith(null),
+      map((legalPerson: string | null) =>
+        legalPerson ? this.filter(legalPerson) : this.allLegalPersons.slice(),
+      ),
+    );
+  }
+
+  add(event: MatChipInputEvent) {
+    console.log(event);
+    const value = (event.value || '').trim();
+    if (value) {
+      this.initialLegalPersons.push({ id: event.value, name: value });
+    }
+    event.chipInput.clear();
+    this.legalPersonCtrl.setValue(null);
+  }
+
+  remove(legalPerson: ILegalPersonInterface) {
+    const index = this.initialLegalPersons.findIndex(
+      (item) => item.name === legalPerson.name,
+    );
+    if (index >= 0) {
+      this.initialLegalPersons.splice(index, 1);
+      this.announcer.announce(`Eliminado ${legalPerson.name}`);
     }
   }
 
-  getSelectedLegalPersons() {
-    if (this.allSelected.selected) {
-      console.log(
-        'Todas las Entidades seleccionadas: ',
-        this.formGroup.get('selectedOptions')?.value,
-      );
-    } else {
-      console.log('Entidades seleccionadas: ', this.selectedOptions);
+  selected(event: MatAutocompleteSelectedEvent) {
+    this.initialLegalPersons.push({
+      id: event.option.value,
+      name: event.option.viewValue,
+    });
+    this.legalPersonInput.nativeElement.value = '';
+    this.legalPersonCtrl.setValue(null);
+  }
+
+  onRadioChange() {
+    console.log(
+      'Radio seleccionado: ',
+      this.reportForm.get('selectedReport')?.value,
+    );
+  }
+
+  onSubmitReportByOptionSelected() {
+    console.log('Entidades seleccionadas: ', this.initialLegalPersons);
+    const selectedValue = this.reportForm.get('selectedReport')?.value;
+    console.log('Reporte sel: ', selectedValue);
+    const includeSubordinates = this.checkFormGroup.get(
+      'includeSubordinateEntities',
+    )?.value;
+    console.log('Incluye subordinados: ', includeSubordinates);
+    switch (selectedValue) {
+      case '1':
+        this.router.navigate(['reports/report406']);
+        break;
+      case '2':
+        this.router.navigate(['reports/report411']);
+        break;
+      case '3':
+        this.router.navigate(['reports/report415']);
+        break;
+      case '4':
+        this.router.navigate(['reports/reportEntityAndBrand']);
+        break;
+      case '5':
+        this.router.navigate(['reports/report-equipments-by-engine-type']);
+        break;
+      case '6':
+        this.router.navigate([
+          'reports/report-equipments-with-engine-without-serial-number',
+        ]);
+        this.serviceEqWithoutSerialNum.setSelectedEntities(
+          this.initialLegalPersons,
+        );
+        this.serviceEqWithoutSerialNum.setIncludeSubordinateEntities(
+          includeSubordinates,
+        );
+        break;
+      case '7':
+        break;
+      case '8':
+        break;
+      case '9':
+        this.router.navigate(['reports/report-unsuscribe-request']);
+        break;
+      case '10':
+        break;
+      case '11':
+        this.router.navigate(['reports/report-depreciation']);
+        break;
     }
+  }
+
+  private filter(value: string): ILegalPersonInterface[] {
+    const filterValue = value.toLowerCase();
+    return this.allLegalPersons.filter((legalPerson) =>
+      legalPerson.name.toLowerCase().includes(filterValue),
+    );
+  }
+
+  trackLegalPerson(index: number, item: ILegalPersonInterface): string {
+    return item.name;
   }
 }
