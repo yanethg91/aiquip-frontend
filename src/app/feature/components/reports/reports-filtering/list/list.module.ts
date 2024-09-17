@@ -21,6 +21,10 @@ import { MatRadioModule } from '@angular/material/radio';
 import { MatSelectModule } from '@angular/material/select';
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import { FlexLayoutModule } from '@angular/flex-layout';
+import { AutoCompleteModule } from '@shared/auto-complete/auto-complete.module';
+
+import { MatAutocompleteModule } from '@angular/material/autocomplete';
+import { MatChipsModule } from '@angular/material/chips';
 
 @NgModule({
   declarations: [ListComponent],
@@ -43,6 +47,9 @@ import { FlexLayoutModule } from '@angular/flex-layout';
     MatSelectModule,
     MatCheckboxModule,
     FlexLayoutModule,
+    AutoCompleteModule,
+    MatAutocompleteModule,
+    MatChipsModule
   ],
   exports: [ListComponent],
 })

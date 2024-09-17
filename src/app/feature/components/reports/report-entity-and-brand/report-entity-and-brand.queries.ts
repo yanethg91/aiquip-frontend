@@ -15,6 +15,7 @@ export const GET_ALL_EQUIPMENT = gql`
         }
         legalPerson {
           name
+          registryCode
         }
       }
     }

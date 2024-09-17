@@ -32,6 +32,9 @@ export class ListComponent {
 
   tableConfig: Partial<ITableSettings> = EQUIPMENT_TABLE_CONFIG;
 
+  currentDate: Date;
+  formattedCurrentDate: string;
+
   data: ITableDataInterface = {
     data: [],
   };
@@ -46,11 +49,28 @@ export class ListComponent {
   };
 
   constructor(private readonly reportService: ReportEntityAndBrandService) {
+    this.currentDate = new Date();
+    this.formattedCurrentDate = this.currentDate.toLocaleDateString('es-ES', {
+      weekday: 'long', //día de la semana
+      day: 'numeric', // día del mes
+      month: 'long', // mes
+      year: 'numeric', // año
+    });
+
     this.reportService.findAllPagination(0, -1).subscribe((data) => {
       for (const datum of data.items) {
-        const existingIndex = this.data.data.findIndex(
-          (item: any) => item.legalPerson === datum.legalPerson.name,
-        );
+        // const existingIndex = this.data.data.findIndex(
+        //   (item: any) => item.legalPerson === datum.legalPerson.name,
+        //   (item: any) => item.legalPerson === datum.legalPerson.registryCode,
+        // );
+
+        const existingIndex = this.data.data.findIndex((item: any) => {
+          return (
+            item?.legalPerson === datum?.legalPerson?.name ||
+            (datum?.legalPerson?.registryCode != null &&
+              item?.legalPerson === datum?.legalPerson.registryCode)
+          );
+        });
 
         if (existingIndex !== -1) {
           this.data.data[existingIndex].count++;
