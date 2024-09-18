@@ -135,6 +135,10 @@ export class MenuItems {
               route: 'reports/report415',
             },
             {
+              displayName: 'Equipos con No. Inventario repetido',
+              route: 'reports/reportRepeatedInventoryNumber',
+            },
+            {
               displayName: 'Equipos por entidad y marca',
               route: 'reports/reportEntityAndBrand',
             },
