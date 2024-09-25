@@ -1,13 +1,22 @@
 import { Component } from '@angular/core';
-import {
-  ITableDataInterface,
-  ITablePartialCalc,
-} from '@shared/components/normal-grid/interfaces/table-data.interface';
+import { Report415Service } from '@feature/components/reports/report415/report415-service';
 import {
   ITableFields,
   ITablePartial,
   ITableSettings,
 } from '@shared/components/normal-grid/interfaces/table-options.interface';
+import {
+  EQUIPMENT_PARTIAL_ROW_CALC_REPORT415,
+  EQUIPMENT_TOTAL_ROW_CALC_REPORT415,
+  EQUIPMENT_PARTIAL_ROW_REPORT415,
+  EQUIPMENT_TABLE_FIELDS_REPORT415,
+} from '@feature/components/reports/report415/auxiliar/report415-auxiliar';
+import { EQUIPMENT_TABLE_CONFIG_REPORT415 } from '@feature/components/reports/report415/auxiliar/report415-config';
+import {
+  ITableDataInterface,
+  ITablePartialCalc,
+} from '@shared/components/normal-grid/interfaces/table-data.interface';
+import { IReport415FieldsInterface } from '@feature/components/reports/report415/auxiliar/report415-interface';
 
 @Component({
   selector: 'ai-list-equipment',
@@ -15,226 +24,264 @@ import {
   styleUrls: ['./list.component.scss'],
 })
 export class ListComponent {
-  // Value to group the info
+  //System-Date
+  currentDate: Date;
+  currentDateFormated: string;
+  currentYear = new Date().getFullYear();
+
+  //Data
   lastValueInTable = new Set<string>();
+  tableFields: ITableFields[] = EQUIPMENT_TABLE_FIELDS_REPORT415;
+  tableTotal: ITablePartial[] = EQUIPMENT_PARTIAL_ROW_REPORT415;
+  tableConfig: Partial<ITableSettings> = EQUIPMENT_TABLE_CONFIG_REPORT415;
 
-  // Table Headers
-  tableFields: ITableFields[] = [
-    {
-      field: 'id',
-      label: 'id',
-      sort: false, // Doesn't work yet
-      filter: false, // Doesn't work yet
-      type: 'string', // Doesn't work yet
-      width: 10,
-      position: 'left',
-    },
-    {
-      field: 'initialValue',
-      label: 'initialValue',
-      sort: false,
-      filter: false,
-      type: 'string',
-      width: 10,
-      position: 'right',
-    },
-    {
-      field: 'depreciationValue',
-      label: 'depreciationValue',
-      sort: false,
-      filter: false,
-      type: 'string',
-      width: 10,
-      position: 'right',
-    },
-    {
-      field: 'serie',
-      label: 'serie',
-      sort: false,
-      filter: false,
-      type: 'string',
-      width: 10,
-      position: 'left',
-    },
-    {
-      field: 'actualSituation',
-      label: 'actualSituation',
-      sort: false,
-      filter: false,
-      type: 'string',
-      width: 10,
-      position: 'left',
-    },
-    {
-      field: 'codReeup',
-      label: 'codReeup',
-      sort: false,
-      filter: false,
-      type: 'string',
-      width: 10,
-      position: 'left',
-    },
-    {
-      field: 'entity',
-      label: 'entity',
-      sort: false,
-      filter: false,
-      type: 'string',
-      width: 10,
-      position: 'left',
-    },
-    {
-      field: 'ownerEntity',
-      label: 'ownerEntity',
-      sort: false,
-      filter: false,
-      type: 'string',
-      width: 10,
-      position: 'left',
-    },
-    {
-      field: 'ownerOrganism',
-      label: 'ownerOrganism',
-      sort: false,
-      filter: false,
-      type: 'string',
-      width: 10,
-      position: 'left',
-    },
-  ];
-
-  // Calc row header
-  tableTotal: ITablePartial[] = [
-    { field: 'initialValueCalc', label: 'initialValue' },
-    { field: 'depreciationValueCalc', label: 'depreciationValue' },
-    { field: 'serieCalc', label: 'serieCalc' },
-    { field: 'actualSituationCalc', label: 'actualSituationCalc' },
-    { field: 'codReeupCalc', label: 'codReeupCalc' },
-    { field: 'entityCalc', label: 'entityCalc' },
-    { field: 'ownerEntityCalc', label: 'ownerEntityCalc' },
-    { field: 'ownerOrganismCalc', label: 'ownerOrganismCalc' },
-  ];
-
-  // Table Config
-  tableConfig: Partial<ITableSettings> = {
-    groupByField: 'entity',
-    showInitialGroup: true,
-    showPartialTotal: true,
-    showFooter: true,
-  };
-
-  exampleData: ITableDataInterface = {
-    data: [
-      // Data to show in table
-      {
-        id: 1,
-        initialValue: 1,
-        depreciationValue: 2,
-        serie: '11111',
-        actualSituation: 'PROD',
-        codReeup: '12222',
-        entity: 'azure',
-        ownerEntity: 'az',
-        ownerOrganism: 'lol',
-      },
-      {
-        id: 2,
-        initialValue: 5,
-        depreciationValue: 10,
-        serie: '11112',
-        actualSituation: 'PROD',
-        codReeup: '12222',
-        entity: 'azure',
-        ownerEntity: 'az',
-        ownerOrganism: 'lol',
-      },
-      {
-        id: 3,
-        initialValue: 5,
-        depreciationValue: 10,
-        serie: '11112',
-        actualSituation: 'PROD',
-        codReeup: '12222',
-        entity: 'azure2',
-        ownerEntity: 'az',
-        ownerOrganism: 'lol',
-      },
-      {
-        id: 4,
-        initialValue: 10,
-        depreciationValue: 22,
-        serie: '11112',
-        actualSituation: 'PROD',
-        codReeup: '12222',
-        entity: 'azure2',
-        ownerEntity: 'az',
-        ownerOrganism: 'lol',
-      },
-    ],
+  data: ITableDataInterface = {
+    data: [],
   };
 
   partial: ITablePartialCalc = {
-    totalPartial: {
-      initialValueCalc: (data: any) => {
-        return this.getPartial(data, 'initialValue', 'entity').toString();
-      },
-      depreciationValueCalc: (data: any) => {
-        return this.getPartial(data, 'depreciationValue', 'entity').toString();
-      },
-    },
-    // Total Clacs Int table. Please use the same name as above and add Total at the end
-    tableTotal: {
-      initialValueCalcTotal: () => {
-        return this.getTotal('initialValue').toString();
-      },
-      depreciationValueCalcTotal: () => {
-        return this.getTotal('depreciationValue').toString();
-      },
-    },
+    totalPartial: EQUIPMENT_PARTIAL_ROW_CALC_REPORT415(
+      this.data.data as IReport415FieldsInterface[],
+    ),
+
+    tableTotal: EQUIPMENT_TOTAL_ROW_CALC_REPORT415(
+      this.data.data as IReport415FieldsInterface[],
+    ),
   };
-  // Partials Calcs in table
 
-  // Method to get a specific total value from a column
-  getTotal(field: string) {
-    let total = 0;
-    for (const element of this.exampleData.data) {
-      total += element[field];
-    }
-    return total;
+  constructor(private readonly reportService: Report415Service) {
+    //Date and format
+    this.currentDate = new Date();
+    this.currentDateFormated = this.currentDate.toLocaleDateString('es-ES', {
+      weekday: 'long', //día de la semana
+      day: 'numeric', // día del mes
+      month: 'long', // mes
+      year: 'numeric', // año
+    });
+
+    //Data
+    this.reportService.findAllPagination(0, -1).subscribe((data) => {
+      for (let i = 0; i < data.items.length; i++) {
+        const datum = data.items[i];
+
+        // Checking if the equipment code exists
+        const existingCode = this.data.data.findIndex(
+          (item: any) => item.code === datum.classifier.equipmentType.code,
+        );
+
+        let targetIndex;
+
+        if (existingCode !== -1) {
+          targetIndex = existingCode;
+          this.data.data[existingCode].equipmentCount++;
+
+          const equipmentCount = this.data.data[existingCode].equipmentCount;
+
+          // Update useLife average
+          const totalUseLife = this.data.data[existingCode].totalUseLife || 0;
+          this.data.data[existingCode].totalUseLife =
+            totalUseLife + datum.useLife;
+          this.data.data[existingCode].avgUseLife = parseFloat(
+            (
+              this.data.data[existingCode].totalUseLife / equipmentCount
+            ).toFixed(2),
+          );
+
+          // Update fundamental average
+          const totalfundamental =
+            this.data.data[existingCode].totalfundamental || 0;
+          this.data.data[existingCode].totalfundamental =
+            totalfundamental + datum.fundamental;
+          this.data.data[existingCode].avgFundamental = parseFloat(
+            (
+              this.data.data[existingCode].totalfundamental / equipmentCount
+            ).toFixed(2),
+          );
+
+          // Update age average
+          const totalAge = this.data.data[existingCode].totalAge || 0;
+
+          this.data.data[existingCode].totalAge =
+            totalAge + (this.currentYear - datum.manofactureYear);
+          this.data.data[existingCode].avgAge = parseFloat(
+            (this.data.data[existingCode].totalAge / equipmentCount).toFixed(2),
+          );
+
+          // Update initialValue average
+          const totalInitialValue =
+            this.data.data[existingCode].totalInitialValue || 0;
+
+          this.data.data[existingCode].totalInitialValue =
+            totalInitialValue + datum.initialValue;
+          this.data.data[existingCode].avgInitialValue = parseFloat(
+            (
+              this.data.data[existingCode].totalInitialValue / equipmentCount
+            ).toFixed(2),
+          );
+
+          // Update price average
+          const totalPrice = this.data.data[existingCode].totalPrice || 0;
+
+          this.data.data[existingCode].totalPrice = totalPrice + datum.price;
+          this.data.data[existingCode].avgPrice = parseFloat(
+            (this.data.data[existingCode].totalPrice / equipmentCount).toFixed(
+              2,
+            ),
+          );
+
+          // Checking if the country is different
+          const differentCountry = this.data.data.findIndex(
+            (item: any) =>
+              item.code === datum.classifier.equipmentType.code &&
+              item.country !== datum.classifier.country.name,
+          );
+
+          if (differentCountry !== -1) {
+            this.data.data[differentCountry].countryCount++;
+          }
+
+          // Checking if the brand is different
+          const differentBrand = this.data.data.findIndex(
+            (item: any) =>
+              item.code === datum.classifier.equipmentType.code &&
+              item.brand !== datum.classifier.brand.name,
+          );
+
+          if (differentBrand !== -1) {
+            this.data.data[differentBrand].brandCount++;
+          }
+
+          // Checking if the model is different
+          const differentModel = this.data.data.findIndex(
+            (item: any) =>
+              item.code === datum.classifier.equipmentType.code &&
+              item.model !== datum.classifier.model.name,
+          );
+
+          if (differentModel !== -1) {
+            this.data.data[differentModel].modelCount++;
+          }
+        } else {
+          // Creating a new object
+          const newObject = {
+            code: datum.classifier.equipmentType.code,
+            equipmentType: datum.classifier.equipmentType.name,
+            equipmentCount: 1,
+            country: datum.classifier.country.name,
+            countryCount: 1,
+            brand: datum.classifier.brand.name,
+            brandCount: 1,
+            model: datum.classifier.model.name,
+            modelCount: 1,
+            totalUseLife: datum.useLife,
+            avgUseLife: datum.useLife,
+            totalFundamental: datum.fundamental,
+            avgFundamental: datum.fundamental,
+            totalAge: this.currentYear - datum.manofactureYear,
+            avgAge: this.currentYear - datum.manofactureYear,
+            avgPot: 0,
+            avgDep: 0,
+            red04: 0,
+            red59: 0,
+            red1014: 0,
+            red14: 0,
+            technicalStateB: 0,
+            technicalStateR: 0,
+            technicalStateM: 0,
+            totalInitialValue: datum.initialValue,
+            avgInitialValue: datum.initialValue,
+            totalPrice: datum.price,
+            avgPrice: datum.price,
+          };
+
+          this.data.data.push(newObject);
+          targetIndex = this.data.data.length - 1;
+        }
+
+        // Range of Age 0-4
+        if (
+          this.currentYear - datum.manofactureYear >= 0 &&
+          this.currentYear - datum.manofactureYear <= 4
+        ) {
+          this.data.data[targetIndex].red04++;
+        }
+
+        // Range of Age 5-9
+        if (
+          this.currentYear - datum.manofactureYear >= 5 &&
+          this.currentYear - datum.manofactureYear <= 9
+        ) {
+          this.data.data[targetIndex].red59++;
+        }
+
+        // Range of Age 10-14
+        if (
+          this.currentYear - datum.manofactureYear >= 10 &&
+          this.currentYear - datum.manofactureYear <= 14
+        ) {
+          this.data.data[targetIndex].red1014++;
+        }
+
+        // Range of Age 14+
+        if (this.currentYear - datum.manofactureYear > 14) {
+          this.data.data[targetIndex].red14++;
+        }
+
+        //Technical State "Bueno"
+        if (datum.technicalState.name == 'Bueno') {
+          this.data.data[targetIndex].technicalStateB++;
+        }
+
+        //Technical State "Regular"
+        if (datum.technicalState.name == 'Regular') {
+          this.data.data[targetIndex].technicalStateR++;
+        }
+
+        //Technical State "Malo"
+        if (datum.technicalState.name == 'Malo') {
+          this.data.data[targetIndex].technicalStateM++;
+        }
+      }
+
+      // Calculations
+      this.partial = {
+        totalPartial: EQUIPMENT_PARTIAL_ROW_CALC_REPORT415(
+          this.data.data as IReport415FieldsInterface[],
+        ),
+        tableTotal: EQUIPMENT_TOTAL_ROW_CALC_REPORT415(
+          this.data.data as IReport415FieldsInterface[],
+        ),
+      };
+    });
   }
 
-  // Same as above but use in partial calcs
-  getPartial(data: any, field: string, checkField: string) {
-    console.log(data);
-    let index = this.exampleData.data.indexOf(data);
-    let total = 0;
-    while (
-      index >= 0 &&
-      this.exampleData.data[index][checkField] == data[checkField]
-    ) {
-      total += this.exampleData.data[index][field];
-      index--;
-    }
-    return total + '';
-  }
-
-  // This one will allow you to show the initial row group
   customHeader(index: number, data: any) {
     if (!this.lastValueInTable) {
       this.lastValueInTable = new Set<string>();
     }
-    if (!this.lastValueInTable.has(data['entity'] as string)) {
-      this.lastValueInTable.add(data['entity'] as string);
+    if (
+      !this.lastValueInTable.has(
+        data[EQUIPMENT_TABLE_CONFIG_REPORT415.groupByField!] as string,
+      )
+    ) {
+      this.lastValueInTable.add(
+        data[EQUIPMENT_TABLE_CONFIG_REPORT415.groupByField!] as string,
+      );
       return true;
     } else {
       return false;
     }
   }
 
-  // This one will allow you to show the partials calc in table
   customTotal = (index: number, data: any) => {
-    if (!this.lastValueInTable.has(data['entity'] as string)) {
-      this.lastValueInTable.add(data['entity'] as string);
+    if (this.data.data[index + 1] == undefined) {
+      return true;
+    }
+    if (
+      this.data.data[index + 1][
+        EQUIPMENT_TABLE_CONFIG_REPORT415.groupByField!
+      ] == data[EQUIPMENT_TABLE_CONFIG_REPORT415.groupByField!]
+    ) {
       return false;
     } else {
       return true;
