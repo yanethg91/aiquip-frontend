@@ -1,27 +1,26 @@
 <mat-card>
   <mat-card-content>
-    <button class="btn-right btn-width">
+    <button
+      class=" btn-width btn-right mdc-icon-button mat-mdc-icon-button mat-primary mat-mdc-button-base"
+      mat-icon-button
+      type="submit"
+      color="primary"
+    >
       <mat-icon>print</mat-icon>
     </button>
 
-    <mat-tab-group animationDuration="0ms">
+    <mat-tab-group mat-stretch-tabs="false" mat-align-tabs="start" animationDuration="0ms">
       <mat-tab label="Carátula">
         <mat-card class="cardOF">
           <mat-card-title class="tittleOF">MICONS</mat-card-title>
-          <mat-card-title class="tittleOF">
-            Dirección de Equipos
-          </mat-card-title>
-          <mat-card-title class="tittleOF2">
-            Depreciación de Equipos
-          </mat-card-title>
+          <mat-card-title class="tittleOF">Dirección de Equipos</mat-card-title>
+          <mat-card-title class="tittleOF2">Depreciación de Equipos</mat-card-title>
         </mat-card>
 
         <mat-card>
-          <mat-card-title class="subttileOF"> Fecha: </mat-card-title>
+          <mat-card-title class="subttileOF"> Fecha: {{ formattedCurrentDate }} </mat-card-title>
           <mat-card-title class="subttileOF"> Entidades: </mat-card-title>
-          <mat-card-title class="subttileOF">
-            Incluye entidades subordinadas:
-          </mat-card-title>
+          <mat-card-title class="subttileOF">Incluye entidades subordinadas:</mat-card-title>
         </mat-card>
 
         <mat-tab label="Depreciación de Equipos">

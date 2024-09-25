@@ -22,6 +22,24 @@ export const EQUIPMENT_TABLE_FIELDS: ITableFields[] = [
     position: 'right',
   },
   {
+    field: 'reeup',
+    label: 'Código REEUP',
+    sort: false,
+    filter: false,
+    type: 'string',
+    width: 10,
+    position: 'right',
+  },
+  {
+    field: 'legalPerson',
+    label: 'Entidad',
+    sort: false,
+    filter: false,
+    type: 'string',
+    width: 100,
+    position: 'center',
+  },
+  {
     field: 'brand',
     label: 'Marca/Modelo',
     sort: false,
@@ -42,6 +60,8 @@ export const EQUIPMENT_TABLE_FIELDS: ITableFields[] = [
 ];
 
 export const EQUIPMENT_PARTIAL_ROW: ITablePartial[] = [
+  { field: 'reeupCalc', label: 'REEUP' },
+  { field: 'brandCalc', label: 'Marca' },
   { field: 'countCalc', label: 'Contador' },
   { field: 'countEquip', label: 'TotalEquipos' },
 ];

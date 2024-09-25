@@ -2,15 +2,18 @@ import { Injectable } from '@angular/core';
 import { Apollo } from 'apollo-angular';
 import { GET_ALL_EQUIPMENTS_EMPTY_ENGINE_SERIAL_NUMBER } from '@feature/components/reports/report-equipment-with-engine-without-serial-number/report-equipment-with-engine-without-serial-number.queries';
 import { map, throwError } from 'rxjs';
-import { IPaginateOutDTO } from '@shared/components/data-grid/component/interface';
 import { IEquipementsWithEngineWithoutSerialNumber } from '@feature/components/reports/report-equipment-with-engine-without-serial-number/auxiliar/report-equipment-with-engine-without-serial-number.interface';
 import { catchError } from 'rxjs/operators';
+import { ILegalPersonInterface } from '@feature/components/reports/reports-filtering/interface/i-legal-person.interface';
 
 @Injectable({
   providedIn: 'root',
 })
 export class ReportEquipmentWithEngineWithoutSerialNumberService {
   equipments!: [];
+
+  selectedEntities: ILegalPersonInterface[] = [];
+  includeChilds: boolean = false;
   constructor(private apollo: Apollo) {}
 
   findAll() {
@@ -27,5 +30,21 @@ export class ReportEquipmentWithEngineWithoutSerialNumberService {
           return throwError(() => err);
         }),
       );
+  }
+
+  public setIncludeSubordinateEntities(includeSubordinates: any) {
+    this.includeChilds = includeSubordinates;
+  }
+
+  public getIncludeSubordinateEntites() {
+    return this.includeChilds;
+  }
+
+  public setSelectedEntities(entities: ILegalPersonInterface[]) {
+    this.selectedEntities = entities;
+  }
+
+  public getSelectedEntities() {
+    return this.selectedEntities;
   }
 }
