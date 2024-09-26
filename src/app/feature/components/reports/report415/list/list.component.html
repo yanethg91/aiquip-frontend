@@ -9,7 +9,7 @@
       <mat-icon>print</mat-icon>
     </button>
 
-    <mat-tab-group animationDuration="0ms">
+    <mat-tab-group mat-stretch-tabs="false" mat-align-tabs="start" animationDuration="0ms">
       <mat-tab label="Carátula">
         <mat-card class="cardOF">
           <mat-card-title class="tittleOF"> MICONS</mat-card-title>
@@ -19,7 +19,7 @@
           <mat-card-title class="tittleOF2"> Tabla 415</mat-card-title>
         </mat-card>
         <mat-card>
-          <mat-card-title class="subttileOF"> Fecha:</mat-card-title>
+          <mat-card-title class="subttileOF"> Fecha: {{currentDateFormated}}</mat-card-title>
           <mat-card-title class="subttileOF"> Entidades:</mat-card-title>
           <mat-card-title class="subttileOF">
             Incluye entidades subordinadas:
@@ -27,16 +27,16 @@
         </mat-card>
       </mat-tab>
       <mat-tab label="Tabla 415">
-        <ai-normal-grid
-          [data]="exampleData"
-          [partial]="partial"
-          [tableFields]="tableFields"
-          [tableTotal]="tableTotal"
-          [tableSettings]="tableConfig"
-          [customHeader]="customHeader"
-          [customTotal]="customTotal"
-        >
-        </ai-normal-grid>
+        <ng-container *ngIf="data.data.length > 0">
+          <ai-normal-grid
+            [data]="data"
+            [tableFields]="tableFields"
+            [tableTotal]="tableTotal"
+            [tableSettings]="tableConfig"
+            [partial]="partial"
+            [customTotal]="customTotal">
+          </ai-normal-grid>
+        </ng-container>
       </mat-tab>
     </mat-tab-group>
   </mat-card-content>
