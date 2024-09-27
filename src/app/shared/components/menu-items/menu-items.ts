@@ -158,15 +158,15 @@ export class MenuItems {
               displayName: 'Listado de depreciación de equipos',
               route: 'reports/report-depreciation',
             },
-            {
-              displayName: 'Equipos por tipo de maquinaria',
-              route: 'reports/report-equipments-by-engine-type',
-            },
-            {
-              displayName: 'Equipos con motor sin núm. de serie',
-              route:
-                'reports/report-equipments-with-engine-without-serial-number',
-            },
+            // {
+            //   displayName: 'Equipos por tipo de maquinaria',
+            //   route: 'reports/report-equipments-by-engine-type',
+            // },
+            // {
+            //   displayName: 'Equipos con motor sin núm. de serie',
+            //   route:
+            //     'reports/report-equipments-with-engine-without-serial-number',
+            // },
             {
               displayName: 'Solicitud de bajas y traslados atrasados',
               route: 'reports/report-unsuscribe-request',
