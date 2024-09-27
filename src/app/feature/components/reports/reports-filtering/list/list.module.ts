@@ -49,7 +49,7 @@ import { MatChipsModule } from '@angular/material/chips';
     FlexLayoutModule,
     AutoCompleteModule,
     MatAutocompleteModule,
-    MatChipsModule
+    MatChipsModule,
   ],
   exports: [ListComponent],
 })

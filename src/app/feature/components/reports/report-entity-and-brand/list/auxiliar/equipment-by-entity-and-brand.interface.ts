@@ -5,6 +5,7 @@ export interface IEquipmentByEntityAndBrandInterface {
 }
 
 export interface IEquipmentReportData {
+  noInventary?: number;
   legalPerson: {
     registryCode: string;
     name: string;
@@ -14,6 +15,9 @@ export interface IEquipmentReportData {
       name: string;
     };
     model: {
+      name: string;
+    };
+    machineryType: {
       name: string;
     };
   };

@@ -7,13 +7,20 @@ import {
   ISorting,
 } from '@shared/components/data-grid/component/interface';
 import { IEquipmentByEngineTypeInterface } from '@feature/components/reports/report-equipment-by-engine-type/auxiliar/equipment-by-engine-type.interface';
-import { GET_ALL_EQUIPMENTS_BY_ENGINE_TYPE } from '@feature/components/reports/report-equipment-by-engine-type/report-equipment-by-engine-type.queries';
+import {
+  GET_ALL_EQUIPMENTS_BY_ENGINE_TYPE,
+  GET_ALL_EQUIPMENTS_BY_LEGAL_PERSONS,
+} from '@feature/components/reports/report-equipment-by-engine-type/report-equipment-by-engine-type.queries';
 import { map } from 'rxjs';
+import { Observable } from 'rxjs/internal/Observable';
+import { IEquipmentReportData } from '@feature/components/reports/report-entity-and-brand/list/auxiliar/equipment-by-entity-and-brand.interface';
 
 @Injectable({
   providedIn: 'root',
 })
 export class ReportEquipmentByEngineTypeService {
+  equipments!: [];
+
   constructor(private apollo: Apollo) {}
 
   findAllPagination(
@@ -50,6 +57,27 @@ export class ReportEquipmentByEngineTypeService {
       .valueChanges.pipe(
         map((data) => {
           return data.data.getEquipment;
+        }),
+      );
+  }
+
+  findAllPaginationByEntities(
+    page: IPaginateDTO,
+    legalPersonIds: string[] | null,
+  ): Observable<IPaginateOutDTO<IEquipmentByEngineTypeInterface>> {
+    return this.apollo
+      .watchQuery<{
+        findAllEquipmentsByLegalPerson: IPaginateOutDTO<IEquipmentByEngineTypeInterface>;
+      }>({
+        query: GET_ALL_EQUIPMENTS_BY_LEGAL_PERSONS,
+        variables: {
+          page,
+          ids: legalPersonIds || [],
+        },
+      })
+      .valueChanges.pipe(
+        map((data) => {
+          return data.data.findAllEquipmentsByLegalPerson;
         }),
       );
   }

@@ -18,6 +18,9 @@ import { SnackBarService } from '@core/components/snack-bar/snack-bar.service';
 import { MatDialog } from '@angular/material/dialog';
 import { ReportFilteredFieldsFavoriteService } from '@feature/components/reports/report-filtered-fields/report-filtered-fields-favorite.service';
 import { LocalProjectStorageService } from '@shared/services/local-project-storage.service';
+import { MatCheckboxChange } from '@angular/material/checkbox';
+import { DialogBasicComponent } from '@core/components/dialog-basic/dialog-basic.component';
+import { take } from 'rxjs';
 
 @Component({
   selector: 'ai-list',
@@ -61,12 +64,7 @@ export class ListComponent implements AfterViewInit, OnInit {
   groupByShow: IGroupByInterface[] = [
     {
       label: 'Entidad',
-      key: 'legalPerson',
-      selected: false,
-    },
-    {
-      label: 'Código REEUP',
-      key: 'reeup',
+      key: 'legalPerson.name',
       selected: false,
     },
     {
@@ -75,193 +73,48 @@ export class ListComponent implements AfterViewInit, OnInit {
       selected: false,
     },
     {
-      label: 'Matrícula',
-      key: 'carRegistration',
-      selected: false,
-    },
-    {
       label: 'Tipo de equipo',
-      key: 'equipmentType',
+      key: 'classifier.equipmentType.name',
       selected: false,
     },
     {
       label: 'Marca',
-      key: 'brand',
+      key: 'classifier.brand.name',
       selected: false,
     },
     {
       label: 'Modelo',
-      key: 'model',
-      selected: false,
-    },
-    {
-      label: 'No. de serie',
-      key: 'serialNumber',
+      key: 'classifier.model.name',
       selected: false,
     },
     {
       label: 'Clasificador',
-      key: 'classifier',
+      key: 'classifier.code',
       selected: false,
     },
     {
       label: 'Tipo de motor',
-      key: 'engineType',
+      key: 'equipmentEngine.engineType.name',
       selected: false,
     },
     {
       label: 'País',
-      key: 'country',
+      key: 'country.name',
       selected: false,
     },
     {
       label: 'Provincia',
-      key: 'province',
-      selected: false,
-    },
-    {
-      label: 'Municipio',
-      key: 'municipality',
+      key: 'province.name',
       selected: false,
     },
     {
       label: 'Tipo de maquinaria',
-      key: 'machineryType',
-      selected: false,
-    },
-    {
-      label: 'Parámetro fundamental',
-      key: 'fundamentalParameter',
-      selected: false,
-    },
-    {
-      label: 'Año puesta en marcha',
-      key: 'implementationYear',
-      selected: false,
-    },
-    {
-      label: 'Año fabricación',
-      key: 'developingYear',
+      key: 'classifier.machineryType.name',
       selected: false,
     },
     {
       label: 'Estado técnico',
-      key: 'technicalStatus',
-      selected: false,
-    },
-    {
-      label: 'Valor de adquisición',
-      key: 'adquisitionValue',
-      selected: false,
-    },
-    {
-      label: 'Vida útil',
-      key: 'usefulLife',
-      selected: false,
-    },
-    {
-      label: 'Motor (no. serie)',
-      key: 'engineSerialNumber',
-      selected: false,
-    },
-    {
-      label: 'Motor (potencia)',
-      key: 'enginePower',
-      selected: false,
-    },
-    {
-      label: 'Motor (marca-modelo)',
-      key: 'engineBrandModel',
-      selected: false,
-    },
-    {
-      label: 'Neumáticos (rin)',
-      key: 'tireRin',
-      selected: false,
-    },
-    {
-      label: 'Neumáticos (medida)',
-      key: 'tireSize',
-      selected: false,
-    },
-    {
-      label: 'Neumáticos (cantidad)',
-      key: 'tireAmount',
-      selected: false,
-    },
-    {
-      label: 'Batería (voltaje)',
-      key: 'batteryVolt',
-      selected: false,
-    },
-    {
-      label: 'Batería (amperaje)',
-      key: 'batteryAmp',
-      selected: false,
-    },
-    {
-      label: 'Batería (cantidad)',
-      key: 'batteryAmount',
-      selected: false,
-    },
-    {
-      label: 'No. solicitud (traslados)',
-      key: 'transferNumber',
-      selected: false,
-    },
-    {
-      label: 'Fecha solicitud (traslado)',
-      key: 'transferRequestDate',
-      selected: false,
-    },
-    {
-      label: 'Estado (traslado)',
-      key: 'transferStatus',
-      selected: false,
-    },
-    {
-      label: 'Tipo de traslado',
-      key: 'transferType',
-      selected: false,
-    },
-    {
-      label: 'Entidad emisora (traslado)',
-      key: 'legalPersonIssuing',
-      selected: false,
-    },
-    {
-      label: 'Entidad receptora (traslado)',
-      key: 'legalPersonReceiving',
-      selected: false,
-    },
-    {
-      label: 'Fecha solicitud (baja técnica)',
-      key: 'lowTechnicalRequestDate',
-      selected: false,
-    },
-    {
-      label: 'Estado (baja técnica)',
-      key: 'lowTechnicalStatus',
-      selected: false,
-    },
-    {
-      label: 'Fecha de baja (bajas aprobadas)',
-      key: 'lowApprovedDate',
-      selected: false,
-    },
-    {
-      label: 'Estado (baja técnica)',
-      key: 'lowTechnicalStatus',
-      selected: false,
-    },
-    {
-      label: 'Fecha de baja (bajas aprobadas)',
-      key: 'lowApprovedDate',
-      selected: false,
-    },
-    {
-      label: 'Estado (bajas aprobadas)',
-      key: 'lowApprovedStatus',
+      key: 'technicalState.name',
       selected: false,
     },
     {
@@ -277,7 +130,7 @@ export class ListComponent implements AfterViewInit, OnInit {
       display: false,
       defaultFilter: '',
     },
-    reeup: {
+    registryCode: {
       header: 'Código REEUP',
       display: false,
       defaultFilter: '',
@@ -287,7 +140,12 @@ export class ListComponent implements AfterViewInit, OnInit {
       display: false,
       defaultFilter: '',
     },
-    carRegistration: {
+    noInventary: {
+      header: 'No. inventario',
+      display: false,
+      defaultFilter: '',
+    },
+    tuition: {
       header: 'Matrícula',
       display: false,
       defaultFilter: '',
@@ -309,6 +167,11 @@ export class ListComponent implements AfterViewInit, OnInit {
     },
     serialNumber: {
       header: 'No. serie',
+      display: false,
+      defaultFilter: '',
+    },
+    currentSituation: {
+      header: 'Situación actual',
       display: false,
       defaultFilter: '',
     },
@@ -342,32 +205,32 @@ export class ListComponent implements AfterViewInit, OnInit {
       display: false,
       defaultFilter: '',
     },
-    fundamentalParameter: {
+    fundamental: {
       header: 'Parámetro fundamental',
       display: false,
       defaultFilter: '',
     },
-    implementationYear: {
+    startUp: {
       header: 'Año de puesta en marcha',
       display: false,
       defaultFilter: '',
     },
-    developingYear: {
+    manofactureYear: {
       header: 'Año de fabricación',
       display: false,
       defaultFilter: '',
     },
-    technicalStatus: {
+    technicalState: {
       header: 'Estado técnico',
       display: false,
       defaultFilter: '',
     },
-    adquisitionValue: {
+    adqValue: {
       header: 'Valor de adquisición',
       display: false,
       defaultFilter: '',
     },
-    usefulLife: {
+    useLife: {
       header: 'Vida útil',
       display: false,
       defaultFilter: '',
@@ -382,18 +245,28 @@ export class ListComponent implements AfterViewInit, OnInit {
       display: false,
       defaultFilter: '',
     },
-    netWeight: {
+    weigth: {
       header: 'Peso neto',
       display: false,
       defaultFilter: '',
     },
-    grossWeight: {
+    weigthG: {
       header: 'Peso bruto',
       display: false,
       defaultFilter: '',
     },
-    um: {
-      header: 'UM',
+    uomW: {
+      header: 'UM (Peso neto)',
+      display: false,
+      defaultFilter: '',
+    },
+    uomWG: {
+      header: 'UM (Peso bruto)',
+      display: false,
+      defaultFilter: '',
+    },
+    uomPF: {
+      header: 'UM (Fundamental)',
       display: false,
       defaultFilter: '',
     },
@@ -412,17 +285,17 @@ export class ListComponent implements AfterViewInit, OnInit {
       display: false,
       defaultFilter: '',
     },
-    tireSize: {
+    wheelSize: {
       header: 'Neumáticos (medida)',
       display: false,
       defaultFilter: '',
     },
-    tireRin: {
+    wheelRin: {
       header: 'Neumáticos (rin)',
       display: false,
       defaultFilter: '',
     },
-    tireAmount: {
+    wheelAmount: {
       header: 'Neumáticos (cantidad)',
       display: false,
       defaultFilter: '',
@@ -497,6 +370,11 @@ export class ListComponent implements AfterViewInit, OnInit {
       display: false,
       defaultFilter: '',
     },
+    residualValue: {
+      header: 'Valor residual',
+      display: false,
+      defaultFilter: '',
+    },
   };
 
   fab = [];
@@ -515,7 +393,133 @@ export class ListComponent implements AfterViewInit, OnInit {
   }
 
   ngOnInit(): void {
-    console.log('implementar ngOnInit()');
+    this.findAllManageFilteredReport();
+  }
+
+  findAllManageFilteredReport() {
+    console.log('invocar servicio');
+    this.service.findAllPagination().subscribe((data) => {
+      data.items.forEach((e) => {
+        const dataToShow: IDataToShowInterface = {
+          legalPerson: !this.columns['legalPerson'].display
+            ? e.legalPerson.name
+            : '-',
+          registryCode: !this.columns['registryCode'].display
+            ? e.legalPerson.registryCode
+            : '-',
+          organism: !this.columns['organism'].display
+            ? e.legalPerson.organization?.organization.name
+            : '-',
+          tuition: !this.columns['tuition'].display ? e.tuition : '-',
+          noInventary: !this.columns['noInventary'].display
+            ? e.noInventary
+            : '-',
+          equipmentType: !this.columns['equipmentType'].display
+            ? e.classifier.equipmentType.name
+            : '-',
+          brand: !this.columns['brand'].display ? e.classifier.brand.name : '-',
+          model: !this.columns['model'].display ? e.classifier.model.name : '-',
+          serialNumber: !this.columns['serialNumber'] ? e.sNumber : '-',
+          currentSituation: !this.columns['currentSituation'].display
+            ? e.currentSituation.name
+            : '-',
+          classifier: !this.columns['classifier'].display
+            ? e.classifier.code
+            : '-',
+          enginePower: !this.columns['engineType'].display
+            ? e.equipmentEngine.power
+            : '-',
+          engineSerialNumber: !this.columns['engineSerialNumber'].display
+            ? e.equipmentEngine.serialNumber
+            : '-',
+          engineBrandModel: !this.columns['engineBrandModel'].display
+            ? e.equipmentEngine.brandModel
+            : '-',
+          municipality: !this.columns['municipality'].display
+            ? e.legalPerson.municipality?.name
+            : '-',
+          province: !this.columns['province'].display
+            ? e.legalPerson.municipality?.province.name
+            : '-',
+          country: !this.columns['country'].display
+            ? e.legalPerson.municipality?.province?.country?.name
+            : '-',
+          fundamental: !this.columns['fundamental'].display
+            ? e.fundamental
+            : '-',
+          manofactureYear: !this.columns['manofactureYear'].display
+            ? e.manofactureYear
+            : '-',
+          startUp: !this.columns['startUp'].display ? e.startUp : '-',
+          technicalState: !this.columns['technicalState'].display
+            ? e.technicalState.name
+            : '-',
+          adqValue: !this.columns['adqValue'].display ? e.adqValue : '-',
+          useLife: !this.columns['useLife'].display ? e.useLife : '-',
+          vin: !this.columns['vin'].display ? e.vin : '-',
+          price: !this.columns['price'].display ? e.price : '-',
+          weigth: !this.columns['weigth'].display ? e.weigth : '-',
+          weigthG: !this.columns['weigthG'].display ? e.weigthG : '-',
+          uomW: !this.columns['uomW'].display ? e.uomW?.name : '-',
+          uomWG: !this.columns['uomWG'].display ? e.uomWG?.name : '-',
+          uomPF: !this.columns['uomPF'].display ? e.uomPF?.name : '-',
+          wheelAmount: !this.columns['wheelAmount'].display
+            ? e.wheel?.amount
+            : '-',
+          wheelRin: !this.columns['wheelRin'].display ? e.wheel?.rin : '-',
+          wheelSize: !this.columns['wheelSize'].display
+            ? e.wheel?.measure
+            : '-',
+          batteryAmount: !this.columns['batteryAmount'].display
+            ? e.battery?.amount
+            : '-',
+          batteryAmp: !this.columns['batteryAmp'].display
+            ? e.battery?.amperage
+            : '-',
+          batteryVolt: !this.columns['batteryVolt'].display
+            ? e.battery?.voltage
+            : '-',
+          transferNumber: !this.columns['transferNumber'].display
+            ? e.transferNumber
+            : '-',
+          transferRequestDate: !this.columns['transferRequestDate'].display
+            ? e.transferRequestDate
+            : '-',
+          transferStatus: !this.columns['transferStatus'].display
+            ? e.transferStatus
+            : '-',
+          transferType: !this.columns['transferType'].display
+            ? e.transferType
+            : '-',
+          legalPersonIssuing: !this.columns['legalPersonIssuing'].display
+            ? e.legalPersonIssuing
+            : '-',
+          legalPersonReceiving: !this.columns['legalPersonReceiving'].display
+            ? e.legalPersonReceiving
+            : '-',
+          lowApprovedStatus: !this.columns['lowApprovedStatus'].display
+            ? e.lowApprovedStatus
+            : '-',
+          lowApprovedDate: !this.columns['lowApprovedDate'].display
+            ? e.lowApprovedDate
+            : '-',
+          lowTechnicalStatus: !this.columns['lowTechnicalStatus'].display
+            ? e.lowTechnicalStatus
+            : '-',
+          lowTechnicalRequestDate: !this.columns['lowTechnicalRequestDate']
+            .display
+            ? e.lowTechnicalRequestDate
+            : '-',
+          legalPersonParent: !this.columns['legalPersonParent'].display
+            ? '-'
+            : '-',
+          residualValue: !this.columns['residualValue'].display
+            ? e.residualValue?.residualValue
+            : '-',
+        };
+        this.data.push(dataToShow);
+      });
+    });
   }
 
   findAllFav() {
@@ -523,6 +527,60 @@ export class ListComponent implements AfterViewInit, OnInit {
       data.forEach((element) => {
         this.pushFavHistory(element);
       });
+    });
+  }
+
+  deleteMany() {
+    this.dialog
+      .open(DialogBasicComponent, {
+        data: {
+          value: 1,
+        },
+      })
+      .afterClosed()
+      .subscribe((result: boolean) => {
+        /* eslint-disable */
+        console.log('Eliminado');
+      });
+  }
+
+  deleteSearchFavorite(event: any, item: IFavoriteInterface) {
+    event.stopPropagation();
+    if (item.public) {
+      this.snackbarService.openSnackBar('El filtro es público y no puede ser eliminado.', "warning");
+      return;
+    }
+    this.dialog.open(DialogBasicComponent, {
+      data: {
+        value: 1,
+      },
+    }).afterClosed().pipe(
+      take(1)
+    ).subscribe((data) => {
+      if (data) {
+        this.favService.removeFavorite(item.id!).subscribe((data) => {
+          this.historySearch = this.historySearch.filter((e) => e.id !== item.id);
+        });
+      }
+    });
+  }
+
+  saveSearch(event: any) {
+    event.stopPropagation();
+    this.table.getDataFromKeys(Object.keys(this.columns)).forEach((data) => {
+      this.columns[data.key].defaultFilter = data.data;
+    });
+    const data: IFavoriteInterface = {
+      filterBy: JSON.stringify(this.columns),
+      groupBy: JSON.stringify(this.groupData),
+      name: this.inputFavoriteSearch,
+      default: this.defaultFav.checked,
+      public: this.publicFav.checked,
+    };
+
+    this.favService.createFavorite(data).subscribe((data: IFavoriteInterface) => {
+      this.pushFavHistory(data);
+      this.inputFavoriteSearch = '';
     });
   }
 
@@ -591,5 +649,77 @@ export class ListComponent implements AfterViewInit, OnInit {
     }
   }
 
-  private removeGroupBy(remove: boolean, param2: any) {}
+  /* GroupBy actions */
+  groupByCategory(
+    ob: MatCheckboxChange,
+    group: IGroupByInterface,
+    addToGroupBy = true,
+  ) {
+    this.groupByCategoryCheck(ob.checked, group, addToGroupBy);
+  }
+
+  removeGroupBy(remove: boolean, item: any = this.groupByShow) {
+    if (remove) {
+      this.groupByShow = this.groupByShow.map((data) => ({
+        ...data,
+        selected: false,
+      }));
+    }
+  }
+
+  removeConfigColumn() {
+    Object.keys(this.columns).forEach((key) => {
+      this.columns[key].display = false;
+    });
+    this.activeCleaner.columns = false;
+  }
+
+  groupByCategoryCheckSelection(iterable: any, remove: boolean) {
+    for (const data of iterable) {
+      this.groupByCategoryCheck(
+        !remove,
+        {
+          key: data.key,
+          label: data.label,
+          selected: true,
+        },
+        false,
+      );
+    }
+  }
+
+  /* Config columns */
+  configColumns(ob: MatCheckboxChange, item: any) {
+    this.columns[item.key].display = !this.columns[item.key].display;
+    this.activeCleaner.columns =
+      Object.keys(this.columns).filter((key) => this.columns[key].display)
+        .length > 0;
+  }
+
+  private groupByCategoryCheck(
+    ob: boolean,
+    group: IGroupByInterface,
+    addToGroupBy: boolean,
+  ) {
+    if (ob) {
+      this.table.pushGroupByValues({
+        key: group.key,
+        label: group.label,
+      });
+
+      addToGroupBy &&
+        this.groupData.push({
+          key: group.key,
+          label: group.label,
+          selected: group.selected,
+        });
+    } else {
+      this.table.deleteGroupByValues(group.key);
+      addToGroupBy &&
+        (this.groupData = this.groupData.filter(
+          (data) => data.key != group.key,
+        ));
+    }
+    this.activeCleaner.groupBy = this.table.groupByColumns.length > 0;
+  }
 }
