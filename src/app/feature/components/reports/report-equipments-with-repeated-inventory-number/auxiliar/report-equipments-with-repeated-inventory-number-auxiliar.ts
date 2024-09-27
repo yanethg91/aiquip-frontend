@@ -50,14 +50,6 @@ export const EQUIPMENT_PARTIAL_ROW_EQUIPMENTS_WITH_REPEATED_INVENTORY_NUMBER: IT
 
 export const EQUIPMENT_PARTIAL_ROW_CALC_EQUIPMENTS_WITH_REPEATED_INVENTORY_NUMBER =
   (originalData: IEquipmentsWithRepeatedInventoryNumberInterface[]) => ({
-    countCalc: (data: any) => {
-      return getPartial<IEquipmentsWithRepeatedInventoryNumberInterface>(
-        data,
-        'noInventary',
-        EQUIPMENT_TABLE_CONFIG_EQUIPMENTS_WITH_REPEATED_INVENTORY_NUMBER.groupByField!,
-        originalData,
-      ).toString();
-    },
     countEquip: (data: any) => {
       return getMany<IEquipmentsWithRepeatedInventoryNumberInterface>(
         data,
@@ -70,13 +62,6 @@ export const EQUIPMENT_PARTIAL_ROW_CALC_EQUIPMENTS_WITH_REPEATED_INVENTORY_NUMBE
 
 export const EQUIPMENT_TOTAL_ROW_CALC_EQUIPMENTS_WITH_REPEATED_INVENTORY_NUMBER =
   (originalData: IEquipmentsWithRepeatedInventoryNumberInterface[]) => ({
-    countCalcTotal: (data: any) => {
-      return getTotal<IEquipmentsWithRepeatedInventoryNumberInterface>(
-        EQUIPMENT_TABLE_CONFIG_EQUIPMENTS_WITH_REPEATED_INVENTORY_NUMBER.groupByField!,
-        originalData,
-      ).toString();
-    },
-
     countEquipTotal: (data: any) => {
       return getManyTotal<IEquipmentsWithRepeatedInventoryNumberInterface>(
         EQUIPMENT_TABLE_CONFIG_EQUIPMENTS_WITH_REPEATED_INVENTORY_NUMBER.groupByField!,
