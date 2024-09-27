@@ -168,13 +168,6 @@ const routes: Routes = [
               ),
           },
           {
-            path: 'reportRepeatedInventoryNumber',
-            loadChildren: () =>
-              import(
-                '../components/reports/report-equipments-with-repeated-inventory-number/report-equipments-with-repeated-inventory-number.module'
-              ).then((m) => m.ReportEquipmentWithRepeatedInventoryNumberModule),
-          },
-          {
             path: 'reportEntityAndBrand',
             loadChildren: () =>
               import(
