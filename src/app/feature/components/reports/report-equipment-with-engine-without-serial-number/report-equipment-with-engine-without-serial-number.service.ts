@@ -52,4 +52,23 @@ export class ReportEquipmentWithEngineWithoutSerialNumberService {
         }),
       );
   }
+
+  findAllPagination(legalPersonIds: string[] | null) {
+    return this.apollo
+      .watchQuery<{
+        getEquipmentsEmptyEngineSerialNumber: IEquipementsWithEngineWithoutSerialNumber[];
+      }>({
+        query: GET_ALL_EQUIPMENTS_WITH_EMPTY_ENG_SERIAL_NUMBER,
+        variables: {
+          ids: legalPersonIds || [],
+        },
+      })
+      .valueChanges.pipe(
+        map(({ data }) => data.getEquipmentsEmptyEngineSerialNumber),
+        catchError((err) => {
+          console.log('Error: ', err);
+          return throwError(() => err);
+        }),
+      );
+  }
 }

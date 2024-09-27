@@ -94,53 +94,52 @@
 </ai-mat-column-table>
 
 <ai-mat-column-table
-title="No. serie"
-matColumnDef="sNumber"
-type="string"
-[sort]="true"
-minWidth="50px"
+  title="No. serie"
+  matColumnDef="sNumber"
+  type="string"
+  [sort]="true"
+  minWidth="50px"
 >
-<td mat-cell *matCellDef="let row" class="text-left">
-  {{ row.sNumber }}
-</td>
+  <td mat-cell *matCellDef="let row" class="text-left">
+    {{ row.sNumber }}
+  </td>
 </ai-mat-column-table>
 
 <ai-mat-column-table
-title="S. Actual"
-matColumnDef="currentSituation"
-type="string"
-[sort]="true"
-minWidth="50px"
->
-<td mat-cell *matCellDef="let row" class="text-left">
-  {{ row.currentSituation }}
-</td>
+  title="S. Actual"
+  matColumnDef="currentSituation"
+  type="string"
+  [sort]="true"
+  minWidth="50px"
+  >
+  <td mat-cell *matCellDef="let row" class="text-left">
+    {{ row.currentSituation }}
+  </td>
 </ai-mat-column-table>
 
 <ai-mat-column-table
-title="Estado"
-matColumnDef="state"
-type="string"
-[sort]="true"
-minWidth="50px"
->
-<td mat-cell *matCellDef="let row" class="text-left">
-  {{ row.state }}
-</td>
+  title="Estado"
+  matColumnDef="state"
+  type="string"
+  [sort]="true"
+  minWidth="50px"
+  >
+  <td mat-cell *matCellDef="let row" class="text-left">
+    {{ row.state }}
+  </td>
 </ai-mat-column-table>
 
 <ai-mat-column-table
-title="Entidad"
-matColumnDef="legalPerson"
-type="string"
-[sort]="true"
-minWidth="50px"
->
-<td mat-cell *matCellDef="let row" class="text-left">
-  {{ row.legalPerson }}
-</td>
+  title="Entidad"
+  matColumnDef="legalPerson"
+  type="string"
+  [sort]="true"
+  minWidth="50px"
+  >
+  <td mat-cell *matCellDef="let row" class="text-left">
+    {{ row.legalPerson }}
+  </td>
 </ai-mat-column-table>
-
       <ai-mat-option-table title="Opciones" matColumnDef="option">
         <td mat-cell *matCellDef="let row" style="padding-right: 0">
           <div style="text-align: center">

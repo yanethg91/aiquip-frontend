@@ -88,6 +88,13 @@ export class ReportEntityAndBrandService {
     page: IPaginateDTO,
     legalPersonIds: string[] | null,
   ): Observable<IPaginateOutDTO<IEquipmentReportData>> {
+    const page: IPaginateDTO = {
+      skip,
+      take,
+      sortField,
+      searchFields,
+      orSearchFields,
+    };
     page.select = [
       {
         key: 'equipment.legalPerson',
@@ -107,6 +114,27 @@ export class ReportEntityAndBrandService {
       },
     ];
 
+    return this.apollo
+      .watchQuery<{
+        findAllEquipmentsByLegalPerson: IPaginateOutDTO<IEquipmentReportData>;
+      }>({
+        query: GET_ALL_EQUIPMENTS_BY_LEGAL_PERSONS,
+        variables: {
+          page,
+          ids: legalPersonIds || [],
+        },
+      })
+      .valueChanges.pipe(
+        map((data) => {
+          return data.data.findAllEquipmentsByLegalPerson;
+        }),
+      );
+  }
+
+  findAllPaginationByEntities(
+    page: IPaginateDTO,
+    legalPersonIds: string[] | null,
+  ): Observable<IPaginateOutDTO<IEquipmentReportData>> {
     return this.apollo
       .watchQuery<{
         findAllEquipmentsByLegalPerson: IPaginateOutDTO<IEquipmentReportData>;
