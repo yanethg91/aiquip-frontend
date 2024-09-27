@@ -14,6 +14,9 @@ import { MatTableModule } from '@angular/material/table';
 import { MatIconModule } from '@angular/material/icon';
 import { ListRoutingModule } from '@feature/components/reports/report-filtered-fields/list/list-routing.module';
 import { ListComponent } from '@feature/components/reports/report-filtered-fields/list/list.component';
+import { MatCheckboxModule } from '@angular/material/checkbox';
+import { MatMenuModule } from '@angular/material/menu';
+import { MatDividerModule } from '@angular/material/divider';
 
 @NgModule({
   declarations: [ListComponent],
@@ -33,6 +36,9 @@ import { ListComponent } from '@feature/components/reports/report-filtered-field
     MatCardModule,
     DataGridModule,
     MatTooltipModule,
+    MatCheckboxModule,
+    MatMenuModule,
+    MatDividerModule,
   ],
   exports: [ListComponent],
 })

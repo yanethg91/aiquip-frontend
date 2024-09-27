@@ -18,6 +18,10 @@ import { MatChipInputEvent } from '@angular/material/chips';
 import { MatAutocompleteSelectedEvent } from '@angular/material/autocomplete';
 import { Router } from '@angular/router';
 import { ReportEquipmentWithEngineWithoutSerialNumberService } from '@feature/components/reports/report-equipment-with-engine-without-serial-number/report-equipment-with-engine-without-serial-number.service';
+import { ReportEntityAndBrandService } from '@feature/components/reports/report-entity-and-brand/report-entity-and-brand.service';
+import { ReportEquipmentByEngineTypeService } from '@feature/components/reports/report-equipment-by-engine-type/report-equipment-by-engine-type.service';
+import { ReportFilteringDataTransferService } from '@feature/components/reports/reports-filtering/report-filtering-data-transfer.service';
+import { IDataTransferInterface } from '@feature/components/reports/reports-filtering/interface/i-data-transfer.interface';
 
 @Component({
   selector: 'ai-list-equipment',
@@ -25,16 +29,15 @@ import { ReportEquipmentWithEngineWithoutSerialNumberService } from '@feature/co
   styleUrls: ['./list.component.scss'],
 })
 export class ListComponent implements OnInit {
-  allLegalPersons: ILegalPersonInterface[] = [];
+  @ViewChild('legalPersonInput')
+  legalPersonInput!: ElementRef<HTMLInputElement>;
 
+  allLegalPersons: ILegalPersonInterface[] = [];
   separatorKeysCodes: number[] = [ENTER, COMMA];
   legalPersonCtrl = new FormControl('');
 
   filteredLegalPersons: Observable<ILegalPersonInterface[]> | undefined;
   initialLegalPersons: ILegalPersonInterface[] = [];
-
-  @ViewChild('legalPersonInput')
-  legalPersonInput!: ElementRef<HTMLInputElement>;
 
   announcer = inject(LiveAnnouncer);
 
@@ -49,7 +52,7 @@ export class ListComponent implements OnInit {
     private service: ReportFilteringService,
     private router: Router,
     private fb: FormBuilder,
-    private serviceEqWithoutSerialNum: ReportEquipmentWithEngineWithoutSerialNumberService,
+    private serviceDataTransfer: ReportFilteringDataTransferService,
   ) {
     this.formPresenter.loadLegalPerson();
     this.service.findAllPagination(0, -1).subscribe((data) => {
@@ -109,12 +112,20 @@ export class ListComponent implements OnInit {
   }
 
   onSubmitReportByOptionSelected() {
-    console.log('Entidades seleccionadas: ', this.initialLegalPersons);
-    const selectedValue = this.reportForm.get('selectedReport')?.value;
-    console.log('Reporte sel: ', selectedValue);
+    const legalPersonIds: string[] = [];
+    for (let i = 0; i < this.initialLegalPersons.length; i++) {
+      legalPersonIds.push(this.initialLegalPersons[i].id);
+    }
     const includeSubordinates = this.checkFormGroup.get(
       'includeSubordinateEntities',
     )?.value;
+    const dataTransferInterface: IDataTransferInterface = {
+      legalPersonIds: legalPersonIds,
+      includeChilds: includeSubordinates,
+    };
+
+    const selectedValue = this.reportForm.get('selectedReport')?.value;
+
     console.log('Incluye subordinados: ', includeSubordinates);
     switch (selectedValue) {
       case '1':
@@ -127,20 +138,27 @@ export class ListComponent implements OnInit {
         this.router.navigate(['reports/report415']);
         break;
       case '4':
-        this.router.navigate(['reports/reportEntityAndBrand']);
+        this.router.navigate(['reports/reportEntityAndBrand'], {
+          queryParams: {
+            state: JSON.stringify(dataTransferInterface),
+          },
+        });
         break;
       case '5':
-        this.router.navigate(['reports/report-equipments-by-engine-type']);
+        this.router.navigate(['reports/report-equipments-by-engine-type'], {
+          queryParams: {
+            state: JSON.stringify(dataTransferInterface),
+          },
+        });
         break;
       case '6':
-        this.router.navigate([
-          'reports/report-equipments-with-engine-without-serial-number',
-        ]);
-        this.serviceEqWithoutSerialNum.setSelectedEntities(
-          this.initialLegalPersons,
-        );
-        this.serviceEqWithoutSerialNum.setIncludeSubordinateEntities(
-          includeSubordinates,
+        this.router.navigate(
+          ['reports/report-equipments-with-engine-without-serial-number'],
+          {
+            queryParams: {
+              state: JSON.stringify(dataTransferInterface),
+            },
+          },
         );
         break;
       case '7':
@@ -158,14 +176,14 @@ export class ListComponent implements OnInit {
     }
   }
 
+  trackLegalPerson(index: number, item: ILegalPersonInterface): string {
+    return item.name;
+  }
+
   private filter(value: string): ILegalPersonInterface[] {
     const filterValue = value.toLowerCase();
     return this.allLegalPersons.filter((legalPerson) =>
       legalPerson.name.toLowerCase().includes(filterValue),
     );
-  }
-
-  trackLegalPerson(index: number, item: ILegalPersonInterface): string {
-    return item.name;
   }
 }
