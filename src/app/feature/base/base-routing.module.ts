@@ -233,6 +233,13 @@ const routes: Routes = [
               ).then((m) => m.ReportUnsuscribeRequestModule),
           },
           {
+            path: 'report-equip-by-osde',
+            loadChildren: () =>
+              import(
+                '../components/reports/report-equip-by-osde/report-equip-by-osde.module'
+              ).then((m) => m.ReportEquipByOsdeModule),
+          },
+          {
             path: 'report-filtered-fields',
             loadChildren: () =>
               import(

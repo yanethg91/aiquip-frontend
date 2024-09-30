@@ -1,26 +1,17 @@
-export interface IReport411Interface {
+export interface IReportEquipByOsde {
   legalPerson: string;
-  tuition: string;
-  fundamental: string;
-  uomPF: string;
+  noInventary: string;
   code: string;
   equipmentType: string;
   initials: string;
-  country: string;
-  brand: string;
-  model: string;
   technicalState: string;
   currentSituation: string;
   count: number;
 }
 
 export interface IEquipmentReportData {
+  noInventary: string;
   legalPerson: {
-    name: string;
-  };
-  tuition: string;
-  fundamental: string;
-  uomPF: {
     name: string;
   };
   classifier: {
@@ -29,17 +20,12 @@ export interface IEquipmentReportData {
       name: string;
       initials: string;
     };
-    country: {
-      name: string;
-    };
-    brand: {
-      name: string;
-    };
-    model: {
-      name: string;
-    };
   };
   currentSituation: {
     name: string;
+  };
+  technicalState: {
+    name: string;
+    initials: string;
   };
 }

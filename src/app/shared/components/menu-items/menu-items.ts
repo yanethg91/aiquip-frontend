@@ -168,6 +168,10 @@ export class MenuItems {
               route: 'reports/report-unsuscribe-request',
             },
             {
+              displayName: 'Total de Equipos por OSDE',
+              route: 'reports/report-equip-by-osde',
+            },
+            {
               displayName: 'Reportes por campos filtrados',
               route: 'reports/report-filtered-fields',
             },
