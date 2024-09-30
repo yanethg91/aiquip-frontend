@@ -39,6 +39,17 @@ export function getTotalSum<T extends IReport415FieldsInterface>(
   return total;
 }
 
+export function getAverage<T extends IReport415FieldsInterface>(
+  field: keyof T,
+  originalData: T[],
+): number {
+  let total = 0;
+  for (const element of originalData) {
+    total += element[field] as number;
+  }
+  return total / originalData.length;
+}
+
 export function getPartialSum<T extends IReport415FieldsInterface>(
   data: T,
   field: keyof T,

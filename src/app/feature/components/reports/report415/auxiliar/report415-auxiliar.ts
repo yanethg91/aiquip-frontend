@@ -4,6 +4,7 @@ import {
 } from '@shared/components/normal-grid/interfaces/table-options.interface';
 import { EQUIPMENT_TABLE_CONFIG_REPORT415 } from '@feature/components/reports/report415/auxiliar/report415-config';
 import {
+  getAverage,
   getTotal,
   getTotalSum,
 } from '@feature/components/reports/report415/auxiliar/report415-methods';
@@ -257,19 +258,19 @@ export const EQUIPMENT_TOTAL_ROW_CALC_REPORT415 = (
   },
 
   avgVUCalcTotal: (data: any) => {
-    return getTotalSum<IReport415FieldsInterface>('avgUseLife', originalData)
+    return getAverage<IReport415FieldsInterface>('avgUseLife', originalData)
       .toFixed(2)
       .toString();
   },
 
   avgAgeCalcTotal: (data: any) => {
-    return getTotalSum<IReport415FieldsInterface>('avgAge', originalData)
+    return getAverage<IReport415FieldsInterface>('avgAge', originalData)
       .toFixed(2)
       .toString();
   },
 
   avgFundCalcTotal: (data: any) => {
-    return getTotalSum<IReport415FieldsInterface>(
+    return getAverage<IReport415FieldsInterface>(
       'avgFundamental',
       originalData,
     )
@@ -278,7 +279,7 @@ export const EQUIPMENT_TOTAL_ROW_CALC_REPORT415 = (
   },
 
   avgPotCalcTotal: (data: any) => {
-    return getTotalSum<IReport415FieldsInterface>('avgPot', originalData)
+    return getAverage<IReport415FieldsInterface>('avgPot', originalData)
       .toFixed(2)
       .toString();
   },
