@@ -44,9 +44,6 @@ export class ListComponent implements OnInit {
     data: [],
   };
 
-  selectedEntities: string[] | null = [];
-  includeChilds: boolean | null = false;
-
   partial: ITablePartialCalc = {
     totalPartial: EQUIPMENT_PARTIAL_ROW_CALC(
       this.data.data as IEquipmentByEntityAndBrandInterface[],
