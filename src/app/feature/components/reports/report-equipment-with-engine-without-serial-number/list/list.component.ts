@@ -64,56 +64,111 @@ export class ListComponent implements OnInit {
       year: 'numeric', // año
     });
 
-    this.reportService.findAll().subscribe({
-      next: (data) => {
-        console.log(data);
-        for (let i = 0; i < data.length; i++) {
-          const datum = data[i];
-          this.data.data.push({
-            code: datum.classifier.equipmentType.code,
-            codeType: `${datum.classifier.equipmentType.code} / ${datum.classifier.equipmentType.name}`,
-            noInventary: datum.noInventary,
-            country: datum.province.country.name,
-            brand: datum.classifier.brand.name,
-            model: datum.classifier.model.name,
-            technicalState: datum.technicalState.name,
-            currentSituation: datum.currentSituation.name,
-            legalPerson: datum.legalPerson
-              ? datum.legalPerson.name
-              : 'Sin datos',
-          });
-        }
-        if (data.length === 0) {
-          this.data.data.push({
-            code: 'Sin datos',
-            codeType: 'Sin datos',
-            noInventary: 'Sin datos',
-            country: 'Sin datos',
-            brand: 'Sin datos',
-            model: 'Sin datos',
-            technicalState: 'Sin datos',
-            currentSituation: 'Sin datos',
-            legalPerson: 'Sin datos',
-          });
-        }
+    // this.reportService.findAll().subscribe({
+    //   next: (data) => {
+    //     console.log(data);
+    //     for (let i = 0; i < data.length; i++) {
+    //       const datum = data[i];
+    //       this.data.data.push({
+    //         code: datum.classifier.equipmentType.code,
+    //         codeType: `${datum.classifier.equipmentType.code} / ${datum.classifier.equipmentType.name}`,
+    //         noInventary: datum.noInventary,
+    //         country: datum.province.country.name,
+    //         brand: datum.classifier.brand.name,
+    //         model: datum.classifier.model.name,
+    //         technicalState: datum.technicalState.name,
+    //         currentSituation: datum.currentSituation.name,
+    //         legalPerson: datum.legalPerson
+    //           ? datum.legalPerson.name
+    //           : 'Sin datos',
+    //       });
+    //     }
+    //     if (data.length === 0) {
+    //       this.data.data.push({
+    //         code: 'Sin datos',
+    //         codeType: 'Sin datos',
+    //         noInventary: 'Sin datos',
+    //         country: 'Sin datos',
+    //         brand: 'Sin datos',
+    //         model: 'Sin datos',
+    //         technicalState: 'Sin datos',
+    //         currentSituation: 'Sin datos',
+    //         legalPerson: 'Sin datos',
+    //       });
+    //     }
+    //
+    //     const entitiesGrouped = equipmentsWithEngineWithoutSerialNumber(data);
+    //     console.log(entitiesGrouped);
+    //
+    //     this.partial = {
+    //       totalPartial: EQUIPMENTS_ENGINE_WITHOUT_SNUMBER_ROW_CALC(
+    //         this.data.data as IEquipementsWithEngineWithoutSerialNumber[],
+    //       ),
+    //       tableTotal: {
+    //         codeTypeCalcTotal: () => {
+    //           return this.getTotal(entitiesGrouped);
+    //         },
+    //       },
+    //     };
+    //   },
+    //   error: (err) => {
+    //     console.log('Fallo al recuperar los equipos. ', err);
+    //   },
+    // });
+  }
 
-        const entitiesGrouped = equipmentsWithEngineWithoutSerialNumber(data);
-        console.log(entitiesGrouped);
+  ngOnInit(): void {
+    console.log('pasar el findAll para aca');
+    this.activatedRoute.queryParams.subscribe((data) => {
+      // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
+      const dataTransfered: IDataTransferInterface = JSON.parse(data['state']);
+      return this.reportService
+        .findAllPagination(dataTransfered.legalPersonIds)
+        .subscribe((data) => {
+          for (let i = 0; i < data.length; i++) {
+            const datum = data[i];
+            this.data.data.push({
+              code: datum.classifier.equipmentType.code,
+              codeType: `${datum.classifier.equipmentType.code} / ${datum.classifier.equipmentType.name}`,
+              noInventary: datum.noInventary,
+              country: datum.province.country.name,
+              brand: datum.classifier.brand.name,
+              model: datum.classifier.model.name,
+              technicalState: datum.technicalState.name,
+              currentSituation: datum.currentSituation.name,
+              legalPerson: datum.legalPerson
+                ? datum.legalPerson.name
+                : 'Sin datos',
+            });
+          }
+          if (data.length === 0) {
+            this.data.data.push({
+              code: 'Sin datos',
+              codeType: 'Sin datos',
+              noInventary: 'Sin datos',
+              country: 'Sin datos',
+              brand: 'Sin datos',
+              model: 'Sin datos',
+              technicalState: 'Sin datos',
+              currentSituation: 'Sin datos',
+              legalPerson: 'Sin datos',
+            });
+          }
 
-        this.partial = {
-          totalPartial: EQUIPMENTS_ENGINE_WITHOUT_SNUMBER_ROW_CALC(
-            this.data.data as IEquipementsWithEngineWithoutSerialNumber[],
-          ),
-          tableTotal: {
-            codeTypeCalcTotal: () => {
-              return this.getTotal(entitiesGrouped);
+          const entitiesGrouped = equipmentsWithEngineWithoutSerialNumber(data);
+          console.log(entitiesGrouped);
+
+          this.partial = {
+            totalPartial: EQUIPMENTS_ENGINE_WITHOUT_SNUMBER_ROW_CALC(
+              this.data.data as IEquipementsWithEngineWithoutSerialNumber[],
+            ),
+            tableTotal: {
+              codeTypeCalcTotal: () => {
+                return this.getTotal(entitiesGrouped);
+              },
             },
-          },
-        };
-      },
-      error: (err) => {
-        console.log('Fallo al recuperar los equipos. ', err);
-      },
+          };
+        });
     });
   }
 

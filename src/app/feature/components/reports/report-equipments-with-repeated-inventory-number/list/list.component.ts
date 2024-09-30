@@ -69,28 +69,49 @@ export class ListComponent {
     });
 
     //Data
+
     this.reportService.findAllPagination(0, -1).subscribe((data) => {
+      const groupedData: {
+        [key: string]: { legalPerson: string; count: number }[];
+      } = {};
+
       for (const datum of data.items) {
-        const existingIndex = this.data.data.findIndex(
-          (item: any) => item.noInventary === datum.noInventary,
+        if (!groupedData[datum.noInventary]) {
+          groupedData[datum.noInventary] = [];
+        }
+
+        const existingIndex = groupedData[datum.noInventary].findIndex(
+          (item) => item.legalPerson === datum.legalPerson.name,
         );
 
         if (existingIndex !== -1) {
-          this.data.data[existingIndex].count++;
+          groupedData[datum.noInventary][existingIndex].count++;
         } else {
-          this.data.data.push({
-            noInventary: datum.noInventary,
+          groupedData[datum.noInventary].push({
             legalPerson: datum.legalPerson.name,
             count: 1,
           });
         }
       }
+
+      this.data.data = [];
+
+      for (const noInventary in groupedData) {
+        for (const entry of groupedData[noInventary]) {
+          this.data.data.push({
+            noInventary: noInventary,
+            legalPerson: entry.legalPerson,
+            count: entry.count,
+          });
+        }
+      }
+
       this.partial = {
         totalPartial:
           EQUIPMENT_PARTIAL_ROW_CALC_EQUIPMENTS_WITH_REPEATED_INVENTORY_NUMBER(
             this.data.data as IEquipmentsWithRepeatedInventoryNumberInterface[],
           ),
-        // Total Clacs Int table. Please use the same name as above and add Total at the end
+
         tableTotal:
           EQUIPMENT_TOTAL_ROW_CALC_EQUIPMENTS_WITH_REPEATED_INVENTORY_NUMBER(
             this.data.data as IEquipmentsWithRepeatedInventoryNumberInterface[],

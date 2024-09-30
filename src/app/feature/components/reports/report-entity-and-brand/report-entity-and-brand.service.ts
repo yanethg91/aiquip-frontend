@@ -37,12 +37,56 @@ export class ReportEntityAndBrandService {
     });
   }
 
-  findAllPagination(
-    skip?: number,
-    take?: number | undefined,
-    sortField?: ISorting | undefined,
-    searchFields?: ISearchFilter[],
-    orSearchFields?: ISearchFilter[],
+  // findAllPagination(
+  //   skip?: number,
+  //   take?: number | undefined,
+  //   sortField?: ISorting | undefined,
+  //   searchFields?: ISearchFilter[],
+  //   orSearchFields?: ISearchFilter[],
+  // ): Observable<IPaginateOutDTO<IEquipmentReportData>> {
+  //   const page: IPaginateDTO = {
+  //     skip,
+  //     take,
+  //     sortField,
+  //     searchFields,
+  //     orSearchFields,
+  //   };
+  //   page.select = [
+  //     {
+  //       key: 'equipment.legalPerson',
+  //       alias: 'legalPerson',
+  //     },
+  //     {
+  //       key: 'equipment.classifier',
+  //       alias: 'classifier',
+  //     },
+  //     {
+  //       key: 'classifier.brand',
+  //       alias: 'brand',
+  //     },
+  //     {
+  //       key: 'classifier.model',
+  //       alias: 'model',
+  //     },
+  //   ];
+  //
+  //   return this.apollo
+  //     .watchQuery<{ getEquipment: IPaginateOutDTO<IEquipmentReportData> }>({
+  //       query: GET_ALL_EQUIPMENT,
+  //       variables: {
+  //         page,
+  //       },
+  //     })
+  //     .valueChanges.pipe(
+  //       map((data) => {
+  //         return data.data.getEquipment;
+  //       }),
+  //     );
+  // }
+
+  findAllPaginationByEntities(
+    page: IPaginateDTO,
+    legalPersonIds: string[] | null,
   ): Observable<IPaginateOutDTO<IEquipmentReportData>> {
     const page: IPaginateDTO = {
       skip,
@@ -71,15 +115,18 @@ export class ReportEntityAndBrandService {
     ];
 
     return this.apollo
-      .watchQuery<{ getEquipment: IPaginateOutDTO<IEquipmentReportData> }>({
-        query: GET_ALL_EQUIPMENT,
+      .watchQuery<{
+        findAllEquipmentsByLegalPerson: IPaginateOutDTO<IEquipmentReportData>;
+      }>({
+        query: GET_ALL_EQUIPMENTS_BY_LEGAL_PERSONS,
         variables: {
           page,
+          ids: legalPersonIds || [],
         },
       })
       .valueChanges.pipe(
         map((data) => {
-          return data.data.getEquipment;
+          return data.data.findAllEquipmentsByLegalPerson;
         }),
       );
   }
