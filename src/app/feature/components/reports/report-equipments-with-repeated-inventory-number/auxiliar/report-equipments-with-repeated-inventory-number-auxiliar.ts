@@ -7,8 +7,6 @@ import { EQUIPMENT_TABLE_CONFIG_EQUIPMENTS_WITH_REPEATED_INVENTORY_NUMBER } from
 import {
   getMany,
   getManyTotal,
-  getPartial,
-  getTotal,
 } from '@feature/components/reports/report-equipments-with-repeated-inventory-number/auxiliar/report-equipments-with-repeated-inventory-number-methods';
 
 export const EQUIPMENT_TABLE_FIELDS_EQUIPMENTS_WITH_REPEATED_INVENTORY_NUMBER: ITableFields[] =
