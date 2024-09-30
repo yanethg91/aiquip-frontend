@@ -123,13 +123,21 @@ export class MenuItems {
               route: 'reports/inv-reports',
             },
             {
+              displayName: 'Tabla 406',
+              route: 'reports/report406',
+            },
+            {
               displayName: 'Tabla 411',
               route: 'reports/report411',
             },
             {
-              displayName: 'Equipos por entidad y marca',
-              route: 'reports/reportEntityAndBrand',
+              displayName: 'Tabla 415',
+              route: 'reports/report415',
             },
+            // {
+            //   displayName: 'Equipos por entidad y marca',
+            //   route: 'reports/reportEntityAndBrand',
+            // },
             {
               displayName: 'Equipos sin No. Serie',
               route: 'reports/report-equipment-without-serial-number',
@@ -142,10 +150,10 @@ export class MenuItems {
               displayName: 'Equipos con matrícula repetida',
               route: 'reports/report110',
             },
-            {
-              displayName: 'Listado de depreciación de equipos',
-              route: 'reports/report-depreciation',
-            },
+            // {
+            //   displayName: 'Listado de depreciación de equipos',
+            //   route: 'reports/report-depreciation',
+            // },
             // {
             //   displayName: 'Equipos por tipo de maquinaria',
             //   route: 'reports/report-equipments-by-engine-type',
@@ -158,10 +166,6 @@ export class MenuItems {
             {
               displayName: 'Solicitud de bajas y traslados atrasados',
               route: 'reports/report-unsuscribe-request',
-            },
-            {
-              displayName: 'Total de Equipos por OSDE',
-              route: 'reports/report-equip-by-osde',
             },
             {
               displayName: 'Reportes por campos filtrados',

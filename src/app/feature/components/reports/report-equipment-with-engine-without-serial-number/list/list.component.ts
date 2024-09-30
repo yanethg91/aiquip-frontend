@@ -71,7 +71,10 @@ export class ListComponent implements OnInit {
       // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
       const dataTransfered: IDataTransferInterface = JSON.parse(data['state']);
       return this.reportService
-        .findAllPagination(dataTransfered.legalPersonIds)
+        .findAllPagination(
+          dataTransfered.legalPersonIds,
+          dataTransfered.includeChilds,
+        )
         .subscribe((data) => {
           for (let i = 0; i < data.length; i++) {
             const datum = data[i];

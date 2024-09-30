@@ -64,6 +64,7 @@ export class ReportEquipmentByEngineTypeService {
   findAllPaginationByEntities(
     page: IPaginateDTO,
     legalPersonIds: string[] | null,
+    includeChilds: boolean | null,
   ): Observable<IPaginateOutDTO<IEquipmentByEngineTypeInterface>> {
     return this.apollo
       .watchQuery<{
@@ -73,6 +74,7 @@ export class ReportEquipmentByEngineTypeService {
         variables: {
           page,
           ids: legalPersonIds || [],
+          includeChildrens: includeChilds || null,
         },
       })
       .valueChanges.pipe(

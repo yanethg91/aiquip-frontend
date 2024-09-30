@@ -27,8 +27,16 @@ export const GET_ALL_EQUIPMENTS_BY_ENGINE_TYPE = gql`
 `;
 
 export const GET_ALL_EQUIPMENTS_BY_LEGAL_PERSONS = gql`
-  query findAllEquipmentsByLegalPerson($page: PaginateDTO!, $ids: [String!]!) {
-    findAllEquipmentsByLegalPerson(paginationDto: $page, legalPersonIds: $ids) {
+  query findAllEquipmentsByLegalPerson(
+    $page: PaginateDTO!
+    $ids: [String!]!
+    $includeChilds: Boolean!
+  ) {
+    findAllEquipmentsByLegalPerson(
+      paginationDto: $page
+      legalPersonIds: $ids
+      includeChildrens: $includeChilds
+    ) {
       count
       items {
         noInventary

@@ -18,7 +18,10 @@ export class ReportEquipmentWithEngineWithoutSerialNumberService {
 
   constructor(private apollo: Apollo) {}
 
-  findAllPagination(legalPersonIds: string[] | null) {
+  findAllPagination(
+    legalPersonIds: string[] | null,
+    includeChilds: boolean | null,
+  ) {
     return this.apollo
       .watchQuery<{
         getEquipmentsEmptyEngineSerialNumber: IEquipementsWithEngineWithoutSerialNumber[];
@@ -26,6 +29,7 @@ export class ReportEquipmentWithEngineWithoutSerialNumberService {
         query: GET_ALL_EQUIPMENTS_WITH_EMPTY_ENG_SERIAL_NUMBER,
         variables: {
           ids: legalPersonIds || [],
+          includeChildrens: includeChilds || null,
         },
       })
       .valueChanges.pipe(

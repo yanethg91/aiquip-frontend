@@ -240,9 +240,9 @@ export class DepreciationComponent implements OnInit {
   }
 
   accept(): void {
-    const rateDepreciation =
-      Number(this.createForm.controls['rateToDepreciate'].value) / 12;
-    console.log('Tasa de depreciación: ', rateDepreciation);
+    const rateDepreciation = Number(
+      this.createForm.controls['rateToDepreciate'].value,
+    );
 
     const depreciationCreateDto: DepreciationCreateDto =
       new DepreciationCreateDto({
