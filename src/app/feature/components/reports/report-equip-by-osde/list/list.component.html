@@ -1,0 +1,56 @@
+<mat-card>
+  <mat-card-content>
+    <button
+      class=" btn-width btn-right mdc-icon-button mat-mdc-icon-button mat-primary mat-mdc-button-base"
+      mat-icon-button
+      type="submit"
+      color="primary"
+    >
+      <mat-icon>print</mat-icon>
+    </button>
+
+    <mat-tab-group mat-stretch-tabs="false" mat-align-tabs="start" animationDuration="0ms">
+      <mat-tab label="Carátula">
+
+        <mat-card class="cardOF">
+          <mat-card-title class="tittleOF">
+            MICONS
+          </mat-card-title>
+          <mat-card-title class="tittleOF">
+            Dirección de Equipos
+          </mat-card-title>
+          <mat-card-title class="tittleOF2">
+            Total de Equipos por OSDE
+          </mat-card-title>
+        </mat-card>
+
+        <mat-card>
+          <mat-card-title class="subttileOF">
+            Fecha: {{fechaFormateada}}
+          </mat-card-title>
+          <mat-card-title class="subttileOF">
+            OSDE:
+          </mat-card-title>
+          <mat-card-title class="subttileOF">
+
+          </mat-card-title>
+        </mat-card>
+
+      </mat-tab>
+      <mat-tab label="Total de Equipos por OSDE">
+        <ng-container *ngIf="data.data.length > 0">
+          <ai-normal-grid [data]="data"
+                          [tableFields]="tableFields"
+                          [tableTotal]="tableTotal"
+                          [tableSettings]="tableConfig"
+                          [partial]="partial"
+                          [customHeader]="customHeader"
+                          [customTotal]="customTotal"> </ai-normal-grid>
+
+        </ng-container>
+      </mat-tab>
+    </mat-tab-group>
+
+  </mat-card-content>
+</mat-card>
+

@@ -2,19 +2,17 @@ import {
   ITableFields,
   ITablePartial,
 } from '@shared/components/normal-grid/interfaces/table-options.interface';
-import { IReport411Interface } from '@feature/components/reports/report411/auxiliar/report411.interface';
 import {
-  getMany,
-  getManyTotal,
   getPartial,
   getTotal,
-} from '@feature/components/reports/report411/auxiliar/report411.methods';
-import { EQUIPMENT_TABLE_CONFIG } from '@feature/components/reports/report411/auxiliar/report411.config';
+} from '@feature/components/reports/report411/auxiliar/report411-methods';
+import { EQUIPMENT_BY_EQUIPMENT_TYPE_TABLE_CONFIG } from '@feature/components/reports/report411/auxiliar/report411-config';
+import { IReport411FieldsInterface } from '@feature/components/reports/report411/auxiliar/report411-interface';
 
-export const EQUIPMENT_TABLE_FIELDS: ITableFields[] = [
+export const EQUIPMENT_BY_EQUIPMENT_TYPE_TABLE_FIELDS: ITableFields[] = [
   {
-    field: 'code',
-    label: 'Codigo/Tipo de Equipo',
+    field: 'codeEqType',
+    label: 'Código / Tipo de equipo',
     sort: false,
     filter: false,
     type: 'string',
@@ -32,7 +30,7 @@ export const EQUIPMENT_TABLE_FIELDS: ITableFields[] = [
   },
   {
     field: 'country',
-    label: 'Pais',
+    label: 'País',
     sort: false,
     filter: false,
     type: 'string',
@@ -63,16 +61,16 @@ export const EQUIPMENT_TABLE_FIELDS: ITableFields[] = [
     sort: false,
     filter: false,
     type: 'string',
-    width: 10,
+    width: 100,
     position: 'center',
   },
   {
     field: 'fundamental',
-    label: 'Parametro Fundamental',
+    label: 'Parámetro Fundamental',
     sort: false,
     filter: false,
     type: 'string',
-    width: 10,
+    width: 100,
     position: 'center',
   },
   {
@@ -81,7 +79,7 @@ export const EQUIPMENT_TABLE_FIELDS: ITableFields[] = [
     sort: false,
     filter: false,
     type: 'string',
-    width: 10,
+    width: 100,
     position: 'center',
   },
   {
@@ -90,7 +88,7 @@ export const EQUIPMENT_TABLE_FIELDS: ITableFields[] = [
     sort: false,
     filter: false,
     type: 'string',
-    width: 10,
+    width: 100,
     position: 'center',
   },
   {
@@ -99,7 +97,7 @@ export const EQUIPMENT_TABLE_FIELDS: ITableFields[] = [
     sort: false,
     filter: false,
     type: 'string',
-    width: 10,
+    width: 100,
     position: 'center',
   },
   {
@@ -108,7 +106,7 @@ export const EQUIPMENT_TABLE_FIELDS: ITableFields[] = [
     sort: false,
     filter: false,
     type: 'string',
-    width: 10,
+    width: 100,
     position: 'center',
   },
   {
@@ -117,7 +115,7 @@ export const EQUIPMENT_TABLE_FIELDS: ITableFields[] = [
     sort: false,
     filter: false,
     type: 'string',
-    width: 10,
+    width: 100,
     position: 'center',
   },
   {
@@ -126,7 +124,7 @@ export const EQUIPMENT_TABLE_FIELDS: ITableFields[] = [
     sort: false,
     filter: false,
     type: 'string',
-    width: 10,
+    width: 100,
     position: 'center',
   },
   {
@@ -135,7 +133,7 @@ export const EQUIPMENT_TABLE_FIELDS: ITableFields[] = [
     sort: false,
     filter: false,
     type: 'string',
-    width: 10,
+    width: 100,
     position: 'center',
   },
   {
@@ -144,7 +142,7 @@ export const EQUIPMENT_TABLE_FIELDS: ITableFields[] = [
     sort: false,
     filter: false,
     type: 'string',
-    width: 10,
+    width: 100,
     position: 'center',
   },
   {
@@ -153,7 +151,7 @@ export const EQUIPMENT_TABLE_FIELDS: ITableFields[] = [
     sort: false,
     filter: false,
     type: 'string',
-    width: 10,
+    width: 100,
     position: 'center',
   },
   {
@@ -162,7 +160,7 @@ export const EQUIPMENT_TABLE_FIELDS: ITableFields[] = [
     sort: false,
     filter: false,
     type: 'string',
-    width: 10,
+    width: 100,
     position: 'center',
   },
   {
@@ -171,7 +169,7 @@ export const EQUIPMENT_TABLE_FIELDS: ITableFields[] = [
     sort: false,
     filter: false,
     type: 'string',
-    width: 10,
+    width: 100,
     position: 'center',
   },
   {
@@ -180,7 +178,7 @@ export const EQUIPMENT_TABLE_FIELDS: ITableFields[] = [
     sort: false,
     filter: false,
     type: 'string',
-    width: 10,
+    width: 100,
     position: 'center',
   },
   {
@@ -189,7 +187,7 @@ export const EQUIPMENT_TABLE_FIELDS: ITableFields[] = [
     sort: false,
     filter: false,
     type: 'string',
-    width: 10,
+    width: 100,
     position: 'center',
   },
   {
@@ -198,7 +196,7 @@ export const EQUIPMENT_TABLE_FIELDS: ITableFields[] = [
     sort: false,
     filter: false,
     type: 'string',
-    width: 10,
+    width: 100,
     position: 'center',
   },
   {
@@ -207,7 +205,7 @@ export const EQUIPMENT_TABLE_FIELDS: ITableFields[] = [
     sort: false,
     filter: false,
     type: 'string',
-    width: 10,
+    width: 100,
     position: 'center',
   },
   {
@@ -216,7 +214,7 @@ export const EQUIPMENT_TABLE_FIELDS: ITableFields[] = [
     sort: false,
     filter: false,
     type: 'string',
-    width: 10,
+    width: 100,
     position: 'center',
   },
   {
@@ -225,44 +223,59 @@ export const EQUIPMENT_TABLE_FIELDS: ITableFields[] = [
     sort: false,
     filter: false,
     type: 'string',
-    width: 10,
+    width: 100,
     position: 'center',
   },
   {
-    field: 'promage',
-    label: 'Edad Promedio',
+    field: 'edad',
+    label: 'Edad Prom',
     sort: false,
     filter: false,
     type: 'string',
-    width: 10,
+    width: 100,
     position: 'center',
   },
 ];
 
-export const EQUIPMENT_PARTIAL_ROW: ITablePartial[] = [
-  { field: 'countCalc', label: 'Contador' },
-  { field: 'countEquip', label: 'TotalEquipos' },
+export const EQUIPMENT_BY_EQUIPMENT_TYPE_PARTIAL_ROW: ITablePartial[] = [
+  { field: 'countCalc', label: 'Código / Tipo de Equipo' },
+  { field: 'initialsC', label: 'Siglas' },
+  { field: 'brandC', label: 'Marca' },
+  { field: 'modelC', label: 'Modelo' },
+  { field: 'noInventaryC', label: 'No. Inventario' },
+  { field: 'codeC', label: 'ContadorCodigo' },
+  { field: 'countryC', label: 'Pais' },
+  { field: 'tuitionC', label: 'Matricula' },
+  { field: 'technicalSC', label: 'Estado Tecnico' },
+  { field: 'manofacturedYC', label: 'Año de fabricacion' },
+  { field: 'initialValueC', label: 'Valor inicial' },
+  { field: 'depreciationC', label: 'Depreciacion' },
+  { field: 'serialC', label: 'Serie' },
+  { field: 'currentSituationC', label: 'Sitaacion actual' },
+  { field: 'reeupC', label: 'Reeup' },
+  { field: 'legalPersonC', label: 'Entindad' },
+  { field: 'legalParentC', label: 'Padre' },
 ];
 
-export const EQUIPMENT_PARTIAL_ROW_CALC = (
-  originalData: IReport411Interface[],
+export const EQUIPMENT_BY_EQUIPMENT_TYPE_PARTIAL_ROW_CALC = (
+  originalData: IReport411FieldsInterface[],
 ) => ({
-  countCalc: (data: any) => {
-    return getPartial<IReport411Interface>(
+  codeC: (data: any) => {
+    return getPartial<IReport411FieldsInterface>(
       data,
-      'code',
-      EQUIPMENT_TABLE_CONFIG.groupByField!,
+      'count',
+      EQUIPMENT_BY_EQUIPMENT_TYPE_TABLE_CONFIG.groupByField!,
       originalData,
     ).toString();
   },
 });
 
-export const EQUIPMENT_TOTAL_ROW_CALC = (
-  originalData: IReport411Interface[],
+export const EQUIPMENT_BY_EQUIPMENT_TYPE_TOTAL_ROW_CALC = (
+  originalData: IReport411FieldsInterface[],
 ) => ({
-  countCalcTotal: (data: any) => {
-    return getTotal<IReport411Interface>(
-      EQUIPMENT_TABLE_CONFIG.groupByField!,
+  codeCTotal: (data: any) => {
+    return getTotal<IReport411FieldsInterface>(
+      'count',
       originalData,
     ).toString();
   },

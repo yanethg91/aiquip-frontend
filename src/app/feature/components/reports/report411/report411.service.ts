@@ -1,6 +1,5 @@
 import { Injectable } from '@angular/core';
 import { Apollo } from 'apollo-angular';
-import { SnackBarService } from '@core/components/snack-bar/snack-bar.service';
 import {
   IPaginateDTO,
   IPaginateOutDTO,
@@ -8,16 +7,14 @@ import {
   ISorting,
 } from '@shared/components/data-grid/component/interface';
 import { map } from 'rxjs';
-import { GET_ALL_EQUIPMENT } from '@feature/components/reports/report411/report411.queries';
-import { Observable } from 'rxjs/internal/Observable';
-import { IEquipmentReportData } from '@feature/components/reports/report411/auxiliar/report411.interface';
+import { GET_ALL_EQUIPMENTS_BY_EQUIPMENT_TYPE } from '@feature/components/reports/report411/report411.queries';
+import { IReport411Data } from '@feature/components/reports/report411/auxiliar/report411-interface';
 
-@Injectable()
+@Injectable({
+  providedIn: 'root',
+})
 export class Report411Service {
-  constructor(
-    private apollo: Apollo,
-    private readonly snackBarService: SnackBarService,
-  ) {}
+  constructor(private apollo: Apollo) {}
 
   findAllPagination(
     skip?: number,
@@ -25,53 +22,30 @@ export class Report411Service {
     sortField?: ISorting | undefined,
     searchFields?: ISearchFilter[],
     orSearchFields?: ISearchFilter[],
-  ): Observable<IPaginateOutDTO<IEquipmentReportData>> {
+  ) {
     const page: IPaginateDTO = {
       skip,
       take,
       sortField,
       searchFields,
       orSearchFields,
+      select: [
+        { key: 'equipment.classifier', alias: 'classifier' },
+        { key: 'classifier.equipmentType', alias: 'equipmentType' },
+        { key: 'classifier.brand', alias: 'brand' },
+        { key: 'classifier.model', alias: 'model' },
+        { key: 'classifier.country', alias: 'country' },
+        { key: 'equipment.currentSituation', alias: 'currentSituation' },
+        { key: 'equipment.technicalState', alias: 'technicalState' },
+        { key: 'equipment.legalPerson', alias: 'legalPerson' },
+      ],
     };
-    console.log('yes');
-    page.select = [
-      {
-        key: 'equipment.legalPerson',
-        alias: 'legalPerson',
-      },
-      {
-        key: 'equipment.classifier',
-        alias: 'classifier',
-      },
-      {
-        key: 'classifier.equipmentType',
-        alias: 'equipmentType',
-      },
-      {
-        key: 'classifier.country',
-        alias: 'country',
-      },
-      {
-        key: 'classifier.brand',
-        alias: 'brand',
-      },
-      {
-        key: 'classifier.model',
-        alias: 'model',
-      },
-      {
-        key: 'equipment.currentSituation',
-        alias: 'currentSituation',
-      },
-      {
-        key: 'equipment.uomPF',
-        alias: 'uomPF',
-      },
-    ];
 
     return this.apollo
-      .watchQuery<{ getEquipment: IPaginateOutDTO<IEquipmentReportData> }>({
-        query: GET_ALL_EQUIPMENT,
+      .watchQuery<{
+        getEquipment: IPaginateOutDTO<IReport411Data>;
+      }>({
+        query: GET_ALL_EQUIPMENTS_BY_EQUIPMENT_TYPE,
         variables: {
           page,
         },
