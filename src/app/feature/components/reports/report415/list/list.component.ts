@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { Report415Service } from '@feature/components/reports/report415/report415-service';
 import {
   ITableFields,
@@ -17,13 +17,15 @@ import {
   ITablePartialCalc,
 } from '@shared/components/normal-grid/interfaces/table-data.interface';
 import { IReport415FieldsInterface } from '@feature/components/reports/report415/auxiliar/report415-interface';
+import { ActivatedRoute } from '@angular/router';
+import { IDataTransferInterface } from '@feature/components/reports/reports-filtering/interface/i-data-transfer.interface';
 
 @Component({
   selector: 'ai-list-equipment',
   templateUrl: './list.component.html',
   styleUrls: ['./list.component.scss'],
 })
-export class ListComponent {
+export class ListComponent implements OnInit {
   //System-Date
   currentDate: Date;
   currentDateFormated: string;
@@ -49,7 +51,10 @@ export class ListComponent {
     ),
   };
 
-  constructor(private readonly reportService: Report415Service) {
+  constructor(
+    private readonly reportService: Report415Service,
+    private activatedRoute: ActivatedRoute,
+  ) {
     //Date and format
     this.currentDate = new Date();
     this.currentDateFormated = this.currentDate.toLocaleDateString('es-ES', {
@@ -58,200 +63,215 @@ export class ListComponent {
       month: 'long', // mes
       year: 'numeric', // año
     });
+  }
 
-    //Data
-    this.reportService.findAllPagination(0, -1).subscribe((data) => {
-      for (let i = 0; i < data.items.length; i++) {
-        const datum = data.items[i];
+  //Data
+  ngOnInit(): void {
+    this.activatedRoute.queryParams.subscribe((data) => {
+      // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
+      const dataTransfered: IDataTransferInterface = JSON.parse(data['state']);
+      console.log('dataTransfered', dataTransfered);
+      return this.reportService
+        .findAllPagination(dataTransfered.legalPersonIds)
+        .subscribe((data) => {
+          for (let i = 0; i < data.length; i++) {
+            const datum = data[i];
 
-        // Checking if the equipment code exists
-        const existingCode = this.data.data.findIndex(
-          (item: any) => item.code === datum.classifier.equipmentType.code,
-        );
+            // Checking if the equipment code exists
+            const existingCode = this.data.data.findIndex(
+              (item: any) => item.code === datum.classifier.equipmentType.code,
+            );
 
-        let targetIndex;
+            let targetIndex;
 
-        if (existingCode !== -1) {
-          targetIndex = existingCode;
-          this.data.data[existingCode].equipmentCount++;
+            if (existingCode !== -1) {
+              targetIndex = existingCode;
+              this.data.data[existingCode].equipmentCount++;
 
-          const equipmentCount = this.data.data[existingCode].equipmentCount;
+              const equipmentCount =
+                this.data.data[existingCode].equipmentCount;
 
-          // Update useLife average
-          const totalUseLife = this.data.data[existingCode].totalUseLife || 0;
-          this.data.data[existingCode].totalUseLife =
-            totalUseLife + datum.useLife;
-          this.data.data[existingCode].avgUseLife = parseFloat(
-            (
-              this.data.data[existingCode].totalUseLife / equipmentCount
-            ).toFixed(2),
-          );
+              // Update useLife average
+              const totalUseLife =
+                this.data.data[existingCode].totalUseLife || 0;
+              this.data.data[existingCode].totalUseLife =
+                totalUseLife + datum.useLife;
+              this.data.data[existingCode].avgUseLife = parseFloat(
+                (
+                  this.data.data[existingCode].totalUseLife / equipmentCount
+                ).toFixed(2),
+              );
 
-          // Update fundamental average
-          const totalfundamental =
-            this.data.data[existingCode].totalfundamental || 0;
-          this.data.data[existingCode].totalfundamental =
-            totalfundamental + datum.fundamental;
-          this.data.data[existingCode].avgFundamental = parseFloat(
-            (
-              this.data.data[existingCode].totalfundamental / equipmentCount
-            ).toFixed(2),
-          );
+              // Update fundamental average
+              const totalfundamental =
+                this.data.data[existingCode].totalfundamental || 0;
+              this.data.data[existingCode].totalfundamental =
+                totalfundamental + datum.fundamental;
+              this.data.data[existingCode].avgFundamental = parseFloat(
+                (
+                  this.data.data[existingCode].totalfundamental / equipmentCount
+                ).toFixed(2),
+              );
 
-          // Update age average
-          const totalAge = this.data.data[existingCode].totalAge || 0;
+              // Update age average
+              const totalAge = this.data.data[existingCode].totalAge || 0;
 
-          this.data.data[existingCode].totalAge =
-            totalAge + (this.currentYear - datum.manofactureYear);
-          this.data.data[existingCode].avgAge = parseFloat(
-            (this.data.data[existingCode].totalAge / equipmentCount).toFixed(2),
-          );
+              this.data.data[existingCode].totalAge =
+                totalAge + (this.currentYear - datum.manofactureYear);
+              this.data.data[existingCode].avgAge = parseFloat(
+                (
+                  this.data.data[existingCode].totalAge / equipmentCount
+                ).toFixed(2),
+              );
 
-          // Update initialValue average
-          const totalInitialValue =
-            this.data.data[existingCode].totalInitialValue || 0;
+              // Update initialValue average
+              const totalInitialValue =
+                this.data.data[existingCode].totalInitialValue || 0;
 
-          this.data.data[existingCode].totalInitialValue =
-            totalInitialValue + datum.initialValue;
-          this.data.data[existingCode].avgInitialValue = parseFloat(
-            (
-              this.data.data[existingCode].totalInitialValue / equipmentCount
-            ).toFixed(2),
-          );
+              this.data.data[existingCode].totalInitialValue =
+                totalInitialValue + datum.initialValue;
+              this.data.data[existingCode].avgInitialValue = parseFloat(
+                (
+                  this.data.data[existingCode].totalInitialValue /
+                  equipmentCount
+                ).toFixed(2),
+              );
 
-          // Update price average
-          const totalPrice = this.data.data[existingCode].totalPrice || 0;
+              // Update price average
+              const totalPrice = this.data.data[existingCode].totalPrice || 0;
 
-          this.data.data[existingCode].totalPrice = totalPrice + datum.price;
-          this.data.data[existingCode].avgPrice = parseFloat(
-            (this.data.data[existingCode].totalPrice / equipmentCount).toFixed(
-              2,
+              this.data.data[existingCode].totalPrice =
+                totalPrice + datum.price;
+              this.data.data[existingCode].avgPrice = parseFloat(
+                (
+                  this.data.data[existingCode].totalPrice / equipmentCount
+                ).toFixed(2),
+              );
+
+              // Checking if the country is different
+              const differentCountry = this.data.data.findIndex(
+                (item: any) =>
+                  item.code === datum.classifier.equipmentType.code &&
+                  item.country !== datum.classifier.country.name,
+              );
+
+              if (differentCountry !== -1) {
+                this.data.data[differentCountry].countryCount++;
+              }
+
+              // Checking if the brand is different
+              const differentBrand = this.data.data.findIndex(
+                (item: any) =>
+                  item.code === datum.classifier.equipmentType.code &&
+                  item.brand !== datum.classifier.brand.name,
+              );
+
+              if (differentBrand !== -1) {
+                this.data.data[differentBrand].brandCount++;
+              }
+
+              // Checking if the model is different
+              const differentModel = this.data.data.findIndex(
+                (item: any) =>
+                  item.code === datum.classifier.equipmentType.code &&
+                  item.model !== datum.classifier.model.name,
+              );
+
+              if (differentModel !== -1) {
+                this.data.data[differentModel].modelCount++;
+              }
+            } else {
+              // Creating a new object
+              const newObject = {
+                code: datum.classifier.equipmentType.code,
+                equipmentType: datum.classifier.equipmentType.name,
+                equipmentCount: 1,
+                country: datum.classifier.country.name,
+                countryCount: 1,
+                brand: datum.classifier.brand.name,
+                brandCount: 1,
+                model: datum.classifier.model.name,
+                modelCount: 1,
+                totalUseLife: datum.useLife,
+                avgUseLife: datum.useLife,
+                totalFundamental: datum.fundamental,
+                avgFundamental: datum.fundamental,
+                totalAge: this.currentYear - datum.manofactureYear,
+                avgAge: this.currentYear - datum.manofactureYear,
+                avgPot: 0,
+                avgDep: 0,
+                red04: 0,
+                red59: 0,
+                red1014: 0,
+                red14: 0,
+                technicalStateB: 0,
+                technicalStateR: 0,
+                technicalStateM: 0,
+                totalInitialValue: datum.initialValue,
+                avgInitialValue: datum.initialValue,
+                totalPrice: datum.price,
+                avgPrice: datum.price,
+              };
+
+              this.data.data.push(newObject);
+              targetIndex = this.data.data.length - 1;
+            }
+
+            // Range of Age 0-4
+            if (
+              this.currentYear - datum.manofactureYear >= 0 &&
+              this.currentYear - datum.manofactureYear <= 4
+            ) {
+              this.data.data[targetIndex].red04++;
+            }
+
+            // Range of Age 5-9
+            if (
+              this.currentYear - datum.manofactureYear >= 5 &&
+              this.currentYear - datum.manofactureYear <= 9
+            ) {
+              this.data.data[targetIndex].red59++;
+            }
+
+            // Range of Age 10-14
+            if (
+              this.currentYear - datum.manofactureYear >= 10 &&
+              this.currentYear - datum.manofactureYear <= 14
+            ) {
+              this.data.data[targetIndex].red1014++;
+            }
+
+            // Range of Age 14+
+            if (this.currentYear - datum.manofactureYear > 14) {
+              this.data.data[targetIndex].red14++;
+            }
+
+            //Technical State "Bueno"
+            if (datum.technicalState.name == 'Bueno') {
+              this.data.data[targetIndex].technicalStateB++;
+            }
+
+            //Technical State "Regular"
+            if (datum.technicalState.name == 'Regular') {
+              this.data.data[targetIndex].technicalStateR++;
+            }
+
+            //Technical State "Malo"
+            if (datum.technicalState.name == 'Malo') {
+              this.data.data[targetIndex].technicalStateM++;
+            }
+          }
+
+          // Calculations
+          this.partial = {
+            totalPartial: EQUIPMENT_PARTIAL_ROW_CALC_REPORT415(
+              this.data.data as IReport415FieldsInterface[],
             ),
-          );
-
-          // Checking if the country is different
-          const differentCountry = this.data.data.findIndex(
-            (item: any) =>
-              item.code === datum.classifier.equipmentType.code &&
-              item.country !== datum.classifier.country.name,
-          );
-
-          if (differentCountry !== -1) {
-            this.data.data[differentCountry].countryCount++;
-          }
-
-          // Checking if the brand is different
-          const differentBrand = this.data.data.findIndex(
-            (item: any) =>
-              item.code === datum.classifier.equipmentType.code &&
-              item.brand !== datum.classifier.brand.name,
-          );
-
-          if (differentBrand !== -1) {
-            this.data.data[differentBrand].brandCount++;
-          }
-
-          // Checking if the model is different
-          const differentModel = this.data.data.findIndex(
-            (item: any) =>
-              item.code === datum.classifier.equipmentType.code &&
-              item.model !== datum.classifier.model.name,
-          );
-
-          if (differentModel !== -1) {
-            this.data.data[differentModel].modelCount++;
-          }
-        } else {
-          // Creating a new object
-          const newObject = {
-            code: datum.classifier.equipmentType.code,
-            equipmentType: datum.classifier.equipmentType.name,
-            equipmentCount: 1,
-            country: datum.classifier.country.name,
-            countryCount: 1,
-            brand: datum.classifier.brand.name,
-            brandCount: 1,
-            model: datum.classifier.model.name,
-            modelCount: 1,
-            totalUseLife: datum.useLife,
-            avgUseLife: datum.useLife,
-            totalFundamental: datum.fundamental,
-            avgFundamental: datum.fundamental,
-            totalAge: this.currentYear - datum.manofactureYear,
-            avgAge: this.currentYear - datum.manofactureYear,
-            avgPot: 0,
-            avgDep: 0,
-            red04: 0,
-            red59: 0,
-            red1014: 0,
-            red14: 0,
-            technicalStateB: 0,
-            technicalStateR: 0,
-            technicalStateM: 0,
-            totalInitialValue: datum.initialValue,
-            avgInitialValue: datum.initialValue,
-            totalPrice: datum.price,
-            avgPrice: datum.price,
+            tableTotal: EQUIPMENT_TOTAL_ROW_CALC_REPORT415(
+              this.data.data as IReport415FieldsInterface[],
+            ),
           };
-
-          this.data.data.push(newObject);
-          targetIndex = this.data.data.length - 1;
-        }
-
-        // Range of Age 0-4
-        if (
-          this.currentYear - datum.manofactureYear >= 0 &&
-          this.currentYear - datum.manofactureYear <= 4
-        ) {
-          this.data.data[targetIndex].red04++;
-        }
-
-        // Range of Age 5-9
-        if (
-          this.currentYear - datum.manofactureYear >= 5 &&
-          this.currentYear - datum.manofactureYear <= 9
-        ) {
-          this.data.data[targetIndex].red59++;
-        }
-
-        // Range of Age 10-14
-        if (
-          this.currentYear - datum.manofactureYear >= 10 &&
-          this.currentYear - datum.manofactureYear <= 14
-        ) {
-          this.data.data[targetIndex].red1014++;
-        }
-
-        // Range of Age 14+
-        if (this.currentYear - datum.manofactureYear > 14) {
-          this.data.data[targetIndex].red14++;
-        }
-
-        //Technical State "Bueno"
-        if (datum.technicalState.name == 'Bueno') {
-          this.data.data[targetIndex].technicalStateB++;
-        }
-
-        //Technical State "Regular"
-        if (datum.technicalState.name == 'Regular') {
-          this.data.data[targetIndex].technicalStateR++;
-        }
-
-        //Technical State "Malo"
-        if (datum.technicalState.name == 'Malo') {
-          this.data.data[targetIndex].technicalStateM++;
-        }
-      }
-
-      // Calculations
-      this.partial = {
-        totalPartial: EQUIPMENT_PARTIAL_ROW_CALC_REPORT415(
-          this.data.data as IReport415FieldsInterface[],
-        ),
-        tableTotal: EQUIPMENT_TOTAL_ROW_CALC_REPORT415(
-          this.data.data as IReport415FieldsInterface[],
-        ),
-      };
+        });
     });
   }
 
