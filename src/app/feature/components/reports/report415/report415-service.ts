@@ -1,13 +1,8 @@
 import { Injectable } from '@angular/core';
 import { Apollo } from 'apollo-angular';
-import {
-  IPaginateDTO,
-  IPaginateOutDTO,
-  ISearchFilter,
-  ISorting,
-} from '@shared/components/data-grid/component/interface';
-import { map } from 'rxjs';
+import { map, throwError } from 'rxjs';
 import { GET_ALL_EQUIPMENT_REPORT415 } from '@feature/components/reports/report415/report415-queries';
+import { catchError } from 'rxjs/operators';
 import { IReport415Data } from '@feature/components/reports/report415/auxiliar/report415-interface';
 
 @Injectable({
@@ -15,42 +10,21 @@ import { IReport415Data } from '@feature/components/reports/report415/auxiliar/r
 })
 export class Report415Service {
   constructor(private apollo: Apollo) {}
-
-  findAllPagination(
-    skip?: number,
-    take?: number | undefined,
-    sortField?: ISorting | undefined,
-    searchFields?: ISearchFilter[],
-    orSearchFields?: ISearchFilter[],
-  ) {
-    const page: IPaginateDTO = {
-      skip,
-      take,
-      sortField,
-      searchFields,
-      orSearchFields,
-      select: [
-        { key: 'equipment.classifier', alias: 'classifier' },
-        { key: 'classifier.equipmentType', alias: 'equipmentType' },
-        { key: 'classifier.brand', alias: 'brand' },
-        { key: 'classifier.model', alias: 'model' },
-        { key: 'classifier.country', alias: 'country' },
-        { key: 'equipment.technicalState', alias: 'technicalState' },
-      ],
-    };
-
+  findAllPagination(legalPersonIds: string[] | null) {
     return this.apollo
       .watchQuery<{
-        getEquipment: IPaginateOutDTO<IReport415Data>;
+        getEquipmentsReport415: IReport415Data[];
       }>({
         query: GET_ALL_EQUIPMENT_REPORT415,
         variables: {
-          page,
+          ids: legalPersonIds || [],
         },
       })
       .valueChanges.pipe(
-        map((data) => {
-          return data.data.getEquipment;
+        map(({ data }) => data.getEquipmentsReport415),
+        catchError((err) => {
+          console.log('Error: ', err);
+          return throwError(() => err);
         }),
       );
   }

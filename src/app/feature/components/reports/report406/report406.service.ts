@@ -6,9 +6,12 @@ import {
   ISearchFilter,
   ISorting,
 } from '@shared/components/data-grid/component/interface';
-import { map } from 'rxjs';
+import { map, throwError } from 'rxjs';
 import { GET_ALL_EQUIPMENTS_BY_EQUIPMENT_TYPE } from '@feature/components/reports/report406/report406.queries';
 import { IReport406Data } from '@feature/components/reports/report406/auxiliar/report406-interface';
+import { IEquipementsWithEngineWithoutSerialNumber } from '@feature/components/reports/report-equipment-with-engine-without-serial-number/auxiliar/report-equipment-with-engine-without-serial-number.interface';
+import { GET_ALL_EQUIPMENTS_WITH_EMPTY_ENG_SERIAL_NUMBER } from '@feature/components/reports/report-equipment-with-engine-without-serial-number/report-equipment-with-engine-without-serial-number.queries';
+import { catchError } from 'rxjs/operators';
 
 @Injectable({
   providedIn: 'root',
@@ -16,43 +19,21 @@ import { IReport406Data } from '@feature/components/reports/report406/auxiliar/r
 export class Report406Service {
   constructor(private apollo: Apollo) {}
 
-  findAllPagination(
-    skip?: number,
-    take?: number | undefined,
-    sortField?: ISorting | undefined,
-    searchFields?: ISearchFilter[],
-    orSearchFields?: ISearchFilter[],
-  ) {
-    const page: IPaginateDTO = {
-      skip,
-      take,
-      sortField,
-      searchFields,
-      orSearchFields,
-      select: [
-        { key: 'equipment.classifier', alias: 'classifier' },
-        { key: 'classifier.equipmentType', alias: 'equipmentType' },
-        { key: 'classifier.brand', alias: 'brand' },
-        { key: 'classifier.model', alias: 'model' },
-        { key: 'classifier.country', alias: 'country' },
-        { key: 'equipment.currentSituation', alias: 'currentSituation' },
-        { key: 'equipment.technicalState', alias: 'technicalState' },
-        { key: 'equipment.legalPerson', alias: 'legalPerson' },
-      ],
-    };
-
+  findAllPagination(legalPersonIds: string[] | null) {
     return this.apollo
       .watchQuery<{
-        getEquipment: IPaginateOutDTO<IReport406Data>;
+        getEquipmentsByEquipmentType: IReport406Data[];
       }>({
         query: GET_ALL_EQUIPMENTS_BY_EQUIPMENT_TYPE,
         variables: {
-          page,
+          ids: legalPersonIds || [],
         },
       })
       .valueChanges.pipe(
-        map((data) => {
-          return data.data.getEquipment;
+        map(({ data }) => data.getEquipmentsByEquipmentType),
+        catchError((err) => {
+          console.log('Error: ', err);
+          return throwError(() => err);
         }),
       );
   }

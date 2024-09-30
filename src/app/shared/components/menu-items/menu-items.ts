@@ -123,21 +123,13 @@ export class MenuItems {
               route: 'reports/inv-reports',
             },
             {
-              displayName: 'Tabla 406',
-              route: 'reports/report406',
-            },
-            {
               displayName: 'Tabla 411',
               route: 'reports/report411',
             },
             {
-              displayName: 'Tabla 415',
-              route: 'reports/report415',
+              displayName: 'Equipos por entidad y marca',
+              route: 'reports/reportEntityAndBrand',
             },
-            // {
-            //   displayName: 'Equipos por entidad y marca',
-            //   route: 'reports/reportEntityAndBrand',
-            // },
             {
               displayName: 'Equipos sin No. Serie',
               route: 'reports/report-equipment-without-serial-number',
