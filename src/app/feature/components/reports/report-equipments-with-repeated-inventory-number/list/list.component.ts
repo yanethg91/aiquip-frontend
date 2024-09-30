@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import {
   ITableFields,
   ITablePartial,
@@ -18,13 +18,15 @@ import {
   ITableDataInterface,
   ITablePartialCalc,
 } from '@shared/components/normal-grid/interfaces/table-data.interface';
+import { IDataTransferInterface } from '@feature/components/reports/reports-filtering/interface/i-data-transfer.interface';
+import { ActivatedRoute } from '@angular/router';
 
 @Component({
   selector: 'ai-list-equipment',
   templateUrl: './list.component.html',
   styleUrls: ['./list.component.scss'],
 })
-export class ListComponent {
+export class ListComponent implements OnInit {
   //System-Date
   currentDate: Date;
   currentDateFormated: string;
@@ -58,6 +60,7 @@ export class ListComponent {
 
   constructor(
     private readonly reportService: ReportEquipmentWithRepeatedInventoryNumberService,
+    private activatedRoute: ActivatedRoute,
   ) {
     //Date and format
     this.currentDate = new Date();
@@ -67,56 +70,69 @@ export class ListComponent {
       month: 'long', // mes
       year: 'numeric', // año
     });
+  }
 
-    //Data
+  //Data
+  ngOnInit(): void {
+    this.activatedRoute.queryParams.subscribe((data) => {
+      // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
+      const dataTransfered: IDataTransferInterface = JSON.parse(data['state']);
+      return this.reportService
+        .findAllPagination(dataTransfered.legalPersonIds)
+        .subscribe((data) => {
+          const groupedData: {
+            [key: string]: { legalPerson: string; count: number }[];
+          } = {};
 
-    this.reportService.findAllPagination(0, -1).subscribe((data) => {
-      const groupedData: {
-        [key: string]: { legalPerson: string; count: number }[];
-      } = {};
+          for (let i = 0; i < data.length; i++) {
+            const datum = data[i];
 
-      for (const datum of data.items) {
-        if (!groupedData[datum.noInventary]) {
-          groupedData[datum.noInventary] = [];
-        }
+            if (!groupedData[datum.noInventary]) {
+              groupedData[datum.noInventary] = [];
+            }
 
-        const existingIndex = groupedData[datum.noInventary].findIndex(
-          (item) => item.legalPerson === datum.legalPerson.name,
-        );
+            const existingIndex = groupedData[datum.noInventary].findIndex(
+              (item) => item.legalPerson === datum.legalPerson.name,
+            );
 
-        if (existingIndex !== -1) {
-          groupedData[datum.noInventary][existingIndex].count++;
-        } else {
-          groupedData[datum.noInventary].push({
-            legalPerson: datum.legalPerson.name,
-            count: 1,
-          });
-        }
-      }
+            if (existingIndex !== -1) {
+              groupedData[datum.noInventary][existingIndex].count++;
+            } else {
+              groupedData[datum.noInventary].push({
+                legalPerson: datum.legalPerson.name,
+                count: 1,
+              });
+              console.log(datum.noInventary);
+              console.log(datum.legalPerson.name);
+            }
+          }
 
-      this.data.data = [];
+          this.data.data = [];
 
-      for (const noInventary in groupedData) {
-        for (const entry of groupedData[noInventary]) {
-          this.data.data.push({
-            noInventary: noInventary,
-            legalPerson: entry.legalPerson,
-            count: entry.count,
-          });
-        }
-      }
+          for (const noInventary in groupedData) {
+            for (const entry of groupedData[noInventary]) {
+              this.data.data.push({
+                noInventary: noInventary,
+                legalPerson: entry.legalPerson,
+                count: entry.count,
+              });
+            }
+          }
 
-      this.partial = {
-        totalPartial:
-          EQUIPMENT_PARTIAL_ROW_CALC_EQUIPMENTS_WITH_REPEATED_INVENTORY_NUMBER(
-            this.data.data as IEquipmentsWithRepeatedInventoryNumberInterface[],
-          ),
+          this.partial = {
+            totalPartial:
+              EQUIPMENT_PARTIAL_ROW_CALC_EQUIPMENTS_WITH_REPEATED_INVENTORY_NUMBER(
+                this.data
+                  .data as IEquipmentsWithRepeatedInventoryNumberInterface[],
+              ),
 
-        tableTotal:
-          EQUIPMENT_TOTAL_ROW_CALC_EQUIPMENTS_WITH_REPEATED_INVENTORY_NUMBER(
-            this.data.data as IEquipmentsWithRepeatedInventoryNumberInterface[],
-          ),
-      };
+            tableTotal:
+              EQUIPMENT_TOTAL_ROW_CALC_EQUIPMENTS_WITH_REPEATED_INVENTORY_NUMBER(
+                this.data
+                  .data as IEquipmentsWithRepeatedInventoryNumberInterface[],
+              ),
+          };
+        });
     });
   }
 

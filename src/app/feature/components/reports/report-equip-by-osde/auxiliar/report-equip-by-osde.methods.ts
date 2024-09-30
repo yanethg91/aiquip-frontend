@@ -1,4 +1,23 @@
-import { IReport411Interface } from '@feature/components/reports/report411/auxiliar/report411.interface';
+import { IReportEquipByOsde } from '@feature/components/reports/report-equip-by-osde/auxiliar/report-equip-by-osde.interface';
+
+export function getTotal<T>(field: string, originalData: T[]) {
+  let total = 0;
+  for (const element of originalData) {
+    total += 1;
+  }
+  return total;
+}
+
+export function getManyTotal<T>(
+  field: string,
+  originalData: IReportEquipByOsde[],
+) {
+  let total = 0;
+  for (const element of originalData) {
+    total += element.count;
+  }
+  return total;
+}
 
 export function getPartial<T>(
   data: any,
@@ -23,9 +42,9 @@ export function getMany<T>(
   data: any,
   field: string,
   checkField: string,
-  originalData: IReport411Interface[],
+  originalData: IReportEquipByOsde[],
 ) {
-  let index = originalData.indexOf(data as IReport411Interface);
+  let index = originalData.indexOf(data as IReportEquipByOsde);
   let total = 0;
 
   while (
@@ -34,25 +53,6 @@ export function getMany<T>(
   ) {
     total += (originalData as any)[index].count;
     index--;
-  }
-  return total;
-}
-
-export function getTotal<T>(field: string, originalData: T[]) {
-  let total = 0;
-  for (const element of originalData) {
-    total += 1;
-  }
-  return total;
-}
-
-export function getManyTotal<T>(
-  field: string,
-  originalData: IReport411Interface[],
-) {
-  let total = 0;
-  for (const element of originalData) {
-    total += element.count;
   }
   return total;
 }
