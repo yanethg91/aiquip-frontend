@@ -129,13 +129,21 @@ export class ListComponent implements OnInit {
     console.log('Incluye subordinados: ', includeSubordinates);
     switch (selectedValue) {
       case '1':
-        this.router.navigate(['reports/report406']);
+        this.router.navigate(['reports/report406'], {
+          queryParams: {
+            state: JSON.stringify(dataTransferInterface),
+          },
+        });
         break;
       case '2':
         this.router.navigate(['reports/report411']);
         break;
       case '3':
-        this.router.navigate(['reports/report415']);
+        this.router.navigate(['reports/report415'], {
+          queryParams: {
+            state: JSON.stringify(dataTransferInterface),
+          },
+        });
         break;
       case '4':
         this.router.navigate(['reports/reportEntityAndBrand'], {
@@ -166,11 +174,18 @@ export class ListComponent implements OnInit {
       case '8':
         break;
       case '9':
-        this.router.navigate(['reports/report-unsuscribe-request']);
+        this.router.navigate(['reports/reportRepeatedInventoryNumber'], {
+          queryParams: {
+            state: JSON.stringify(dataTransferInterface),
+          },
+        });
         break;
       case '10':
+        this.router.navigate(['reports/report-unsuscribe-request']);
         break;
       case '11':
+        break;
+      case '12':
         this.router.navigate(['reports/report-depreciation']);
         break;
     }
