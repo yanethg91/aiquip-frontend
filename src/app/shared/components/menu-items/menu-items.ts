@@ -134,10 +134,10 @@ export class MenuItems {
               displayName: 'Tabla 415',
               route: 'reports/report415',
             },
-            {
-              displayName: 'Equipos por entidad y marca',
-              route: 'reports/reportEntityAndBrand',
-            },
+            // {
+            //   displayName: 'Equipos por entidad y marca',
+            //   route: 'reports/reportEntityAndBrand',
+            // },
             {
               displayName: 'Equipos sin No. Serie',
               route: 'reports/report-equipment-without-serial-number',
