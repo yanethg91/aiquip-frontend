@@ -67,6 +67,8 @@ export class DepreciationComponent implements OnInit {
   globalFormInputsMessage = GlobalFormInputsMessage;
   formValidationErrorNameEnum = FormValidationErrorNameEnum;
 
+  previousAccumulatedDepreciation: number = 0;
+
   constructor(
     private service: InvEqService,
     public dialogRef: MatDialogRef<ICreateFormDepreciation>,
@@ -76,6 +78,9 @@ export class DepreciationComponent implements OnInit {
   ) {
     console.log(data.obj.depreciation);
     if (data.obj.depreciation) {
+      this.previousAccumulatedDepreciation =
+        data.obj.depreciation.accumulatedDepreciation;
+
       this.createForm = new FormGroup<ICreateFormDepreciation>({
         initialValue: new FormControl({
           value: data.obj.depreciation.initialValue,
@@ -142,7 +147,8 @@ export class DepreciationComponent implements OnInit {
     const rateToDepreciate: number = Number(this.rateToDepreciate);
     const bookValue: number = Number(this.bookValue);
     if (!isNaN(rateToDepreciate) && !isNaN(bookValue)) {
-      const accumulatedDepreciation: number = bookValue * rateToDepreciate;
+      const accumulatedDepreciation: number =
+        this.previousAccumulatedDepreciation + bookValue * rateToDepreciate;
       this.createForm
         .get('accumulatedDepreciation')
         ?.setValue(accumulatedDepreciation);
