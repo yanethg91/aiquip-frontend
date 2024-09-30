@@ -8,18 +8,6 @@ export const FIND_ALL_EQUIPMENTS = gql`
         legalPerson {
           name
           registryCode
-          structure {
-            organization {
-              legalPerson {
-                name
-              }
-            }
-            parent {
-              legalPerson {
-                name
-              }
-            }
-          }
           municipality {
             name
             province {
