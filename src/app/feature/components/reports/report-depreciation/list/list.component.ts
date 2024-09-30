@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import {
   ITableFields,
   ITablePartial,
@@ -17,13 +17,16 @@ import {
 } from '@shared/components/normal-grid/interfaces/table-data.interface';
 import { IDepreciationInterface } from '@feature/components/reports/report-depreciation/auxiliar/depreciation.interface';
 import { ReportDepreciationService } from '@feature/components/reports/report-depreciation/report-depreciation.service';
+import { ActivatedRoute } from '@angular/router';
+import { IDataTransferInterface } from '@feature/components/reports/reports-filtering/interface/i-data-transfer.interface';
+import { IPaginateDTO } from '@shared/components/data-grid/component/interface';
 
 @Component({
   selector: 'ai-list-depreciation',
   templateUrl: './list.component.html',
   styleUrl: './list.component.scss',
 })
-export class ListComponent {
+export class ListComponent implements OnInit {
   lastValueInTable = new Set<string>();
   tableFields: ITableFields[] = DEPRECIATION_TABLE_FIELDS;
   tableTotal: ITablePartial[] = DEPRECIATION_PARTIAL_ROW;
@@ -45,7 +48,10 @@ export class ListComponent {
     ),
   };
 
-  constructor(private readonly reportService: ReportDepreciationService) {
+  constructor(
+    private readonly reportService: ReportDepreciationService,
+    private readonly activatedRoute: ActivatedRoute,
+  ) {
     this.currentDate = new Date();
     this.formattedCurrentDate = this.currentDate.toLocaleDateString('es-ES', {
       weekday: 'long', //día de la semana
@@ -53,44 +59,60 @@ export class ListComponent {
       month: 'long', // mes
       year: 'numeric', // año
     });
+  }
 
-    this.reportService.findAllPagination(0, -1).subscribe((data) => {
-      for (const dataum of data.items) {
-        this.data.data.push({
-          noInventory: dataum.equipment.sNumber,
-          brand: dataum.equipment.classifier.brand.name,
-          model: dataum.equipment.classifier.model.name,
-          equipmentType: dataum.equipment.classifier.equipmentType.name,
-          initialValue: dataum.initialValue,
-          bookValue: dataum.bookValue,
-          rateDepreciation: dataum.rateDepreciation,
-          accumulatedDepreciation: dataum.accumulatedDepreciation,
-          residualValue: dataum.residualValue,
-        });
-      }
-
-      if (this.data.data.length === 0) {
-        this.data.data.push({
-          noInventory: 'Sin datos',
-          brand: 'Sin datos',
-          model: 'Sin datos',
-          equipmentType: 'Sin datos',
-          initialValue: 'Sin datos',
-          bookValue: 'Sin datos',
-          rateDepreciation: 'Sin datos',
-          accumulatedDepreciation: 'Sin datos',
-          residualValue: 'Sin datos',
-        });
-      }
-
-      this.partial = {
-        totalPartial: DEPRECIATION_PARTIAL_ROW_CALC(
-          this.data.data as IDepreciationInterface[],
-        ),
-        tableTotal: DEPRECIATION_TOTAL_ROW_CALC(
-          this.data.data as IDepreciationInterface[],
-        ),
+  ngOnInit(): void {
+    this.activatedRoute.queryParams.subscribe((data) => {
+      // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
+      const dataTransfered: IDataTransferInterface = JSON.parse(data['state']);
+      const page: IPaginateDTO = {
+        skip: 0,
+        take: -1,
       };
+      return this.reportService
+        .findAllPagination(
+          page,
+          dataTransfered.legalPersonIds,
+          dataTransfered.includeChilds,
+        )
+        .subscribe((data) => {
+          for (const dataum of data.items) {
+            this.data.data.push({
+              noInventory: dataum.equipment.sNumber,
+              brand: dataum.equipment.classifier.brand.name,
+              model: dataum.equipment.classifier.model.name,
+              equipmentType: dataum.equipment.classifier.equipmentType.name,
+              initialValue: dataum.initialValue,
+              bookValue: dataum.bookValue,
+              rateDepreciation: dataum.rateDepreciation,
+              accumulatedDepreciation: dataum.accumulatedDepreciation,
+              residualValue: dataum.residualValue,
+            });
+          }
+
+          if (this.data.data.length === 0) {
+            this.data.data.push({
+              noInventory: 'Sin datos',
+              brand: 'Sin datos',
+              model: 'Sin datos',
+              equipmentType: 'Sin datos',
+              initialValue: 'Sin datos',
+              bookValue: 'Sin datos',
+              rateDepreciation: 'Sin datos',
+              accumulatedDepreciation: 'Sin datos',
+              residualValue: 'Sin datos',
+            });
+          }
+
+          this.partial = {
+            totalPartial: DEPRECIATION_PARTIAL_ROW_CALC(
+              this.data.data as IDepreciationInterface[],
+            ),
+            tableTotal: DEPRECIATION_TOTAL_ROW_CALC(
+              this.data.data as IDepreciationInterface[],
+            ),
+          };
+        });
     });
   }
 

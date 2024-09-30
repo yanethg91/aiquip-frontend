@@ -35,8 +35,14 @@ export const GET_ALL_EQUIPMENTS_EMPTY_ENGINE_SERIAL_NUMBER = gql`
 `;
 
 export const GET_ALL_EQUIPMENTS_WITH_EMPTY_ENG_SERIAL_NUMBER = gql`
-  query getEquipmentsEmptyEngineSerialNumber($ids: [String!]!) {
-    getEquipmentsEmptyEngineSerialNumber(legalPersonIds: $ids) {
+  query getEquipmentsEmptyEngineSerialNumber(
+    $ids: [String!]!
+    $includeChilds: Boolean!
+  ) {
+    getEquipmentsEmptyEngineSerialNumber(
+      legalPersonIds: $ids
+      includeChildrens: $includeChilds
+    ) {
       noInventary
       province {
         country {

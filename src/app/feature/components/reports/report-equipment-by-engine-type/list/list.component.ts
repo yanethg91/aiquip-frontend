@@ -63,42 +63,6 @@ export class ListComponent implements OnInit {
       month: 'long', // mes
       year: 'numeric', // año
     });
-
-    // this.reportService.findAllPagination(0, -1).subscribe((data) => {
-    //   for (const dataum of data.items) {
-    //     this.data.data.push({
-    //       noInventary: dataum.noInventary,
-    //       brand: dataum.classifier.brand.name,
-    //       model: dataum.classifier.model.name,
-    //       machineryType: dataum.classifier.machineryType.name,
-    //       legalPerson: dataum.legalPerson
-    //         ? dataum.legalPerson.name
-    //         : 'Sin datos',
-    //     });
-    //   }
-    //
-    //   if (this.data.data.length === 0) {
-    //     this.data.data.push({
-    //       noInventary: 'Sin datos',
-    //       brand: 'Sin datos',
-    //       model: 'Sin datos',
-    //       machineryType: 'Sin datos',
-    //       legalPerson: 'Sin datos',
-    //     });
-    //   }
-    //
-    //   const entitiesGrouped = equipmentByMachineryTypePartialCalc(data.items);
-    //   this.partial = {
-    //     totalPartial: EQUIPMENT_BY_ENGINE_TYPE_ROW_CALC(
-    //       this.data.data as IEquipmentByEngineTypeInterface[],
-    //     ),
-    //     tableTotal: {
-    //       machineryTypeCalcTotal: () => {
-    //         return this.getTotal(entitiesGrouped);
-    //       },
-    //     },
-    //   };
-    // });
   }
 
   ngOnInit(): void {
@@ -111,7 +75,11 @@ export class ListComponent implements OnInit {
       };
 
       return this.reportService
-        .findAllPaginationByEntities(page, dataTransfered.legalPersonIds)
+        .findAllPaginationByEntities(
+          page,
+          dataTransfered.legalPersonIds,
+          dataTransfered.includeChilds,
+        )
         .subscribe((data) => {
           for (const dataum of data.items) {
             this.data.data.push({

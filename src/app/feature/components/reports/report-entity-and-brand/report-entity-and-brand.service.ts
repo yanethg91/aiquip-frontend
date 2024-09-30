@@ -22,6 +22,7 @@ export class ReportEntityAndBrandService {
   findAllPaginationByEntities(
     page: IPaginateDTO,
     legalPersonIds: string[] | null,
+    includeChilds: boolean | null,
   ): Observable<IPaginateOutDTO<IEquipmentReportData>> {
     page.select = [
       {
@@ -50,6 +51,7 @@ export class ReportEntityAndBrandService {
         variables: {
           page,
           ids: legalPersonIds || [],
+          includeChilds: includeChilds || null,
         },
       })
       .valueChanges.pipe(

@@ -28,3 +28,40 @@ export const GET_ALL_DEPRECIATION = gql`
     }
   }
 `;
+
+export const GET_ALL_DEPRECIATIONS_BY_LEGAL_PERSON = gql`
+  query getDepreciationByLegalPersonIds(
+    $page: PaginateDTO!
+    $legalPersonIds: [String!]!
+    $includeChilds: Boolean!
+  ) {
+    getDepreciationByLegalPersonIds(
+      paginationDto: $page
+      legalPersonIds: $legalPersonIds
+      includeChildrens: $includeChilds
+    ) {
+      count
+      items {
+        initialValue
+        bookValue
+        rateDepreciation
+        accumulatedDepreciation
+        residualValue
+        equipment {
+          sNumber
+          classifier {
+            brand {
+              name
+            }
+            model {
+              name
+            }
+            equipmentType {
+              name
+            }
+          }
+        }
+      }
+    }
+  }
+`;

@@ -17,10 +17,6 @@ import { LiveAnnouncer } from '@angular/cdk/a11y';
 import { MatChipInputEvent } from '@angular/material/chips';
 import { MatAutocompleteSelectedEvent } from '@angular/material/autocomplete';
 import { Router } from '@angular/router';
-import { ReportEquipmentWithEngineWithoutSerialNumberService } from '@feature/components/reports/report-equipment-with-engine-without-serial-number/report-equipment-with-engine-without-serial-number.service';
-import { ReportEntityAndBrandService } from '@feature/components/reports/report-entity-and-brand/report-entity-and-brand.service';
-import { ReportEquipmentByEngineTypeService } from '@feature/components/reports/report-equipment-by-engine-type/report-equipment-by-engine-type.service';
-import { ReportFilteringDataTransferService } from '@feature/components/reports/reports-filtering/report-filtering-data-transfer.service';
 import { IDataTransferInterface } from '@feature/components/reports/reports-filtering/interface/i-data-transfer.interface';
 
 @Component({
@@ -52,7 +48,6 @@ export class ListComponent implements OnInit {
     private service: ReportFilteringService,
     private router: Router,
     private fb: FormBuilder,
-    private serviceDataTransfer: ReportFilteringDataTransferService,
   ) {
     this.formPresenter.loadLegalPerson();
     this.service.findAllPagination(0, -1).subscribe((data) => {
@@ -171,7 +166,11 @@ export class ListComponent implements OnInit {
       case '10':
         break;
       case '11':
-        this.router.navigate(['reports/report-depreciation']);
+        this.router.navigate(['reports/report-depreciation'], {
+          queryParams: {
+            state: JSON.stringify(dataTransferInterface),
+          },
+        });
         break;
     }
   }

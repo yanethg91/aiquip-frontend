@@ -17,7 +17,6 @@ import {
 } from '@shared/components/normal-grid/interfaces/table-data.interface';
 import { IEquipmentByEntityAndBrandInterface } from '@feature/components/reports/report-entity-and-brand/list/auxiliar/equipment-by-entity-and-brand.interface';
 import { ReportEntityAndBrandService } from '@feature/components/reports/report-entity-and-brand/report-entity-and-brand.service';
-import { ReportFilteringDataTransferService } from '@feature/components/reports/reports-filtering/report-filtering-data-transfer.service';
 import { IPaginateDTO } from '@shared/components/data-grid/component/interface';
 import { switchMap } from 'rxjs';
 import { ActivatedRoute } from '@angular/router';
@@ -79,7 +78,11 @@ export class ListComponent implements OnInit {
       };
 
       return this.reportService
-        .findAllPaginationByEntities(page, dataTransfered.legalPersonIds)
+        .findAllPaginationByEntities(
+          page,
+          dataTransfered.legalPersonIds,
+          dataTransfered.includeChilds,
+        )
         .subscribe((data) => {
           for (const datum of data.items) {
             const existingIndex = this.data.data.findIndex((item: any) => {

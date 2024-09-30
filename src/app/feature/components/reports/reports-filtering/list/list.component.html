@@ -31,7 +31,7 @@
             <mat-form-field class="legalperson-chip-list">
               <mat-label>Entidades</mat-label>
 
-              <input matInput placeholder="Nueva entidad..." #legalPersonInput [formControl]="legalPersonCtrl"
+              <input matInput placeholder="Introduzca la primera letra del nombre..." #legalPersonInput [formControl]="legalPersonCtrl"
                      [matChipInputFor]="chipGrid" [matAutocomplete]="auto"
                      [matChipInputSeparatorKeyCodes]="separatorKeysCodes"
                      (matChipInputTokenEnd)="add($event)"/>
