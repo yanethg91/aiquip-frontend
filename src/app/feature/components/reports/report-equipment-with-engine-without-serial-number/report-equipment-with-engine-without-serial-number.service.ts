@@ -18,22 +18,6 @@ export class ReportEquipmentWithEngineWithoutSerialNumberService {
 
   constructor(private apollo: Apollo) {}
 
-  // findAll() {
-  //   return this.apollo
-  //     .watchQuery<{
-  //       getEquipmentsEmptyEngineSerialNumber: IEquipementsWithEngineWithoutSerialNumber[];
-  //     }>({
-  //       query: GET_ALL_EQUIPMENTS_EMPTY_ENGINE_SERIAL_NUMBER,
-  //     })
-  //     .valueChanges.pipe(
-  //       map(({ data }) => data.getEquipmentsEmptyEngineSerialNumber),
-  //       catchError((err) => {
-  //         console.log('Error', err);
-  //         return throwError(() => err);
-  //       }),
-  //     );
-  // }
-
   findAllPagination(legalPersonIds: string[] | null) {
     return this.apollo
       .watchQuery<{
