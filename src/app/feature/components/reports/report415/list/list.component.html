@@ -18,13 +18,23 @@
           </mat-card-title>
           <mat-card-title class="tittleOF2"> Tabla 415</mat-card-title>
         </mat-card>
+
         <mat-card>
-          <mat-card-title class="subttileOF"> Fecha: {{currentDateFormated}}</mat-card-title>
-          <mat-card-title class="subttileOF"> Entidades:</mat-card-title>
-          <mat-card-title class="subttileOF">
-            Incluye entidades subordinadas:
-          </mat-card-title>
+          <div class="row">
+            <mat-card-title class="subttileOF">Fecha:</mat-card-title>
+            <mat-card-title class="sub">{{currentDateFormated}}</mat-card-title>
+          </div>
+          <div class="row">
+            <mat-card-title class="subttileOF">Entidades:</mat-card-title>
+            <mat-card-title class="sub">{{legalPeopleSelected}}</mat-card-title>
+          </div>
+          <div class="row">
+            <mat-card-title class="subttileOF">Incluye entidades subordinadas:</mat-card-title>
+            <mat-card-title class="sub">{{includeChilds}}</mat-card-title>
+
+          </div>
         </mat-card>
+
       </mat-tab>
       <mat-tab label="Tabla 415">
         <ng-container *ngIf="data.data.length > 0">

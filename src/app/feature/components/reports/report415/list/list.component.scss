@@ -34,3 +34,15 @@
 .example-stretched-tabs {
   max-width: 800px;
 }
+
+.row {
+  display: flex;
+  align-items: center;
+  margin-bottom: 8px; // Espacio entre las filas
+}
+
+
+
+.sub {
+  font-weight: normal !important;
+    }

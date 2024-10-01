@@ -31,6 +31,10 @@ export class ListComponent implements OnInit {
   currentDateFormated: string;
   currentYear = new Date().getFullYear();
 
+  //Entities selected by the filter
+  legalPeopleSelected!: string;
+  includeChilds!: string;
+
   //Data
   lastValueInTable = new Set<string>();
   tableFields: ITableFields[] = EQUIPMENT_TABLE_FIELDS_REPORT415;
@@ -70,7 +74,9 @@ export class ListComponent implements OnInit {
     this.activatedRoute.queryParams.subscribe((data) => {
       // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
       const dataTransfered: IDataTransferInterface = JSON.parse(data['state']);
-      console.log('dataTransfered', dataTransfered);
+
+      this.getLegalPeopleSelected(dataTransfered);
+
       return this.reportService
         .findAllPagination(dataTransfered.legalPersonIds)
         .subscribe((data) => {
@@ -273,6 +279,30 @@ export class ListComponent implements OnInit {
           };
         });
     });
+  }
+
+  getLegalPeopleSelected(dataTransfered: IDataTransferInterface) {
+    if (
+      dataTransfered.legalPersonIds != null &&
+      dataTransfered.legalPersonIds.length > 0
+    ) {
+      this.reportService
+        .findAllLegalPeopleNames(dataTransfered.legalPersonIds)
+        .subscribe({
+          next: (names) => {
+            this.legalPeopleSelected = names;
+          },
+          error: (err) => {},
+        });
+    } else {
+      this.legalPeopleSelected = 'Entidades del usuario por rol';
+    }
+
+    if (dataTransfered.includeChilds == true) {
+      this.includeChilds = 'SI';
+    } else {
+      this.includeChilds = 'NO';
+    }
   }
 
   customHeader(index: number, data: any) {
