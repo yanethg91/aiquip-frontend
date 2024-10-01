@@ -27,8 +27,12 @@ import { ActivatedRoute } from '@angular/router';
 })
 export class ListComponent implements OnInit {
   //System-Date
-  fechaActual: Date;
-  fechaFormateada: string;
+  currentDate: Date;
+  currentDateFormated: string;
+
+  //Entities selected by the filter
+  legalPeopleSelected!: string;
+  includeChilds!: string;
 
   //Table
   lastValueInTable = new Set<string>();
@@ -58,8 +62,8 @@ export class ListComponent implements OnInit {
     private activatedRoute: ActivatedRoute,
   ) {
     //Date and format
-    this.fechaActual = new Date();
-    this.fechaFormateada = this.fechaActual.toLocaleDateString('es-ES', {
+    this.currentDate = new Date();
+    this.currentDateFormated = this.currentDate.toLocaleDateString('es-ES', {
       weekday: 'long', //día de la semana
       day: 'numeric', // día del mes
       month: 'long', // mes
@@ -72,6 +76,9 @@ export class ListComponent implements OnInit {
     this.activatedRoute.queryParams.subscribe((data) => {
       // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
       const dataTransfered: IDataTransferInterface = JSON.parse(data['state']);
+
+      this.getLegalPeopleSelected(dataTransfered);
+
       return this.reportService
         .findAllPagination(dataTransfered.legalPersonIds)
         .subscribe((data) => {
@@ -134,6 +141,30 @@ export class ListComponent implements OnInit {
           };
         });
     });
+  }
+
+  getLegalPeopleSelected(dataTransfered: IDataTransferInterface) {
+    if (
+      dataTransfered.legalPersonIds != null &&
+      dataTransfered.legalPersonIds.length > 0
+    ) {
+      this.reportService
+        .findAllLegalPeopleNames(dataTransfered.legalPersonIds)
+        .subscribe({
+          next: (names) => {
+            this.legalPeopleSelected = names;
+          },
+          error: (err) => {},
+        });
+    } else {
+      this.legalPeopleSelected = 'Entidades del usuario por rol';
+    }
+
+    if (dataTransfered.includeChilds == true) {
+      this.includeChilds = 'SI';
+    } else {
+      this.includeChilds = 'NO';
+    }
   }
 
   customHeader(index: number, data: any) {

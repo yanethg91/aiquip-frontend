@@ -29,3 +29,9 @@ export const GET_ALL_EQUIPMENT_REPORT415 = gql`
     }
   }
 `;
+
+export const GET_LEGAL_PEOPLE_NAMES_BY_IDS = gql`
+  query getManyLegalPeopleNames($ids: [String!]!) {
+    getManyLegalPeopleNames(ids: $ids)
+  }
+`;

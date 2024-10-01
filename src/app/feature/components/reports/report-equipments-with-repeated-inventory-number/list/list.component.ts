@@ -31,6 +31,10 @@ export class ListComponent implements OnInit {
   currentDate: Date;
   currentDateFormated: string;
 
+  //Entities selected by the filter
+  legalPeopleSelected!: string;
+  includeChilds!: string;
+
   //Data
   lastValueInTable = new Set<string>();
   tableFields: ITableFields[] =
@@ -77,12 +81,17 @@ export class ListComponent implements OnInit {
     this.activatedRoute.queryParams.subscribe((data) => {
       // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
       const dataTransfered: IDataTransferInterface = JSON.parse(data['state']);
+      const legalPeopleIds: string[] | null = dataTransfered.legalPersonIds;
+
+      this.getLegalPeopleSelected(dataTransfered);
+
       return this.reportService
-        .findAllPagination(dataTransfered.legalPersonIds)
+        .findAllPagination(legalPeopleIds)
         .subscribe((data) => {
           const groupedData: {
             [key: string]: { legalPerson: string; count: number }[];
           } = {};
+          // const legalPeopleNames: string[] = [];
 
           for (let i = 0; i < data.length; i++) {
             const datum = data[i];
@@ -102,8 +111,6 @@ export class ListComponent implements OnInit {
                 legalPerson: datum.legalPerson.name,
                 count: 1,
               });
-              console.log(datum.noInventary);
-              console.log(datum.legalPerson.name);
             }
           }
 
@@ -134,6 +141,30 @@ export class ListComponent implements OnInit {
           };
         });
     });
+  }
+
+  getLegalPeopleSelected(dataTransfered: IDataTransferInterface) {
+    if (
+      dataTransfered.legalPersonIds != null &&
+      dataTransfered.legalPersonIds.length > 0
+    ) {
+      this.reportService
+        .findAllLegalPeopleNames(dataTransfered.legalPersonIds)
+        .subscribe({
+          next: (names) => {
+            this.legalPeopleSelected = names;
+          },
+          error: (err) => {},
+        });
+    } else {
+      this.legalPeopleSelected = 'Entidades del usuario por rol';
+    }
+
+    if (dataTransfered.includeChilds == true) {
+      this.includeChilds = 'SI';
+    } else {
+      this.includeChilds = 'NO';
+    }
   }
 
   customHeader(index: number, data: any) {
