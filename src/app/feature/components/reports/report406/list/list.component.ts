@@ -92,7 +92,7 @@ export class ListComponent implements OnInit {
               model: datum.classifier.model.name,
               noInventary: datum.noInventary,
               country: datum.classifier.country.name,
-              countryCode: datum.classifier.country.code,
+              classifierCode: datum.classifier.code,
               tuition: datum.tuition ? datum.tuition : 'No tiene',
               technicalState: datum.technicalState.name,
               manofactureYear: datum.manofactureYear,
@@ -103,7 +103,9 @@ export class ListComponent implements OnInit {
                 ? datum.legalPerson.name
                 : 'Sin datos',
               depreciation: 'Sin datos',
-              codeReeup: 'Sin datos',
+              registryCode: datum.legalPerson
+                ? datum.legalPerson.registryCode
+                : 'Sin datos',
               entity: 'Sin datos',
               organism: 'Sin datos',
             });

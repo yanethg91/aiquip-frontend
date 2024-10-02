@@ -9,6 +9,7 @@ export const GET_ALL_EQUIPMENTS_BY_EQUIPMENT_TYPE = gql`
       initialValue
 
       classifier {
+        code
         equipmentType {
           code
           name
@@ -39,6 +40,7 @@ export const GET_ALL_EQUIPMENTS_BY_EQUIPMENT_TYPE = gql`
 
       legalPerson {
         name
+        registryCode
       }
     }
   }
@@ -49,4 +51,3 @@ export const GET_LEGAL_PEOPLE_NAMES_BY_IDS = gql`
     getManyLegalPeopleNames(ids: $ids)
   }
 `;
-

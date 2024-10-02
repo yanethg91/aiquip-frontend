@@ -5,7 +5,7 @@ export interface IReport406FieldsInterface {
   model: string;
   noInventary: string;
   country: string;
-  countryCode: string;
+  classifierCode: string;
   tuition: string;
   technicalState: string;
   manofactureYear: number;
@@ -13,7 +13,7 @@ export interface IReport406FieldsInterface {
   depreciation: number;
   sNumber: number;
   currentSituation: string;
-  codeReeup: string;
+  registryCode: string;
   legalPerson: string;
   entity: string;
   organism: string;
@@ -26,6 +26,7 @@ export interface IReport406Data {
   manofactureYear: number;
   initialValue: number;
   classifier: {
+    code: string;
     equipmentType: {
       code: string;
       name: string;
@@ -50,5 +51,6 @@ export interface IReport406Data {
   };
   legalPerson: {
     name: string;
+    registryCode: string;
   };
 }

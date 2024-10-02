@@ -65,7 +65,7 @@ export const EQUIPMENT_BY_EQUIPMENT_TYPE_TABLE_FIELDS: ITableFields[] = [
     position: 'center',
   },
   {
-    field: 'countryCode',
+    field: 'classifierCode',
     label: 'Código',
     sort: false,
     filter: false,
