@@ -8,6 +8,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { SnackBarComponent } from './components/snack-bar/snack-bar.component';
 import { DialogBasicComponent } from './components/dialog-basic/dialog-basic.component';
 import { DataGridModule } from '@shared/components/data-grid/data-grid.module';
+import { DataGridGroupModule } from '@shared/components/data-grid-group/data-grid-group.module';
 
 @NgModule({
   declarations: [SnackBarComponent, DialogBasicComponent],
@@ -17,6 +18,7 @@ import { DataGridModule } from '@shared/components/data-grid/data-grid.module';
     MatDialogModule,
     MatButtonModule,
     DataGridModule,
+    DataGridGroupModule,
   ],
 })
 export class CoreModule {

@@ -31,7 +31,7 @@ export const GET_ALL_EQUIPMENTS_BY_LEGAL_PERSONS = gql`
     findAllEquipmentsByLegalPerson(
       paginationDto: $page
       legalPersonIds: $ids
-      includeChildrens: $includeChilds
+      includeChilds: $includeChilds
     ) {
       count
       items {

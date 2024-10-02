@@ -74,7 +74,7 @@ export class ReportEquipmentByEngineTypeService {
         variables: {
           page,
           ids: legalPersonIds || [],
-          includeChildrens: includeChilds || null,
+          includeChilds: includeChilds || false,
         },
       })
       .valueChanges.pipe(

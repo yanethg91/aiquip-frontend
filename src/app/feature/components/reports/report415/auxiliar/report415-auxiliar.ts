@@ -270,10 +270,7 @@ export const EQUIPMENT_TOTAL_ROW_CALC_REPORT415 = (
   },
 
   avgFundCalcTotal: (data: any) => {
-    return getAverage<IReport415FieldsInterface>(
-      'avgFundamental',
-      originalData,
-    )
+    return getAverage<IReport415FieldsInterface>('avgFundamental', originalData)
       .toFixed(2)
       .toString();
   },

@@ -5,6 +5,7 @@ export interface IManageFilteredReportInterface {
   readonly abstract: string;
   readonly legalPerson: ILegalPersonInterface;
   readonly noInventary: string;
+  readonly province: IProvinceInterface;
   readonly tuition: string;
   readonly sNumber: string;
   readonly currentSituation: ICurrentSituationInterface;
@@ -55,7 +56,6 @@ interface IStructureInterface {
 
 interface IMunicipalityInterface {
   readonly name: string;
-  readonly province: IProvinceInterface;
 }
 
 interface IProvinceInterface {

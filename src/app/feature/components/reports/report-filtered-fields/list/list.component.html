@@ -52,7 +52,7 @@
       </button>
       <button
         [disabled]="!this.activeCleaner.columns"
-        (click)="removeConfigColumn()"
+        (click)="this.removeConfigColumn()"
         [class]="
           this.activeCleaner.columns
             ? 'last-mat-button-group icon-button'
@@ -93,16 +93,16 @@
         Favoritos
       </button>
       <button
-        [disabled]="!activeCleaner.fav"
+        [disabled]="!this.activeCleaner.fav"
         (click)="resetSelectFav(this.selectedFav!)"
         [class]="
-          activeCleaner.fav
+          this.activeCleaner.fav
             ? 'last-mat-button-group icon-button'
             : 'last-mat-button-group'
         "
         mat-raised-button
       >
-        <mat-icon [class]="activeCleaner.fav ? 'active' : ''">
+        <mat-icon [class]="this.activeCleaner.fav ? 'active' : ''">
           delete_outline
         </mat-icon>
       </button>
@@ -134,7 +134,7 @@
           appearance="fill"
           class="input-save-search"
         >
-          <mat-label>Guardar búsqueda actual:</mat-label>
+          <mat-label>Guardar:</mat-label>
           <input
             matInput
             [(ngModel)]="inputFavoriteSearch"
