@@ -124,13 +124,25 @@ export class ListComponent implements OnInit {
     console.log('Incluye subordinados: ', includeSubordinates);
     switch (selectedValue) {
       case '1':
-        this.router.navigate(['reports/report406']);
+        this.router.navigate(['reports/report406'], {
+          queryParams: {
+            state: JSON.stringify(dataTransferInterface),
+          },
+        });
         break;
       case '2':
-        this.router.navigate(['reports/report411']);
+        this.router.navigate(['reports/report411'], {
+          queryParams: {
+            state: JSON.stringify(dataTransferInterface),
+          },
+        });
         break;
       case '3':
-        this.router.navigate(['reports/report415']);
+        this.router.navigate(['reports/report415'], {
+          queryParams: {
+            state: JSON.stringify(dataTransferInterface),
+          },
+        });
         break;
       case '4':
         this.router.navigate(['reports/reportEntityAndBrand'], {
@@ -157,13 +169,35 @@ export class ListComponent implements OnInit {
         );
         break;
       case '7':
+        this.router.navigate(['reports/report-unregistered-equipment'], {
+          queryParams: {
+            state: JSON.stringify(dataTransferInterface),
+          },
+        });
         break;
       case '8':
+        this.router.navigate(
+          ['reports/report-equipment-without-serial-number'],
+          {
+            queryParams: {
+              state: JSON.stringify(dataTransferInterface),
+            },
+          },
+        );
         break;
       case '9':
-        this.router.navigate(['reports/report-unsuscribe-request']);
+        this.router.navigate(['reports/report-unsuscribe-request'], {
+          queryParams: {
+            state: JSON.stringify(dataTransferInterface),
+          },
+        });
         break;
       case '10':
+        this.router.navigate(['reports/report110'], {
+          queryParams: {
+            state: JSON.stringify(dataTransferInterface),
+          },
+        });
         break;
       case '11':
         this.router.navigate(['reports/report-depreciation'], {

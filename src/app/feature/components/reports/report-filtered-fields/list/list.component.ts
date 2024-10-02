@@ -21,6 +21,7 @@ import { LocalProjectStorageService } from '@shared/services/local-project-stora
 import { MatCheckboxChange } from '@angular/material/checkbox';
 import { DialogBasicComponent } from '@core/components/dialog-basic/dialog-basic.component';
 import { take } from 'rxjs';
+import { DataGridGroupComponent } from '@shared/components/data-grid-group/component/data-grid-group.component';
 
 @Component({
   selector: 'ai-list',
@@ -29,7 +30,7 @@ import { take } from 'rxjs';
 })
 export class ListComponent implements AfterViewInit, OnInit {
   @ViewChild('table')
-  table!: DataGridComponent<IManageFilteredReportInterface>;
+  table!: DataGridGroupComponent<IManageFilteredReportInterface>;
 
   @ViewChild('defaultFav')
   defaultFav!: HTMLInputElement;
@@ -47,6 +48,10 @@ export class ListComponent implements AfterViewInit, OnInit {
     groupBy: false,
     columns: false,
     fav: false,
+  };
+
+  disableActions = {
+    export: false,
   };
 
   selectedFav: IFavoriteInterface | undefined = undefined;
@@ -388,137 +393,141 @@ export class ListComponent implements AfterViewInit, OnInit {
     private readonly cookieService: LocalProjectStorageService,
   ) {}
 
-  ngAfterViewInit(): void {
-    this.findAllFav();
-  }
-
   ngOnInit(): void {
     this.findAllManageFilteredReport();
   }
 
-  findAllManageFilteredReport() {
-    console.log('invocar servicio');
-    this.service.findAllPagination().subscribe((data) => {
-      data.items.forEach((e) => {
-        const dataToShow: IDataToShowInterface = {
-          legalPerson: !this.columns['legalPerson'].display
-            ? e.legalPerson.name
-            : '-',
-          registryCode: !this.columns['registryCode'].display
-            ? e.legalPerson.registryCode
-            : '-',
-          organism: !this.columns['organism'].display
-            ? e.legalPerson.organization?.organization.name
-            : '-',
-          tuition: !this.columns['tuition'].display ? e.tuition : '-',
-          noInventary: !this.columns['noInventary'].display
-            ? e.noInventary
-            : '-',
-          equipmentType: !this.columns['equipmentType'].display
-            ? e.classifier.equipmentType.name
-            : '-',
-          brand: !this.columns['brand'].display ? e.classifier.brand.name : '-',
-          model: !this.columns['model'].display ? e.classifier.model.name : '-',
-          serialNumber: !this.columns['serialNumber'] ? e.sNumber : '-',
-          currentSituation: !this.columns['currentSituation'].display
-            ? e.currentSituation.name
-            : '-',
-          classifier: !this.columns['classifier'].display
-            ? e.classifier.code
-            : '-',
-          enginePower: !this.columns['engineType'].display
-            ? e.equipmentEngine.power
-            : '-',
-          engineSerialNumber: !this.columns['engineSerialNumber'].display
-            ? e.equipmentEngine.serialNumber
-            : '-',
-          engineBrandModel: !this.columns['engineBrandModel'].display
-            ? e.equipmentEngine.brandModel
-            : '-',
-          municipality: !this.columns['municipality'].display
-            ? e.legalPerson.municipality?.name
-            : '-',
-          province: !this.columns['province'].display
-            ? e.legalPerson.municipality?.province.name
-            : '-',
-          country: !this.columns['country'].display
-            ? e.legalPerson.municipality?.province?.country?.name
-            : '-',
-          fundamental: !this.columns['fundamental'].display
-            ? e.fundamental
-            : '-',
-          manofactureYear: !this.columns['manofactureYear'].display
-            ? e.manofactureYear
-            : '-',
-          startUp: !this.columns['startUp'].display ? e.startUp : '-',
-          technicalState: !this.columns['technicalState'].display
-            ? e.technicalState.name
-            : '-',
-          adqValue: !this.columns['adqValue'].display ? e.adqValue : '-',
-          useLife: !this.columns['useLife'].display ? e.useLife : '-',
-          vin: !this.columns['vin'].display ? e.vin : '-',
-          price: !this.columns['price'].display ? e.price : '-',
-          weigth: !this.columns['weigth'].display ? e.weigth : '-',
-          weigthG: !this.columns['weigthG'].display ? e.weigthG : '-',
-          uomW: !this.columns['uomW'].display ? e.uomW?.name : '-',
-          uomWG: !this.columns['uomWG'].display ? e.uomWG?.name : '-',
-          uomPF: !this.columns['uomPF'].display ? e.uomPF?.name : '-',
-          wheelAmount: !this.columns['wheelAmount'].display
-            ? e.wheel?.amount
-            : '-',
-          wheelRin: !this.columns['wheelRin'].display ? e.wheel?.rin : '-',
-          wheelSize: !this.columns['wheelSize'].display
-            ? e.wheel?.measure
-            : '-',
-          batteryAmount: !this.columns['batteryAmount'].display
-            ? e.battery?.amount
-            : '-',
-          batteryAmp: !this.columns['batteryAmp'].display
-            ? e.battery?.amperage
-            : '-',
-          batteryVolt: !this.columns['batteryVolt'].display
-            ? e.battery?.voltage
-            : '-',
-          transferNumber: !this.columns['transferNumber'].display
-            ? e.transferNumber
-            : '-',
-          transferRequestDate: !this.columns['transferRequestDate'].display
-            ? e.transferRequestDate
-            : '-',
-          transferStatus: !this.columns['transferStatus'].display
-            ? e.transferStatus
-            : '-',
-          transferType: !this.columns['transferType'].display
-            ? e.transferType
-            : '-',
-          legalPersonIssuing: !this.columns['legalPersonIssuing'].display
-            ? e.legalPersonIssuing
-            : '-',
-          legalPersonReceiving: !this.columns['legalPersonReceiving'].display
-            ? e.legalPersonReceiving
-            : '-',
-          lowApprovedStatus: !this.columns['lowApprovedStatus'].display
-            ? e.lowApprovedStatus
-            : '-',
-          lowApprovedDate: !this.columns['lowApprovedDate'].display
-            ? e.lowApprovedDate
-            : '-',
-          lowTechnicalStatus: !this.columns['lowTechnicalStatus'].display
-            ? e.lowTechnicalStatus
-            : '-',
-          lowTechnicalRequestDate: !this.columns['lowTechnicalRequestDate']
-            .display
-            ? e.lowTechnicalRequestDate
-            : '-',
-          legalPersonParent: !this.columns['legalPersonParent'].display
-            ? '-'
-            : '-',
-          residualValue: !this.columns['residualValue'].display
-            ? e.residualValue?.residualValue
-            : '-',
-        };
-        this.data.push(dataToShow);
+  ngAfterViewInit(): void {
+    this.findAllFav();
+  }
+
+  findAllManageFilteredReport(): Promise<void> {
+    return new Promise((resolve) => {
+      this.service.findAllPagination().subscribe((data) => {
+        data.items.forEach((e) => {
+          const dataToShow: IDataToShowInterface = {
+            legalPerson: !this.columns['legalPerson'].display
+              ? e.legalPerson.name
+              : '-',
+            registryCode: !this.columns['registryCode'].display
+              ? e.legalPerson.registryCode
+              : '-',
+            organism: !this.columns['organism'].display
+              ? e.legalPerson.organization?.organization.name
+              : '-',
+            tuition: !this.columns['tuition'].display ? e.tuition : '-',
+            noInventary: !this.columns['noInventary'].display
+              ? e.noInventary
+              : '-',
+            equipmentType: !this.columns['equipmentType'].display
+              ? e.classifier.equipmentType.name
+              : '-',
+            brand: !this.columns['brand'].display
+              ? e.classifier.brand.name
+              : '-',
+            model: !this.columns['model'].display
+              ? e.classifier.model.name
+              : '-',
+            serialNumber: !this.columns['serialNumber'] ? e.sNumber : '-',
+            currentSituation: !this.columns['currentSituation'].display
+              ? e.currentSituation.name
+              : '-',
+            classifier: !this.columns['classifier'].display
+              ? e.classifier.code
+              : '-',
+            enginePower: !this.columns['engineType'].display
+              ? e.equipmentEngine.power
+              : '-',
+            engineSerialNumber: !this.columns['engineSerialNumber'].display
+              ? e.equipmentEngine.serialNumber
+              : '-',
+            engineBrandModel: !this.columns['engineBrandModel'].display
+              ? e.equipmentEngine.brandModel
+              : '-',
+            municipality: !this.columns['municipality'].display
+              ? e.legalPerson.municipality?.name
+              : '-',
+            province: !this.columns['province'].display ? e.province.name : '-',
+            country: !this.columns['country'].display
+              ? e.province.country?.name
+              : '-',
+            fundamental: !this.columns['fundamental'].display
+              ? e.fundamental
+              : '-',
+            manofactureYear: !this.columns['manofactureYear'].display
+              ? e.manofactureYear
+              : '-',
+            startUp: !this.columns['startUp'].display ? e.startUp : '-',
+            technicalState: !this.columns['technicalState'].display
+              ? e.technicalState.name
+              : '-',
+            adqValue: !this.columns['adqValue'].display ? e.adqValue : '-',
+            useLife: !this.columns['useLife'].display ? e.useLife : '-',
+            vin: !this.columns['vin'].display ? e.vin : '-',
+            price: !this.columns['price'].display ? e.price : '-',
+            weigth: !this.columns['weigth'].display ? e.weigth : '-',
+            weigthG: !this.columns['weigthG'].display ? e.weigthG : '-',
+            uomW: !this.columns['uomW'].display ? e.uomW?.name : '-',
+            uomWG: !this.columns['uomWG'].display ? e.uomWG?.name : '-',
+            uomPF: !this.columns['uomPF'].display ? e.uomPF?.name : '-',
+            wheelAmount: !this.columns['wheelAmount'].display
+              ? e.wheel?.amount
+              : '-',
+            wheelRin: !this.columns['wheelRin'].display ? e.wheel?.rin : '-',
+            wheelSize: !this.columns['wheelSize'].display
+              ? e.wheel?.measure
+              : '-',
+            batteryAmount: !this.columns['batteryAmount'].display
+              ? e.battery?.amount
+              : '-',
+            batteryAmp: !this.columns['batteryAmp'].display
+              ? e.battery?.amperage
+              : '-',
+            batteryVolt: !this.columns['batteryVolt'].display
+              ? e.battery?.voltage
+              : '-',
+            transferNumber: !this.columns['transferNumber'].display
+              ? e.transferNumber
+              : '-',
+            transferRequestDate: !this.columns['transferRequestDate'].display
+              ? e.transferRequestDate
+              : '-',
+            transferStatus: !this.columns['transferStatus'].display
+              ? e.transferStatus
+              : '-',
+            transferType: !this.columns['transferType'].display
+              ? e.transferType
+              : '-',
+            legalPersonIssuing: !this.columns['legalPersonIssuing'].display
+              ? e.legalPersonIssuing
+              : '-',
+            legalPersonReceiving: !this.columns['legalPersonReceiving'].display
+              ? e.legalPersonReceiving
+              : '-',
+            lowApprovedStatus: !this.columns['lowApprovedStatus'].display
+              ? e.lowApprovedStatus
+              : '-',
+            lowApprovedDate: !this.columns['lowApprovedDate'].display
+              ? e.lowApprovedDate
+              : '-',
+            lowTechnicalStatus: !this.columns['lowTechnicalStatus'].display
+              ? e.lowTechnicalStatus
+              : '-',
+            lowTechnicalRequestDate: !this.columns['lowTechnicalRequestDate']
+              .display
+              ? e.lowTechnicalRequestDate
+              : '-',
+            legalPersonParent: !this.columns['legalPersonParent'].display
+              ? '-'
+              : '-',
+            residualValue: !this.columns['residualValue'].display
+              ? e.residualValue?.residualValue
+              : '-',
+          };
+          this.data.push(dataToShow);
+        });
       });
+      resolve();
     });
   }
 

@@ -10,16 +10,16 @@ export const FIND_ALL_EQUIPMENTS = gql`
           registryCode
           municipality {
             name
-            province {
-              name
-              country {
-                name
-              }
-            }
           }
         }
         noInventary
         tuition
+        province {
+          name
+          country {
+            name
+          }
+        }
         classifier {
           code
           equipmentType {

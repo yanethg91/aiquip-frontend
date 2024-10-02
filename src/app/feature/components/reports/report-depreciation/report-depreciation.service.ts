@@ -11,7 +11,7 @@ import {
 import { IDepreciationInterface } from '@feature/components/reports/report-depreciation/auxiliar/depreciation.interface';
 import {
   GET_ALL_DEPRECIATION,
-  GET_ALL_DEPRECIATIONS_BY_LEGAL_PERSON
+  GET_ALL_DEPRECIATIONS_BY_LEGAL_PERSON,
 } from '@feature/components/reports/report-depreciation/report-depreciation.queries';
 import { map } from 'rxjs';
 
@@ -47,7 +47,7 @@ export class ReportDepreciationService {
         variables: {
           page,
           legalPersonIds: legalPersonIds || [],
-          includeChilds: includeChilds || null,
+          includeChilds: includeChilds || false,
         },
       })
       .valueChanges.pipe(

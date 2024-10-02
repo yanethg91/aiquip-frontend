@@ -51,7 +51,7 @@ export class ReportEntityAndBrandService {
         variables: {
           page,
           ids: legalPersonIds || [],
-          includeChilds: includeChilds || null,
+          includeChilds: includeChilds || false,
         },
       })
       .valueChanges.pipe(

@@ -69,6 +69,7 @@ export class ListComponent implements OnInit {
     this.activatedRoute.queryParams.subscribe((data) => {
       // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
       const dataTransfered: IDataTransferInterface = JSON.parse(data['state']);
+      console.log('Data transfered: ', dataTransfered);
       const page: IPaginateDTO = {
         skip: 0,
         take: -1,

@@ -1,0 +1,253 @@
+/* Structure */
+.ai-mat-container {
+  position: relative;
+}
+
+.ai-mat-table-container {
+  // position: relative;
+  //min-height: 10rem;
+  max-height: 35rem;
+  overflow: auto;
+  width: 100%;
+}
+
+table {
+  width: 100%;
+
+  .mat-mdc-header-cell,
+  .mat-mdc-cell,
+  .mat-mdc-footer-cell {
+    padding: 0 8px;
+  }
+
+  overflow: hidden;
+
+  .mat-mdc-header-row {
+    height: auto;
+  }
+
+  .mat-mdc-header-cell {
+    border-bottom-color: transparent !important;
+  }
+}
+
+thead {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.ai-mat-loading-shade {
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  right: 0;
+  background: rgba(121, 172, 207, 0.4);
+  z-index: 101;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ai-mat-rate-limit-reached {
+  text-align: center;
+}
+
+.align-text-left {
+  text-align: left;
+}
+
+.align-text-center {
+  text-align: center;
+}
+
+.mat-mdc-column-option {
+  text-align: center;
+  width: auto !important;
+  padding-right: 0;
+
+  > div {
+    display: block !important;
+  }
+}
+
+.mat-mdc-column-select {
+  text-align: center;
+  width: 34px !important;
+
+  .mat-checkbox-inner-container-no-side-margin {
+    margin-right: 10px !important;
+    margin-left: 10px !important;
+  }
+
+  .mat-checkbox-layout {
+    margin-bottom: 0 !important;
+  }
+}
+
+mat-progress-bar {
+  position: absolute;
+  z-index: 100;
+}
+
+.table-header-data {
+  text-align: left;
+
+  .mat-mdc-form-field-infix {
+    width: 20px !important;
+  }
+
+  > label {
+    margin-bottom: 0;
+
+    .between {
+      min-width: 10rem;
+    }
+
+    .mat-mdc-form-field-wrapper {
+      padding-bottom: 5px !important;
+    }
+
+    .mat-mdc-form-field-underline,
+    .mat-mdc-form-field-subscript-wrapper {
+      display: none;
+    }
+  }
+
+  > div {
+    margin-top: 5px;
+  }
+}
+
+.data-right {
+  text-align: right !important;
+}
+
+::ng-deep .mat-sort-header-container {
+  width: 100% !important;
+  display: flex !important;
+  border-bottom: 0 !important;
+  justify-content: space-between;
+}
+
+::ng-deep .mdc-notched-outline > * {
+  border-top: none !important;
+  border-left: none !important;
+  border-right: none !important;
+  border-radius: 0px !important;
+}
+
+.mat-menu-filter {
+  margin-left: 0.3rem;
+
+  > mat-radio-group {
+    display: inline-grid;
+  }
+
+  .mat-menu-item {
+    height: auto;
+    line-height: normal;
+    padding-top: 0.5rem;
+    padding-bottom: 0.5rem;
+    padding-right: 1rem;
+  }
+}
+
+.mat-mdc-row:hover,
+.mat-mdc-row.row-selected {
+  background: rgba(172, 172, 172, 0.15);
+}
+
+
+.mat-mdc-form-field-appearance-fill {
+  width: 100%;
+
+  .mat-mdc-form-field-flex,
+  .mat-mdc-form-field-infix {
+    padding: 0 !important;
+    border-radius: 1rem;
+  }
+}
+
+.mat-input-element {
+  vertical-align: super;
+}
+
+
+tr[mat-mdc-row] {
+  height: auto;
+}
+
+
+
+.mat-paginator-sticky {
+  bottom: 0;
+  position: sticky;
+  z-index: 10;
+}
+
+.mat-header-row {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.mat-mdc-header-cell,
+.mat-mdc-paginator-container {
+  font-size: 12px;
+  font-weight: 500;
+}
+
+:host ::ng-deep .mat-paginator-page-size > .mat-paginator-page-size-select {
+  margin: 0 4px 0 4px;
+}
+
+
+
+
+.search-field {
+  margin-top: -9px;
+  position: relative;
+  border-radius: 10px;
+  width: 100%;
+}
+
+
+.search-icon {
+  position: absolute;
+  left: 5px;
+  bottom: 5px;
+  z-index: 10000;
+  font-size: 18px !important;
+}
+
+.icon-filter {
+  position: relative;
+  width: 30px!important;
+  height: 30px !important;
+}
+
+.search-field input{
+  position: absolute;
+  bottom: 35%;
+  width: 100%;
+}
+
+.search-field::before{
+  position: absolute;
+  content: '';
+  top: 16%;
+  background: rgba(87, 117, 139, 0.2);
+  width: 100%;
+  height: 32px;
+  border-radius: 40px;
+}
+
+.mat-sort-header {
+  position: relative;
+}
+
+.mat-sort-header-arrow {
+  color: red;
+}
