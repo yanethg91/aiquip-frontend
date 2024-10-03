@@ -1,32 +1,48 @@
 .cardOF{
-    text-align: center; 
+  text-align: center;
 }
 .tittleOF{
-    padding-bottom: 1%;
-    font-weight: bold; 
-    padding-right: 20%;
-    font-size: xx-large;
+  padding-bottom: 1%;
+  font-weight: bold;
+  padding-right: 20%;
+  font-size: xx-large;
 }
 
 .tittleOF2{
-    padding-bottom: 1%;
-    font-weight: bold; 
-    padding-right: 20%;
-    font-size: xx-large;
-    color: red;
+  padding-bottom: 1%;
+  font-weight: bold;
+  padding-right: 20%;
+  font-size: xx-large;
+  color: red;
 }
 
 .subttileOF{
-    font-size: large; 
-    font-weight: bold; 
-    padding-left: 5%;
-    font-family: Arial, Helvetica, sans-serif;
+  font-size: large;
+  font-weight: bold;
+  padding-left: 5%;
+  font-family: Arial, Helvetica, sans-serif;
 }
 
 .btn-right{
-    left: 95%; 
+  left: 95%;
 }
 
 .mat-tab-header {
-    border: none !important;
-  }
+  border: none !important;
+}
+
+.example-stretched-tabs {
+  max-width: 800px;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  margin-bottom: 8px; // Espacio entre las filas
+}
+
+
+
+.sub {
+  font-weight: normal !important;
+    }

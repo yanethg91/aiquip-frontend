@@ -2,12 +2,12 @@ import {
   ITableFields,
   ITablePartial,
 } from '@shared/components/normal-grid/interfaces/table-options.interface';
-import { IReport406Interface } from '@feature/components/reports/report406/auxiliar/report406-interface';
 import {
   getPartial,
   getTotal,
 } from '@feature/components/reports/report406/auxiliar/report406-methods';
 import { EQUIPMENT_BY_EQUIPMENT_TYPE_TABLE_CONFIG } from '@feature/components/reports/report406/auxiliar/report406-config';
+import { IReport406FieldsInterface } from '@feature/components/reports/report406/auxiliar/report406-interface';
 
 export const EQUIPMENT_BY_EQUIPMENT_TYPE_TABLE_FIELDS: ITableFields[] = [
   {
@@ -65,7 +65,7 @@ export const EQUIPMENT_BY_EQUIPMENT_TYPE_TABLE_FIELDS: ITableFields[] = [
     position: 'center',
   },
   {
-    field: 'countryCode',
+    field: 'classifierCode',
     label: 'Código',
     sort: false,
     filter: false,
@@ -156,7 +156,7 @@ export const EQUIPMENT_BY_EQUIPMENT_TYPE_TABLE_FIELDS: ITableFields[] = [
   },
   {
     field: 'entity',
-    label: 'Entidad a la que pertence',
+    label: 'Empresa a la que pertence',
     sort: false,
     filter: false,
     type: 'string',
@@ -174,15 +174,33 @@ export const EQUIPMENT_BY_EQUIPMENT_TYPE_TABLE_FIELDS: ITableFields[] = [
   },
 ];
 
-export const EQUIPMENT_BY_EQUIPMENT_TYPE_PARTIAL_ROW: ITablePartial[] = [];
+export const EQUIPMENT_BY_EQUIPMENT_TYPE_PARTIAL_ROW: ITablePartial[] = [
+  { field: 'countCalc', label: 'Código / Tipo de Equipo' },
+  { field: 'initialsC', label: 'Siglas' },
+  { field: 'brandC', label: 'Marca' },
+  { field: 'modelC', label: 'Modelo' },
+  { field: 'noInventaryC', label: 'No. Inventario' },
+  { field: 'codeC', label: 'ContadorCodigo' },
+  { field: 'countryC', label: 'Pais' },
+  { field: 'tuitionC', label: 'Matricula' },
+  { field: 'technicalSC', label: 'Estado Tecnico' },
+  { field: 'manofacturedYC', label: 'Año de fabricacion' },
+  { field: 'initialValueC', label: 'Valor inicial' },
+  { field: 'depreciationC', label: 'Depreciacion' },
+  { field: 'serialC', label: 'Serie' },
+  { field: 'currentSituationC', label: 'Sitaacion actual' },
+  { field: 'reeupC', label: 'Reeup' },
+  { field: 'legalPersonC', label: 'Entindad' },
+  { field: 'legalParentC', label: 'Padre' },
+];
 
 export const EQUIPMENT_BY_EQUIPMENT_TYPE_PARTIAL_ROW_CALC = (
-  originalData: IReport406Interface[],
+  originalData: IReport406FieldsInterface[],
 ) => ({
-  countCalc: (data: any) => {
-    return getPartial<IReport406Interface>(
+  codeC: (data: any) => {
+    return getPartial<IReport406FieldsInterface>(
       data,
-      'count',
+      'countryCode',
       EQUIPMENT_BY_EQUIPMENT_TYPE_TABLE_CONFIG.groupByField!,
       originalData,
     ).toString();
@@ -190,11 +208,11 @@ export const EQUIPMENT_BY_EQUIPMENT_TYPE_PARTIAL_ROW_CALC = (
 });
 
 export const EQUIPMENT_BY_EQUIPMENT_TYPE_TOTAL_ROW_CALC = (
-  originalData: IReport406Interface[],
+  originalData: IReport406FieldsInterface[],
 ) => ({
-  countCalcTotal: (data: any) => {
-    return getTotal<IReport406Interface>(
-      EQUIPMENT_BY_EQUIPMENT_TYPE_TABLE_CONFIG.groupByField!,
+  codeCTotal: (data: any) => {
+    return getTotal<IReport406FieldsInterface>(
+      'countryCode',
       originalData,
     ).toString();
   },

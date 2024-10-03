@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import {
   ITableFields,
   ITablePartial,
@@ -17,13 +17,17 @@ import {
 } from '@shared/components/normal-grid/interfaces/table-data.interface';
 import { IEquipmentByEntityAndBrandInterface } from '@feature/components/reports/report-entity-and-brand/list/auxiliar/equipment-by-entity-and-brand.interface';
 import { ReportEntityAndBrandService } from '@feature/components/reports/report-entity-and-brand/report-entity-and-brand.service';
+import { IPaginateDTO } from '@shared/components/data-grid/component/interface';
+import { switchMap } from 'rxjs';
+import { ActivatedRoute } from '@angular/router';
+import { IDataTransferInterface } from '@feature/components/reports/reports-filtering/interface/i-data-transfer.interface';
 
 @Component({
   selector: 'ai-list',
   templateUrl: './list.component.html',
   styleUrls: ['./list.component.scss'],
 })
-export class ListComponent {
+export class ListComponent implements OnInit {
   lastValueInTable = new Set<string>();
 
   tableFields: ITableFields[] = EQUIPMENT_TABLE_FIELDS;
@@ -31,6 +35,9 @@ export class ListComponent {
   tableTotal: ITablePartial[] = EQUIPMENT_PARTIAL_ROW;
 
   tableConfig: Partial<ITableSettings> = EQUIPMENT_TABLE_CONFIG;
+
+  currentDate: Date;
+  formattedCurrentDate: string;
 
   data: ITableDataInterface = {
     data: [],
@@ -45,32 +52,67 @@ export class ListComponent {
     ),
   };
 
-  constructor(private readonly reportService: ReportEntityAndBrandService) {
-    this.reportService.findAllPagination(0, -1).subscribe((data) => {
-      for (const datum of data.items) {
-        const existingIndex = this.data.data.findIndex(
-          (item: any) => item.legalPerson === datum.legalPerson.name,
-        );
+  constructor(
+    private readonly reportService: ReportEntityAndBrandService,
+    private activatedRoute: ActivatedRoute,
+  ) {
+    this.currentDate = new Date();
+    this.formattedCurrentDate = this.currentDate.toLocaleDateString('es-ES', {
+      weekday: 'long', //día de la semana
+      day: 'numeric', // día del mes
+      month: 'long', // mes
+      year: 'numeric', // año
+    });
+  }
 
-        if (existingIndex !== -1) {
-          this.data.data[existingIndex].count++;
-        } else {
-          this.data.data.push({
-            legalPerson: datum.legalPerson.name,
-            brand: `${datum.classifier.brand.name} / ${datum.classifier.model.name}`,
-            count: 1,
-          });
-        }
-      }
-      this.partial = {
-        totalPartial: EQUIPMENT_PARTIAL_ROW_CALC(
-          this.data.data as IEquipmentByEntityAndBrandInterface[],
-        ),
-        // Total Clacs Int table. Please use the same name as above and add Total at the end
-        tableTotal: EQUIPMENT_TOTAL_ROW_CALC(
-          this.data.data as IEquipmentByEntityAndBrandInterface[],
-        ),
+  ngOnInit(): void {
+    this.activatedRoute.queryParams.subscribe((data) => {
+      // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
+      console.log('data prueba: ', JSON.parse(data['state']));
+      // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
+      const dataTransfered: IDataTransferInterface = JSON.parse(data['state']);
+
+      const page: IPaginateDTO = {
+        skip: 0,
+        take: -1,
       };
+
+      return this.reportService
+        .findAllPaginationByEntities(
+          page,
+          dataTransfered.legalPersonIds,
+          dataTransfered.includeChilds,
+        )
+        .subscribe((data) => {
+          for (const datum of data.items) {
+            const existingIndex = this.data.data.findIndex((item: any) => {
+              return (
+                item?.legalPerson === datum?.legalPerson?.name ||
+                (datum?.legalPerson?.registryCode != null &&
+                  item?.legalPerson === datum?.legalPerson.registryCode)
+              );
+            });
+
+            if (existingIndex !== -1) {
+              this.data.data[existingIndex].count++;
+            } else {
+              this.data.data.push({
+                legalPerson: datum.legalPerson.name,
+                brand: `${datum.classifier.brand.name} / ${datum.classifier.model.name}`,
+                count: 1,
+              });
+            }
+          }
+          this.partial = {
+            totalPartial: EQUIPMENT_PARTIAL_ROW_CALC(
+              this.data.data as IEquipmentByEntityAndBrandInterface[],
+            ),
+            // Total Clacs Int table. Please use the same name as above and add Total at the end
+            tableTotal: EQUIPMENT_TOTAL_ROW_CALC(
+              this.data.data as IEquipmentByEntityAndBrandInterface[],
+            ),
+          };
+        });
     });
   }
 

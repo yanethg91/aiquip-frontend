@@ -47,6 +47,25 @@ import {
   MatSelectFooterCellComponent,
 } from './complementary';
 
+export class Group<T> {
+  [key: string]: unknown;
+
+  level = 0;
+  parent?: Group<T>;
+  expanded = false;
+  totalCounts = 0;
+
+  label = '';
+  show = '';
+
+  get visible(): boolean {
+    return !this.parent || (this.parent.visible && this.parent.expanded);
+  }
+}
+
+export type RowType<T> = T | Group<T>;
+export type GroupByType = { key: string; label: string };
+
 @Component({
   selector: 'ai-mat-data-table',
   templateUrl: './data-grid.component.html',
@@ -89,6 +108,12 @@ export class DataGridComponent<T extends { id: string }>
   displayedColumns: string[] = ['select'];
   displayedFilterColumns: string[] = [];
   dataSource: MatTableDataSource<T>;
+
+  // Esta variable es utilizada solamente en el datagrid del reporte
+  // por campos filtrados, ya que necesita un tratamiento especial
+  // por los agrupamientos.
+  dataSourceForGroup: MatTableDataSource<RowType<T>>;
+
   selection!: SelectionModel<string>;
   selectionRaw!: SelectionModel<T>;
 
@@ -110,11 +135,24 @@ export class DataGridComponent<T extends { id: string }>
   private _reloadSubject: Subject<unknown>;
   private _inputRowVisibility = false;
 
+  /**GroupBy variable*/
+  private _groupByColumns: Map<GroupByType['key'], GroupByType['label']> =
+    new Map<GroupByType['key'], GroupByType['label']>();
+
+  private _groupedData: T[] = [];
+
+  private _allData: T[] = [];
+
   constructor(private cdr: ChangeDetectorRef) {
     this.dataSource = new MatTableDataSource<T>([]);
+    this.dataSourceForGroup = new MatTableDataSource<RowType<T>>([]);
     this._reloadSubject = new Subject<unknown>();
     this.selection = new SelectionModel<string>(true, []);
     this.selectionRaw = new SelectionModel<T>(true, []);
+  }
+
+  get dataElements(): T[] {
+    return this._allData;
   }
 
   /** Gets */
@@ -146,6 +184,14 @@ export class DataGridComponent<T extends { id: string }>
   /** Methods to control the data entry row */
   get isInputRowVisibility(): boolean {
     return this._inputRowVisibility;
+  }
+
+  get groupByColumns(): Array<GroupByType['key']> {
+    return [...this._groupByColumns.keys()];
+  }
+
+  get groupByLabels(): Array<GroupByType['label']> {
+    return [...this._groupByColumns.values()];
   }
 
   ngOnChanges(changes: SimpleChanges): void {
@@ -222,6 +268,20 @@ export class DataGridComponent<T extends { id: string }>
     }
   }
 
+  getDataFromKeys(key: string[]) {
+    const data: { key: string; data: any }[] = new Array<{
+      key: string;
+      data: any;
+    }>();
+    this.filtersState.controls.forEach((dat, index) => {
+      data.push({
+        data: dat.value.filterData,
+        key: key[index],
+      });
+    });
+    return data;
+  }
+
   /** CheckBox methods */
 
   selectRow(row: T): void {
@@ -254,6 +314,23 @@ export class DataGridComponent<T extends { id: string }>
     // const numRows = this.dataSource.data.length;
     // return numSelected === numRows;
     return numSelected === this.resultsLength;
+  }
+
+  // Method for put data in filter
+  addDataToFilter(key: string, item: any, remove = false) {
+    let dataIndex = -1;
+    this.displayedColumns.forEach((data, index) => {
+      if (data.includes(key) && dataIndex == -1) {
+        dataIndex = index - (this.selectColumn ? 1 : 0);
+      }
+    });
+    if (dataIndex >= 0) {
+      const tableData = this.filtersState.controls[dataIndex].value;
+      this.filtersState.controls[dataIndex].setValue({
+        ...tableData,
+        filterData: !remove ? item : '',
+      });
+    }
   }
 
   /** Whether the number of selected elements matches the total number of rows in actually page. */
@@ -319,6 +396,40 @@ export class DataGridComponent<T extends { id: string }>
       };
     }
     return undefined;
+  }
+
+  pushGroupByValues(...values: GroupByType[]) {
+    this.actionToManipulateGroupBySet(values, (value) =>
+      this._groupByColumns.set(value.key, value.label),
+    );
+  }
+
+  deleteGroupByValues(...values: GroupByType['key'][]) {
+    this.actionToManipulateGroupBySet(
+      values.map((key) => ({
+        key,
+        label: this._groupByColumns.get(key) ?? '',
+      })),
+      (value) => this._groupByColumns.delete(value.key),
+    );
+  }
+
+  /** GroupBy Methods */
+  isRowGroup(row: RowType<T>): row is Group<T> {
+    return row instanceof Group;
+  }
+
+  isGroup(index: number, item: RowType<T>): boolean {
+    return this.isRowGroup(item);
+  }
+
+  isNotGroup(index: number, item: RowType<T>): boolean {
+    return !this.isRowGroup(item);
+  }
+
+  groupHeaderClick(row: Group<T>) {
+    row.expanded = !row.expanded;
+    this.dataSource.filter = performance.now().toString(); // bug here need to fix
   }
 
   private buildColumns(): void {
@@ -505,5 +616,136 @@ export class DataGridComponent<T extends { id: string }>
         this.selectionRaw.selected,
       );
     }
+  }
+
+  private actionToManipulateGroupBySet(
+    values: GroupByType[],
+    action: (value: GroupByType) => unknown,
+  ) {
+    for (const value of values) action(value);
+    this.manipulationData(this._allData);
+  }
+
+  private manipulationData = (data: T[]) => {
+    this._allData = data;
+    this.dataSourceForGroup.data = this.addGroups(
+      this._allData,
+      this.groupByColumns,
+    );
+    this.dataSourceForGroup.filterPredicate =
+      this.customFilterPredicate.bind(this);
+    this.dataSourceForGroup.filter = performance.now().toString();
+  };
+
+  // below is for grid row grouping
+  private customFilterPredicate(data: RowType<T>, filter: string): boolean {
+    return this.isRowGroup(data) ? data?.visible : this.getDataRowVisible(data);
+  }
+
+  private getDataRowVisible(data: T): boolean {
+    const groupRows = this.dataSourceForGroup.data.filter((row) => {
+      if (!this.isRowGroup(row)) {
+        return false;
+      }
+      let match = true;
+      this.groupByColumns.forEach((column) => {
+        if (
+          !row[column] ||
+          !this.accessSubProperty(data, column) ||
+          row[column] !== this.accessSubProperty(data, column)
+        ) {
+          match = false;
+        }
+      });
+      return match;
+    });
+
+    if (groupRows.length === 0) {
+      return true;
+    }
+    const parent = groupRows[0] as Group<T>;
+    return parent.visible && parent.expanded;
+  }
+
+  // Group elements
+  private addGroups(
+    data: T[],
+    groupByColumns: GroupByType['key'][],
+  ): RowType<T>[] {
+    const rootGroup = new Group<T>();
+    rootGroup.expanded = true;
+    return this.getSubLevel(data, 0, groupByColumns, rootGroup);
+  }
+
+  private getSubLevel(
+    data: T[],
+    level: number,
+    groupByColumns: GroupByType['key'][],
+    parent: Group<T>,
+  ): RowType<T>[] {
+    if (level >= groupByColumns.length) return data;
+
+    // Create new Array Group Unique by current level
+    const groups = this.uniqueBy(
+      data.map((row: T) => {
+        const result = new Group<T>();
+        result.level = level + 1;
+        result.parent = parent;
+        for (let i = 0; i <= level; i++) {
+          result[groupByColumns[i]] = this.accessSubProperty(
+            row,
+            groupByColumns[i],
+          );
+          result['label'] = this._groupByColumns.get(groupByColumns[i])!;
+          console.log(result['label']);
+          result['show'] = groupByColumns[i];
+        }
+        return result;
+      }),
+    );
+
+    const currentColumn = groupByColumns[level];
+    let subGroups: RowType<T>[] = [];
+    groups.forEach((group) => {
+      const rowsInGroup = data.filter(
+        (row) =>
+          group[currentColumn] === this.accessSubProperty(row, currentColumn),
+      );
+      group.totalCounts = rowsInGroup.length;
+      const subGroup = this.getSubLevel(
+        rowsInGroup,
+        level + 1,
+        groupByColumns,
+        group,
+      );
+      subGroup.unshift(group);
+      subGroups = subGroups.concat(subGroup);
+    });
+    return subGroups;
+  }
+
+  private uniqueBy(a: Group<T>[]): Group<T>[] {
+    const seen: { [key: string]: unknown } = {};
+    return a.filter((item: Group<T>) => {
+      const k = JSON.stringify(item);
+      return Object.prototype.hasOwnProperty.call(seen, k)
+        ? false
+        : (seen[k] = true);
+    });
+  }
+
+  private accessSubProperty(obj: Record<string, any>, key: string): unknown {
+    const arrayKey = key.split('.');
+    let currentObj = obj;
+
+    for (const prop of arrayKey) {
+      if (Object.hasOwn(currentObj, prop)) {
+        currentObj = currentObj[prop];
+      } else {
+        return undefined;
+      }
+    }
+
+    return currentObj;
   }
 }

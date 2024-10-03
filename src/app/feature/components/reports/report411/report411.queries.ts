@@ -1,34 +1,41 @@
 import { gql } from 'apollo-angular';
 
-export const GET_ALL_EQUIPMENT = gql`
+export const GET_ALL_EQUIPMENTS_BY_EQUIPMENT_TYPE = gql`
   query getEquipment($page: PaginateDTO!) {
     getEquipment(paginationDto: $page) {
       count
       items {
+        noInventary
         tuition
-        fundamental
-        uomPF {
+        sNumber
+        manofactureYear
+        initialValue
+
+        province {
           name
         }
+
         classifier {
-          code
           equipmentType {
+            code
             name
             initials
           }
+
           brand {
             name
           }
+
           model {
             name
           }
+
           country {
             name
+            code
           }
         }
-        currentSituation {
-          name
-        }
+
         legalPerson {
           name
         }

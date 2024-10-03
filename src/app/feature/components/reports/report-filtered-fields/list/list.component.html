@@ -1,0 +1,1108 @@
+<ai-title>Reportes por campos filtrados</ai-title>
+
+<div class="buttons-row list-container">
+  <div>
+    <button class="btn-width" mat-raised-button>
+      Exportar a Excel
+    </button>
+  </div>
+  <div class="config-buttons">
+    <!--  Group By  -->
+    <div class="mat-button-group mat-elevation-z2">
+      <button class="first-mat-button-group" mat-raised-button [matMenuTriggerFor]="afterMenu">
+        Agrupar por
+      </button>
+      <button
+        [disabled]="!this.activeCleaner.groupBy"
+        (click)="this.removeGroupBy(true)"
+        [class]="
+          this.activeCleaner.groupBy
+            ? 'last-mat-button-group icon-button'
+            : 'last-mat-button-group'
+        "
+        mat-raised-button
+      >
+        <mat-icon [class]="this.activeCleaner.groupBy ? 'active' : ''">delete_outline</mat-icon>
+      </button>
+    </div>
+
+    <mat-menu #afterMenu="matMenu" xPosition="after">
+      <ng-container *ngFor="let item of groupByShow">
+        <div mat-menu-item class="menu-item-container">
+          <div class="menu-item-checkbox">
+            <mat-checkbox
+              [checked]="item.selected"
+              (change)="groupByCategory($event, item)"
+            >
+              {{ item.label }}
+            </mat-checkbox>
+          </div>
+        </div>
+      </ng-container>
+    </mat-menu>
+    <!--  End Group By  -->
+    <!--  Show Column  -->
+    <div class="mat-button-group mat-elevation-z2">
+      <button
+        class="first-mat-button-group"
+        mat-raised-button
+        [matMenuTriggerFor]="afterMenuC"
+      >
+        Configurar columnas
+      </button>
+      <button
+        [disabled]="!this.activeCleaner.columns"
+        (click)="this.removeConfigColumn()"
+        [class]="
+          this.activeCleaner.columns
+            ? 'last-mat-button-group icon-button'
+            : 'last-mat-button-group'
+        "
+        mat-raised-button
+      >
+        <mat-icon [class]="this.activeCleaner.columns ? 'active' : ''">
+          delete_outline
+        </mat-icon>
+      </button>
+    </div>
+
+    <mat-menu #afterMenuC="matMenu" xPosition="after">
+      <div
+        mat-menu-item
+        class="menu-item-container"
+        *ngFor="let item of columns | keyvalue"
+      >
+        <div class="menu-item-checkbox" (click)="$event.stopPropagation()">
+          <mat-checkbox
+            [checked]="!item.value.display"
+            (change)="configColumns($event, item)"
+          >
+            {{ item.value.header }}
+          </mat-checkbox>
+        </div>
+      </div>
+    </mat-menu>
+    <!--  End Show Column  -->
+    <!--  Fav  -->
+    <div class="mat-button-group mat-elevation-z2">
+      <button
+        class="first-mat-button-group"
+        mat-raised-button
+        [matMenuTriggerFor]="afterMenuF"
+      >
+        Favoritos
+      </button>
+      <button
+        [disabled]="!this.activeCleaner.fav"
+        (click)="resetSelectFav(this.selectedFav!)"
+        [class]="
+          this.activeCleaner.fav
+            ? 'last-mat-button-group icon-button'
+            : 'last-mat-button-group'
+        "
+        mat-raised-button
+      >
+        <mat-icon [class]="this.activeCleaner.fav ? 'active' : ''">
+          delete_outline
+        </mat-icon>
+      </button>
+    </div>
+    <mat-menu #afterMenuF="matMenu" xPosition="after">
+      <div
+        mat-menu-item
+        class="menu-item-container"
+        [ngStyle]="{ 'background-color': item.selected ? '#DCDCDC' : '' }"
+        *ngFor="let item of historySearch"
+      >
+        <div class="menu-item-text" (click)="selectFav(item)">
+          <p class="text-menu">{{ item.name }}</p>
+        </div>
+        <div
+          class="menu-item-icon"
+          style="display: inline-block"
+          (click)="deleteSearchFavorite($event, item)"
+        >
+          <mat-icon aria-hidden="false" aria-label="trash">
+            delete_outline
+          </mat-icon>
+        </div>
+      </div>
+      <mat-divider *ngIf="historySearch.length > 0"></mat-divider>
+      <div class="input-container">
+        <mat-form-field
+          (click)="$event.stopPropagation()"
+          appearance="fill"
+          class="input-save-search"
+        >
+          <mat-label>Guardar:</mat-label>
+          <input
+            matInput
+            [(ngModel)]="inputFavoriteSearch"
+            type="text"
+            placeholder="Nueva"
+            class="input-text"
+          />
+        </mat-form-field>
+      </div>
+      <div class="checkbox-container">
+        <mat-checkbox #defaultFav (click)="$event.stopPropagation()">
+          Usar por defecto
+        </mat-checkbox>
+        <mat-checkbox #publicFav (click)="$event.stopPropagation()">
+          Compartir con todos
+        </mat-checkbox>
+      </div>
+      <div class="btn-container">
+        <button
+          mat-raised-button
+          (click)="saveSearch($event)"
+          color="primary"
+          class="btn-save"
+          [disabled]="inputFavoriteSearch.trim().length < 1"
+        >
+          Guardar
+        </button>
+      </div>
+    </mat-menu>
+    <!--  End Fav  -->
+  </div>
+</div>
+<mat-card>
+  <mat-card-content>
+    <ai-mat-data-table
+      [selectAvailable]="false"
+      #table
+      [serviceData]="service"
+      [verticalLine]="true"
+    >
+      <!--  -->
+      <ai-mat-select-footer-cell matColumnDef="select">
+        <td mat-footer-cell *matFooterCellDef></td>
+      </ai-mat-select-footer-cell>
+
+      <ai-mat-column-table
+        title="Entidad"
+        [defaultFilter]="defaultFilter"
+        matColumnDef="legalPerson.name"
+        [hidden]="this.columns['legalPerson'].display"
+        alignText="text-left"
+        display="false"
+        type="string"
+        [sort]="true"
+      >
+        <td
+          mat-cell
+          *matCellDef="let row"
+          [hidden]="this.columns['legalPerson'].display"
+        >
+          {{ row.legalPerson.name }}
+        </td>
+      </ai-mat-column-table>
+
+      <ai-mat-column-table
+        title="Código REEUP"
+        [defaultFilter]="defaultFilter"
+        matColumnDef="legalPerson.registryCode "
+        [hidden]="this.columns['registryCode'].display"
+        alignText="text-left"
+        display="false"
+        type="string"
+        [sort]="true"
+      >
+        <td
+          mat-cell
+          *matCellDef="let row"
+          [hidden]="this.columns['registryCode'].display"
+        >
+          {{ row.legalPerson.registryCode }}
+        </td>
+      </ai-mat-column-table>
+
+      <ai-mat-column-table
+        title="Organismo"
+        [defaultFilter]="defaultFilter"
+        matColumnDef="legalPerson.organization.organization.name"
+        [hidden]="this.columns['organism'].display"
+        alignText="text-left"
+        display="false"
+        type="string"
+        [sort]="true"
+      >
+        <td
+          mat-cell
+          *matCellDef="let row"
+          [hidden]="this.columns['organism'].display"
+        >
+          {{ row.legalPerson.organization?.organization.name }}
+        </td>
+      </ai-mat-column-table>
+
+      <ai-mat-column-table
+        title="Matrícula"
+        [defaultFilter]="defaultFilter"
+        matColumnDef="tuition"
+        [hidden]="this.columns['tuition'].display"
+        alignText="text-left"
+        display="false"
+        type="string"
+        [sort]="true"
+      >
+        <td
+          mat-cell
+          *matCellDef="let row"
+          [hidden]="this.columns['tuition'].display"
+        >
+          {{ row.tuition }}
+        </td>
+      </ai-mat-column-table>
+
+      <ai-mat-column-table
+        title="No. inventario"
+        [defaultFilter]="defaultFilter"
+        matColumnDef="noInventary"
+        [hidden]="this.columns['noInventary'].display"
+        alignText="text-left"
+        display="false"
+        type="string"
+        [sort]="true"
+      >
+        <td
+          mat-cell
+          *matCellDef="let row"
+          [hidden]="this.columns['noInventary'].display"
+        >
+          {{ row.noInventary }}
+        </td>
+      </ai-mat-column-table>
+
+      <ai-mat-column-table
+        title="Tipo equipo"
+        [defaultFilter]="defaultFilter"
+        matColumnDef="classifier.equipmentType.name"
+        [hidden]="this.columns['equipmentType'].display"
+        alignText="text-left"
+        display="false"
+        type="string"
+        [sort]="true"
+      >
+        <td
+          mat-cell
+          *matCellDef="let row"
+          [hidden]="this.columns['equipmentType'].display"
+        >
+          {{ row.classifier.equipmentType.name }}
+        </td>
+      </ai-mat-column-table>
+
+      <ai-mat-column-table
+        title="Marca"
+        [defaultFilter]="defaultFilter"
+        matColumnDef="classifier.brand.name"
+        [hidden]="this.columns['brand'].display"
+        alignText="text-left"
+        display="false"
+        type="string"
+        [sort]="true"
+      >
+        <td
+          mat-cell
+          *matCellDef="let row"
+          [hidden]="this.columns['brand'].display"
+        >
+          {{ row.classifier.brand.name }}
+        </td>
+      </ai-mat-column-table>
+
+      <ai-mat-column-table
+        title="Modelo"
+        [defaultFilter]="defaultFilter"
+        matColumnDef="classifier.model.name"
+        [hidden]="this.columns['model'].display"
+        alignText="text-left"
+        display="false"
+        type="string"
+        [sort]="true"
+      >
+        <td
+          mat-cell
+          *matCellDef="let row"
+          [hidden]="this.columns['model'].display"
+        >
+          {{ row.classifier.model.name }}
+        </td>
+      </ai-mat-column-table>
+
+      <ai-mat-column-table
+        title="No. serie"
+        [defaultFilter]="defaultFilter"
+        matColumnDef="serialNumber"
+        [hidden]="this.columns['serialNumber'].display"
+        alignText="text-left"
+        display="false"
+        type="string"
+        [sort]="true"
+      >
+        <td
+          mat-cell
+          *matCellDef="let row"
+          [hidden]="this.columns['serialNumber'].display"
+        >
+          {{ row.serialNumber }}
+        </td>
+      </ai-mat-column-table>
+
+      <ai-mat-column-table
+        title="Situación actual"
+        [defaultFilter]="defaultFilter"
+        matColumnDef="currentSituation.name"
+        [hidden]="this.columns['currentSituation'].display"
+        alignText="text-left"
+        display="false"
+        type="string"
+        [sort]="true"
+      >
+        <td
+          mat-cell
+          *matCellDef="let row"
+          [hidden]="this.columns['currentSituation'].display"
+        >
+          {{ row.currentSituation.name }}
+        </td>
+      </ai-mat-column-table>
+
+      <ai-mat-column-table
+        title="Clasificador"
+        [defaultFilter]="defaultFilter"
+        matColumnDef="classifier.code"
+        [hidden]="this.columns['classifier'].display"
+        alignText="text-left"
+        display="false"
+        type="string"
+        [sort]="true"
+      >
+        <td
+          mat-cell
+          *matCellDef="let row"
+          [hidden]="this.columns['classifier'].display"
+        >
+          {{ row.classifier.code }}
+        </td>
+      </ai-mat-column-table>
+
+      <ai-mat-column-table
+        title="Motor (potencia)"
+        [defaultFilter]="defaultFilter"
+        matColumnDef="equipmentEngine.power"
+        [hidden]="this.columns['enginePower'].display"
+        alignText="text-left"
+        display="false"
+        type="string"
+        [sort]="true"
+      >
+        <td
+          mat-cell
+          *matCellDef="let row"
+          [hidden]="this.columns['enginePower'].display"
+        >
+          {{ row.equipmentEngine.power }}
+        </td>
+      </ai-mat-column-table>
+
+      <ai-mat-column-table
+        title="Motor (no. serie)"
+        [defaultFilter]="defaultFilter"
+        matColumnDef="equipmentEngine.serialNumber"
+        [hidden]="this.columns['engineSerialNumber'].display"
+        alignText="text-left"
+        display="false"
+        type="string"
+        [sort]="true"
+      >
+        <td
+          mat-cell
+          *matCellDef="let row"
+          [hidden]="this.columns['engineSerialNumber'].display"
+        >
+          {{ row.equipmentEngine.serialNumber }}
+        </td>
+      </ai-mat-column-table>
+
+      <ai-mat-column-table
+        title="Motor (marca/modelo)"
+        [defaultFilter]="defaultFilter"
+        matColumnDef="equipmentEngine.brandModel"
+        [hidden]="this.columns['engineBrandModel'].display"
+        alignText="text-left"
+        display="false"
+        type="string"
+        [sort]="true"
+      >
+        <td
+          mat-cell
+          *matCellDef="let row"
+          [hidden]="this.columns['engineBrandModel'].display"
+        >
+          {{ row.equipmentEngine.brandModel }}
+        </td>
+      </ai-mat-column-table>
+
+      <ai-mat-column-table
+        title="Municipio"
+        [defaultFilter]="defaultFilter"
+        matColumnDef="municipality.name"
+        [hidden]="this.columns['municipality'].display"
+        alignText="text-left"
+        display="false"
+        type="string"
+        [sort]="true"
+      >
+        <td
+          mat-cell
+          *matCellDef="let row"
+          [hidden]="this.columns['municipality'].display"
+        >
+          {{ row.municipality?.name }}
+        </td>
+      </ai-mat-column-table>
+
+      <ai-mat-column-table
+        title="Provincia"
+        [defaultFilter]="defaultFilter"
+        matColumnDef="municipality.province.name"
+        [hidden]="this.columns['province'].display"
+        alignText="text-left"
+        display="false"
+        type="string"
+        [sort]="true"
+      >
+        <td
+          mat-cell
+          *matCellDef="let row"
+          [hidden]="this.columns['province'].display"
+        >
+          {{ row.municipality?.province?.name }}
+        </td>
+      </ai-mat-column-table>
+
+      <ai-mat-column-table
+        title="País"
+        [defaultFilter]="defaultFilter"
+        matColumnDef="municipality.province.country.name"
+        [hidden]="this.columns['country'].display"
+        alignText="text-left"
+        display="false"
+        type="string"
+        [sort]="true"
+      >
+        <td
+          mat-cell
+          *matCellDef="let row"
+          [hidden]="this.columns['country'].display"
+        >
+          {{ row.municipality?.province?.country?.name }}
+        </td>
+      </ai-mat-column-table>
+
+      <ai-mat-column-table
+        title="Punto fundamental"
+        [defaultFilter]="defaultFilter"
+        matColumnDef="fundamental"
+        [hidden]="this.columns['fundamental'].display"
+        alignText="text-left"
+        display="false"
+        type="string"
+        [sort]="true"
+      >
+        <td
+          mat-cell
+          *matCellDef="let row"
+          [hidden]="this.columns['fundamental'].display"
+        >
+          {{ row.fundamental }}
+        </td>
+      </ai-mat-column-table>
+
+      <ai-mat-column-table
+        title="Año fabricación"
+        [defaultFilter]="defaultFilter"
+        matColumnDef="manofactureYear"
+        [hidden]="this.columns['manofactureYear'].display"
+        alignText="text-left"
+        display="false"
+        type="string"
+        [sort]="true"
+      >
+        <td
+          mat-cell
+          *matCellDef="let row"
+          [hidden]="this.columns['manofactureYear'].display"
+        >
+          {{ row.manufactureYear }}
+        </td>
+      </ai-mat-column-table>
+
+      <ai-mat-column-table
+        title="Año puesta en marcha"
+        [defaultFilter]="defaultFilter"
+        matColumnDef="startUp"
+        [hidden]="this.columns['startUp'].display"
+        alignText="text-left"
+        display="false"
+        type="string"
+        [sort]="true"
+      >
+        <td
+          mat-cell
+          *matCellDef="let row"
+          [hidden]="this.columns['startUp'].display"
+        >
+          {{ row.startUp }}
+        </td>
+      </ai-mat-column-table>
+
+      <ai-mat-column-table
+        title="Estado técnico"
+        [defaultFilter]="defaultFilter"
+        matColumnDef="technicalState.name"
+        [hidden]="this.columns['technicalState'].display"
+        alignText="text-left"
+        display="false"
+        type="string"
+        [sort]="true"
+      >
+        <td
+          mat-cell
+          *matCellDef="let row"
+          [hidden]="this.columns['technicalState'].display"
+        >
+          {{ row.technicalState.name }}
+        </td>
+      </ai-mat-column-table>
+
+      <ai-mat-column-table
+        title="Valor de adquisición"
+        [defaultFilter]="defaultFilter"
+        matColumnDef="adqValue"
+        [hidden]="this.columns['adqValue'].display"
+        alignText="text-left"
+        display="false"
+        type="string"
+        [sort]="true"
+      >
+        <td
+          mat-cell
+          *matCellDef="let row"
+          [hidden]="this.columns['adqValue'].display"
+        >
+          {{ row.adqValue }}
+        </td>
+      </ai-mat-column-table>
+
+      <ai-mat-column-table
+        title="Vida útil"
+        [defaultFilter]="defaultFilter"
+        matColumnDef="useLife"
+        [hidden]="this.columns['useLife'].display"
+        alignText="text-left"
+        display="false"
+        type="string"
+        [sort]="true"
+      >
+        <td
+          mat-cell
+          *matCellDef="let row"
+          [hidden]="this.columns['useLife'].display"
+        >
+          {{ row.useLife }}
+        </td>
+      </ai-mat-column-table>
+
+      <ai-mat-column-table
+        title="Vin"
+        [defaultFilter]="defaultFilter"
+        matColumnDef="vin"
+        [hidden]="this.columns['vin'].display"
+        alignText="text-left"
+        display="false"
+        type="string"
+        [sort]="true"
+      >
+        <td
+          mat-cell
+          *matCellDef="let row"
+          [hidden]="this.columns['vin'].display"
+        >
+          {{ row.vin }}
+        </td>
+      </ai-mat-column-table>
+
+      <ai-mat-column-table
+        title="Precio"
+        [defaultFilter]="defaultFilter"
+        matColumnDef="price"
+        [hidden]="this.columns['price'].display"
+        alignText="text-left"
+        display="false"
+        type="string"
+        [sort]="true"
+      >
+        <td
+          mat-cell
+          *matCellDef="let row"
+          [hidden]="this.columns['price'].display"
+        >
+          {{ row.price }}
+        </td>
+      </ai-mat-column-table>
+
+      <ai-mat-column-table
+        title="Peso neto"
+        [defaultFilter]="defaultFilter"
+        matColumnDef="weigth"
+        [hidden]="this.columns['weigth'].display"
+        alignText="text-left"
+        display="false"
+        type="string"
+        [sort]="true"
+      >
+        <td
+          mat-cell
+          *matCellDef="let row"
+          [hidden]="this.columns['weigth'].display"
+        >
+          {{ row.weigth }}
+        </td>
+      </ai-mat-column-table>
+
+      <ai-mat-column-table
+        title="Peso bruto"
+        [defaultFilter]="defaultFilter"
+        matColumnDef="weigthG"
+        [hidden]="this.columns['weigthG'].display"
+        alignText="text-left"
+        display="false"
+        type="string"
+        [sort]="true"
+      >
+        <td
+          mat-cell
+          *matCellDef="let row"
+          [hidden]="this.columns['weigthG'].display"
+        >
+          {{ row.weigthG }}
+        </td>
+      </ai-mat-column-table>
+
+      <ai-mat-column-table
+        title="UM (peso neto)"
+        [defaultFilter]="defaultFilter"
+        matColumnDef="uomW.name"
+        [hidden]="this.columns['uomW'].display"
+        alignText="text-left"
+        display="false"
+        type="string"
+        [sort]="true"
+      >
+        <td
+          mat-cell
+          *matCellDef="let row"
+          [hidden]="this.columns['uomW'].display"
+        >
+          {{ row.uomW?.name }}
+        </td>
+      </ai-mat-column-table>
+
+      <ai-mat-column-table
+        title="UM (peso bruto)"
+        [defaultFilter]="defaultFilter"
+        matColumnDef="uomWG.name"
+        [hidden]="this.columns['uomWG'].display"
+        alignText="text-left"
+        display="false"
+        type="string"
+        [sort]="true"
+      >
+        <td
+          mat-cell
+          *matCellDef="let row"
+          [hidden]="this.columns['uomWG'].display"
+        >
+          {{ row.uomWG?.name }}
+        </td>
+      </ai-mat-column-table>
+
+      <ai-mat-column-table
+        title="UM (punto fundamental)"
+        [defaultFilter]="defaultFilter"
+        matColumnDef="uomPF.name"
+        [hidden]="this.columns['uomPF'].display"
+        alignText="text-left"
+        display="false"
+        type="string"
+        [sort]="true"
+      >
+        <td
+          mat-cell
+          *matCellDef="let row"
+          [hidden]="this.columns['uomPF'].display"
+        >
+          {{ row.uomPF?.name }}
+        </td>
+      </ai-mat-column-table>
+
+      <ai-mat-column-table
+        title="Neumáticos (cantidad)"
+        [defaultFilter]="defaultFilter"
+        matColumnDef="wheel.amount"
+        [hidden]="this.columns['wheelAmount'].display"
+        alignText="text-left"
+        display="false"
+        type="string"
+        [sort]="true"
+      >
+        <td
+          mat-cell
+          *matCellDef="let row"
+          [hidden]="this.columns['wheelAmount'].display"
+        >
+          {{ row.wheel?.amount }}
+        </td>
+      </ai-mat-column-table>
+
+      <ai-mat-column-table
+        title="Neumáticos (rin)"
+        [defaultFilter]="defaultFilter"
+        matColumnDef="wheel.rin"
+        [hidden]="this.columns['wheelRin'].display"
+        alignText="text-left"
+        display="false"
+        type="string"
+        [sort]="true"
+      >
+        <td
+          mat-cell
+          *matCellDef="let row"
+          [hidden]="this.columns['wheelRin'].display"
+        >
+          {{ row.wheel?.rin }}
+        </td>
+      </ai-mat-column-table>
+
+      <ai-mat-column-table
+        title="Neumáticos (medida)"
+        [defaultFilter]="defaultFilter"
+        matColumnDef="wheel.measure"
+        [hidden]="this.columns['wheelSize'].display"
+        alignText="text-left"
+        display="false"
+        type="string"
+        [sort]="true"
+      >
+        <td
+          mat-cell
+          *matCellDef="let row"
+          [hidden]="this.columns['wheelSize'].display"
+        >
+          {{ row.wheel?.measure }}
+        </td>
+      </ai-mat-column-table>
+
+      <ai-mat-column-table
+        title="Batería (cantidad)"
+        [defaultFilter]="defaultFilter"
+        matColumnDef="battery.amount"
+        [hidden]="this.columns['batteryAmount'].display"
+        alignText="text-left"
+        display="false"
+        type="string"
+        [sort]="true"
+      >
+        <td
+          mat-cell
+          *matCellDef="let row"
+          [hidden]="this.columns['batteryAmount'].display"
+        >
+          {{ row.battery?.amount }}
+        </td>
+      </ai-mat-column-table>
+
+      <ai-mat-column-table
+        title="Batería (amperaje)"
+        [defaultFilter]="defaultFilter"
+        matColumnDef="battery.amperage"
+        [hidden]="this.columns['batteryAmp'].display"
+        alignText="text-left"
+        display="false"
+        type="string"
+        [sort]="true"
+      >
+        <td
+          mat-cell
+          *matCellDef="let row"
+          [hidden]="this.columns['batteryAmp'].display"
+        >
+          {{ row.battery?.amperage }}
+        </td>
+      </ai-mat-column-table>
+
+      <ai-mat-column-table
+        title="Batería (voltaje)"
+        [defaultFilter]="defaultFilter"
+        matColumnDef="battery.voltage"
+        [hidden]="this.columns['batteryVolt'].display"
+        alignText="text-left"
+        display="false"
+        type="string"
+        [sort]="true"
+      >
+        <td
+          mat-cell
+          *matCellDef="let row"
+          [hidden]="this.columns['batteryVolt'].display"
+        >
+          {{ row.battery?.voltage }}
+        </td>
+      </ai-mat-column-table>
+
+      <ai-mat-column-table
+        title="Número de transferencia"
+        [defaultFilter]="defaultFilter"
+        matColumnDef="transferNumber"
+        [hidden]="this.columns['transferNumber'].display"
+        alignText="text-left"
+        display="false"
+        type="string"
+        [sort]="true"
+      >
+        <td
+          mat-cell
+          *matCellDef="let row"
+          [hidden]="this.columns['transferNumber'].display"
+        >
+          {{ row.transferNumber }}
+        </td>
+      </ai-mat-column-table>
+
+      <ai-mat-column-table
+        title="Fecha solicitud de transferencia"
+        [defaultFilter]="defaultFilter"
+        matColumnDef="transferRequestDate"
+        [hidden]="this.columns['transferRequestDate'].display"
+        alignText="text-left"
+        display="false"
+        type="string"
+        [sort]="true"
+      >
+        <td
+          mat-cell
+          *matCellDef="let row"
+          [hidden]="this.columns['transferRequestDate'].display"
+        >
+          {{ row.transferRequestDate }}
+        </td>
+      </ai-mat-column-table>
+
+      <ai-mat-column-table
+        title="Estado de transferencia"
+        [defaultFilter]="defaultFilter"
+        matColumnDef="transferStatus"
+        [hidden]="this.columns['transferStatus'].display"
+        alignText="text-left"
+        display="false"
+        type="string"
+        [sort]="true"
+      >
+        <td
+          mat-cell
+          *matCellDef="let row"
+          [hidden]="this.columns['transferStatus'].display"
+        >
+          {{ row.transferStatus }}
+        </td>
+      </ai-mat-column-table>
+
+      <ai-mat-column-table
+        title="Tipo de transferencia"
+        [defaultFilter]="defaultFilter"
+        matColumnDef="transferType"
+        [hidden]="this.columns['transferType'].display"
+        alignText="text-left"
+        display="false"
+        type="string"
+        [sort]="true"
+      >
+        <td
+          mat-cell
+          *matCellDef="let row"
+          [hidden]="this.columns['transferType'].display"
+        >
+          {{ row.transferType }}
+        </td>
+      </ai-mat-column-table>
+
+      <ai-mat-column-table
+        title="Entidad emisora"
+        [defaultFilter]="defaultFilter"
+        matColumnDef="legalPersonIssuing"
+        [hidden]="this.columns['legalPersonIssuing'].display"
+        alignText="text-left"
+        display="false"
+        type="string"
+        [sort]="true"
+      >
+        <td
+          mat-cell
+          *matCellDef="let row"
+          [hidden]="this.columns['legalPersonIssuing'].display"
+        >
+          {{ row.legalPersonIssuing }}
+        </td>
+      </ai-mat-column-table>
+
+      <ai-mat-column-table
+        title="Entidad receptora"
+        [defaultFilter]="defaultFilter"
+        matColumnDef="legalPersonReceiving"
+        [hidden]="this.columns['legalPersonReceiving'].display"
+        alignText="text-left"
+        display="false"
+        type="string"
+        [sort]="true"
+      >
+        <td
+          mat-cell
+          *matCellDef="let row"
+          [hidden]="this.columns['legalPersonReceiving'].display"
+        >
+          {{ row.legalPersonReceiving }}
+        </td>
+      </ai-mat-column-table>
+
+      <ai-mat-column-table
+        title="Estado (baja aprobada)"
+        [defaultFilter]="defaultFilter"
+        matColumnDef="lowApprovedStatus"
+        [hidden]="this.columns['lowApprovedStatus'].display"
+        alignText="text-left"
+        display="false"
+        type="string"
+        [sort]="true"
+      >
+        <td
+          mat-cell
+          *matCellDef="let row"
+          [hidden]="this.columns['lowApprovedStatus'].display"
+        >
+          {{ row.lowApprovedStatus }}
+        </td>
+      </ai-mat-column-table>
+
+      <ai-mat-column-table
+        title="Fecha (baja aprobada)"
+        [defaultFilter]="defaultFilter"
+        matColumnDef="lowApprovedDate"
+        [hidden]="this.columns['lowApprovedDate'].display"
+        alignText="text-left"
+        display="false"
+        type="string"
+        [sort]="true"
+      >
+        <td
+          mat-cell
+          *matCellDef="let row"
+          [hidden]="this.columns['lowApprovedDate'].display"
+        >
+          {{ row.lowApprovedDate }}
+        </td>
+      </ai-mat-column-table>
+
+      <ai-mat-column-table
+        title="Estado técnico (baja aprobada)"
+        [defaultFilter]="defaultFilter"
+        matColumnDef="lowTechnicalStatus"
+        [hidden]="this.columns['lowTechnicalStatus'].display"
+        alignText="text-left"
+        display="false"
+        type="string"
+        [sort]="true"
+      >
+        <td
+          mat-cell
+          *matCellDef="let row"
+          [hidden]="this.columns['lowTechnicalStatus'].display"
+        >
+          {{ row.lowTechnicalStatus }}
+        </td>
+      </ai-mat-column-table>
+
+      <ai-mat-column-table
+        title="Fecha solicitud (baja técnica)"
+        [defaultFilter]="defaultFilter"
+        matColumnDef="lowTechnicalRequestDate"
+        [hidden]="this.columns['lowTechnicalRequestDate'].display"
+        alignText="text-left"
+        display="false"
+        type="string"
+        [sort]="true"
+      >
+        <td
+          mat-cell
+          *matCellDef="let row"
+          [hidden]="this.columns['lowTechnicalRequestDate'].display"
+        >
+          {{ row.lowTechnicalRequestDate }}
+        </td>
+      </ai-mat-column-table>
+
+      <ai-mat-column-table
+        title="Entidad padre"
+        [defaultFilter]="defaultFilter"
+        matColumnDef="legalPersonParent"
+        [hidden]="this.columns['legalPersonParent'].display"
+        alignText="text-left"
+        display="false"
+        type="string"
+        [sort]="true"
+      >
+        <td
+          mat-cell
+          *matCellDef="let row"
+          [hidden]="this.columns['legalPersonParent'].display"
+        >
+          {{ row.legalPersonParent }}
+        </td>
+      </ai-mat-column-table>
+
+      <ai-mat-column-table
+        title="Depreciación (valor residual)"
+        [defaultFilter]="defaultFilter"
+        matColumnDef="residualValue.residualValue"
+        [hidden]="this.columns['residualValue'].display"
+        alignText="text-left"
+        display="false"
+        type="string"
+        [sort]="true"
+      >
+        <td
+          mat-cell
+          *matCellDef="let row"
+          [hidden]="this.columns['residualValue'].display"
+        >
+          {{ row.residualValue?.residualValue }}
+        </td>
+      </ai-mat-column-table>
+
+      <ai-mat-paginator-data-table
+        [pageSizeOptions]="[1000, 2000, 3000]"
+      ></ai-mat-paginator-data-table>
+
+      <ai-mat-error-data-table>
+        Existen problemas al cargar los datos.
+        <br />
+        <button mat-raised-button color="warn" (click)="table.reloadData()">
+          Recargar
+        </button>
+      </ai-mat-error-data-table>
+    </ai-mat-data-table>
+  </mat-card-content>
+</mat-card>

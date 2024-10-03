@@ -9,7 +9,7 @@
       <mat-icon>print</mat-icon>
       </button>
 
-<mat-tab-group  animationDuration="0ms"  >
+<mat-tab-group  mat-stretch-tabs="false" mat-align-tabs="start" animationDuration="0ms"  >
   <mat-tab label="Carátula">
     <mat-card class="cardOF">
       <mat-card-title class="tittleOF">
@@ -22,19 +22,21 @@
         Tabla 406
       </mat-card-title>
     </mat-card>
+
     <mat-card>
+      <div class="row">
+        <mat-card-title class="subttileOF">Fecha:</mat-card-title>
+        <mat-card-title class="sub">{{currentDateFormated}}</mat-card-title>
+      </div>
+      <div class="row">
+        <mat-card-title class="subttileOF">Entidades:</mat-card-title>
+        <mat-card-title class="sub">{{legalPeopleSelected}}</mat-card-title>
+      </div>
+      <div class="row">
+        <mat-card-title class="subttileOF">Incluye entidades subordinadas:</mat-card-title>
+        <mat-card-title class="sub">{{includeChilds}}</mat-card-title>
 
-
-      <mat-card-title class="subttileOF">
-        Fecha: {{fechaFormateada}}
-      </mat-card-title>
-      <mat-card-title class="subttileOF">
-        Entidades:
-      </mat-card-title>
-      <mat-card-title class="subttileOF">
-        Incluye entidades subordinadas:
-      </mat-card-title>
-
+      </div>
     </mat-card>
 
   </mat-tab>

@@ -5,50 +5,51 @@ import {
   ITableSettings,
 } from '@shared/components/normal-grid/interfaces/table-options.interface';
 import {
-  EQUIPMENT_PARTIAL_ROW,
-  EQUIPMENT_PARTIAL_ROW_CALC,
-  EQUIPMENT_TABLE_FIELDS,
-  EQUIPMENT_TOTAL_ROW_CALC,
-} from '@feature/components/reports/report411/auxiliar/report411.auxiliar';
-import { EQUIPMENT_TABLE_CONFIG } from '@feature/components/reports/report411/auxiliar/report411.config';
-import {
   ITableDataInterface,
   ITablePartialCalc,
 } from '@shared/components/normal-grid/interfaces/table-data.interface';
-import { IReport411Interface } from '@feature/components/reports/report411/auxiliar/report411.interface';
-import { Report411Service } from '@feature/components/reports/report411/report411.service';
+import {
+  EQUIPMENT_BY_EQUIPMENT_TYPE_PARTIAL_ROW,
+  EQUIPMENT_BY_EQUIPMENT_TYPE_PARTIAL_ROW_CALC,
+  EQUIPMENT_BY_EQUIPMENT_TYPE_TABLE_FIELDS,
+  EQUIPMENT_BY_EQUIPMENT_TYPE_TOTAL_ROW_CALC,
+} from '@feature/components/reports/report411/auxiliar/report411-auxiliar';
+import { EQUIPMENT_BY_EQUIPMENT_TYPE_TABLE_CONFIG } from '@feature/components/reports/report411/auxiliar/report411-config';
+import { Report411Service } from '../report411.service';
+import { IReport411FieldsInterface } from '@feature/components/reports/report411/auxiliar/report411-interface';
 
 @Component({
-  selector: 'ai-list',
+  selector: 'ai-list-equipment',
   templateUrl: './list.component.html',
   styleUrls: ['./list.component.scss'],
 })
 export class ListComponent {
+  //System-Date
   fechaActual: Date;
   fechaFormateada: string;
 
   lastValueInTable = new Set<string>();
-
-  tableFields: ITableFields[] = EQUIPMENT_TABLE_FIELDS;
-
-  tableTotal: ITablePartial[] = EQUIPMENT_PARTIAL_ROW;
-
-  tableConfig: Partial<ITableSettings> = EQUIPMENT_TABLE_CONFIG;
+  tableFields: ITableFields[] = EQUIPMENT_BY_EQUIPMENT_TYPE_TABLE_FIELDS;
+  tableTotal: ITablePartial[] = EQUIPMENT_BY_EQUIPMENT_TYPE_PARTIAL_ROW;
+  tableConfig: Partial<ITableSettings> =
+    EQUIPMENT_BY_EQUIPMENT_TYPE_TABLE_CONFIG;
 
   data: ITableDataInterface = {
     data: [],
   };
 
   partial: ITablePartialCalc = {
-    totalPartial: EQUIPMENT_PARTIAL_ROW_CALC(
-      this.data.data as IReport411Interface[],
+    totalPartial: EQUIPMENT_BY_EQUIPMENT_TYPE_PARTIAL_ROW_CALC(
+      this.data.data as IReport411FieldsInterface[],
     ),
-    tableTotal: EQUIPMENT_TOTAL_ROW_CALC(
-      this.data.data as IReport411Interface[],
+
+    tableTotal: EQUIPMENT_BY_EQUIPMENT_TYPE_TOTAL_ROW_CALC(
+      this.data.data as IReport411FieldsInterface[],
     ),
   };
 
   constructor(private readonly reportService: Report411Service) {
+    //Date and format
     this.fechaActual = new Date();
     this.fechaFormateada = this.fechaActual.toLocaleDateString('es-ES', {
       weekday: 'long', //día de la semana
@@ -57,36 +58,47 @@ export class ListComponent {
       year: 'numeric', // año
     });
 
+    //Data
     this.reportService.findAllPagination(0, -1).subscribe((data) => {
-      for (const mydata of data.items) {
-        const existingIndex = this.data.data.findIndex(
-          (item: any) => item.code === mydata.classifier.code,
-        );
-
-        if (existingIndex !== -1) {
-          this.data.data[existingIndex].count++;
-        } else {
-          this.data.data.push({
-            legalPerson: mydata.legalPerson.name,
-            code: `${mydata.classifier.code} / ${mydata.classifier.equipmentType.name}`,
-            initials: mydata.classifier.equipmentType.initials,
-            country: mydata.classifier.country.name,
-            brand: mydata.classifier.brand.name,
-            model: mydata.classifier.model.name,
-            currentSituation: mydata.currentSituation.name,
-            fundamental: mydata.fundamental,
-            uomPF: mydata.uomPF.name,
-            count: 1,
-          });
-        }
+      for (const datum of data.items) {
+        this.data.data.push({
+          codeEqType: `${datum.classifier.equipmentType.code} / ${datum.classifier.equipmentType.name}`,
+          initials: datum.classifier.equipmentType.initials,
+          country: datum.classifier.country.name,
+          brand: datum.classifier.brand.name,
+          model: datum.classifier.model.name,
+          count: 1,
+          countryCode: datum.classifier.country.code,
+          manofactureYear: datum.manofactureYear,
+          legalPerson: datum.legalPerson ? datum.legalPerson.name : 'Sin datos',
+          depreciation: 'Sin datos',
+          entity: 'Sin datos',
+          organism: 'Sin datos',
+        });
       }
+      if (this.data.data.length === 0) {
+        this.data.data.push({
+          codeEqType: 'Sin datos',
+          initials: 'Sin datos',
+          country: 'Sin datos',
+          brand: 'Sin datos',
+          model: 'Sin datos',
+          noInventary: 'Sin datos',
+          countryCode: 'Sin datos',
+          manofactureYear: 'Sin datos',
+          legalPerson: 'Sin datos',
+          depreciation: 'Sin datos',
+          entity: 'Sin datos',
+          organism: 'Sin datos',
+        });
+      }
+
       this.partial = {
-        totalPartial: EQUIPMENT_PARTIAL_ROW_CALC(
-          this.data.data as IReport411Interface[],
+        totalPartial: EQUIPMENT_BY_EQUIPMENT_TYPE_PARTIAL_ROW_CALC(
+          this.data.data as IReport411FieldsInterface[],
         ),
-        // Total Clacs Int table. Please use the same name as above and add Total at the end
-        tableTotal: EQUIPMENT_TOTAL_ROW_CALC(
-          this.data.data as IReport411Interface[],
+        tableTotal: EQUIPMENT_BY_EQUIPMENT_TYPE_TOTAL_ROW_CALC(
+          this.data.data as IReport411FieldsInterface[],
         ),
       };
     });
@@ -98,11 +110,11 @@ export class ListComponent {
     }
     if (
       !this.lastValueInTable.has(
-        data[EQUIPMENT_TABLE_CONFIG.groupByField!] as string,
+        data[EQUIPMENT_BY_EQUIPMENT_TYPE_TABLE_CONFIG.groupByField!] as string,
       )
     ) {
       this.lastValueInTable.add(
-        data[EQUIPMENT_TABLE_CONFIG.groupByField!] as string,
+        data[EQUIPMENT_BY_EQUIPMENT_TYPE_TABLE_CONFIG.groupByField!] as string,
       );
       return true;
     } else {
@@ -115,8 +127,9 @@ export class ListComponent {
       return true;
     }
     if (
-      this.data.data[index + 1][EQUIPMENT_TABLE_CONFIG.groupByField!] ==
-      data[EQUIPMENT_TABLE_CONFIG.groupByField!]
+      this.data.data[index + 1][
+        EQUIPMENT_BY_EQUIPMENT_TYPE_TABLE_CONFIG.groupByField!
+      ] == data[EQUIPMENT_BY_EQUIPMENT_TYPE_TABLE_CONFIG.groupByField!]
     ) {
       return false;
     } else {

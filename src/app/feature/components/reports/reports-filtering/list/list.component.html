@@ -4,41 +4,90 @@
   <div fxLayout="row" fxLayoutGap="10px">
     <div fxFlex="60%">
       <mat-card-content>
+        <p></p>
+        <p></p>
         <mat-card-title class="tittle"> Seleccione un reporte: </mat-card-title>
-        <mat-radio-group class="radio-group">
-          <mat-radio-button value="1" >Tabla 406</mat-radio-button>
-          <mat-radio-button value="2" >Tabla 411</mat-radio-button>
-          <mat-radio-button value="3" >Tabla 415</mat-radio-button>
-          <mat-radio-button value="4" >Equipos por entidad y marca</mat-radio-button>
-          <mat-radio-button value="5" >Equipos por tipo de maquinaria</mat-radio-button>
-          <mat-radio-button value="6" >Equipos con Motor sin No. de serie</mat-radio-button>
-          <mat-radio-button value="7" >Equipos sin matrícula</mat-radio-button>
-          <mat-radio-button value="8" >Equipos sin No. serie</mat-radio-button>
-          <mat-radio-button value="9" >Solicitudes de bajas y traslados atrasadas</mat-radio-button>
-          <mat-radio-button value="10" >Equipos con matrícula repetida</mat-radio-button>
-        </mat-radio-group>
+        <div [formGroup]="reportForm">
+          <mat-radio-group class="radio-group" formControlName="selectedReport" (change)="onRadioChange()">
+            <mat-radio-button value="1" >Tabla 406</mat-radio-button>
+            <mat-radio-button value="2" >Tabla 411</mat-radio-button>
+            <mat-radio-button value="3" >Tabla 415</mat-radio-button>
+            <mat-radio-button value="4" >Equipos por entidad y marca</mat-radio-button>
+            <mat-radio-button value="5" >Equipos por tipo de maquinaria</mat-radio-button>
+            <mat-radio-button value="6" >Equipos con Motor sin No. de serie</mat-radio-button>
+            <mat-radio-button value="7" >Equipos sin matrícula</mat-radio-button>
+            <mat-radio-button value="8" >Equipos sin No. serie</mat-radio-button>
+            <mat-radio-button value="9" >Solicitudes de bajas y traslados atrasadas</mat-radio-button>
+            <mat-radio-button value="10" >Equipos con matrícula repetida</mat-radio-button>
+            <mat-radio-button value="11" >Listado de depreciación</mat-radio-button>
+          </mat-radio-group>
+        </div>
       </mat-card-content>
     </div>
     <div fxFlex="40%">
       <div class="full-witdh-container">
         <mat-card-content>
-          <mat-card-title class="tittle"> Entidades: </mat-card-title>
+          <form>
+            <mat-form-field class="legalperson-chip-list">
+              <mat-label>Entidades</mat-label>
+
+              <input matInput placeholder="Introduzca la primera letra del nombre..." #legalPersonInput [formControl]="legalPersonCtrl"
+                     [matChipInputFor]="chipGrid" [matAutocomplete]="auto"
+                     [matChipInputSeparatorKeyCodes]="separatorKeysCodes"
+                     (matChipInputTokenEnd)="add($event)"/>
+              <mat-autocomplete #auto="matAutocomplete" (optionSelected)="selected($event)">
+                <ng-container *ngFor="let legalPerson of filteredLegalPersons | async; trackBy: trackLegalPerson">
+                  <mat-option [value]="legalPerson.id">{{ legalPerson.name }}</mat-option>
+                </ng-container>
+              </mat-autocomplete>
+            </mat-form-field>
+
+            <div class="scrollable-chip-grid">
+              <mat-chip-grid #chipGrid aria-label="Selección de entidades">
+                <ng-container *ngFor="let legalPerson of initialLegalPersons; trackBy: trackLegalPerson">
+                  <mat-chip-row (removed)="remove(legalPerson)">
+                    {{ legalPerson.name }}
+                    <button matChipRemove [attr.aria-label]="'remove ' + legalPerson.name">
+                      <mat-icon>cancel</mat-icon>
+                    </button>
+                  </mat-chip-row>
+                </ng-container>
+              </mat-chip-grid>
+            </div>
+          </form>
+
+
+          <!--
+           <form [formGroup]="formPresenter">
+            <ai-auto-complete
+              [datasource]="formPresenter.legalPersonDataSource"
+              [showExpr]="formPresenter.showExpr"
+              formControlName="legalPerson"
+              [(ngModel)]="formPresenter.fieldValue"
+              [fields]="formPresenter.fieldsLegalPerson"
+            ></ai-auto-complete>
+          </form>
+           -->
+
+          <!--
           <mat-form-field appearance="fill" class="full-width">
             <mat-label>Seleccione la(s) entidad(es)</mat-label>
-
-            <mat-select [formControl]="legalPersonControl" multiple [(ngModel)]="selectedOptions">
+            <mat-select [formControl]="legalPersonControl" multiple [(ngModel)]="selectedLegalPersons">
               <mat-option #allSelected (onSelectionChange)="toggleAllSelection()">-Seleccionar todas las entidades-</mat-option>
               @for (legalPerson of legalPersons; track legalPerson) {
                 <mat-option [value]="legalPerson">{{ legalPerson.name }}</mat-option>
               }
             </mat-select>
-
           </mat-form-field>
+          -->
+
         </mat-card-content>
       </div>
       <div>
         <mat-card-content>
-          <mat-checkbox color="blue">Incluir entidades subordinadas</mat-checkbox>
+          <div [formGroup]="checkFormGroup">
+            <mat-checkbox color="blue" formControlName="includeSubordinateEntities">Incluir entidades subordinadas</mat-checkbox>
+          </div>
         </mat-card-content>
       </div>
     </div>
@@ -46,7 +95,7 @@
 
   <mat-card-content class="contentPad2">
     <button class="btn-width" mat-raised-button>Cancelar</button>
-    <button class="btn-width btn-pad" mat-raised-button color="primary" (click)="getSelectedLegalPersons()">
+    <button type="button" class="btn-width btn-pad" mat-raised-button color="primary" (click)="onSubmitReportByOptionSelected()">
       Generar
     </button>
   </mat-card-content>

@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import {
   ITableFields,
   ITablePartial,
@@ -18,13 +18,16 @@ import {
   ITablePartialCalc,
 } from '@shared/components/normal-grid/interfaces/table-data.interface';
 import { ReportEquipmentByEngineTypeService } from '@feature/components/reports/report-equipment-by-engine-type/report-equipment-by-engine-type.service';
+import { ActivatedRoute } from '@angular/router';
+import { IDataTransferInterface } from '@feature/components/reports/reports-filtering/interface/i-data-transfer.interface';
+import { IPaginateDTO } from '@shared/components/data-grid/component/interface';
 
 @Component({
   selector: 'ai-list',
   templateUrl: './list.component.html',
   styleUrl: './list.component.scss',
 })
-export class ListComponent {
+export class ListComponent implements OnInit {
   lastValueInTable = new Set<string>();
   tableFields: ITableFields[] = EQUIPMENT_BY_ENGINE_TYPE_TABLE_FIELDS;
   tableTotal: ITablePartial[] = EQUIPMENT_BY_ENGINE_TYPE_PARTIAL_ROW;
@@ -51,6 +54,7 @@ export class ListComponent {
 
   constructor(
     private readonly reportService: ReportEquipmentByEngineTypeService,
+    private activatedRoute: ActivatedRoute,
   ) {
     this.fechaActual = new Date();
     this.fechaFormateada = this.fechaActual.toLocaleDateString('es-ES', {
@@ -59,43 +63,61 @@ export class ListComponent {
       month: 'long', // mes
       year: 'numeric', // año
     });
+  }
 
-    this.reportService.findAllPagination(0, -1).subscribe((data) => {
-      for (const dataum of data.items) {
-        this.data.data.push({
-          noInventary: dataum.noInventary,
-          brand: dataum.classifier.brand.name,
-          model: dataum.classifier.model.name,
-          machineryType: dataum.classifier.machineryType.name,
-          legalPerson: dataum.legalPerson
-            ? dataum.legalPerson.name
-            : 'Sin datos',
-        });
-      }
-
-      if (this.data.data.length === 0) {
-        this.data.data.push({
-          noInventary: 'Sin datos',
-          brand: 'Sin datos',
-          model: 'Sin datos',
-          machineryType: 'Sin datos',
-          legalPerson: 'Sin datos',
-        });
-      }
-
-      const entitiesGrouped = equipmentByMachineryTypePartialCalc(data.items);
-      this.partial = {
-        totalPartial: EQUIPMENT_BY_ENGINE_TYPE_ROW_CALC(
-          this.data.data as IEquipmentByEngineTypeInterface[],
-        ),
-        tableTotal: {
-          machineryTypeCalcTotal: () => {
-            return this.getTotal(entitiesGrouped);
-          },
-        },
+  ngOnInit(): void {
+    this.activatedRoute.queryParams.subscribe((data) => {
+      // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
+      const dataTransfered: IDataTransferInterface = JSON.parse(data['state']);
+      console.log('Data transfered: ', dataTransfered);
+      const page: IPaginateDTO = {
+        skip: 0,
+        take: -1,
       };
 
-      console.log(this.partial);
+      return this.reportService
+        .findAllPaginationByEntities(
+          page,
+          dataTransfered.legalPersonIds,
+          dataTransfered.includeChilds,
+        )
+        .subscribe((data) => {
+          for (const dataum of data.items) {
+            this.data.data.push({
+              noInventary: dataum.noInventary,
+              brand: dataum.classifier.brand.name,
+              model: dataum.classifier.model.name,
+              machineryType: dataum.classifier.machineryType.name,
+              legalPerson: dataum.legalPerson
+                ? dataum.legalPerson.name
+                : 'Sin datos',
+            });
+          }
+
+          if (this.data.data.length === 0) {
+            this.data.data.push({
+              noInventary: 'Sin datos',
+              brand: 'Sin datos',
+              model: 'Sin datos',
+              machineryType: 'Sin datos',
+              legalPerson: 'Sin datos',
+            });
+          }
+
+          const entitiesGrouped = equipmentByMachineryTypePartialCalc(
+            data.items,
+          );
+          this.partial = {
+            totalPartial: EQUIPMENT_BY_ENGINE_TYPE_ROW_CALC(
+              this.data.data as IEquipmentByEngineTypeInterface[],
+            ),
+            tableTotal: {
+              machineryTypeCalcTotal: () => {
+                return this.getTotal(entitiesGrouped);
+              },
+            },
+          };
+        });
     });
   }
 

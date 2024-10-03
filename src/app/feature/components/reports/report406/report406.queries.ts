@@ -1,49 +1,53 @@
 import { gql } from 'apollo-angular';
-
 export const GET_ALL_EQUIPMENTS_BY_EQUIPMENT_TYPE = gql`
-  query getEquipment($page: PaginateDTO!) {
-    getEquipment(paginationDto: $page) {
-      count
-      items {
-        noInventary
-        tuition
-        sNumber
-        manofactureYear
-        initialValue
+  query getEquipmentsByEquipmentType($ids: [String!]!) {
+    getEquipmentsByEquipmentType(legalPersonIds: $ids) {
+      noInventary
+      tuition
+      sNumber
+      manofactureYear
+      initialValue
 
-        classifier {
-          equipmentType {
-            code
-            name
-            initials
-          }
-
-          brand {
-            name
-          }
-
-          model {
-            name
-          }
-
-          country {
-            name
-            code
-          }
+      classifier {
+        code
+        equipmentType {
+          code
+          name
+          initials
         }
 
-        currentSituation {
+        brand {
           name
         }
 
-        technicalState {
+        model {
           name
         }
 
-        legalPerson {
+        country {
           name
+          code
         }
       }
+
+      currentSituation {
+        name
+      }
+
+      technicalState {
+        name
+      }
+
+      legalPerson {
+        name
+        registryCode
+      }
     }
+  }
+`;
+
+export const GET_LEGAL_PEOPLE_NAMES_BY_IDS = gql`
+  query getManyLegalPeopleNames($ids: [String!]!) {
+    getManyLegalPeopleNames(ids: $ids)
   }
 `;
