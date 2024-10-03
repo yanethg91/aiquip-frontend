@@ -6,7 +6,10 @@ import {
   ISearchFilter,
   ISorting,
 } from '@shared/components/data-grid/component/interface';
-import { GET_ALL_LEGAL_PERSONS } from '@feature/components/reports/reports-filtering/report-filtering.queries';
+import {
+  GET_ALL_CHILDRENS_NACION,
+  GET_ALL_LEGAL_PERSONS,
+} from '@feature/components/reports/reports-filtering/report-filtering.queries';
 import { map, take } from 'rxjs';
 import { ILegalPersonInterface } from '@feature/components/reports/reports-filtering/interface/i-legal-person.interface';
 
@@ -53,6 +56,34 @@ export class ReportFilteringService {
           elements.findAllPaginationLegalPerson.items = filteredElements;
 
           return elements.findAllPaginationLegalPerson;
+        }),
+      );
+  }
+
+  findAllNacionChildrensPagination(countryId: string) {
+    return this.apollo
+      .watchQuery({
+        query: GET_ALL_CHILDRENS_NACION,
+        variables: {
+          id: countryId,
+        },
+      })
+      .valueChanges.pipe(
+        take(1),
+        map((data) => {
+          const result: ILegalPersonInterface[] = [];
+          const elements = data.data as {
+            findLegalPersonInmediateChilds: ILegalPersonInterface;
+          };
+          // @ts-expect-error
+          for (const element of elements.findLegalPersonInmediateChilds) {
+            const tempOsde: ILegalPersonInterface = {
+              id: element.id,
+              name: element.name,
+            };
+            result.push(tempOsde);
+          }
+          return result;
         }),
       );
   }

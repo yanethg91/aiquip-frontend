@@ -226,6 +226,13 @@ const routes: Routes = [
               ),
           },
           {
+            path: 'report-equipments-with-repeated-inventory-number',
+            loadChildren: () =>
+              import(
+                '../components/reports/report-equipments-with-repeated-inventory-number/report-equipments-with-repeated-inventory-number.module'
+              ).then((m) => m.ReportEquipmentWithRepeatedInventoryNumberModule),
+          },
+          {
             path: 'report-unsuscribe-request',
             loadChildren: () =>
               import(

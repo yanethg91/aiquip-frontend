@@ -28,9 +28,18 @@ export class ListComponent implements OnInit {
   @ViewChild('legalPersonInput')
   legalPersonInput!: ElementRef<HTMLInputElement>;
 
+  @ViewChild('osdeInput')
+  osdeInput!: ElementRef<HTMLInputElement>;
+
+  allOsdes: ILegalPersonInterface[] = [];
+  osdesCtrl = new FormControl('');
+
   allLegalPersons: ILegalPersonInterface[] = [];
   separatorKeysCodes: number[] = [ENTER, COMMA];
   legalPersonCtrl = new FormControl('');
+
+  filteredOsdes: Observable<ILegalPersonInterface[]> | undefined;
+  initialOsdes: ILegalPersonInterface[] = [];
 
   filteredLegalPersons: Observable<ILegalPersonInterface[]> | undefined;
   initialLegalPersons: ILegalPersonInterface[] = [];
@@ -50,6 +59,11 @@ export class ListComponent implements OnInit {
     private fb: FormBuilder,
   ) {
     this.formPresenter.loadLegalPerson();
+    this.service
+      .findAllNacionChildrensPagination('d8f05d50-f31d-401e-abc4-b8c4e572845e')
+      .subscribe((data) => {
+        this.allOsdes = data;
+      });
     this.service.findAllPagination(0, -1).subscribe((data) => {
       this.allLegalPersons = data.items;
     });
@@ -62,6 +76,13 @@ export class ListComponent implements OnInit {
   }
 
   ngOnInit(): void {
+    this.filteredOsdes = this.osdesCtrl.valueChanges.pipe(
+      startWith(null),
+      map((osde: string | null) =>
+        osde ? this.filterOsde(osde) : this.allOsdes.slice(),
+      ),
+    );
+
     this.filteredLegalPersons = this.legalPersonCtrl.valueChanges.pipe(
       startWith(null),
       map((legalPerson: string | null) =>
@@ -80,6 +101,16 @@ export class ListComponent implements OnInit {
     this.legalPersonCtrl.setValue(null);
   }
 
+  addOsde(event: MatChipInputEvent) {
+    console.log(event);
+    const value = (event.value || '').trim();
+    if (value) {
+      this.initialOsdes.push({ id: event.value, name: value });
+    }
+    event.chipInput.clear();
+    this.osdesCtrl.setValue(null);
+  }
+
   remove(legalPerson: ILegalPersonInterface) {
     const index = this.initialLegalPersons.findIndex(
       (item) => item.name === legalPerson.name,
@@ -90,6 +121,16 @@ export class ListComponent implements OnInit {
     }
   }
 
+  removeOsde(osde: ILegalPersonInterface) {
+    const index = this.initialOsdes.findIndex(
+      (item) => item.name === osde.name,
+    );
+    if (index >= 0) {
+      this.initialOsdes.splice(index, 1);
+      this.announcer.announce(`Eliminado ${osde.name}`);
+    }
+  }
+
   selected(event: MatAutocompleteSelectedEvent) {
     this.initialLegalPersons.push({
       id: event.option.value,
@@ -97,6 +138,15 @@ export class ListComponent implements OnInit {
     });
     this.legalPersonInput.nativeElement.value = '';
     this.legalPersonCtrl.setValue(null);
+  }
+
+  selectedOsde(event: MatAutocompleteSelectedEvent) {
+    this.initialOsdes.push({
+      id: event.option.id,
+      name: event.option.viewValue,
+    });
+    this.osdeInput.nativeElement.value = '';
+    this.osdesCtrl.setValue(null);
   }
 
   onRadioChange() {
@@ -193,14 +243,24 @@ export class ListComponent implements OnInit {
         });
         break;
       case '10':
-        this.router.navigate(['reports/report110'], {
+        this.router.navigate(
+          ['reports/report-equipments-with-repeated-inventory-number'],
+          {
+            queryParams: {
+              state: JSON.stringify(dataTransferInterface),
+            },
+          },
+        );
+        break;
+      case '11':
+        this.router.navigate(['reports/report-depreciation'], {
           queryParams: {
             state: JSON.stringify(dataTransferInterface),
           },
         });
         break;
-      case '11':
-        this.router.navigate(['reports/report-depreciation'], {
+      case '12':
+        this.router.navigate(['reports/report-equip-by-osde'], {
           queryParams: {
             state: JSON.stringify(dataTransferInterface),
           },
@@ -213,10 +273,21 @@ export class ListComponent implements OnInit {
     return item.name;
   }
 
+  trackOsde(index: number, item: ILegalPersonInterface): string {
+    return item.name;
+  }
+
   private filter(value: string): ILegalPersonInterface[] {
     const filterValue = value.toLowerCase();
     return this.allLegalPersons.filter((legalPerson) =>
       legalPerson.name.toLowerCase().includes(filterValue),
+    );
+  }
+
+  private filterOsde(value: string): ILegalPersonInterface[] {
+    const filterValue = value.toLowerCase();
+    return this.allOsdes.filter((osde) =>
+      osde.name.toLowerCase().includes(filterValue),
     );
   }
 }
