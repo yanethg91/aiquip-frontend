@@ -46,6 +46,8 @@ import { AiValidators } from '@shared/validators/ai-validators.class';
 import { firstValueFrom } from 'rxjs';
 import { InventaryEquipmentCreateDto } from '../class/inventary-equipment-create.dto';
 import { IInventaryEquipment } from '../interface/inventary-equipment.interface';
+import { ILegalPerson } from '@shared/interfaces/legalPerson.interface';
+import { LegalPersonService } from '@shared/services/legalPerson.service';
 
 @Injectable()
 export class ModalPresenter extends FormGroup<ICreateFormEquipment> {
@@ -94,6 +96,14 @@ export class ModalPresenter extends FormGroup<ICreateFormEquipment> {
   uomGrossWeightFieldValue = '';
   uomEngineFieldValue = '';
 
+  // LegalPerson
+  legalPersonDataSource:
+    | IDatasourceAC<IPaginateOutDTO<ILegalPerson>>
+    | undefined;
+
+  legalPersonFields = ['name'];
+  legalPersonCurrentValue = '';
+
   /** End Auto complete */
 
   fieldsClassifier = ['IClasEq.code'];
@@ -137,6 +147,8 @@ export class ModalPresenter extends FormGroup<ICreateFormEquipment> {
   public typeMotorService: TypesMotorService = inject(TypesMotorService);
 
   public uploadService: UploadService = inject(UploadService);
+
+  public legalPersonService: LegalPersonService = inject(LegalPersonService);
 
   constructor() {
     super(
@@ -198,6 +210,13 @@ export class ModalPresenter extends FormGroup<ICreateFormEquipment> {
           validators: [],
         }), // UM de peso goma
         observation: new EObservationControl(), // Observaciones
+        legalPerson: new FormControl<ILegalPerson | undefined>(undefined, {
+          nonNullable: true,
+          validators: [
+            AiValidators.isObjectValidator,
+            AiValidators.isAutoCompleteRequired,
+          ],
+        }), // legalPerson
       },
       {
         validators: AiValidators.checkDatesDifference(
@@ -212,6 +231,7 @@ export class ModalPresenter extends FormGroup<ICreateFormEquipment> {
     this.loadProvince();
     this.loadUom();
     this.loadTypeMotor();
+    this.loadLegalPerson();
   }
 
   get equipmentDataForm(): InventaryEquipmentCreateDto {
@@ -241,6 +261,7 @@ export class ModalPresenter extends FormGroup<ICreateFormEquipment> {
     this.controls['sNumber'].patchValue(data.sNumber);
 
     this.controls['observation'].patchValue(data.observation);
+    this.controls['legalPerson'].patchValue(data.legalPerson);
   }
 
   loadFirst(data: IInventaryEquipment) {
@@ -335,6 +356,19 @@ export class ModalPresenter extends FormGroup<ICreateFormEquipment> {
     };
   }
 
+  loadLegalPerson() {
+    this.legalPersonDataSource = {
+      load: (options: IPaginateDTO) => {
+        return this.legalPersonService.findAllPagination(
+          options.skip,
+          options.take,
+          options.sortField,
+          options.orSearchFields,
+        );
+      },
+    };
+  }
+
   technicalStateShowExpression(technicalState: ITechnicalState): string {
     if (!technicalState) return '';
     return `${technicalState?.name}`;
@@ -383,6 +417,11 @@ export class ModalPresenter extends FormGroup<ICreateFormEquipment> {
   showExprPr(province: IProvince): string {
     if (!province) return '';
     return `${province?.name}`;
+  }
+
+  legalPersonShowExpression(legalPerson: ILegalPerson): string {
+    if (!legalPerson) return '';
+    return `${legalPerson?.name}`;
   }
 
   async test(): Promise<void> {

@@ -118,7 +118,7 @@ export class EditComponent
               // quantityB: equipmentData.quantityB,
               currentSituation: equipmentData.currentSituation,
               technicalState: equipmentData.technicalState,
-              // legalPerson: equipmentData.legalPerson,
+              legalPerson: equipmentData.legalPerson,
               province: equipmentData.province,
             };
 
