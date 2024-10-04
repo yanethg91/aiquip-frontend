@@ -10,16 +10,19 @@
 
 <div mat-dialog-content>
   <form class="container form-container" [formGroup]="formPresenter">
+    <!--Stepper-->
     <mat-stepper
       #stepper
       [@.disabled]="true"
       labelPosition="bottom"
       [linear]="true"
     >
+      <!--Stepper Step#1-->
       <mat-step
         [stepControl]="formPresenter.controls['classifier']"
         label="Datos del clasificador"
       >
+        <!--Stepper Step#1-Código -->
         <div
           class="container form-container disable-input-text-color"
           fxLayout="row"
@@ -40,6 +43,7 @@
             />
           </mat-form-field>
 
+          <!--Stepper Step#1-Marca -->
           <mat-form-field appearance="fill">
             <mat-label class="required">Marca:</mat-label>
             <input
@@ -54,6 +58,7 @@
             />
           </mat-form-field>
 
+          <!--Stepper Step#1-Modelo -->
           <mat-form-field appearance="fill">
             <mat-label class="required">Modelo:</mat-label>
             <input
@@ -68,6 +73,8 @@
             />
           </mat-form-field>
         </div>
+
+        <!--Stepper Step#1-Tipo de equipo -->
         <div
           class="container form-container disable-input-text-color"
           fxLayout="row"
@@ -90,6 +97,7 @@
             />
           </mat-form-field>
 
+          <!--Stepper Step#1-País -->
           <mat-form-field appearance="fill">
             <mat-label class="required">País:</mat-label>
             <input
@@ -106,6 +114,7 @@
             />
           </mat-form-field>
 
+          <!--Stepper Step#1-Tipo de maquinaria -->
           <mat-form-field appearance="fill">
             <mat-label class="required">Tipo de maquinaria:</mat-label>
             <input
@@ -123,6 +132,7 @@
           </mat-form-field>
         </div>
 
+        <!--Stepper Step#1-Listado de clasificadores de equipos + tabla -->
         <mat-card>
           <mat-card-content>
             <ai-title
@@ -263,6 +273,8 @@
         </mat-card>
       </mat-step>
 
+
+      <!--Stepper Step#2 -->
       <mat-step label="Datos primarios">
         <ng-template matStepContent>
           @if (this.formPresenter.controls['classifier'].value['brand'] !=
@@ -284,6 +296,7 @@
               fxLayout="row"
               fxLayoutGap="10px"
             >
+              <!--Stepper Step#2-No. inventario -->
               <div fxFlex>
                 <mat-form-field appearance="fill" style="width: 100%">
                   <mat-label class="required">No. inventario:</mat-label>
@@ -319,6 +332,7 @@
                 </ng-container>
               </div>
 
+              <!--Stepper Step#2-VIN -->
               <div fxFlex>
                 <mat-form-field style="width: 100%" appearance="fill">
                   <mat-label>VIN:</mat-label>
@@ -366,6 +380,7 @@
                 </ng-container>
               </div>
 
+              <!--Stepper Step#2-Original -->
               <div fxFlex>
                 <mat-form-field style="width: 100%" appearance="fill">
                   <mat-select
@@ -396,6 +411,7 @@
                 </ng-container>
               </div>
 
+              <!--Stepper Step#2-Vida útil -->
               <div fxFlex>
                 <mat-form-field style="width: 100%" appearance="fill">
                   <mat-label>Vida útil:</mat-label>
@@ -411,12 +427,15 @@
                 </mat-form-field>
               </div>
             </div>
+
             <!-- part 2 -->
             <div
               class="container form-container"
               fxLayout="row"
               fxLayoutGap="10px"
             >
+
+              <!--Stepper Step#2-Matrícula -->
               <div fxFlex>
                 <mat-form-field style="width: 100%" appearance="fill">
                   <mat-label class="required">Matrícula:</mat-label>
@@ -432,6 +451,7 @@
                 </mat-form-field>
               </div>
 
+              <!--Stepper Step#2-No. serie -->
               <div fxFlex>
                 <mat-form-field style="width: 100%" appearance="fill">
                   <mat-label class="required">No. serie:</mat-label>
@@ -446,13 +466,14 @@
                 </mat-form-field>
               </div>
 
+              <!--Stepper Step#2-Parámetro fundamental -->
               <div fxFlex>
                 <mat-form-field style="width: 100%" appearance="fill">
                   <mat-label class="required">Parámetro fundamental:</mat-label>
                   <input
                     matInput
                     appInputNumber
-                    placeholder="Sólo admite letras hasta 10 caracteres"
+                    placeholder="Sólo admite números enteros y decimales"
                     formControlName="fundamental"
                     maxlength="10"
                     type="string"
@@ -496,6 +517,7 @@
                 </ng-container>
               </div>
 
+              <!--Stepper Step#2-uomPF -->
               <div fxFlex>
                 <ai-auto-complete
                   appearance="fill"
@@ -536,6 +558,8 @@
               fxLayout="row"
               fxLayoutGap="10px"
             >
+
+              <!--Stepper Step#2-Año de fabricación -->
               <div fxFlex>
                 <mat-form-field
                   style="width: 100% !important"
@@ -585,6 +609,8 @@
                   </div>
                 </ng-container>
               </div>
+
+              <!--Stepper Step#2-Situación actual -->
               <div fxFlex>
                 <ai-auto-complete
                   appearance="fill"
@@ -623,6 +649,7 @@
                 </ng-container>
               </div>
 
+              <!--Stepper Step#2-Estado Técnico -->
               <div fxFlex>
                 <ai-auto-complete
                   appearance="fill"
@@ -659,6 +686,7 @@
                 </ng-container>
               </div>
 
+              <!--Stepper Step#2-Provincia -->
               <div fxFlex>
                 <ai-auto-complete
                   appearance="fill"
@@ -698,6 +726,7 @@
               fxLayout="row"
               fxLayoutGap="10px"
             >
+              <!--Stepper Step#2-Año de puesta en marcha -->
               <div fxFlex>
                 <mat-form-field style="width: 100%" appearance="fill">
                   <mat-label class="required"
@@ -746,6 +775,7 @@
                 </ng-container>
               </div>
 
+              <!--Stepper Step#2-Valor de adquisición -->
               <div fxFlex>
                 <mat-form-field style="width: 100%" appearance="fill">
                   <mat-label class="required">Valor de adquisición:</mat-label>
@@ -809,6 +839,7 @@
                 </ng-container>
               </div>
 
+              <!--Stepper Step#2-Peso neto -->
               <div fxFlex>
                 <mat-form-field style="width: 100%" appearance="fill">
                   <mat-label>Peso neto:</mat-label>
@@ -854,6 +885,7 @@
                 </ng-container>
               </div>
 
+              <!--Stepper Step#2-uomW -->
               <div fxFlex>
                 <ai-auto-complete
                   style="width: 100% !important"
@@ -895,6 +927,8 @@
               fxLayout="row"
               fxLayoutGap="10px"
             >
+
+              <!--Stepper Step#2-Valor inicial -->
               <div fxFlex>
                 <mat-form-field style="width: 100%" appearance="fill">
                   <mat-label class="required">Valor inicial:</mat-label>
@@ -904,6 +938,7 @@
                     appFourDecimal
                     [floatNumber]="true"
                     formControlName="initialValue"
+                    placeholder="Sólo admite números hasta 10 caracteres"
                     type="string"
                   />
                 </mat-form-field>
@@ -957,6 +992,7 @@
                 </ng-container>
               </div>
 
+              <!--Stepper Step#2-Precio -->
               <div fxFlex>
                 <mat-form-field style="width: 100%" appearance="fill">
                   <mat-label>Precio:</mat-label>
@@ -1021,6 +1057,7 @@
                 </ng-container>
               </div>
 
+              <!--Stepper Step#2-Peso bruto -->
               <div fxFlex>
                 <mat-form-field style="width: 100%" appearance="fill">
                   <mat-label>Peso bruto:</mat-label>
@@ -1066,6 +1103,7 @@
                 </ng-container>
               </div>
 
+              <!--Stepper Step#2-uomWG -->
               <div fxFlex>
                 <ai-auto-complete
                   style="width: 100% !important"
@@ -1102,19 +1140,58 @@
             </div>
           </div>
 
+          <!--Stepper Step#2-Observaciones -->
           <div fxlayout="row" fxLayoutGap="5">
             <mat-form-field appearance="fill" style="width: 75%">
               <mat-label>Observaciones:</mat-label>
               <input matInput type="text" formControlName="observation" />
             </mat-form-field>
 
+            <!--Stepper Step#2-Upload -->
             <button mat-icon-button>
               <div style="width: 200px; height: 200px">
                 <ai-upload></ai-upload>
               </div>
-             
+
             </button>
           </div>
+
+          <!--Stepper Step#2-Entidad -->
+          <div fxlayout="row" fxLayoutGap="5" style="width: 75%">
+              <ai-auto-complete
+                appearance="fill"
+                formControlName="legalPerson"
+                [datasource]="formPresenter.legalPersonDataSource"
+                [showExpr]="this.formPresenter.legalPersonShowExpression"
+                [label]="'Entidad'"
+                [fields]="formPresenter.legalPersonFields"
+                [ngClass]="{
+                    'error-full':
+                      formPresenter.controls['legalPerson'] &&
+                      formPresenter.controls['legalPerson'].invalid &&
+                      (formPresenter.controls['legalPerson'].dirty ||
+                        formPresenter.controls['legalPerson'].touched)
+                  }"
+              >
+              </ai-auto-complete>
+              <ng-container
+                *ngIf="this.formPresenter.controls['legalPerson'].invalid"
+              >
+                <div class="form-error">
+                  <p
+                    *ngIf="
+                        formPresenter.controls['legalPerson'].hasError(
+                          'isObject'
+                        )
+                      "
+                    style="color: red; font-size: 12px"
+                    mat-hint
+                  >
+                    {{ formMessages.INPUT_AUTO_SELECT_ERROR }}
+                  </p>
+                </div>
+              </ng-container>
+            </div>
 
           }
         </ng-template>
@@ -1245,7 +1322,7 @@
 
                   <ng-template #brand_model>
                     <mat-form-field>
-                      <mat-label class="requeried">Número de serie</mat-label>
+                      <mat-label class="requeried">Marca-Modelo</mat-label>
                       <input
                         matInput
                         formControlName="brandModel"
@@ -1345,7 +1422,6 @@
                           $event.stopPropagation(); open(this.tablaEngine)
                         "
                         mat-icon-button
-                        mat-button
                       >
                         <mat-icon fontSet="material-icons-outlined"
                           >add</mat-icon
@@ -1358,7 +1434,6 @@
                             $event.stopPropagation(); close(this.tablaEngine)
                           "
                           mat-icon-button
-                          mat-button
                         >
                           <mat-icon fontSet="material-icons-outlined"
                             >clear</mat-icon
@@ -1379,7 +1454,6 @@
                       <div style="display: inline-flex">
                         <button
                           mat-icon-button
-                          mat-button
                           matTooltip="Eliminar"
                           matTooltipPosition="above"
                           (click)="
@@ -1413,7 +1487,6 @@
                       <div style="display: inline-flex">
                         <button
                           mat-icon-button
-                          mat-button
                           matTooltip="Aceptar"
                           matTooltipPosition="above"
                           (click)="addElementToEngine(this.tablaEngine)"
@@ -1595,7 +1668,6 @@
                           $event.stopPropagation(); open(this.wheelTable)
                         "
                         mat-icon-button
-                        mat-button
                       >
                         <mat-icon fontSet="material-icons-outlined"
                           >add</mat-icon
@@ -1608,7 +1680,6 @@
                             $event.stopPropagation(); close(this.wheelTable)
                           "
                           mat-icon-button
-                          mat-button
                         >
                           <mat-icon fontSet="material-icons-outlined"
                             >clear</mat-icon
@@ -1625,7 +1696,6 @@
                       <div style="display: inline-flex">
                         <button
                           mat-icon-button
-                          mat-button
                           matTooltip="Eliminar"
                           matTooltipPosition="above"
                           (click)="
@@ -1657,7 +1727,6 @@
                       <div style="display: inline-flex">
                         <button
                           mat-icon-button
-                          mat-button
                           matTooltip="Aceptar"
                           matTooltipPosition="above"
                           [disabled]="!this.wheelDataFormGroup.valid"
@@ -1846,7 +1915,6 @@
                           $event.stopPropagation(); open(this.batteryTable)
                         "
                         mat-icon-button
-                        mat-button
                       >
                         <mat-icon fontSet="material-icons-outlined"
                           >add</mat-icon
@@ -1859,7 +1927,6 @@
                             $event.stopPropagation(); close(this.batteryTable)
                           "
                           mat-icon-button
-                          mat-button
                         >
                           <mat-icon fontSet="material-icons-outlined"
                             >clear</mat-icon
@@ -1876,7 +1943,6 @@
                       <div style="display: inline-flex">
                         <button
                           mat-icon-button
-                          mat-button
                           matTooltip="Eliminar"
                           matTooltipPosition="above"
                           (click)="
@@ -1914,7 +1980,6 @@
                       <div style="display: inline-flex">
                         <button
                           mat-icon-button
-                          mat-button
                           matTooltip="Aceptar"
                           matTooltipPosition="above"
                           [disabled]="!this.batteryDataFormGroup.valid"

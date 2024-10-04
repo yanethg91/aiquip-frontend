@@ -6,6 +6,7 @@ import { IUOM } from '@shared/interfaces/uom.interface';
 import { IBatteryData } from './battery-data.interface';
 import { IEngineData } from './engine-data.interface';
 import { IWheelData } from './wheel-data.interface';
+import { ILegalPerson } from '@shared/interfaces/legalPerson.interface';
 
 export interface IInventaryEquipment {
   readonly id: string;
@@ -40,7 +41,7 @@ export interface IInventaryEquipment {
   // readonly quantityB?: number;
   readonly currentSituation: IActSit;
   readonly technicalState: ITechStates;
-  // readonly legalPerson?: ILegalPerson;
+  readonly legalPerson?: ILegalPerson;
   readonly province?: IProvince;
   readonly equipmentBattery?: IBatteryData[];
   readonly equipmentEngine?: IEngineData[];

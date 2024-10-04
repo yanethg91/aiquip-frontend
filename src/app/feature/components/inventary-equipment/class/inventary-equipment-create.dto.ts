@@ -32,7 +32,7 @@ export class InventaryEquipmentCreateDto {
   // public quantityB?: number;
   public currentSituation?: string; // OBJECT ID
   public technicalState?: string; // OBJECT ID
-  // public legalPerson?: ILegalPerson;
+  public legalPerson?: string; // OBJECT ID
   public province?: string; // OBJECT ID
 
   // Añadir equipmentType
@@ -75,7 +75,9 @@ export class InventaryEquipmentCreateDto {
     this.technicalState = element?.technicalState
       ? element?.technicalState.id
       : undefined; // Estado tecnico
-    // this.legalPerson = element?.legalPerson; // Persona a cargo
+    this.legalPerson = element?.legalPerson
+      ? element?.legalPerson.id
+      : undefined; // Entidad
     this.province = element?.province ? element?.province.id : undefined; // Provincia
   }
 }

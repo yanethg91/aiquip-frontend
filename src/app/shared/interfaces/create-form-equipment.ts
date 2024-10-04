@@ -4,6 +4,7 @@ import { IClasEq } from '@feature/components/clas-eq/interface/clas-eq.interface
 import { ITechStates } from '@feature/components/tech-states/interfaces/tech-states.interface';
 import { IProvince } from './province.interface';
 import { IUOM } from './uom.interface';
+import { ILegalPerson } from '@shared/interfaces/legalPerson.interface';
 
 export interface ICreateFormEquipment {
   [key: string]: AbstractControl<any, any>;
@@ -39,5 +40,5 @@ export interface ICreateFormEquipment {
   currentSituation: FormControl<IActSit | undefined>;
   technicalState: FormControl<ITechStates | undefined>;
   province: FormControl<IProvince | undefined>;
-  // legalPerson: FormControl<ILegalPerson>;
+  legalPerson: FormControl<ILegalPerson | undefined>;
 }
