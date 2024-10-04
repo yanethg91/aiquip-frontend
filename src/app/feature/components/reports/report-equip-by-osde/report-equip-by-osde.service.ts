@@ -82,4 +82,22 @@ export class ReportEquipByOsdeService {
         }),
       );
   }
+
+  findAllEquipmentsOnlyBySelectedOsdes(
+    page: IPaginateDTO,
+    osdeIds: string[] | null | undefined,
+  ) {}
+
+  findAllEquipmentsBySelectedOsdesAndEntities(
+    page: IPaginateDTO,
+    osdeIds: string[] | null | undefined,
+    entityIds: string[] | null | undefined,
+  ) {}
+
+  findAllEquipments(
+    page: IPaginateDTO,
+    osdeIds: string[] | null | undefined,
+    entityIds: string[] | null | undefined,
+    includeChilds: boolean | null,
+  ) {}
 }

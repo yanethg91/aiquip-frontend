@@ -60,12 +60,12 @@ export class ReportFilteringService {
       );
   }
 
-  findAllNacionChildrensPagination(countryId: string) {
+  findAllInmediateChildrens(id: string) {
     return this.apollo
       .watchQuery({
         query: GET_ALL_CHILDRENS_NACION,
         variables: {
-          id: countryId,
+          id: id,
         },
       })
       .valueChanges.pipe(
@@ -75,7 +75,7 @@ export class ReportFilteringService {
           const elements = data.data as {
             findLegalPersonInmediateChilds: ILegalPersonInterface;
           };
-          // @ts-expect-error
+          // @ts-expect-error is necessary for cast the following line as array
           for (const element of elements.findLegalPersonInmediateChilds) {
             const tempOsde: ILegalPersonInterface = {
               id: element.id,

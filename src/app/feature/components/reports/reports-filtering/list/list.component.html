@@ -44,7 +44,7 @@
             <div class="scrollable-chip-grid">
               <mat-chip-grid #chipGridOsde aria-label="Selección de organismos">
                 <ng-container *ngFor="let osde of initialOsdes; trackBy: trackOsde">
-                  <mat-chip-row (removed)="remove(osde)">
+                  <mat-chip-row (removed)="removeOsde(osde)">
                     {{ osde.name }}
                     <button matChipRemove [attr.aria-label]="'remove ' + osde.name">
                       <mat-icon>cancel</mat-icon>

@@ -5,7 +5,6 @@ import {
   OnInit,
   ViewChild,
 } from '@angular/core';
-import { ReportFilteringPresenterService } from '@feature/components/reports/reports-filtering/presenter/report-filtering.presenter.service';
 import { ReportFilteringService } from '@feature/components/reports/reports-filtering/report-filtering.service';
 import { ILegalPersonInterface } from '@feature/components/reports/reports-filtering/interface/i-legal-person.interface';
 import { COMMA, ENTER } from '@angular/cdk/keycodes';
@@ -18,6 +17,8 @@ import { MatChipInputEvent } from '@angular/material/chips';
 import { MatAutocompleteSelectedEvent } from '@angular/material/autocomplete';
 import { Router } from '@angular/router';
 import { IDataTransferInterface } from '@feature/components/reports/reports-filtering/interface/i-data-transfer.interface';
+import { MatDialog } from '@angular/material/dialog';
+import { SnackBarService } from '@core/components/snack-bar/snack-bar.service';
 
 @Component({
   selector: 'ai-list-equipment',
@@ -36,7 +37,7 @@ export class ListComponent implements OnInit {
 
   allLegalPersons: ILegalPersonInterface[] = [];
   separatorKeysCodes: number[] = [ENTER, COMMA];
-  legalPersonCtrl = new FormControl('');
+  legalPersonCtrl = new FormControl({ value: '', disabled: true });
 
   filteredOsdes: Observable<ILegalPersonInterface[]> | undefined;
   initialOsdes: ILegalPersonInterface[] = [];
@@ -46,10 +47,6 @@ export class ListComponent implements OnInit {
 
   announcer = inject(LiveAnnouncer);
 
-  public readonly formPresenter: ReportFilteringPresenterService = inject(
-    ReportFilteringPresenterService,
-  );
-
   reportForm: FormGroup;
   checkFormGroup: FormGroup;
 
@@ -57,16 +54,17 @@ export class ListComponent implements OnInit {
     private service: ReportFilteringService,
     private router: Router,
     private fb: FormBuilder,
+    private dialog: MatDialog,
+    private snackBarDialog: SnackBarService,
   ) {
-    this.formPresenter.loadLegalPerson();
     this.service
-      .findAllNacionChildrensPagination('d8f05d50-f31d-401e-abc4-b8c4e572845e')
+      .findAllInmediateChildrens('d8f05d50-f31d-401e-abc4-b8c4e572845e')
       .subscribe((data) => {
         this.allOsdes = data;
       });
-    this.service.findAllPagination(0, -1).subscribe((data) => {
-      this.allLegalPersons = data.items;
-    });
+    // this.service.findAllPagination(0, -1).subscribe((data) => {
+    //   this.allLegalPersons = data.items;
+    // });
     this.reportForm = this.fb.group({
       selectedReport: [''],
     });
@@ -89,10 +87,17 @@ export class ListComponent implements OnInit {
         legalPerson ? this.filter(legalPerson) : this.allLegalPersons.slice(),
       ),
     );
+
+    this.osdesCtrl.valueChanges.subscribe((selectedOsde) => {
+      if (selectedOsde) {
+        this.legalPersonCtrl.enable();
+      } else {
+        this.legalPersonCtrl.disable();
+      }
+    });
   }
 
   add(event: MatChipInputEvent) {
-    console.log(event);
     const value = (event.value || '').trim();
     if (value) {
       this.initialLegalPersons.push({ id: event.value, name: value });
@@ -102,7 +107,6 @@ export class ListComponent implements OnInit {
   }
 
   addOsde(event: MatChipInputEvent) {
-    console.log(event);
     const value = (event.value || '').trim();
     if (value) {
       this.initialOsdes.push({ id: event.value, name: value });
@@ -141,12 +145,25 @@ export class ListComponent implements OnInit {
   }
 
   selectedOsde(event: MatAutocompleteSelectedEvent) {
+    if (event.option && event.option.value) {
+      // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
+      this.fetchLegalPersons(event.option.value);
+    }
+
     this.initialOsdes.push({
       id: event.option.id,
       name: event.option.viewValue,
     });
     this.osdeInput.nativeElement.value = '';
     this.osdesCtrl.setValue(null);
+  }
+
+  fetchLegalPersons(osdeId: string) {
+    this.service.findAllInmediateChildrens(osdeId).subscribe((data) => {
+      console.log('Entidades hijas: ', data);
+      this.allLegalPersons = data;
+      this.legalPersonCtrl.enable();
+    });
   }
 
   onRadioChange() {
@@ -157,115 +174,137 @@ export class ListComponent implements OnInit {
   }
 
   onSubmitReportByOptionSelected() {
-    const legalPersonIds: string[] = [];
-    for (let i = 0; i < this.initialLegalPersons.length; i++) {
-      legalPersonIds.push(this.initialLegalPersons[i].id);
-    }
-    const includeSubordinates = this.checkFormGroup.get(
-      'includeSubordinateEntities',
-    )?.value;
-    const dataTransferInterface: IDataTransferInterface = {
-      legalPersonIds: legalPersonIds,
-      includeChilds: includeSubordinates,
-    };
-
     const selectedValue = this.reportForm.get('selectedReport')?.value;
+    if (!selectedValue) {
+      this.snackBarDialog.openSnackBar(
+        'Debe seleccionar un reporte antes de hacer click en el botón Generar.',
+        'error',
+        {
+          duration: 30000,
+          horizontalPosition: 'center',
+        },
+        '',
+        true,
+      );
+    } else {
+      const entitiesId: string[] = [];
+      for (let i = 0; i < this.initialLegalPersons.length; i++) {
+        entitiesId.push(this.initialLegalPersons[i].id);
+      }
 
-    console.log('Incluye subordinados: ', includeSubordinates);
-    switch (selectedValue) {
-      case '1':
-        this.router.navigate(['reports/report406'], {
-          queryParams: {
-            state: JSON.stringify(dataTransferInterface),
-          },
-        });
-        break;
-      case '2':
-        this.router.navigate(['reports/report411'], {
-          queryParams: {
-            state: JSON.stringify(dataTransferInterface),
-          },
-        });
-        break;
-      case '3':
-        this.router.navigate(['reports/report415'], {
-          queryParams: {
-            state: JSON.stringify(dataTransferInterface),
-          },
-        });
-        break;
-      case '4':
-        this.router.navigate(['reports/reportEntityAndBrand'], {
-          queryParams: {
-            state: JSON.stringify(dataTransferInterface),
-          },
-        });
-        break;
-      case '5':
-        this.router.navigate(['reports/report-equipments-by-engine-type'], {
-          queryParams: {
-            state: JSON.stringify(dataTransferInterface),
-          },
-        });
-        break;
-      case '6':
-        this.router.navigate(
-          ['reports/report-equipments-with-engine-without-serial-number'],
-          {
+      const includeSubordinates = this.checkFormGroup.get(
+        'includeSubordinateEntities',
+      )?.value;
+      console.log('Incluye subordinados: ', includeSubordinates);
+
+      const dataTransferInterface: IDataTransferInterface = {
+        legalPersonIds: entitiesId,
+        includeChilds: includeSubordinates,
+      };
+
+      switch (selectedValue) {
+        case '1':
+          this.router.navigate(['reports/report406'], {
             queryParams: {
               state: JSON.stringify(dataTransferInterface),
             },
-          },
-        );
-        break;
-      case '7':
-        this.router.navigate(['reports/report-unregistered-equipment'], {
-          queryParams: {
-            state: JSON.stringify(dataTransferInterface),
-          },
-        });
-        break;
-      case '8':
-        this.router.navigate(
-          ['reports/report-equipment-without-serial-number'],
-          {
+          });
+          break;
+        case '2':
+          this.router.navigate(['reports/report411'], {
             queryParams: {
               state: JSON.stringify(dataTransferInterface),
             },
-          },
-        );
-        break;
-      case '9':
-        this.router.navigate(['reports/report-unsuscribe-request'], {
-          queryParams: {
-            state: JSON.stringify(dataTransferInterface),
-          },
-        });
-        break;
-      case '10':
-        this.router.navigate(
-          ['reports/report-equipments-with-repeated-inventory-number'],
-          {
+          });
+          break;
+        case '3':
+          this.router.navigate(['reports/report415'], {
             queryParams: {
               state: JSON.stringify(dataTransferInterface),
             },
-          },
-        );
-        break;
-      case '11':
-        this.router.navigate(['reports/report-depreciation'], {
-          queryParams: {
-            state: JSON.stringify(dataTransferInterface),
-          },
-        });
-        break;
-      case '12':
-        this.router.navigate(['reports/report-equip-by-osde'], {
-          queryParams: {
-            state: JSON.stringify(dataTransferInterface),
-          },
-        });
-        break;
+          });
+          break;
+        case '4':
+          this.router.navigate(['reports/reportEntityAndBrand'], {
+            queryParams: {
+              state: JSON.stringify(dataTransferInterface),
+            },
+          });
+          break;
+        case '5':
+          this.router.navigate(['reports/report-equipments-by-engine-type'], {
+            queryParams: {
+              state: JSON.stringify(dataTransferInterface),
+            },
+          });
+          break;
+        case '6':
+          this.router.navigate(
+            ['reports/report-equipments-with-engine-without-serial-number'],
+            {
+              queryParams: {
+                state: JSON.stringify(dataTransferInterface),
+              },
+            },
+          );
+          break;
+        case '7':
+          this.router.navigate(['reports/report-unregistered-equipment'], {
+            queryParams: {
+              state: JSON.stringify(dataTransferInterface),
+            },
+          });
+          break;
+        case '8':
+          this.router.navigate(
+            ['reports/report-equipment-without-serial-number'],
+            {
+              queryParams: {
+                state: JSON.stringify(dataTransferInterface),
+              },
+            },
+          );
+          break;
+        case '9':
+          this.router.navigate(['reports/report-unsuscribe-request'], {
+            queryParams: {
+              state: JSON.stringify(dataTransferInterface),
+            },
+          });
+          break;
+        case '10':
+          this.router.navigate(
+            ['reports/report-equipments-with-repeated-inventory-number'],
+            {
+              queryParams: {
+                state: JSON.stringify(dataTransferInterface),
+              },
+            },
+          );
+          break;
+        case '11':
+          this.router.navigate(['reports/report-depreciation'], {
+            queryParams: {
+              state: JSON.stringify(dataTransferInterface),
+            },
+          });
+          break;
+        case '12':
+          // eslint-disable-next-line no-case-declarations
+          const organisms: string[] = [];
+          if (this.initialOsdes.length && this.initialOsdes.length > 0) {
+            for (let i = 0; i < this.initialOsdes.length; i++) {
+              organisms.push(this.initialOsdes[i].id);
+            }
+          }
+          dataTransferInterface.organismIds = organisms;
+          this.router.navigate(['reports/report-equip-by-osde'], {
+            queryParams: {
+              state: JSON.stringify(dataTransferInterface),
+            },
+          });
+          break;
+      }
     }
   }
 
@@ -275,6 +314,13 @@ export class ListComponent implements OnInit {
 
   trackOsde(index: number, item: ILegalPersonInterface): string {
     return item.name;
+  }
+
+  private openAlertDialog(): void {
+    const dialogRef = this.dialog.open(MatDialog);
+    dialogRef.afterClosed().subscribe((result) => {
+      console.log('Cerrar alerta.');
+    });
   }
 
   private filter(value: string): ILegalPersonInterface[] {
