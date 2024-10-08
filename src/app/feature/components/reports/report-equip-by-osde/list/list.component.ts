@@ -165,45 +165,6 @@ export class ListComponent implements OnInit {
     });
   }
 
-  ngOnInit(): void {
-    this.activatedRoute.queryParams.subscribe((data) => {
-      // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
-      const dataTranfered: IDataTransferInterface = JSON.parse(data['state']);
-      const page: IPaginateDTO = {
-        skip: 0,
-        take: -1,
-      };
-
-      let result: any;
-
-      if (
-        dataTranfered.legalPersonIds &&
-        dataTranfered.legalPersonIds.length > 0
-      ) {
-        if (dataTranfered.includeChilds) {
-          result = this.reportService.findAllEquipments(
-            page,
-            dataTranfered.organismIds,
-            dataTranfered.legalPersonIds,
-            dataTranfered.includeChilds,
-          );
-        } else {
-          result =
-            this.reportService.findAllEquipmentsBySelectedOsdesAndEntities(
-              page,
-              dataTranfered.organismIds,
-              dataTranfered.legalPersonIds,
-            );
-        }
-      } else {
-        result = this.reportService.findAllEquipmentsOnlyBySelectedOsdes(
-          page,
-          dataTranfered.organismIds,
-        );
-      }
-    });
-  }
-
   customHeader(index: number, data: any) {
     if (!this.lastValueInTable) {
       this.lastValueInTable = new Set<string>();
