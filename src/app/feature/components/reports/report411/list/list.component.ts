@@ -132,9 +132,9 @@ export class ListComponent implements OnInit {
             for (let k = 0; k < difference.length; k++) {
               totalSum += difference[k];
             }
-            groupedTransformedData[i].promAge = parseFloat((totalSum / difference.length).toFixed(
-              2,
-            ));
+            groupedTransformedData[i].promAge = parseFloat(
+              (totalSum / difference.length).toFixed(2),
+            );
 
             groupedTransformedData[i].pri = 0;
             groupedTransformedData[i].art = 0;

@@ -10,7 +10,7 @@ import {
 import { map } from 'rxjs';
 import {
   GET_ALL_EQUIPMENT,
-  GET_ALL_EQUIPMENTS_BY_LEGAL_PERSONS
+  GET_ALL_EQUIPMENTS_BY_LEGAL_PERSONS,
 } from '@feature/components/reports/report-unregistered-equipment/report-unregistered-equipment.queries';
 import { Observable } from 'rxjs/internal/Observable';
 import { IEquipmentReportData } from '@feature/components/reports/report-unregistered-equipment/auxiliar/report-unregistered-equipment.interface';

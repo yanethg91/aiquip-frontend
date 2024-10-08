@@ -13,9 +13,7 @@ import {
 } from '@feature/components/reports/report411/report411.queries';
 import { IReport411Data } from '@feature/components/reports/report411/auxiliar/report411-interface';
 import { Observable } from 'rxjs/internal/Observable';
-import {
-  IEquipmentReportData
-} from "@feature/components/reports/report-107/list/auxiliar/equipment-without-serial.interface";
+import { IEquipmentReportData } from '@feature/components/reports/report-107/list/auxiliar/equipment-without-serial.interface';
 
 @Injectable({
   providedIn: 'root',

@@ -10,7 +10,7 @@ import {
 import { map } from 'rxjs';
 import {
   GET_ALL_EQUIPMENT,
-  GET_ALL_EQUIPMENTS_BY_LEGAL_PERSONS
+  GET_ALL_EQUIPMENTS_BY_LEGAL_PERSONS,
 } from '@feature/components/reports/report-equipment-without-serial-number/report-equipment-without-serial-number.queries';
 import { Observable } from 'rxjs/internal/Observable';
 import { IEquipmentReportData } from '@feature/components/reports/report-equipment-without-serial-number/auxiliar/report-equipment-without-serial-number.interface';
