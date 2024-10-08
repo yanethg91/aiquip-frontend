@@ -1,0 +1,32 @@
+export interface IReport411TransformInterface {
+  code: string;
+  equipmentType: string;
+  initials: string;
+  country: string;
+  brand: string;
+  model: string;
+  fundamental: number;
+  uomPF: string;
+  manufacturedYear: number;
+  province: string;
+  promAge?: number;
+  pri?: number;
+  art?: number;
+  hab?: number;
+  may?: number;
+  mtz?: number;
+  vlc?: number;
+  cfg?: number;
+  ssp?: number;
+  cav?: number;
+  cmg?: number;
+  ltu?: number;
+  hol?: number;
+  gra?: number;
+  scu?: number;
+  gtm?: number;
+  ijv?: number;
+  manufacturedYears: number[];
+  provinces: any[];
+  count?: number;
+}
