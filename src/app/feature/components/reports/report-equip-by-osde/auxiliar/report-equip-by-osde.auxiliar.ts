@@ -19,7 +19,7 @@ export const EQUIPMENT_TABLE_FIELDS: ITableFields[] = [
     filter: false,
     type: 'string',
     width: 100,
-    position: 'center',
+    position: 'left',
   },
   {
     field: 'count',
@@ -33,7 +33,6 @@ export const EQUIPMENT_TABLE_FIELDS: ITableFields[] = [
 ];
 
 export const EQUIPMENT_PARTIAL_ROW: ITablePartial[] = [
-  { field: 'countCalc', label: 'Contador' },
   { field: 'countEquip', label: 'TotalEquipos' },
 ];
 

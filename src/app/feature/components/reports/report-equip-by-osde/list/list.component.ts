@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import {
   ITableFields,
   ITablePartial,
@@ -17,13 +17,16 @@ import {
 } from '@shared/components/normal-grid/interfaces/table-data.interface';
 import { IReportEquipByOsde } from '@feature/components/reports/report-equip-by-osde/auxiliar/report-equip-by-osde.interface';
 import { ReportEquipByOsdeService } from '@feature/components/reports/report-equip-by-osde/report-equip-by-osde.service';
+import { ActivatedRoute } from '@angular/router';
+import { IPaginateDTO } from '@shared/components/data-grid/component/interface';
+import { IDataTransferInterface } from '@feature/components/reports/reports-filtering/interface/i-data-transfer.interface';
 
 @Component({
   selector: 'ai-list',
   templateUrl: './list.component.html',
   styleUrls: ['./list.component.scss'],
 })
-export class ListComponent {
+export class ListComponent implements OnInit {
   fechaActual: Date;
   fechaFormateada: string;
 
@@ -48,7 +51,10 @@ export class ListComponent {
     ),
   };
 
-  constructor(private readonly reportService: ReportEquipByOsdeService) {
+  constructor(
+    private readonly reportService: ReportEquipByOsdeService,
+    private readonly activatedRoute: ActivatedRoute,
+  ) {
     this.fechaActual = new Date();
     this.fechaFormateada = this.fechaActual.toLocaleDateString('es-ES', {
       weekday: 'long', //día de la semana
@@ -57,31 +63,105 @@ export class ListComponent {
       year: 'numeric', // año
     });
 
-    this.reportService.findAllPagination(0, -1).subscribe((data) => {
-      for (const mydata of data.items) {
-        const existingIndex = this.data.data.findIndex(
-          (item: any) => item.legalPerson === mydata.legalPerson.name,
-        );
+    // this.reportService.findAllPagination(0, -1).subscribe((data) => {
+    //   for (const mydata of data.items) {
+    //     const existingIndex = this.data.data.findIndex(
+    //       (item: any) => item.legalPerson === mydata.legalPerson.name,
+    //     );
+    //
+    //     if (existingIndex !== -1) {
+    //       this.data.data[existingIndex].count++;
+    //     } else {
+    //       this.data.data.push({
+    //         legalPerson: mydata.legalPerson.name,
+    //         noInventary: mydata.noInventary,
+    //         count: 1,
+    //       });
+    //     }
+    //   }
+    //   this.partial = {
+    //     totalPartial: EQUIPMENT_PARTIAL_ROW_CALC(
+    //       this.data.data as IReportEquipByOsde[],
+    //     ),
+    //     // Total Clacs Int table. Please use the same name as above and add Total at the end
+    //     tableTotal: EQUIPMENT_TOTAL_ROW_CALC(
+    //       this.data.data as IReportEquipByOsde[],
+    //     ),
+    //   };
+    // });
+  }
 
-        if (existingIndex !== -1) {
-          this.data.data[existingIndex].count++;
-        } else {
-          this.data.data.push({
-            legalPerson: mydata.legalPerson.name,
-            noInventary: mydata.noInventary,
-            count: 1,
-          });
-        }
-      }
-      this.partial = {
-        totalPartial: EQUIPMENT_PARTIAL_ROW_CALC(
-          this.data.data as IReportEquipByOsde[],
-        ),
-        // Total Clacs Int table. Please use the same name as above and add Total at the end
-        tableTotal: EQUIPMENT_TOTAL_ROW_CALC(
-          this.data.data as IReportEquipByOsde[],
-        ),
+  ngOnInit(): void {
+    this.activatedRoute.queryParams.subscribe((data) => {
+      // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
+      const dataTranfered: IDataTransferInterface = JSON.parse(data['state']);
+      const page: IPaginateDTO = {
+        skip: 0,
+        take: -1,
       };
+
+      let result: any;
+
+      if (
+        !dataTranfered.organismIds &&
+        !dataTranfered.legalPersonIds &&
+        !dataTranfered.includeChilds
+      ) {
+        // Obtener todos los equipos de todas las osdes y entidades del pais
+      }
+      return this.reportService.findAllPagination(0, -1).subscribe((data) => {
+        for (const mydata of data.items) {
+          const existingIndex = this.data.data.findIndex(
+            (item: any) => item.legalPerson === mydata.legalPerson.name,
+          );
+
+          if (existingIndex !== -1) {
+            this.data.data[existingIndex].count++;
+          } else {
+            this.data.data.push({
+              legalPerson: mydata.legalPerson.name,
+              noInventary: mydata.noInventary,
+              count: 1,
+            });
+          }
+        }
+        this.partial = {
+          totalPartial: EQUIPMENT_PARTIAL_ROW_CALC(
+            this.data.data as IReportEquipByOsde[],
+          ),
+          // Total Clacs Int table. Please use the same name as above and add Total at the end
+          tableTotal: EQUIPMENT_TOTAL_ROW_CALC(
+            this.data.data as IReportEquipByOsde[],
+          ),
+        };
+      });
+      // else {
+      //   if (
+      //     dataTranfered.legalPersonIds &&
+      //     dataTranfered.legalPersonIds.length > 0
+      //   ) {
+      //     if (dataTranfered.includeChilds) {
+      //       result = this.reportService.findAllEquipments(
+      //         page,
+      //         dataTranfered.organismIds,
+      //         dataTranfered.legalPersonIds,
+      //         dataTranfered.includeChilds,
+      //       );
+      //     } else {
+      //       result =
+      //         this.reportService.findAllEquipmentsBySelectedOsdesAndEntities(
+      //           page,
+      //           dataTranfered.organismIds,
+      //           dataTranfered.legalPersonIds,
+      //         );
+      //     }
+      //   } else {
+      //     result = this.reportService.findAllEquipmentsOnlyBySelectedOsdes(
+      //       page,
+      //       dataTranfered.organismIds,
+      //     );
+      //   }
+      // }
     });
   }
 

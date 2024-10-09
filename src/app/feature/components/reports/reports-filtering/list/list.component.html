@@ -18,8 +18,9 @@
             <mat-radio-button value="7" >Equipos sin matrícula</mat-radio-button>
             <mat-radio-button value="8" >Equipos sin No. serie</mat-radio-button>
             <mat-radio-button value="9" >Solicitudes de bajas y traslados atrasadas</mat-radio-button>
-            <mat-radio-button value="10" >Equipos con matrícula repetida</mat-radio-button>
+            <mat-radio-button value="10" >Equipos con número de inventario repetido</mat-radio-button>
             <mat-radio-button value="11" >Listado de depreciación</mat-radio-button>
+            <mat-radio-button value="12" >Total de equipos por OSDE</mat-radio-button>
           </mat-radio-group>
         </div>
       </mat-card-content>
@@ -28,9 +29,33 @@
       <div class="full-witdh-container">
         <mat-card-content>
           <form>
+            <mat-form-field class="osde-chip-list">
+              <mat-label>Organismos</mat-label>
+              <input matInput placeholder="Introduzca la primera letra del nombre..." #osdeInput [formControl]="osdesCtrl"
+                     [matChipInputFor]="chipGridOsde" [matAutocomplete]="autoOsde"
+                     [matChipInputSeparatorKeyCodes]="separatorKeysCodes"
+                     (matChipInputTokenEnd)="addOsde($event)"/>
+              <mat-autocomplete #autoOsde="matAutocomplete" (optionSelected)="selectedOsde($event)">
+                <ng-container *ngFor="let osde of filteredOsdes | async; trackBy: trackOsde">
+                  <mat-option [value]="osde.id">{{ osde.name }}</mat-option>
+                </ng-container>
+              </mat-autocomplete>
+            </mat-form-field>
+            <div class="scrollable-chip-grid">
+              <mat-chip-grid #chipGridOsde aria-label="Selección de organismos">
+                <ng-container *ngFor="let osde of initialOsdes; trackBy: trackOsde">
+                  <mat-chip-row (removed)="removeOsde(osde)">
+                    {{ osde.name }}
+                    <button matChipRemove [attr.aria-label]="'remove ' + osde.name">
+                      <mat-icon>cancel</mat-icon>
+                    </button>
+                  </mat-chip-row>
+                </ng-container>
+              </mat-chip-grid>
+            </div>
+
             <mat-form-field class="legalperson-chip-list">
               <mat-label>Entidades</mat-label>
-
               <input matInput placeholder="Introduzca la primera letra del nombre..." #legalPersonInput [formControl]="legalPersonCtrl"
                      [matChipInputFor]="chipGrid" [matAutocomplete]="auto"
                      [matChipInputSeparatorKeyCodes]="separatorKeysCodes"
@@ -41,7 +66,6 @@
                 </ng-container>
               </mat-autocomplete>
             </mat-form-field>
-
             <div class="scrollable-chip-grid">
               <mat-chip-grid #chipGrid aria-label="Selección de entidades">
                 <ng-container *ngFor="let legalPerson of initialLegalPersons; trackBy: trackLegalPerson">
@@ -55,32 +79,6 @@
               </mat-chip-grid>
             </div>
           </form>
-
-
-          <!--
-           <form [formGroup]="formPresenter">
-            <ai-auto-complete
-              [datasource]="formPresenter.legalPersonDataSource"
-              [showExpr]="formPresenter.showExpr"
-              formControlName="legalPerson"
-              [(ngModel)]="formPresenter.fieldValue"
-              [fields]="formPresenter.fieldsLegalPerson"
-            ></ai-auto-complete>
-          </form>
-           -->
-
-          <!--
-          <mat-form-field appearance="fill" class="full-width">
-            <mat-label>Seleccione la(s) entidad(es)</mat-label>
-            <mat-select [formControl]="legalPersonControl" multiple [(ngModel)]="selectedLegalPersons">
-              <mat-option #allSelected (onSelectionChange)="toggleAllSelection()">-Seleccionar todas las entidades-</mat-option>
-              @for (legalPerson of legalPersons; track legalPerson) {
-                <mat-option [value]="legalPerson">{{ legalPerson.name }}</mat-option>
-              }
-            </mat-select>
-          </mat-form-field>
-          -->
-
         </mat-card-content>
       </div>
       <div>

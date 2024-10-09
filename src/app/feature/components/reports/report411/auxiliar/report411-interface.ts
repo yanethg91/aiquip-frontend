@@ -17,6 +17,26 @@ export interface IReport411FieldsInterface {
   legalPerson: string;
   entity: string;
   organism: string;
+  province: string;
+  fundamental: number;
+  uomPF: string;
+  pri: number;
+  art: number;
+  hab: number;
+  may: number;
+  mtz: number;
+  vlc: number;
+  cfg: number;
+  ssp: number;
+  cav: number;
+  cmg: number;
+  ltu: number;
+  hol: number;
+  gra: number;
+  scu: number;
+  gtm: number;
+  ijv: number;
+  edad: number;
 }
 
 export interface IReport411Data {
@@ -25,6 +45,10 @@ export interface IReport411Data {
   sNumber: number;
   manofactureYear: number;
   initialValue: number;
+  fundamental: number;
+  uomPF: {
+    name: string;
+  };
   classifier: {
     equipmentType: {
       code: string;
@@ -41,6 +65,9 @@ export interface IReport411Data {
       code: string;
       name: string;
     };
+  };
+  province: {
+    name: string;
   };
   currentSituation: {
     name: string;

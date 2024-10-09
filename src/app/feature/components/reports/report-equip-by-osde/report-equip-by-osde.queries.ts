@@ -21,6 +21,7 @@ export const GET_ALL_EQUIPMENT = gql`
           initials
         }
         legalPerson {
+          id
           name
         }
       }

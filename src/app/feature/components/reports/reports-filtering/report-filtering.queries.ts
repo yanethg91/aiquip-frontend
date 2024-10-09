@@ -11,3 +11,12 @@ export const GET_ALL_LEGAL_PERSONS = gql`
     }
   }
 `;
+
+export const GET_ALL_CHILDRENS_NACION = gql`
+  query findLegalPersonInmediateChilds($id: String!) {
+    findLegalPersonInmediateChilds(legalPersonId: $id) {
+      id
+      name
+    }
+  }
+`;
