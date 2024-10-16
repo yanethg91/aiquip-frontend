@@ -253,7 +253,6 @@ export abstract class ModalComponent<T> {
 
       if (!this.formPresenter.controls['classifier'].value['serial']) {
         this.formPresenter.controls.sNumber.disable();
-        this.formPresenter.controls.tuition.clearValidators();
       } else {
         this.formPresenter.controls.sNumber.enable();
         this.formPresenter.controls.sNumber.setValidators([

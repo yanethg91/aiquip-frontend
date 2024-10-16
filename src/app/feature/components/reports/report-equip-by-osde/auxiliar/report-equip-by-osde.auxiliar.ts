@@ -12,6 +12,15 @@ import {
 import { EQUIPMENT_TABLE_CONFIG } from '@feature/components/reports/report-equip-by-osde/auxiliar/report-equip-by-osde.config';
 
 export const EQUIPMENT_TABLE_FIELDS: ITableFields[] = [
+  // {
+  //   field: 'organism',
+  //   label: 'Organismos',
+  //   sort: false,
+  //   filter: false,
+  //   type: 'string',
+  //   width: 100,
+  //   position: 'center',
+  // },
   {
     field: 'legalPerson',
     label: 'Entidades',
@@ -28,12 +37,12 @@ export const EQUIPMENT_TABLE_FIELDS: ITableFields[] = [
     filter: false,
     type: 'string',
     width: 100,
-    position: 'center',
+    position: 'right',
   },
 ];
 
 export const EQUIPMENT_PARTIAL_ROW: ITablePartial[] = [
-  { field: 'countCalc', label: 'Contador' },
+  //{ field: 'countOrganism', label: 'TotalOrganismos' },
   { field: 'countEquip', label: 'TotalEquipos' },
 ];
 

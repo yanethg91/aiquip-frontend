@@ -48,7 +48,6 @@ export class ListComponent {
   }
 
   add(): void {
-    console.log('openDialog button');
     this.dialog
       .open(CreateComponent, {
         disableClose: true,
@@ -65,7 +64,6 @@ export class ListComponent {
   }
 
   darBaja(): void {
-    console.log('openDialog button');
     this.dialog
       .open(UnsubscribeComponent, {
         disableClose: true,
@@ -78,7 +76,6 @@ export class ListComponent {
   }
 
   edit(id: string): void {
-    console.log(id);
     this.dialog
       .open(EditComponent, {
         disableClose: true,
@@ -120,7 +117,7 @@ export class ListComponent {
   }
 
   depreciation(row: any): void {
-    console.log('openDialog button');
+    console.log('Abre modal de depreciacion');
     this.dialog
       .open(DepreciationComponent, {
         disableClose: true,

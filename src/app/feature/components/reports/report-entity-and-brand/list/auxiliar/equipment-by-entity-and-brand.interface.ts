@@ -2,6 +2,7 @@ export interface IEquipmentByEntityAndBrandInterface {
   legalPerson: string;
   brand: string;
   count: number;
+  reeup?: string;
 }
 
 export interface IEquipmentReportData {

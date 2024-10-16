@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import {
   ITableFields,
   ITablePartial,
@@ -17,13 +17,17 @@ import {
 import { EQUIPMENT_BY_EQUIPMENT_TYPE_TABLE_CONFIG } from '@feature/components/reports/report411/auxiliar/report411-config';
 import { Report411Service } from '../report411.service';
 import { IReport411FieldsInterface } from '@feature/components/reports/report411/auxiliar/report411-interface';
+import { ActivatedRoute } from '@angular/router';
+import { IDataTransferInterface } from '@feature/components/reports/reports-filtering/interface/i-data-transfer.interface';
+import { IPaginateDTO } from '@shared/components/data-grid/component/interface';
+import { IReport411TransformInterface } from '@feature/components/reports/report411/interface/report411-transform.interface';
 
 @Component({
   selector: 'ai-list-equipment',
   templateUrl: './list.component.html',
   styleUrls: ['./list.component.scss'],
 })
-export class ListComponent {
+export class ListComponent implements OnInit {
   //System-Date
   fechaActual: Date;
   fechaFormateada: string;
@@ -48,7 +52,10 @@ export class ListComponent {
     ),
   };
 
-  constructor(private readonly reportService: Report411Service) {
+  constructor(
+    private readonly reportService: Report411Service,
+    private readonly activatedRoute: ActivatedRoute,
+  ) {
     //Date and format
     this.fechaActual = new Date();
     this.fechaFormateada = this.fechaActual.toLocaleDateString('es-ES', {
@@ -57,50 +64,270 @@ export class ListComponent {
       month: 'long', // mes
       year: 'numeric', // año
     });
+  }
 
-    //Data
-    this.reportService.findAllPagination(0, -1).subscribe((data) => {
-      for (const datum of data.items) {
-        this.data.data.push({
-          codeEqType: `${datum.classifier.equipmentType.code} / ${datum.classifier.equipmentType.name}`,
-          initials: datum.classifier.equipmentType.initials,
-          country: datum.classifier.country.name,
-          brand: datum.classifier.brand.name,
-          model: datum.classifier.model.name,
-          count: 1,
-          countryCode: datum.classifier.country.code,
-          manofactureYear: datum.manofactureYear,
-          legalPerson: datum.legalPerson ? datum.legalPerson.name : 'Sin datos',
-          depreciation: 'Sin datos',
-          entity: 'Sin datos',
-          organism: 'Sin datos',
-        });
-      }
-      if (this.data.data.length === 0) {
-        this.data.data.push({
-          codeEqType: 'Sin datos',
-          initials: 'Sin datos',
-          country: 'Sin datos',
-          brand: 'Sin datos',
-          model: 'Sin datos',
-          noInventary: 'Sin datos',
-          countryCode: 'Sin datos',
-          manofactureYear: 'Sin datos',
-          legalPerson: 'Sin datos',
-          depreciation: 'Sin datos',
-          entity: 'Sin datos',
-          organism: 'Sin datos',
-        });
-      }
-
-      this.partial = {
-        totalPartial: EQUIPMENT_BY_EQUIPMENT_TYPE_PARTIAL_ROW_CALC(
-          this.data.data as IReport411FieldsInterface[],
-        ),
-        tableTotal: EQUIPMENT_BY_EQUIPMENT_TYPE_TOTAL_ROW_CALC(
-          this.data.data as IReport411FieldsInterface[],
-        ),
+  ngOnInit(): void {
+    this.activatedRoute.queryParams.subscribe((data) => {
+      // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
+      const dataTransfered: IDataTransferInterface = JSON.parse(data['state']);
+      const page: IPaginateDTO = {
+        skip: 0,
+        take: -1,
       };
+
+      return this.reportService
+        .findAllPaginationByEntities(
+          page,
+          dataTransfered.legalPersonIds,
+          dataTransfered.includeChilds,
+        )
+        .subscribe((data) => {
+          const dataTransformedList: IReport411TransformInterface[] = [];
+          for (const datum of data.items) {
+            const dataTransf: IReport411TransformInterface = {
+              code: datum.classifier.equipmentType.code,
+              equipmentType: datum.classifier.equipmentType.name,
+              initials: datum.classifier.equipmentType.initials,
+              country: datum.classifier.country.name,
+              brand: datum.classifier.brand.name,
+              model: datum.classifier.model.name,
+              fundamental: datum.fundamental,
+              uomPF: datum.uomPF ? datum.uomPF.name : 'Sin datos',
+              manufacturedYear: datum.manofactureYear,
+              province: datum.province.name,
+              promAge: 0,
+              manufacturedYears: [0],
+              provinces: [],
+            };
+            dataTransformedList.push(dataTransf);
+          }
+
+          const groupedTransformedData: IReport411TransformInterface[] =
+            this.groupAndCountEquipmentsByProperties(
+              dataTransformedList,
+              [
+                'code',
+                'equipmentType',
+                'initials',
+                'country',
+                'brand',
+                'model',
+              ],
+              'province',
+              'manufacturedYear',
+            );
+          const currentYear = new Date().getFullYear();
+          for (let i = 0; i < groupedTransformedData.length; i++) {
+            const difference: number[] = [];
+            for (
+              let j = 0;
+              j < groupedTransformedData[i].manufacturedYears.length;
+              j++
+            ) {
+              difference.push(
+                currentYear - groupedTransformedData[i].manufacturedYears[j],
+              );
+            }
+            let totalSum = 0;
+            for (let k = 0; k < difference.length; k++) {
+              totalSum += difference[k];
+            }
+            groupedTransformedData[i].promAge = parseFloat(
+              (totalSum / difference.length).toFixed(2),
+            );
+
+            groupedTransformedData[i].pri = 0;
+            groupedTransformedData[i].art = 0;
+            groupedTransformedData[i].hab = 0;
+            groupedTransformedData[i].may = 0;
+            groupedTransformedData[i].mtz = 0;
+            groupedTransformedData[i].cfg = 0;
+            groupedTransformedData[i].ssp = 0;
+            groupedTransformedData[i].vlc = 0;
+            groupedTransformedData[i].cav = 0;
+            groupedTransformedData[i].cmg = 0;
+            groupedTransformedData[i].ltu = 0;
+            groupedTransformedData[i].scu = 0;
+            groupedTransformedData[i].hol = 0;
+            groupedTransformedData[i].gra = 0;
+            groupedTransformedData[i].gtm = 0;
+            groupedTransformedData[i].ijv = 0;
+
+            const provinces = groupedTransformedData[i].provinces;
+            for (const province of provinces) {
+              const name = province.name;
+              switch (name) {
+                case 'PINAR DEL RIO':
+                  groupedTransformedData[i].pri = province.count;
+                  break;
+                case 'ARTEMISA':
+                  groupedTransformedData[i].art = province.count;
+                  break;
+                case 'LA HABANA':
+                  groupedTransformedData[i].hab = province.count;
+                  break;
+                case 'MAYABEQUE':
+                  groupedTransformedData[i].may = province.count;
+                  break;
+                case 'MATANZAS':
+                  groupedTransformedData[i].mtz = province.count;
+                  break;
+                case 'CIENFUEGOS':
+                  groupedTransformedData[i].cfg = province.count;
+                  break;
+                case 'SANCTI SPIRITUS':
+                  groupedTransformedData[i].ssp = province.count;
+                  break;
+                case 'VILLA CLARA':
+                  groupedTransformedData[i].vlc = province.count;
+                  break;
+                case 'CIEGO DE AVILA':
+                  groupedTransformedData[i].cav = province.count;
+                  break;
+                case 'CAMAGUEY':
+                  groupedTransformedData[i].cmg = province.count;
+                  break;
+                case 'LAS TUNAS':
+                  groupedTransformedData[i].ltu = province.count;
+                  break;
+                case 'SANTIAGO DE CUBA':
+                  groupedTransformedData[i].scu = province.count;
+                  break;
+                case 'GUANTANAMO':
+                  groupedTransformedData[i].gtm = province.count;
+                  break;
+                case 'GRANMA':
+                  groupedTransformedData[i].gra = province.count;
+                  break;
+                default:
+                  groupedTransformedData[i].ijv = province.count;
+                  break;
+              }
+            }
+          }
+          for (const datum of groupedTransformedData) {
+            this.data.data.push({
+              codeEqType: `${datum.code} / ${datum.equipmentType}`,
+              initials: datum.initials,
+              country: datum.country,
+              brand: datum.brand,
+              model: datum.model,
+              count: datum.count,
+              fundamental: datum.fundamental,
+              uomPF: datum.uomPF,
+              pri: datum.pri,
+              art: datum.art,
+              hab: datum.hab,
+              may: datum.may,
+              mtz: datum.mtz,
+              vlc: datum.vlc,
+              cfg: datum.cfg,
+              ssp: datum.ssp,
+              cav: datum.cav,
+              cmg: datum.cmg,
+              ltu: datum.ltu,
+              hol: datum.hol,
+              gra: datum.gra,
+              scu: datum.scu,
+              gtm: datum.gtm,
+              ijv: datum.ijv,
+              edad: datum.promAge,
+            });
+          }
+          if (this.data.data.length === 0) {
+            this.data.data.push({
+              codeEqType: 'Sin datos',
+              initials: 'Sin datos',
+              country: 'Sin datos',
+              brand: 'Sin datos',
+              model: 'Sin datos',
+              count: 'Sin datos',
+              uomPF: 'Sin datos',
+              fundamental: 'Sin datos',
+              pri: 'Sin datos',
+              art: 'Sin datos',
+              hab: 'Sin datos',
+              may: 'Sin datos',
+              mtz: 'Sin datos',
+              vlc: 'Sin datos',
+              cfg: 'Sin datos',
+              ssp: 'Sin datos',
+              cav: 'Sin datos',
+              cmg: 'Sin datos',
+              ltu: 'Sin datos',
+              hol: 'Sin datos',
+              gra: 'Sin datos',
+              scu: 'Sin datos',
+              gtm: 'Sin datos',
+              ijv: 'Sin datos',
+              edad: 'Sin datos',
+            });
+          }
+
+          // for (const datum of data.items) {
+          //   this.data.data.push({
+          //     codeEqType: `${datum.classifier.equipmentType.code} / ${datum.classifier.equipmentType.name}`,
+          //     initials: datum.classifier.equipmentType.initials,
+          //     country: datum.classifier.country.name,
+          //     brand: datum.classifier.brand.name,
+          //     model: datum.classifier.model.name,
+          //     count: 1,
+          //     countryCode: datum.classifier.country.code,
+          //     province: datum.province.name,
+          //     manofactureYear: datum.manofactureYear,
+          //     legalPerson: datum.legalPerson
+          //       ? datum.legalPerson.name
+          //       : 'Sin datos',
+          //     depreciation: 'Sin datos',
+          //     entity: 'Sin datos',
+          //     organism: 'Sin datos',
+          //     fundamental: datum.fundamental,
+          //     uomPF: datum.uomPF ? datum.uomPF.name : 'Sin datos',
+          //     pri: 0,
+          //     art: 0,
+          //     hab: 0,
+          //     may: 0,
+          //     mtz: 0,
+          //     vlc: 0,
+          //     cfg: 0,
+          //     ssp: 0,
+          //     cav: 0,
+          //     cmg: 0,
+          //     ltu: 0,
+          //     hol: 0,
+          //     gra: 0,
+          //     scu: 0,
+          //     gtm: 0,
+          //     ijv: 0,
+          //     edad: 0,
+          //   });
+          // }
+          // if (this.data.data.length === 0) {
+          //   this.data.data.push({
+          //     codeEqType: 'Sin datos',
+          //     initials: 'Sin datos',
+          //     country: 'Sin datos',
+          //     brand: 'Sin datos',
+          //     model: 'Sin datos',
+          //     noInventary: 'Sin datos',
+          //     countryCode: 'Sin datos',
+          //     manofactureYear: 'Sin datos',
+          //     legalPerson: 'Sin datos',
+          //     depreciation: 'Sin datos',
+          //     entity: 'Sin datos',
+          //     organism: 'Sin datos',
+          //   });
+          // }
+
+          this.partial = {
+            totalPartial: EQUIPMENT_BY_EQUIPMENT_TYPE_PARTIAL_ROW_CALC(
+              this.data.data as IReport411FieldsInterface[],
+            ),
+            tableTotal: EQUIPMENT_BY_EQUIPMENT_TYPE_TOTAL_ROW_CALC(
+              this.data.data as IReport411FieldsInterface[],
+            ),
+          };
+        });
     });
   }
 
@@ -136,4 +363,36 @@ export class ListComponent {
       return true;
     }
   };
+
+  groupAndCountEquipmentsByProperties(
+    elements: any[],
+    keys: string[],
+    provinceKey: string,
+    yearKey: string,
+  ): any[] {
+    const result = elements.reduce((acc, obj) => {
+      const key = keys.map((k) => obj[k]).join('|');
+      if (!acc[key]) {
+        acc[key] = { ...obj, count: 0, provinces: [], manufacturedYears: [] };
+        delete acc[key][provinceKey]; // Elimina la propiedad province del objeto
+        delete acc[key][yearKey]; // Elimina la propiedad manufacturedYear del objeto
+      }
+      const province = acc[key].provinces.find(
+        (p: { name: any }) => p.name === obj[provinceKey],
+      );
+      if (province) {
+        province.count++;
+      } else {
+        acc[key].provinces.push({ name: obj[provinceKey], count: 1 });
+      }
+      acc[key].count++;
+      if (!acc[key].manufacturedYears.includes(obj[yearKey])) {
+        acc[key].manufacturedYears.push(obj[yearKey]);
+      }
+      return acc;
+    }, {});
+
+    // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
+    return Object.values(result);
+  }
 }

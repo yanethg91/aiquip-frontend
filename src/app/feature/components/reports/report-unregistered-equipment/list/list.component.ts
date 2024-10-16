@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import {
   ITableFields,
   ITablePartial,
@@ -17,13 +17,16 @@ import {
 } from '@shared/components/normal-grid/interfaces/table-data.interface';
 import { IReportUnregisteredEquipment } from '@feature/components/reports/report-unregistered-equipment/auxiliar/report-unregistered-equipment.interface';
 import { ReportUnregisteredEquipmentService } from '@feature/components/reports/report-unregistered-equipment/report-unregistered-equipment.service';
+import { ActivatedRoute } from '@angular/router';
+import { IDataTransferInterface } from '@feature/components/reports/reports-filtering/interface/i-data-transfer.interface';
+import { IPaginateDTO } from '@shared/components/data-grid/component/interface';
 
 @Component({
   selector: 'ai-list',
   templateUrl: './list.component.html',
   styleUrls: ['./list.component.scss'],
 })
-export class ListComponent {
+export class ListComponent implements OnInit {
   fechaActual: Date;
   fechaFormateada: string;
 
@@ -50,6 +53,7 @@ export class ListComponent {
 
   constructor(
     private readonly reportService: ReportUnregisteredEquipmentService,
+    private readonly activatedRoute: ActivatedRoute,
   ) {
     this.fechaActual = new Date();
     this.fechaFormateada = this.fechaActual.toLocaleDateString('es-ES', {
@@ -60,36 +64,85 @@ export class ListComponent {
     });
 
     this.reportService.findAllPagination(0, -1).subscribe((data) => {
-      for (const mydata of data.items) {
-        const existingIndex = this.data.data.findIndex(
-          (item: any) => item.code === mydata.classifier.code,
-        );
+      // for (const mydata of data.items) {
+      //   const existingIndex = this.data.data.findIndex(
+      //     (item: any) => item.code === mydata.classifier.code,
+      //   );
+      //
+      //   if (existingIndex !== -1) {
+      //     this.data.data[existingIndex].count++;
+      //   } else {
+      //     this.data.data.push({
+      //       legalPerson: mydata.legalPerson.name,
+      //       code: `${mydata.classifier.code} / ${mydata.classifier.equipmentType.name}`,
+      //       initials: mydata.classifier.equipmentType.initials,
+      //       country: mydata.classifier.country.name,
+      //       brand: mydata.classifier.brand.name,
+      //       model: mydata.classifier.model.name,
+      //       currentSituation: mydata.currentSituation.name,
+      //       technicalState: mydata.technicalState.name,
+      //       count: 1,
+      //     });
+      //   }
+      // }
+      // this.partial = {
+      //   totalPartial: EQUIPMENT_PARTIAL_ROW_CALC(
+      //     this.data.data as IReportUnregisteredEquipment[],
+      //   ),
+      //   // Total Clacs Int table. Please use the same name as above and add Total at the end
+      //   tableTotal: EQUIPMENT_TOTAL_ROW_CALC(
+      //     this.data.data as IReportUnregisteredEquipment[],
+      //   ),
+      // };
+    });
+  }
 
-        if (existingIndex !== -1) {
-          this.data.data[existingIndex].count++;
-        } else {
-          this.data.data.push({
-            legalPerson: mydata.legalPerson.name,
-            code: `${mydata.classifier.code} / ${mydata.classifier.equipmentType.name}`,
-            initials: mydata.classifier.equipmentType.initials,
-            country: mydata.classifier.country.name,
-            brand: mydata.classifier.brand.name,
-            model: mydata.classifier.model.name,
-            currentSituation: mydata.currentSituation.name,
-            technicalState: mydata.technicalState.name,
-            count: 1,
-          });
-        }
-      }
-      this.partial = {
-        totalPartial: EQUIPMENT_PARTIAL_ROW_CALC(
-          this.data.data as IReportUnregisteredEquipment[],
-        ),
-        // Total Clacs Int table. Please use the same name as above and add Total at the end
-        tableTotal: EQUIPMENT_TOTAL_ROW_CALC(
-          this.data.data as IReportUnregisteredEquipment[],
-        ),
+  ngOnInit(): void {
+    this.activatedRoute.queryParams.subscribe((data) => {
+      // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
+      const dataTransfered: IDataTransferInterface = JSON.parse(data['state']);
+      const page: IPaginateDTO = {
+        skip: 0,
+        take: -1,
       };
+      return this.reportService
+        .findAllPaginationByEntities(
+          page,
+          dataTransfered.legalPersonIds,
+          dataTransfered.includeChilds,
+        )
+        .subscribe((data) => {
+          for (const mydata of data.items) {
+            const existingIndex = this.data.data.findIndex(
+              (item: any) => item.code === mydata.classifier.code,
+            );
+
+            if (existingIndex !== -1) {
+              this.data.data[existingIndex].count++;
+            } else {
+              this.data.data.push({
+                legalPerson: mydata.legalPerson.name,
+                code: `${mydata.classifier.code} / ${mydata.classifier.equipmentType.name}`,
+                initials: mydata.classifier.equipmentType.initials,
+                country: mydata.classifier.country.name,
+                brand: mydata.classifier.brand.name,
+                model: mydata.classifier.model.name,
+                currentSituation: mydata.currentSituation.name,
+                technicalState: mydata.technicalState.name,
+                count: 1,
+              });
+            }
+          }
+          this.partial = {
+            totalPartial: EQUIPMENT_PARTIAL_ROW_CALC(
+              this.data.data as IReportUnregisteredEquipment[],
+            ),
+            // Total Clacs Int table. Please use the same name as above and add Total at the end
+            tableTotal: EQUIPMENT_TOTAL_ROW_CALC(
+              this.data.data as IReportUnregisteredEquipment[],
+            ),
+          };
+        });
     });
   }
 

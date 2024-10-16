@@ -12,6 +12,7 @@ export interface IReportEquipByOsde {
 export interface IEquipmentReportData {
   noInventary: string;
   legalPerson: {
+    id: string;
     name: string;
   };
   classifier: {
@@ -28,4 +29,11 @@ export interface IEquipmentReportData {
     name: string;
     initials: string;
   };
+}
+
+export interface ILegalPersonEquipmentCountInterface {
+  id: string;
+  name: string;
+  equipmentCount: number;
+  parentName?: string | null;
 }

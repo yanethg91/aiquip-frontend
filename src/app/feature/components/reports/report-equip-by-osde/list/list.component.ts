@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import {
   ITableFields,
   ITablePartial,
@@ -17,13 +17,15 @@ import {
 } from '@shared/components/normal-grid/interfaces/table-data.interface';
 import { IReportEquipByOsde } from '@feature/components/reports/report-equip-by-osde/auxiliar/report-equip-by-osde.interface';
 import { ReportEquipByOsdeService } from '@feature/components/reports/report-equip-by-osde/report-equip-by-osde.service';
+import { ActivatedRoute } from '@angular/router';
+import { IDataTransferInterface } from '@feature/components/reports/reports-filtering/interface/i-data-transfer.interface';
 
 @Component({
   selector: 'ai-list',
   templateUrl: './list.component.html',
   styleUrls: ['./list.component.scss'],
 })
-export class ListComponent {
+export class ListComponent implements OnInit {
   fechaActual: Date;
   fechaFormateada: string;
 
@@ -48,7 +50,10 @@ export class ListComponent {
     ),
   };
 
-  constructor(private readonly reportService: ReportEquipByOsdeService) {
+  constructor(
+    private readonly reportService: ReportEquipByOsdeService,
+    private readonly activatedRoute: ActivatedRoute,
+  ) {
     this.fechaActual = new Date();
     this.fechaFormateada = this.fechaActual.toLocaleDateString('es-ES', {
       weekday: 'long', //día de la semana
@@ -56,32 +61,54 @@ export class ListComponent {
       month: 'long', // mes
       year: 'numeric', // año
     });
+  }
 
-    this.reportService.findAllPagination(0, -1).subscribe((data) => {
-      for (const mydata of data.items) {
-        const existingIndex = this.data.data.findIndex(
-          (item: any) => item.legalPerson === mydata.legalPerson.name,
-        );
+  ngOnInit(): void {
+    this.activatedRoute.queryParams.subscribe((data) => {
+      // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
+      const dataTranfered: IDataTransferInterface = JSON.parse(data['state']);
+      console.log('Datos transferidos desde el filtro: ', dataTranfered);
 
-        if (existingIndex !== -1) {
-          this.data.data[existingIndex].count++;
-        } else {
-          this.data.data.push({
-            legalPerson: mydata.legalPerson.name,
-            noInventary: mydata.noInventary,
-            count: 1,
-          });
+      const entitiesFullList: string[] = [];
+      if (dataTranfered.organismIds && dataTranfered.organismIds.length > 0) {
+        for (const dataElement of dataTranfered.organismIds) {
+          entitiesFullList.push(dataElement);
         }
       }
-      this.partial = {
-        totalPartial: EQUIPMENT_PARTIAL_ROW_CALC(
-          this.data.data as IReportEquipByOsde[],
-        ),
-        // Total Clacs Int table. Please use the same name as above and add Total at the end
-        tableTotal: EQUIPMENT_TOTAL_ROW_CALC(
-          this.data.data as IReportEquipByOsde[],
-        ),
-      };
+      if (
+        dataTranfered.legalPersonIds &&
+        dataTranfered.legalPersonIds.length > 0
+      ) {
+        for (const dataTranferedElement of dataTranfered.legalPersonIds) {
+          entitiesFullList.push(dataTranferedElement);
+        }
+      }
+
+      return this.reportService
+        .findAllLegalPersonEquipmentsCount(
+          entitiesFullList,
+          dataTranfered.includeChilds,
+        )
+        .subscribe((datum) => {
+          console.log('Entidades y equipos del backend: ', datum);
+
+          for (let j = 0; j < datum.length; j++) {
+            this.data.data.push({
+              organism: datum[j].parentName ?? 'Sin padre',
+              legalPerson: datum[j].name,
+              count: datum[j].equipmentCount,
+            });
+          }
+          this.partial = {
+            totalPartial: EQUIPMENT_PARTIAL_ROW_CALC(
+              this.data.data as IReportEquipByOsde[],
+            ),
+            // Total Clacs Int table. Please use the same name as above and add Total at the end
+            tableTotal: EQUIPMENT_TOTAL_ROW_CALC(
+              this.data.data as IReportEquipByOsde[],
+            ),
+          };
+        });
     });
   }
 

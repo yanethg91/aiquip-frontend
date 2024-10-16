@@ -243,7 +243,6 @@ export const EQUIPMENT_BY_EQUIPMENT_TYPE_PARTIAL_ROW: ITablePartial[] = [
   { field: 'brandC', label: 'Marca' },
   { field: 'modelC', label: 'Modelo' },
   { field: 'noInventaryC', label: 'No. Inventario' },
-  { field: 'codeC', label: 'ContadorCodigo' },
   { field: 'countryC', label: 'Pais' },
   { field: 'tuitionC', label: 'Matricula' },
   { field: 'technicalSC', label: 'Estado Tecnico' },
@@ -255,6 +254,16 @@ export const EQUIPMENT_BY_EQUIPMENT_TYPE_PARTIAL_ROW: ITablePartial[] = [
   { field: 'reeupC', label: 'Reeup' },
   { field: 'legalPersonC', label: 'Entindad' },
   { field: 'legalParentC', label: 'Padre' },
+
+  { field: 'depreciationCalc', label: 'Depreciacion' },
+  { field: 'serialCalc', label: 'Serie' },
+  { field: 'currentSituationCalc', label: 'Sitaacion actual' },
+  { field: 'gtmCalc', label: 'Reeup' },
+  { field: 'ijvCalc', label: 'Entindad' },
+  { field: 'priCalc', label: 'Entindad' },
+  { field: 'edadCalc', label: 'Padre' },
+
+  { field: 'codeC', label: 'ContadorCodigo' },
 ];
 
 export const EQUIPMENT_BY_EQUIPMENT_TYPE_PARTIAL_ROW_CALC = (

@@ -17,7 +17,7 @@ export const DEPRECIATION_TABLE_FIELDS: ITableFields[] = [
     filter: false,
     type: 'string',
     width: 10,
-    position: 'right',
+    position: 'center',
   },
   {
     field: 'noInventory',
@@ -26,7 +26,7 @@ export const DEPRECIATION_TABLE_FIELDS: ITableFields[] = [
     filter: false,
     type: 'string',
     width: 10,
-    position: 'right',
+    position: 'center',
   },
   {
     field: 'brand',
@@ -35,7 +35,7 @@ export const DEPRECIATION_TABLE_FIELDS: ITableFields[] = [
     filter: false,
     type: 'string',
     width: 10,
-    position: 'left',
+    position: 'center',
   },
   {
     field: 'model',
@@ -44,7 +44,7 @@ export const DEPRECIATION_TABLE_FIELDS: ITableFields[] = [
     filter: false,
     type: 'string',
     width: 10,
-    position: 'left',
+    position: 'center',
   },
   {
     field: 'equipmentType',
@@ -53,7 +53,7 @@ export const DEPRECIATION_TABLE_FIELDS: ITableFields[] = [
     filter: false,
     type: 'string',
     width: 10,
-    position: 'left',
+    position: 'center',
   },
   {
     field: 'initialValue',
@@ -102,7 +102,17 @@ export const DEPRECIATION_TABLE_FIELDS: ITableFields[] = [
   },
 ];
 
-export const DEPRECIATION_PARTIAL_ROW: ITablePartial[] = [];
+export const DEPRECIATION_PARTIAL_ROW: ITablePartial[] = [
+  { field: 'noInventoryCalc', label: 'noInventory' },
+  { field: 'brandCalc', label: 'brand' },
+  { field: 'modelCalc', label: 'model' },
+  { field: 'equipmentTypeCalc', label: 'equipmentType' },
+  { field: 'initialValueCalc', label: 'initialValue' },
+  { field: 'bookValueCalc', label: 'bookValue' },
+  { field: 'rateDepreciationCalc', label: 'rateDepreciation' },
+  { field: 'accumulatedDepreciationCalc', label: 'accumulatedDepreciation' },
+  { field: 'countCalc', label: 'count' },
+];
 
 export const DEPRECIATION_PARTIAL_ROW_CALC = (
   originalData: IDepreciationInterface[],

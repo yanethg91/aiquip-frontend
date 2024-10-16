@@ -1,4 +1,5 @@
 import { IInventaryEquipment } from '../interface/inventary-equipment.interface';
+import { ILegalPerson } from '@shared/interfaces/legalPerson.interface';
 
 export class InventaryEquipmentUpdateDto {
   public id: string;
@@ -33,7 +34,7 @@ export class InventaryEquipmentUpdateDto {
   // public quantityB?: number;
   public currentSituation?: string; // OBJECT ID
   public technicalState?: string; // OBJECT ID
-  // public legalPerson?: ILegalPerson;
+  public legalPerson?: string; // OBJECT ID
   public province?: string; // OBJECT ID
 
   constructor(element?: Partial<IInventaryEquipment>) {
@@ -74,7 +75,9 @@ export class InventaryEquipmentUpdateDto {
     this.technicalState = element?.technicalState
       ? element?.technicalState.id
       : undefined; // Estado tecnico
-    // this.legalPerson = element?.legalPerson; // Persona a cargo
+    this.legalPerson = element?.legalPerson
+      ? element?.legalPerson.id
+      : undefined; // Entidad
     this.province = element?.province ? element?.province.id : undefined; // Pro
   }
 }
