@@ -24,6 +24,9 @@ Actualizar depreciación
           <mat-error *ngIf="createForm.controls['bookValue'].hasError(formValidationErrorNameEnum.REQUIRED)">
             {{ globalFormInputsMessage.INPUT_REQUIERED }}
           </mat-error>
+          <mat-error *ngIf="createForm.controls['bookValue'].hasError('invalidNumberFormat')">
+            Formato de número incorrecto
+          </mat-error>
         </mat-form-field>
       </mat-grid-tile>
       <mat-grid-tile>
@@ -32,6 +35,9 @@ Actualizar depreciación
           <input matInput formControlName="rateToDepreciate" type="text" appInputNumber appInputNoInitialZero [formControlDirective]="createForm.get('rateToDepreciate')" placeholder="Tasa a depreciar en %">
           <mat-error *ngIf="createForm.controls['rateToDepreciate'].hasError(formValidationErrorNameEnum.REQUIRED)">
             {{ globalFormInputsMessage.INPUT_REQUIERED }}
+          </mat-error>
+          <mat-error *ngIf="createForm.controls['rateToDepreciate'].hasError('invalidNumberFormat')">
+            Formato de número incorrecto
           </mat-error>
         </mat-form-field>
       </mat-grid-tile>

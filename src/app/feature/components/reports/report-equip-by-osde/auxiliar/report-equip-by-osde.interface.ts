@@ -30,3 +30,10 @@ export interface IEquipmentReportData {
     initials: string;
   };
 }
+
+export interface ILegalPersonEquipmentCountInterface {
+  id: string;
+  name: string;
+  equipmentCount: number;
+  parentName?: string | null;
+}

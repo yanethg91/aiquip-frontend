@@ -9,6 +9,7 @@ import {
   EQUIPMENT_PARTIAL_ROW_CALC,
   EQUIPMENT_TABLE_FIELDS,
   EQUIPMENT_TOTAL_ROW_CALC,
+  equipmentsByEntityAndModelPartialCalc,
 } from '@feature/components/reports/report-entity-and-brand/list/auxiliar/equipment-by-entity-and-brand.auxiliar';
 import { EQUIPMENT_TABLE_CONFIG } from '@feature/components/reports/report-entity-and-brand/list/auxiliar/equipment-by-entity-and-brand.config';
 import {
@@ -18,7 +19,6 @@ import {
 import { IEquipmentByEntityAndBrandInterface } from '@feature/components/reports/report-entity-and-brand/list/auxiliar/equipment-by-entity-and-brand.interface';
 import { ReportEntityAndBrandService } from '@feature/components/reports/report-entity-and-brand/report-entity-and-brand.service';
 import { IPaginateDTO } from '@shared/components/data-grid/component/interface';
-import { switchMap } from 'rxjs';
 import { ActivatedRoute } from '@angular/router';
 import { IDataTransferInterface } from '@feature/components/reports/reports-filtering/interface/i-data-transfer.interface';
 
@@ -100,17 +100,32 @@ export class ListComponent implements OnInit {
                 legalPerson: datum.legalPerson.name,
                 brand: `${datum.classifier.brand.name} / ${datum.classifier.model.name}`,
                 count: 1,
+                reeup: datum.legalPerson.registryCode,
               });
             }
           }
+
+          const groupedEntities = equipmentsByEntityAndModelPartialCalc(
+            data.items,
+          );
+          console.log(
+            'Equipos agrupados por entidad y marca: ',
+            groupedEntities,
+          );
+
           this.partial = {
             totalPartial: EQUIPMENT_PARTIAL_ROW_CALC(
               this.data.data as IEquipmentByEntityAndBrandInterface[],
             ),
+            tableTotal: {
+              countEquipTotal: () => {
+                return this.getTotal(groupedEntities);
+              },
+            },
             // Total Clacs Int table. Please use the same name as above and add Total at the end
-            tableTotal: EQUIPMENT_TOTAL_ROW_CALC(
-              this.data.data as IEquipmentByEntityAndBrandInterface[],
-            ),
+            // tableTotal: EQUIPMENT_TOTAL_ROW_CALC(
+            //   this.data.data as IEquipmentByEntityAndBrandInterface[],
+            // ),
           };
         });
     });
@@ -147,4 +162,13 @@ export class ListComponent implements OnInit {
       return true;
     }
   };
+
+  getTotal(originalData: any) {
+    let total = 0;
+    for (const item of originalData) {
+      total += item.count;
+    }
+    console.log('Total: ', total);
+    return total.toString();
+  }
 }
