@@ -41,7 +41,7 @@ export class ReportDepreciationService {
 
     return this.apollo
       .watchQuery<{
-        getDepreciation: IPaginateOutDTO<IDepreciationInterface>;
+        getDepreciationByLegalPersonIds: IPaginateOutDTO<IDepreciationInterface>;
       }>({
         query: GET_ALL_DEPRECIATIONS_BY_LEGAL_PERSON,
         variables: {
@@ -52,7 +52,7 @@ export class ReportDepreciationService {
       })
       .valueChanges.pipe(
         map((data) => {
-          return data.data.getDepreciation;
+          return data.data.getDepreciationByLegalPersonIds;
         }),
       );
   }

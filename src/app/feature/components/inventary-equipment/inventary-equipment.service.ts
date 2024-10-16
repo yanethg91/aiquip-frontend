@@ -65,7 +65,7 @@ export class InventaryEquipmentService
         { key: 'equipmentEngine.uom', alias: 'engineEquipmentUom' },
         { key: 'equipment.equipmentWheel', alias: 'equipmentWheel' },
         { key: 'equipment.legalPerson', alias: 'legalPerson' },
-        // { key: 'equipment.depreciation', alias: 'depreciation' },
+        { key: 'equipment.depreciation', alias: 'depreciation' },
       ],
       searchFields,
       orSearchFields,

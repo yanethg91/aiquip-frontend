@@ -375,7 +375,7 @@ export class ListComponent implements OnInit {
       if (!acc[key]) {
         acc[key] = { ...obj, count: 0, provinces: [], manufacturedYears: [] };
         delete acc[key][provinceKey]; // Elimina la propiedad province del objeto
-        delete acc[key][yearKey]; // Elimina la propiedad manifacturedYear del objeto
+        delete acc[key][yearKey]; // Elimina la propiedad manufacturedYear del objeto
       }
       const province = acc[key].provinces.find(
         (p: { name: any }) => p.name === obj[provinceKey],
