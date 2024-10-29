@@ -13,6 +13,9 @@ import { IInventaryEquipment } from '../interface/inventary-equipment.interface'
 import { InventaryEquipmentService } from '../inventary-equipment.service';
 import { CreateComponent } from '../module/create.component';
 import { EditComponent } from '../module/edit.component';
+import { catchError } from 'rxjs/operators';
+import { GlobalFormInputsMessage } from '@shared/enums/globals-form-messages.enum';
+import { throwError } from 'rxjs';
 
 @Component({
   selector: 'ai-list-equipment',
@@ -89,6 +92,7 @@ export class ListComponent {
   }
 
   deleteMany() {
+    const ids = this.tabla.selection.selected;
     this.dialog
       .open(DialogBasicComponent, {
         data: {
@@ -98,7 +102,24 @@ export class ListComponent {
       .afterClosed()
       .subscribe((result: boolean) => {
         if (result) {
-          // this.snackBarService?.openSnackBar('Test Messange', 'Cerrar');
+          this.service
+            .remove(ids)
+            .pipe(
+              catchError((error) => {
+                this.snackBarService?.openSnackBar(
+                  GlobalFormInputsMessage.DELETE_ERROR,
+                  'error',
+                );
+                return throwError(error);
+              }),
+            )
+            .subscribe(() => {
+              this.tabla.reloadData();
+              this.tabla.selection.clear();
+              this.snackBarService?.openSnackBar(
+                GlobalFormInputsMessage.DELETE_SUCCESSFUL,
+              );
+            });
         }
       });
   }

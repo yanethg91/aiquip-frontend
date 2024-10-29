@@ -17,7 +17,7 @@ export interface IInventaryEquipment {
   readonly tuition: string;
   readonly sNumber: string;
   readonly fundamental?: number;
-  readonly uomPF?: IUOM;
+  readonly uomPF: IUOM;
   readonly manofactureYear: number;
   readonly startUp: number;
   readonly adqValue: number;
@@ -31,6 +31,13 @@ export interface IInventaryEquipment {
   readonly observation: string;
   readonly sNumberE?: string;
   readonly brandModelE?: string;
+  readonly currentSituation: IActSit;
+  readonly technicalState: ITechStates;
+  readonly legalPerson?: ILegalPerson;
+  readonly province?: IProvince;
+  readonly equipmentBattery?: IBatteryData[];
+  readonly equipmentEngine?: IEngineData[];
+  readonly equipmentWheel?: IWheelData[];
   // readonly power?: number;
   // readonly powerUom?: IUOM;
   // readonly extent?: string;
@@ -39,11 +46,4 @@ export interface IInventaryEquipment {
   // readonly voltage?: number;
   // readonly amperage?: number;
   // readonly quantityB?: number;
-  readonly currentSituation: IActSit;
-  readonly technicalState: ITechStates;
-  readonly legalPerson?: ILegalPerson;
-  readonly province?: IProvince;
-  readonly equipmentBattery?: IBatteryData[];
-  readonly equipmentEngine?: IEngineData[];
-  readonly equipmentWheel?: IWheelData[];
 }

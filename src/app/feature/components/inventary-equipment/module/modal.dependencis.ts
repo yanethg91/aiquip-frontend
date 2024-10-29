@@ -38,7 +38,7 @@ import { ExtraDataBase } from '../extra-data/extra-data-base.class';
 import { WheelDataService } from '../extra-data/wheel-data.service';
 import { InventaryEquipmentService } from '../inventary-equipment.service';
 import { ModalPresenter } from './modal.presenter';
-import {LegalPersonService} from "@shared/services/legalPerson.service";
+import { LegalPersonService } from '@shared/services/legalPerson.service';
 
 export const MODAL_DEPENDENCIES = {
   imports: [

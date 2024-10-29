@@ -891,7 +891,7 @@
                   style="width: 100% !important"
                   appearance="fill"
                   formControlName="uomW"
-                  [datasource]="formPresenter.uomDataSource"
+                  [datasource]="formPresenter.uomMassDataSource"
                   [showExpr]="formPresenter.uomShowExpression"
                   [label]="'UM:'"
                   [fields]="formPresenter.uomBaseFields"
@@ -1109,7 +1109,7 @@
                   style="width: 100% !important"
                   appearance="fill"
                   formControlName="uomWG"
-                  [datasource]="formPresenter.uomDataSource"
+                  [datasource]="formPresenter.uomMassDataSource"
                   [showExpr]="formPresenter.uomShowExpression"
                   [label]="'UM:'"
                   [fields]="formPresenter.uomBaseFields"
@@ -1249,7 +1249,7 @@
                       formControlName="engineType"
                       [datasource]="formPresenter.typeMotorStateDataSource"
                       [showExpr]="formPresenter.typeMotorShowExpression"
-                      [label]="'UM:'"
+                      [label]="'Tipo de motor:'"
                       [fields]="formPresenter.typeMotorStateFields"
                     ></ai-auto-complete>
                   </ng-template>
