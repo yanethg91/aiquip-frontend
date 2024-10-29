@@ -106,8 +106,15 @@ export class EditComponent
               uomWG: equipmentData.uomWG,
               initialValue: equipmentData.initialValue,
               observation: equipmentData.observation,
-              // sNumberE: equipmentData.sNumberE,
               brandModelE: equipmentData.brandModelE,
+              currentSituation: equipmentData.currentSituation,
+              technicalState: equipmentData.technicalState,
+              legalPerson: equipmentData.legalPerson,
+              province: equipmentData.province,
+              equipmentBattery: equipmentData.equipmentBattery,
+              equipmentEngine: equipmentData.equipmentEngine,
+              equipmentWheel: equipmentData.equipmentWheel,
+              // sNumberE: equipmentData.sNumberE,
               // power: equipmentData.power,
               // powerUom: equipmentData.powerUom,
               // extent: equipmentData.extent,
@@ -116,12 +123,9 @@ export class EditComponent
               // voltage: equipmentData.voltage,
               // amperage: equipmentData.amperage,
               // quantityB: equipmentData.quantityB,
-              currentSituation: equipmentData.currentSituation,
-              technicalState: equipmentData.technicalState,
-              legalPerson: equipmentData.legalPerson,
-              province: equipmentData.province,
             };
 
+            console.log('Data a editar: ', equipmentData);
             this.formPresenter.fillData(newData);
 
             this.batteryService.filData(equipmentData.equipmentBattery ?? []);
@@ -156,6 +160,10 @@ export class EditComponent
       .subscribe({
         next: () => {
           this.dialogRef.close(true);
+          this.snackBarService.openSnackBar(
+            SnackBarMessageEnum.UPDATE_SUCCESSFUL,
+            'success',
+          );
         },
         error: () => {
           this.snackBarService.openSnackBar(

@@ -18,6 +18,7 @@
     mat-raised-button
     color="primary"
     [disabled]="!hasDataSelected"
+    (click)="$event.stopPropagation(); deleteMany()"
   >
     Eliminar
   </button>

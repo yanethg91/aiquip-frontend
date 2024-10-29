@@ -28,7 +28,7 @@ export class UomService implements IServeData<IUOM> {
       skip,
       take: takeData,
       sortField,
-      select: [],
+      select: [{ key: 'uom.uomType', alias: 'uomType' }],
       searchFields,
       orSearchFields,
     };

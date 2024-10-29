@@ -80,6 +80,7 @@ export class InventaryEquipmentService
       .valueChanges.pipe(
         take(1),
         map((data) => {
+          console.log('Data received:', data);
           return (
             data.data as {
               getEquipment: IPaginateOutDTO<IInventaryEquipment>;
