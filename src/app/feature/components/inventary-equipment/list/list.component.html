@@ -9,7 +9,7 @@
     class="btn-width"
     mat-raised-button
     color="primary"
-    [disabled]="!hasDataSelected"
+    (click)="$event.stopPropagation(); print()"
   >
     Imprimir
   </button>

@@ -141,7 +141,50 @@ export const FIND_ALL_PAGINATION_EQUIPMENT = gql`
   }
 `;
 
-// export const FIND_ONE_BY_ID_EQUIPMENT = FIND_ALL_PAGINATION_EQUIPMENT;
+export const FIND_ALL_FOR_PRINT = gql`
+  query getEquipment($page: PaginateDTO!) {
+    getEquipment(paginationDto: $page) {
+      items {
+        noInventary
+        tuition
+
+        classifier {
+          code
+
+          equipmentType {
+            name
+            initials
+          }
+
+          brand {
+            name
+          }
+
+          model {
+            name
+          }
+        }
+
+        sNumber
+
+        currentSituation {
+          name
+          initials
+        }
+
+        technicalState {
+          name
+          initials
+        }
+
+        legalPerson {
+          name
+        }
+      }
+    }
+  }
+`;
+
 export const FIND_EQUIPMENT_BY_ID = gql`
   query getEquipmentById($id: ID!) {
     getEquipmentById(id: $id) {

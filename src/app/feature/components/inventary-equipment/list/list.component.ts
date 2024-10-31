@@ -1,13 +1,11 @@
 import { Component, ViewChild } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
-import { Router } from '@angular/router';
 import { DialogBasicComponent } from '@core/components/dialog-basic/dialog-basic.component';
 import { SnackBarService } from '@core/components/snack-bar/snack-bar.service';
 import { DepreciationComponent } from '@feature/components/inv-eq/depreciation/depreciation.component';
 import { PlanillaComponent } from '@feature/components/inv-eq/planilla/planilla.component';
 import { UnsubscribeComponent } from '@feature/components/inv-eq/unsubscribe/unsubscribe.component';
 import { DataGridComponent } from '@shared/components/data-grid/component/data-grid.component';
-import { UploadService } from '@shared/components/upload/upload.service';
 import { CrudDialogTypeEnum } from '@shared/enums/dialog.enum';
 import { IInventaryEquipment } from '../interface/inventary-equipment.interface';
 import { InventaryEquipmentService } from '../inventary-equipment.service';
@@ -16,6 +14,9 @@ import { EditComponent } from '../module/edit.component';
 import { catchError } from 'rxjs/operators';
 import { GlobalFormInputsMessage } from '@shared/enums/globals-form-messages.enum';
 import { throwError } from 'rxjs';
+import * as pdfMake from 'pdfmake/build/pdfmake';
+import { TDocumentDefinitions } from 'pdfmake/interfaces';
+import { IPaginateOutDTO } from '@shared/components/data-grid/component/interface';
 
 @Component({
   selector: 'ai-list-equipment',
@@ -23,8 +24,6 @@ import { throwError } from 'rxjs';
   styleUrls: ['./list.component.scss'],
 })
 export class ListComponent {
-  // @Output() emitter = new EventEmitter<Array<unknown>>();
-  // @Input() hideOptions = false;
   @ViewChild('tabla')
   tabla!: DataGridComponent<IInventaryEquipment>;
 
@@ -32,16 +31,10 @@ export class ListComponent {
 
   constructor(
     public service: InventaryEquipmentService,
-    private router: Router,
     private snackBarService: SnackBarService,
-    private uploadService: UploadService,
     public dialog: MatDialog,
   ) {}
 
-  // @Output()
-  // emitSelectedValues(event: Array<unknown>) {
-  //   this.emitter.emit(event);
-  // }
   get dataSelectId(): string[] {
     return this.tabla?.selection.selected ?? [];
   }
@@ -152,5 +145,130 @@ export class ListComponent {
       .subscribe((result: boolean) => {
         console.log(result);
       });
+  }
+
+  print() {
+    this.service
+      .findAllForPrint()
+      .subscribe((response: IPaginateOutDTO<IInventaryEquipment>) => {
+        const data = response.items;
+        const currentDate = new Date()
+          .toLocaleDateString('es-ES')
+          .replace(/\//g, '-'); // Obtener la fecha actual en formato DD-MM-YYYY
+        // const filename = `Listado de inventario-${currentDate}.pdf`;
+
+        const documentDefinition: TDocumentDefinitions = {
+          pageOrientation: 'landscape', // Cambiar la orientación de la página
+          pageSize: 'A3', // Cambiar el tamaño de la página a A3
+          pageMargins: [10, 10, 10, 10], // Reducir los márgenes para más espacio
+          content: [
+            {
+              columns: [
+                {
+                  text: [
+                    { text: 'ai', color: 'red' },
+                    'Quip|Sistema de Equipos',
+                  ],
+                  style: 'header',
+                },
+                {
+                  text: `Fecha de impresión: ${currentDate}`,
+                  style: 'header2',
+                  alignment: 'right',
+                },
+              ],
+            },
+            {
+              text: 'Inventario de Equipos',
+              style: 'header',
+              alignment: 'center',
+            },
+            {
+              table: {
+                headerRows: 1,
+                widths: [
+                  '10%',
+                  '10%',
+                  '10%',
+                  '10%',
+                  '10%',
+                  '10%',
+                  '8%',
+                  '8%',
+                  '8%',
+                  '16%',
+                ], // Ajustar tamaños de columna
+                body: this.buildTableBody(data), // Llamar a la función para construir el cuerpo de la tabla
+              },
+              layout: {
+                fillColor: (rowIndex: number) => {
+                  return rowIndex === 0 ? '#f5f0f0' : null;
+                },
+                hLineWidth: () => 0,
+                vLineWidth: () => 0,
+              },
+            },
+          ],
+          styles: {
+            header: {
+              fontSize: 18,
+              bold: true,
+              margin: [0, 0, 0, 25] as [number, number, number, number],
+            },
+            header2: {
+              fontSize: 10,
+            },
+            tableHeader: {
+              fontSize: 13,
+              color: 'black',
+            },
+          },
+          defaultStyle: {
+            alignment: 'center',
+          },
+        };
+        pdfMake.createPdf(documentDefinition).open();
+      });
+  }
+
+  private buildTableBody(data: IInventaryEquipment[]): any[][] {
+    const head = [
+      { text: 'No. Inventario', style: 'tableHeader' },
+      { text: 'Matrícula', style: 'tableHeader' },
+      { text: 'Clasificador', style: 'tableHeader' },
+      { text: 'Tipo de equipo', style: 'tableHeader' },
+      { text: 'Marca', style: 'tableHeader' },
+      { text: 'Modelo', style: 'tableHeader' },
+      { text: 'No. Serie', style: 'tableHeader' },
+      { text: 'S. Actual', style: 'tableHeader' },
+      { text: 'Estado', style: 'tableHeader' },
+      { text: 'Entidad', style: 'tableHeader' },
+    ];
+    const body: any[][] = [head];
+    if (!data || data.length === 0) {
+      return body; // Si no hay datos, devuelve solo el encabezado
+    }
+    data.forEach((row, index) => {
+      const rowData = [
+        row.noInventary ? String(row.noInventary) : '-',
+        row.tuition || '-',
+        row.classifier ? row.classifier.code : '-',
+        row.classifier && row.classifier.equipmentType
+          ? row.classifier.equipmentType.initials
+          : '-',
+        row.classifier && row.classifier.brand
+          ? row.classifier.brand.name
+          : '-',
+        row.classifier && row.classifier.model
+          ? row.classifier.model.name
+          : '-',
+        row.sNumber || '-',
+        row.currentSituation ? row.currentSituation.initials : '-',
+        row.technicalState ? row.technicalState.initials : '-',
+        row.legalPerson ? row.legalPerson.name : '-',
+      ];
+      body.push(rowData);
+    });
+    return body;
   }
 }

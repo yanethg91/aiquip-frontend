@@ -19,6 +19,7 @@ import { IInventaryEquipment } from './interface/inventary-equipment.interface';
 import { IWheelData } from './interface/wheel-data.interface';
 import {
   CREATE_EQUIPMENT,
+  FIND_ALL_FOR_PRINT,
   FIND_ALL_PAGINATION_EQUIPMENT,
   FIND_DUPLICATE_PAGINATION_EQUIPMENT,
   FIND_EQUIPMENT_BY_ID,
@@ -80,7 +81,38 @@ export class InventaryEquipmentService
       .valueChanges.pipe(
         take(1),
         map((data) => {
-          console.log('Data received:', data);
+          return (
+            data.data as {
+              getEquipment: IPaginateOutDTO<IInventaryEquipment>;
+            }
+          ).getEquipment;
+        }),
+      );
+  }
+
+  findAllForPrint(): Observable<IPaginateOutDTO<IInventaryEquipment>> {
+    const page: IPaginateDTO = {
+      take: 0,
+      select: [
+        { key: 'equipment.classifier', alias: 'classifier' },
+        { key: 'classifier.equipmentType', alias: 'equipmentType' },
+        { key: 'classifier.brand', alias: 'brand' },
+        { key: 'classifier.model', alias: 'model' },
+        { key: 'equipment.currentSituation', alias: 'currentSituation' },
+        { key: 'equipment.technicalState', alias: 'technicalState' },
+        { key: 'equipment.legalPerson', alias: 'legalPerson' },
+      ],
+    };
+    return this.apollo
+      .watchQuery({
+        query: FIND_ALL_FOR_PRINT,
+        variables: {
+          page,
+        },
+      })
+      .valueChanges.pipe(
+        take(1),
+        map((data) => {
           return (
             data.data as {
               getEquipment: IPaginateOutDTO<IInventaryEquipment>;
@@ -181,8 +213,6 @@ export class InventaryEquipmentService
     engineData: IEngineData[],
     batteryData: IBatteryData[],
   ) {
-    console.log('------------- equipment ----------------');
-    console.log(equipment);
     return this.apollo
       .mutate({
         mutation: UPDATE_EQUIPMENT,
