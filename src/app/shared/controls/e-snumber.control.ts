@@ -1,11 +1,14 @@
 import { FormControl, Validators } from '@angular/forms';
 import { InventaryEquipmentService } from '@feature/components/inventary-equipment/inventary-equipment.service';
-import { createFindOneResourceFnActSit } from '@shared/functions';
+import {
+  createDialogIdFn,
+  createFindOneResourceFnActSit,
+} from '@shared/functions';
 import { AiValidators } from '@shared/validators/ai-validators.class';
 
 export class ESNumberControl extends FormControl {
   constructor() {
-    super(null, {
+    super(undefined, {
       validators: [Validators.maxLength(15)],
       asyncValidators: [
         AiValidators.uniqFieldNumberAsyncValidator(
@@ -13,6 +16,7 @@ export class ESNumberControl extends FormControl {
           createFindOneResourceFnActSit(InventaryEquipmentService),
         ),
       ],
+      updateOn: 'blur',
     });
   }
 }

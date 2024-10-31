@@ -286,33 +286,35 @@ export class ModalPresenter extends FormGroup<ICreateFormEquipment> {
   fillData(data: IInventaryEquipment): void {
     console.log('Esta es mi data cargada', data);
     this.controls['currentSituation'].setValue(data.currentSituation);
-    this.controls['technicalState'].patchValue(data.technicalState);
-    this.controls['province'].patchValue(data.province);
-    this.controls['uomPF'].patchValue(data.uomPF);
-    this.controls['uomW'].patchValue(data.uomW);
-    this.controls['uomWG'].patchValue(data.uomWG);
-    this.controls['original'].patchValue(data.original);
+    this.controls['technicalState'].setValue(data.technicalState);
+    this.controls['province'].setValue(data.province);
+    this.controls['uomPF'].setValue(data.uomPF);
+    this.controls['uomW'].setValue(data.uomW);
+    this.controls['uomWG'].setValue(data.uomWG);
+    this.controls['original'].setValue(data.original);
 
     this.loadFirst(data);
     this.loadSecond(data);
     this.loadThird(data);
 
-    this.controls['tuition'].patchValue(data.tuition);
+    this.controls['tuition'].setValue(data.tuition);
 
-    this.controls['startUp'].patchValue(data.startUp);
-    this.controls['adqValue'].patchValue(data.adqValue);
+    this.controls['startUp'].setValue(data.startUp);
+    this.controls['adqValue'].setValue(data.adqValue);
 
     this.controls['initialValue'].setValue(data.initialValue);
 
-    this.controls['sNumber'].patchValue(data.sNumber);
+    if (data.sNumber != null) {
+      this.controls['sNumber'].setValue(data.sNumber);
+    }
 
-    this.controls['observation'].patchValue(data.observation);
-    this.controls['legalPerson'].patchValue(data.legalPerson);
+    this.controls['observation'].setValue(data.observation);
+    this.controls['legalPerson'].setValue(data.legalPerson);
   }
 
   loadFirst(data: IInventaryEquipment) {
-    this.controls['classifier'].patchValue(data.classifier);
-    this.controls['noInventary'].patchValue(data.noInventary);
+    this.controls['classifier'].setValue(data.classifier);
+    this.controls['noInventary'].setValue(data.noInventary);
   }
 
   loadSecond(data: IInventaryEquipment) {
@@ -321,11 +323,11 @@ export class ModalPresenter extends FormGroup<ICreateFormEquipment> {
   }
 
   loadThird(data: IInventaryEquipment) {
-    this.controls['manofactureYear'].patchValue(data.manofactureYear);
-    this.controls['vin'].patchValue(data.vin);
-    this.controls['useLife'].patchValue(data.useLife);
-    this.controls['weigth'].patchValue(data.weigth);
-    this.controls['weigthG'].patchValue(data.weigthG);
+    this.controls['manofactureYear'].setValue(data.manofactureYear);
+    this.controls['vin'].setValue(data.vin);
+    this.controls['useLife'].setValue(data.useLife);
+    this.controls['weigth'].setValue(data.weigth);
+    this.controls['weigthG'].setValue(data.weigthG);
   }
 
   bruteForceFormClean() {}

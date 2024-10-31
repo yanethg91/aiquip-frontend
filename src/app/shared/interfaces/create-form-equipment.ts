@@ -26,15 +26,6 @@ export interface ICreateFormEquipment {
   weigthG: FormControl<number | undefined>;
   uomWG: FormControl<IUOM | undefined>;
   observation: FormControl<string>;
-  // sNumberE: FormControl<string>;
-  // brandModelE: FormControl<string>;
-  // power: FormControl<number>;
-  // powerUpm: FormControl<IUOM>;
-  // extent: FormControl<string>;
-  // rin: FormControl<number>;
-  // quantityT: FormControl<number>;
-  // voltage: FormControl<number>;
-  // amperage: FormControl<number>;
   // quantityB: FormControl<number>;
   classifier: FormControl<IClasEq>;
   currentSituation: FormControl<IActSit | undefined>;

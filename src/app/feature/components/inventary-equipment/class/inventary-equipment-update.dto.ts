@@ -1,5 +1,4 @@
 import { IInventaryEquipment } from '../interface/inventary-equipment.interface';
-import { ILegalPerson } from '@shared/interfaces/legalPerson.interface';
 
 export class InventaryEquipmentUpdateDto {
   public id: string;
@@ -22,16 +21,6 @@ export class InventaryEquipmentUpdateDto {
   public initialValue: number | null;
   public uomWG?: string; // OBJECT ID
   public observation?: string | null;
-  // public sNumberE?: string;
-  // public brandModelE?: string;
-  // public power?: number;
-  // public powerUom?: IUOM;
-  // public extent?: string;
-  // public rin?: number;
-  // public quantityT?: number;
-  // public voltage?: number;
-  // public amperage?: number;
-  // public quantityB?: number;
   public currentSituation?: string; // OBJECT ID
   public technicalState?: string; // OBJECT ID
   public legalPerson?: string; // OBJECT ID
@@ -45,7 +34,7 @@ export class InventaryEquipmentUpdateDto {
     this.vin = element?.vin ?? ''; // VIN
     this.initialValue = element?.initialValue ? +element?.initialValue : null; // VIN
     this.tuition = element?.tuition ?? null; // Matricula
-    this.sNumber = element?.sNumber ?? null; // N'umero de serie 1
+    this.sNumber = element?.sNumber ?? null; // N'umero de serie
     this.fundamental = element?.fundamental ? +element?.fundamental : 0; // ??
     this.uomPF = element?.uomPF ? element?.uomPF.id : undefined; // Unidad de medida 1
     this.manofactureYear = element?.manofactureYear
@@ -60,15 +49,6 @@ export class InventaryEquipmentUpdateDto {
     this.weigthG = element?.weigthG ? +element?.weigthG : null; // Segundo peso
     this.uomWG = element?.uomWG ? element?.uomWG.id : undefined; // Unidad de medida del segundo peso
     this.observation = element?.observation ?? null; // Observaciones
-    // this.sNumberE = element?.sNumberE ?? ''; // Numero de serie 2
-    // this.brandModelE = element?.brandModelE ?? ''; // Marca
-    // this.power = element?.power ?? 0; // Poder
-    // this.extent = element?.extent ?? ''; // ??
-    // this.rin = element?.rin ?? 0; // Llanta
-    // this.quantityT = element?.quantityT ?? 0; // ??
-    // this.voltage = element?.voltage ?? 0; // Voltaje
-    // this.amperage = element?.amperage ?? 0; // Amperage
-    // this.quantityB = element?.quantityB ?? 0; // ??
     this.currentSituation = element?.currentSituation
       ? element?.currentSituation.id
       : undefined; // Situacion actual

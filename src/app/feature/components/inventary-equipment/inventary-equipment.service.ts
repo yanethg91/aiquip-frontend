@@ -213,8 +213,6 @@ export class InventaryEquipmentService
     engineData: IEngineData[],
     batteryData: IBatteryData[],
   ) {
-    console.log('------------- equipment ----------------');
-    console.log(equipment);
     return this.apollo
       .mutate({
         mutation: UPDATE_EQUIPMENT,
