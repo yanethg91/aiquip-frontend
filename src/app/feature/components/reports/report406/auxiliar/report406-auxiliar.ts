@@ -137,7 +137,7 @@ export const EQUIPMENT_BY_EQUIPMENT_TYPE_TABLE_FIELDS: ITableFields[] = [
     position: 'center',
   },
   {
-    field: 'codeReeup',
+    field: 'registryCode',
     label: 'Código Reeup',
     sort: false,
     filter: false,
