@@ -319,7 +319,7 @@ export const EQUIPMENT_TOTAL_ROW_CALC_REPORT415 = (
   },
 
   avgPriceCalcTotal: (data: any) => {
-    return getTotalSum<IReport415FieldsInterface>('avgPrice', originalData)
+    return getAverage<IReport415FieldsInterface>('avgPrice', originalData)
       .toFixed(2)
       .toString();
   },
