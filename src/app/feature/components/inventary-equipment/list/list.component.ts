@@ -59,15 +59,17 @@ export class ListComponent {
       });
   }
 
-  darBaja(): void {
+  darBaja(row: any): void {
     this.dialog
       .open(UnsubscribeComponent, {
         disableClose: true,
         panelClass: 'full-width-dialog',
+        data: { id: row.id, obj: row },
       })
       .afterClosed()
       .subscribe((result: boolean) => {
         console.log(result);
+        console.log(this.data);
       });
   }
 

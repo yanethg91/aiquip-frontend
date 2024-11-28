@@ -48,6 +48,7 @@ import { UnsubscribeTecnComponent } from './unsubscribe-tecn/unsubscribe-tecn.co
 })
 export class UnsubscribeComponent {
   selectTbaja?: string;
+  equipmenteSelectedData: any;
 
   tbajas: string[] = [
     'Baja técnica',
@@ -64,7 +65,7 @@ export class UnsubscribeComponent {
     public data: CreateDialogData,
     public dialog: MatDialog,
   ) {
-    console.log('Esta es la data:', data);
+    console.log('Esta es la data de dar baja:', this.data.obj);
   }
 
   cancel(): void {
@@ -80,6 +81,7 @@ export class UnsubscribeComponent {
         .open(UnsubscribeTecnComponent, {
           disableClose: true,
           width: '1200px',
+          data: this.data,
         })
         .afterClosed()
         .subscribe((result: boolean) => {
@@ -92,6 +94,7 @@ export class UnsubscribeComponent {
         .open(UnsubscribeTranferExternalCompanyComponent, {
           disableClose: true,
           width: '1200px',
+          data: this.data,
         })
         .afterClosed()
         .subscribe((result: boolean) => {
@@ -104,6 +107,7 @@ export class UnsubscribeComponent {
         .open(UnsubscribeTranferAnotherOsdeComponent, {
           disableClose: true,
           width: '1200px',
+          data: this.data,
         })
         .afterClosed()
         .subscribe((result: boolean) => {
@@ -116,6 +120,7 @@ export class UnsubscribeComponent {
         .open(UnsubscribeSameOsdeComponent, {
           disableClose: true,
           width: '1200px',
+          data: this.data,
         })
         .afterClosed()
         .subscribe((result: boolean) => {
@@ -128,6 +133,7 @@ export class UnsubscribeComponent {
         .open(UnsubscribeUebComponent, {
           disableClose: true,
           width: '1200px',
+          data: this.data,
         })
         .afterClosed()
         .subscribe((result: boolean) => {
@@ -135,6 +141,4 @@ export class UnsubscribeComponent {
         });
     }
   }
-
-  /* Hacer un metodo que valide que el nombre y las siglas solo contienen letras */
 }
