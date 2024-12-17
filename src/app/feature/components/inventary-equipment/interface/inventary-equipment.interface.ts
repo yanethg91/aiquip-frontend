@@ -7,6 +7,7 @@ import { IBatteryData } from './battery-data.interface';
 import { IEngineData } from './engine-data.interface';
 import { IWheelData } from './wheel-data.interface';
 import { ILegalPerson } from '@shared/interfaces/legalPerson.interface';
+import { IUnsubscribeTech } from '@shared/interfaces/unsubscribeTech.interface';
 
 export interface IInventaryEquipment {
   readonly id: string;
@@ -38,4 +39,5 @@ export interface IInventaryEquipment {
   readonly equipmentBattery?: IBatteryData[];
   readonly equipmentEngine?: IEngineData[];
   readonly equipmentWheel?: IWheelData[];
+  readonly unsubscribeTech?: IUnsubscribeTech;
 }
