@@ -130,6 +130,7 @@ export const FIND_ALL_PAGINATION_EQUIPMENT = gql`
           address
           titular
         }
+        unsubscribeTech
       }
     }
   }
@@ -360,6 +361,74 @@ export const FIND_DUPLICATE_PAGINATION_EQUIPMENT = gql`
       items {
         id
       }
+    }
+  }
+`;
+
+//UnsubscribeTechMutations:
+export const UNSUBSCRIBE_TECH_CREATE = gql`
+  mutation CreateUnsubscribeTech($input: CreateUnsubscribeTechInput!) {
+    createpdateUnsubscribeTech(input: $input) {
+      requestDate
+      approvalDate
+      description
+      technicalParametersBaseEquipment
+      baseParametersOther
+      baseParametersAttachment
+      madeBy
+      approvedBy
+      updatedDate
+      amountMade
+      stoppageDate
+      repairCost
+      technicalEvaluation
+      economicEvaluation
+      commissionConclusions
+      destination
+      commissionPresident
+      presidentDate
+      companyDirector
+      directorDate
+      financialChief
+      financialChiefDate
+      teamManager
+      teamManagerDate
+      reparationEntityDirector
+      reparationEntityDirectorDate
+    }
+  }
+`;
+
+export const UNSUBSCRIBE_TECH_UPDATE = gql`
+  mutation UpdateUnsubscribeTech($input: UpdateUnsubscribeTechInput!) {
+    updateUnsubscribeTech(input: $input) {
+      id
+      requestDate
+      approvalDate
+      description
+      technicalParametersBaseEquipment
+      baseParametersOther
+      baseParametersAttachment
+      madeBy
+      approvedBy
+      updatedDate
+      amountMade
+      stoppageDate
+      repairCost
+      technicalEvaluation
+      economicEvaluation
+      commissionConclusions
+      destination
+      commissionPresident
+      presidentDate
+      companyDirector
+      directorDate
+      financialChief
+      financialChiefDate
+      teamManager
+      teamManagerDate
+      reparationEntityDirector
+      reparationEntityDirectorDate
     }
   }
 `;
