@@ -67,6 +67,7 @@ export class InventaryEquipmentService
         { key: 'equipment.equipmentWheel', alias: 'equipmentWheel' },
         { key: 'equipment.legalPerson', alias: 'legalPerson' },
         { key: 'equipment.depreciation', alias: 'depreciation' },
+        { key: 'equipment.unsubscribeTech', alias: 'unsubscribeTech' },
       ],
       searchFields,
       orSearchFields,
