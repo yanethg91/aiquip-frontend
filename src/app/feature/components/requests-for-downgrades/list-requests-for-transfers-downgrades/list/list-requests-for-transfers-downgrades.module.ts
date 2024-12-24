@@ -1,8 +1,7 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
-import { ListRoutingModule } from './list-routing.module';
-import { ListComponent } from '@feature/components/list-requests-for-transfers-downgrades/List/list.component';
+import { ListRequestsForTransfersDowngradesRoutingModule } from './list-requests-for-transfers-downgrades-routing.module';
 
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 
@@ -15,14 +14,13 @@ import { MatCardModule } from '@angular/material/card';
 
 import { DataGridModule } from 'src/app/shared/components/data-grid/data-grid.module';
 import { TitleComponent } from '@shared/components/title/title.component';
-
-import { MatFormFieldModule } from '@angular/material/form-field';
+import { ListRequestsForTransfersDowngradesComponent } from '@feature/components/requests-for-downgrades/list-requests-for-transfers-downgrades/list/list-requests-for-transfers-downgrades.component';
 
 @NgModule({
-  declarations: [ListComponent],
+  declarations: [ListRequestsForTransfersDowngradesComponent],
   imports: [
     CommonModule,
-    ListRoutingModule,
+    ListRequestsForTransfersDowngradesRoutingModule,
     FormsModule,
     ReactiveFormsModule,
     MatTableModule,
@@ -34,6 +32,6 @@ import { MatFormFieldModule } from '@angular/material/form-field';
     DataGridModule,
     TitleComponent,
   ],
-  exports: [ListComponent],
+  exports: [ListRequestsForTransfersDowngradesComponent],
 })
-export class ListModule {}
+export class ListRequestsForTransfersDowngradesModule {}

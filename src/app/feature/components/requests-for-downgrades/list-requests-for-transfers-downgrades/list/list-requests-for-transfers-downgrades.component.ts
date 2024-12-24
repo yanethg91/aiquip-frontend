@@ -1,16 +1,16 @@
 import { Component, ViewChild } from '@angular/core';
 import { DataGridComponent } from '@shared/components/data-grid/component/data-grid.component';
-import { IRequestsForTransfersDowngrades } from '../Interfaces/request-for-transfers-downgrades.interface';
+import { IRequestsForTransfersDowngrades } from '@feature/components/requests-for-downgrades/list-requests-for-transfers-downgrades/interfaces/request-for-transfers-downgrades.interface';
 import { RequestsForTransfersDowngradesService } from '../requests-for-transfers-downgrades.service';
 import { SnackBarService } from '@core/components/snack-bar/snack-bar.service';
 import { MatDialog } from '@angular/material/dialog';
 
 @Component({
   selector: 'ai-list-requests-for-transfers-downgrades',
-  templateUrl: './list.component.html',
-  styleUrl: './list.component.scss',
+  templateUrl: './list-requests-for-transfers-downgrades.component.html',
+  styleUrl: './list-requests-for-transfers-downgrades.component.scss',
 })
-export class ListComponent {
+export class ListRequestsForTransfersDowngradesComponent {
   @ViewChild('tabla')
   tabla!: DataGridComponent<IRequestsForTransfersDowngrades>;
 
