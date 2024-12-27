@@ -6,14 +6,14 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatTableModule } from '@angular/material/table';
 import { DataGridModule } from '@shared/components/data-grid/data-grid.module';
 import { TitleComponent } from '@shared/components/title/title.component';
-import { UnsubscribeTechRequestsListComponent } from '@feature/components/unsubscribes-requests/unsubscribes-tech-requests/list/unsubscribe-tech-requests-list.component';
-import { UnsubscribeTechRequestsListRoutingModule } from '@feature/components/unsubscribes-requests/unsubscribes-tech-requests/list/unsubscribe-tech-requests-list-routing.module';
+import { ListRequestsForTechnicalDowngradesComponent } from '@feature/components/requests-for-downgrades/list-requests-for-technical-downgrades/list/list-requests-for-technical-downgrades.component';
+import { ListRequestsForTechnicalDowngradesRoutingModule } from '@feature/components/requests-for-downgrades/list-requests-for-technical-downgrades/list/list-requests-for-technical-downgrades-routing.module';
 
 @NgModule({
-  declarations: [UnsubscribeTechRequestsListComponent],
+  declarations: [ListRequestsForTechnicalDowngradesComponent],
   imports: [
     CommonModule,
-    UnsubscribeTechRequestsListRoutingModule,
+    ListRequestsForTechnicalDowngradesRoutingModule,
     MatButtonModule,
     MatTableModule,
     MatIconModule,
@@ -21,6 +21,6 @@ import { UnsubscribeTechRequestsListRoutingModule } from '@feature/components/un
     MatCardModule,
     TitleComponent,
   ],
-  exports: [UnsubscribeTechRequestsListComponent],
+  exports: [ListRequestsForTechnicalDowngradesComponent],
 })
-export class UnsubscribeTechRequestsListModule {}
+export class ListRequestsForTechnicalDowngradesModule {}

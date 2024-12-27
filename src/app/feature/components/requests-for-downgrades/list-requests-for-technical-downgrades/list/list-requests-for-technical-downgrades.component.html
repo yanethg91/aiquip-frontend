@@ -37,77 +37,77 @@
 
       <ai-mat-column-table
         title="No. inventario"
-        matColumnDef="inventary_number"
+        matColumnDef="requests_for_technical_downgrades.inventaryNumber"
         type="number"
         defaultFilter="LESS_THAN"
         [sort]="true"
         minWidth="50px"
       >
         <td mat-cell *matCellDef="let row" class="text-left">
-          {{ row.noInventary }}
+          {{ row.requests_for_technical_downgrades.inventaryNumber }}
         </td>
       </ai-mat-column-table>
 
       <ai-mat-column-table
         title="Código de Empresa"
-        matColumnDef="equipment.tuition"
+        matColumnDef="requests_for_technical_downgrades.legalPersonCode"
         type="string"
         [sort]="true"
         minWidth="50px"
       >
         <td mat-cell *matCellDef="let row" class="text-left">
-          {{ row.tuition ?? '-' }}
+          {{ row.requests_for_technical_downgrades.legalPersonCode}}
         </td>
       </ai-mat-column-table>
 
       <ai-mat-column-table
         title="Nombre de Empresa"
-        matColumnDef="classifier.code"
+        matColumnDef="requests_for_technical_downgrades.legalPersonName"
         type="string"
         [sort]="true"
         minWidth="50px"
       >
         <td mat-cell *matCellDef="let row" class="text-left">
-          {{ row.classifier.code }}
+          {{ row.requests_for_technical_downgrades.legalPersonName }}
         </td>
       </ai-mat-column-table>
 
       <ai-mat-column-table
         title="Provincia"
-        matColumnDef="equipmentType.name"
+        matColumnDef="requests_for_technical_downgrades.province"
         type="string"
         [sort]="true"
         minWidth="50px"
       >
         <td mat-cell *matCellDef="let row" class="text-left">
-          {{ row.classifier.equipmentType.name }}
+          {{ row.requests_for_technical_downgrades.province}}
         </td>
       </ai-mat-column-table>
 
       <ai-mat-column-table
         title="Fecha de solicitud"
-        matColumnDef="brand.name"
+        matColumnDef="requests_for_technical_downgrades.requestDate"
         type="string"
         [sort]="true"
         minWidth="50px"
       >
         <td mat-cell *matCellDef="let row" class="text-left">
-          {{ row.classifier.brand.name }}
+          {{ row.requests_for_technical_downgrades.requestDate}}
         </td>
       </ai-mat-column-table>
 
       <ai-mat-column-table
         title="Estado"
-        matColumnDef="model.name"
+        matColumnDef="requests_for_technical_downgrades.state"
         type="string"
         [sort]="true"
         minWidth="50px"
       >
         <td mat-cell *matCellDef="let row" class="text-left">
-          {{ row.classifier.model.name }}
+          {{ row.requests_for_technical_downgrades.state }}
         </td>
       </ai-mat-column-table>
-      
+
       <ai-mat-paginator-data-table> </ai-mat-paginator-data-table>
 
       <ai-mat-error-data-table>

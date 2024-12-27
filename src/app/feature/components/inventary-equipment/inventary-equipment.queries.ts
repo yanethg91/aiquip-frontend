@@ -22,12 +22,6 @@ export const FIND_ALL_PAGINATION_EQUIPMENT = gql`
         price
         weigthG
         observation
-        depreciation {
-          bookValue
-          rateDepreciation
-          accumulatedDepreciation
-          residualValue
-        }
 
         uomPF {
           id
@@ -136,7 +130,6 @@ export const FIND_ALL_PAGINATION_EQUIPMENT = gql`
           address
           titular
         }
-        unsubscribeTech
       }
     }
   }

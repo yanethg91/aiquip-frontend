@@ -117,15 +117,17 @@ export class MenuItems {
           children: [
             {
               displayName: 'Solicitudes de bajas por traslado',
-              route: 'unsubscribe-requests/requests-for-transfers-downgrades',
+              route:
+                'requests-for-downgrades/requests-for-transfers-downgrades',
             },
             {
               displayName: 'Solicitudes de bajas técnicas',
-              route: 'unsubscribe-requests/unsubscribe-tech-requests',
+              route:
+                'requests-for-downgrades/requests-for-technical-downgrades',
             },
             {
               displayName: 'Solicitudes de bajas aprobadas',
-              route: 'unsubscribe-requests/',
+              route: 'requests-for-downgrades/',
             },
           ],
         },

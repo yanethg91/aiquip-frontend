@@ -6,10 +6,13 @@ import {
   IServeData,
   ISorting,
 } from '@shared/components/data-grid/component/interface';
-import { GET_REQUESTS_FOR_TRANSFERS_DOWNGRADES } from './rftd.queries';
-import { IRequestsForTransfersDowngrades } from './Interfaces/request-for-transfers-downgrades.interface';
-import { Observable, map, take } from 'rxjs';
+import { IRequestsForTransfersDowngrades } from '@feature/components/requests-for-downgrades/list-requests-for-transfers-downgrades/interfaces/request-for-transfers-downgrades.interface';
+import { Observable, map } from 'rxjs';
 import { Apollo } from 'apollo-angular';
+import {
+  CREATE_REQUEST_FOR_TRANSFER_DOWNGRADE,
+  GET_ALL_REQUESTS_FOR_TRANSFERS_DOWNGRADES,
+} from '@feature/components/requests-for-downgrades/list-requests-for-transfers-downgrades/requests-for-transfers-downgrades.queries';
 
 @Injectable()
 export class RequestsForTransfersDowngradesService
@@ -30,19 +33,19 @@ export class RequestsForTransfersDowngradesService
       searchFields,
       orSearchFields,
     };
-    return this.getRFTD(page);
+    return this.getRequestsForTransfersDowngrades(page);
   }
 
-  getRFTD(
+  getRequestsForTransfersDowngrades(
     page: IPaginateDTO,
   ): Observable<IPaginateOutDTO<IRequestsForTransfersDowngrades>> {
     return this.apollo
       .watchQuery<{
         getRequestsForTransfersDowngrades: IPaginateOutDTO<IRequestsForTransfersDowngrades>;
       }>({
-        query: GET_REQUESTS_FOR_TRANSFERS_DOWNGRADES,
+        query: GET_ALL_REQUESTS_FOR_TRANSFERS_DOWNGRADES,
         variables: {
-          paginationDto: page,
+          page,
         },
       })
       .valueChanges.pipe(
@@ -54,5 +57,16 @@ export class RequestsForTransfersDowngradesService
           ).getRequestsForTransfersDowngrades;
         }),
       );
+  }
+
+  createRequestForTransferDowngrade(
+    createInput: IRequestsForTransfersDowngrades,
+  ) {
+    return this.apollo.mutate({
+      mutation: CREATE_REQUEST_FOR_TRANSFER_DOWNGRADE,
+      variables: {
+        input: createInput,
+      },
+    });
   }
 }
