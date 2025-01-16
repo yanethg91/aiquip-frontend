@@ -1,4 +1,21 @@
 import { IClasEq } from '@feature/components/clas-eq/interface/clas-eq.interface';
+import { IUnsubscribeTech } from '@shared/interfaces/unsubscribeTech.interface';
+import { IRequestsForTransfersDowngrades } from '@feature/components/requests-for-downgrades/list-requests-for-transfers-downgrades/interfaces/request-for-transfers-downgrades.interface';
+import { IBrand } from '@feature/components/brands/interfaces/brands.interface';
+import { IProvince } from '@shared/interfaces/province.interface';
+import {
+  ICurrentSituation,
+  ITechnicalState,
+} from '@feature/components/reports/report-107/list/auxiliar/equipment-without-serial.interface';
+import { ILegalPerson } from '@shared/interfaces/legalPerson.interface';
+import { IEquipTypes } from '@feature/components/equip-types/interfaces/equip-types.interface';
+import { IUom } from '@feature/components/equipment/interface/uom.interface';
+import { IGestModels } from '@feature/components/gest-models/interfaces/gest-models.interface';
+import {
+  IEquipmentBattery,
+  IEquipmentEngine,
+  IEquipmentWheel,
+} from '@shared/interfaces/equipment-components.interface';
 
 export interface IEquipment {
   readonly id: string;
@@ -9,38 +26,36 @@ export interface IEquipment {
   readonly tuition: string;
   readonly sNumber: string;
   readonly fundamental: number;
-  //   readonly uomPF: IUom;
+  readonly uomPF: IUom;
   readonly manofactureYear: number;
   readonly startUp: number;
   readonly adqValue: number;
   readonly weigth: number;
-  //   readonly uomW: IUom;
+  readonly uomW: IUom;
   readonly useLife: number;
   readonly price: number;
   readonly weigthG: number;
-  //   readonly uomWG: IUom;
+  readonly uomWG: IUom;
   readonly sobservation: string;
   readonly sNumberE: string;
-  readonly brandModelE: string;
+  readonly brandModelE: IGestModels;
   readonly power: number;
-  //  readOnly powerUom: IUom;
+  readonly powerUom: IUom;
   readonly extent: string;
   readonly rin: string;
   readonly quantityT: string;
   readonly voltage: number;
   readonly amperage: number;
   readonly quantityB: number;
-  // readonly classifier: Classifier;
-  // readonly  currentSituation: CurrentSituation;
-  // readonly  technicalState: TechnicalState;
-  // readonly  province: Province;
-  // readonly  legalPerson: LegalPerson;
-  // readonly brand: Brand; // Cambiar a tipo brand
-  // readonly equipmentType: EquipmentType
-  readonly brand: string; // Cambiar a tipo brand y acceder mediante brand.name
-  readonly province: string; // Cambiar por province y acceder mediante province.country.name
-  readonly technicalState: string; // Cambiar por TechnicalState y acceder por technicalState.name
-  readonly currentSituation: string; // Cambiar por currentSituation y acceder por currentSituation.name
-  readonly legalPerson: string; // Cambiar por LegalPerson y acceder mediante legalPerson.name
-  readonly equipmentType: string; // cambiar por EquipmentType y acceder mediante equipmentType.name
+  readonly brand: IBrand;
+  readonly province: IProvince;
+  readonly technicalState: ITechnicalState;
+  readonly currentSituation: ICurrentSituation;
+  readonly legalPerson: ILegalPerson;
+  readonly equipmentType: IEquipTypes;
+  readonly technicalDowngradeRequest: IUnsubscribeTech;
+  readonly transferDowngradeRequest: IRequestsForTransfersDowngrades;
+  readonly equipmentBattery: IEquipmentBattery;
+  readonly equipmentWheel: IEquipmentWheel;
+  readonly equipmentEngine: IEquipmentEngine;
 }
