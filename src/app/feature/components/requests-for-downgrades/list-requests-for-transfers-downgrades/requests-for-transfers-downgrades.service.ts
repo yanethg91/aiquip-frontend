@@ -6,11 +6,15 @@ import {
   IServeData,
   ISorting,
 } from '@shared/components/data-grid/component/interface';
-import { IRequestsForTransfersDowngrades } from '@feature/components/requests-for-downgrades/list-requests-for-transfers-downgrades/interfaces/request-for-transfers-downgrades.interface';
+import {
+  ICreateRequestsForTransfersDowngrades,
+  IRequestsForTransfersDowngrades,
+} from '@feature/components/requests-for-downgrades/list-requests-for-transfers-downgrades/interfaces/request-for-transfers-downgrades.interface';
 import { Observable, map } from 'rxjs';
 import { Apollo } from 'apollo-angular';
 import {
   CREATE_REQUEST_FOR_TRANSFER_DOWNGRADE,
+  DELETE_REQUEST_FOR_TRANSFER_DOWNGRADE,
   GET_ALL_REQUESTS_FOR_TRANSFERS_DOWNGRADES,
 } from '@feature/components/requests-for-downgrades/list-requests-for-transfers-downgrades/requests-for-transfers-downgrades.queries';
 
@@ -19,6 +23,7 @@ export class RequestsForTransfersDowngradesService
   implements IServeData<IRequestsForTransfersDowngrades>
 {
   constructor(private apollo: Apollo) {}
+
   findAllPagination(
     skip?: number | undefined,
     take?: number | undefined,
@@ -30,6 +35,22 @@ export class RequestsForTransfersDowngradesService
       skip,
       take,
       sortField,
+      select: [
+        { key: 'requestsForTransfersDowngrades.equipment', alias: 'equipment' },
+        { key: 'requestsForTransfersDowngrades.state', alias: 'state' },
+        {
+          key: 'requestsForTransfersDowngrades.typeOfTransfer',
+          alias: 'typeOfTransfer',
+        },
+        {
+          key: 'requestsForTransfersDowngrades.issuingLegalPerson',
+          alias: 'issuingLegalPerson',
+        },
+        {
+          key: 'requestsForTransfersDowngrades.receivingLegalPerson',
+          alias: 'receivingLegalPerson',
+        },
+      ],
       searchFields,
       orSearchFields,
     };
@@ -60,12 +81,21 @@ export class RequestsForTransfersDowngradesService
   }
 
   createRequestForTransferDowngrade(
-    createInput: IRequestsForTransfersDowngrades,
+    createInput: ICreateRequestsForTransfersDowngrades,
   ) {
     return this.apollo.mutate({
       mutation: CREATE_REQUEST_FOR_TRANSFER_DOWNGRADE,
       variables: {
         input: createInput,
+      },
+    });
+  }
+
+  deleteRequestsForTransfersDowngrades(ids: string[]) {
+    return this.apollo.mutate({
+      mutation: DELETE_REQUEST_FOR_TRANSFER_DOWNGRADE,
+      variables: {
+        ids: ids,
       },
     });
   }

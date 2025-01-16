@@ -31,4 +31,10 @@ export enum GlobalFormInputsMessage {
   DELETE_SUCCESSFUL = 'El (los) elemento(s) ha(n) sido eliminado(s) satisfactoriamente.',
   DELETE_ERROR = 'No se puede(n) eliminar el(los) elemento(s) seleccionado(s) porque está(n) relacionado(s) con otro elemento del sistema.',
   CLOSE_TEXT = 'Cerrar',
+
+  //Bajas
+  TECHNICAL_DOWNGRADE_SUCCESSFUL = 'Solicitud de baja ténica creada satisfactoriamente.',
+  TECHNICAL_DOWNGRADE_ERROR = 'No se pudo crear la solicitud de baja ténica.',
+  TRANSFER_DOWNGRADE_SUCCESSFUL = 'Solicitud de baja por traslado creada satisfactoriamente.',
+  TRANSFER_DOWNGRADE_ERROR = 'No se pudo crear la solicitud de baja por traslado.',
 }

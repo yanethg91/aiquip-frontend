@@ -25,6 +25,7 @@ import {
   FIND_EQUIPMENT_BY_ID,
   REMOVE_EQUIPMENT,
   UPDATE_EQUIPMENT,
+  UPDATE_REQUEST_FOR_TRANSFER_IN_EQUIPMENT,
 } from './inventary-equipment.queries';
 
 @Injectable()
@@ -67,6 +68,26 @@ export class InventaryEquipmentService
         { key: 'equipment.equipmentWheel', alias: 'equipmentWheel' },
         { key: 'equipment.legalPerson', alias: 'legalPerson' },
         { key: 'equipment.depreciation', alias: 'depreciation' },
+        {
+          key: 'equipment.technicalDowngradeRequest',
+          alias: 'technicalDowngradeRequest',
+        },
+        {
+          key: 'technicalDowngradeRequest.state',
+          alias: 'technicalDowngradeRequestState',
+        },
+        {
+          key: 'equipment.transferDowngradeRequest',
+          alias: 'transferDowngradeRequest',
+        },
+        {
+          key: 'transferDowngradeRequest.typeOfTransfer',
+          alias: 'typeOfTransfer',
+        },
+        {
+          key: 'transferDowngradeRequest.state',
+          alias: 'transferDowngradeRequestState',
+        },
       ],
       searchFields,
       orSearchFields,
@@ -268,5 +289,18 @@ export class InventaryEquipmentService
           );
         }),
       );
+  }
+
+  updateRequestForTransferDowngrade(
+    equipmentID: string,
+    downgradeRequestId: string,
+  ) {
+    return this.apollo.mutate({
+      mutation: UPDATE_REQUEST_FOR_TRANSFER_IN_EQUIPMENT,
+      variables: {
+        equipmentID: equipmentID,
+        downgradeRequestId: downgradeRequestId,
+      },
+    });
   }
 }

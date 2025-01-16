@@ -4,6 +4,9 @@ import { IRequestsForTransfersDowngrades } from '@feature/components/requests-fo
 import { RequestsForTransfersDowngradesService } from '../requests-for-transfers-downgrades.service';
 import { SnackBarService } from '@core/components/snack-bar/snack-bar.service';
 import { MatDialog } from '@angular/material/dialog';
+import { DialogBasicComponent } from '@core/components/dialog-basic/dialog-basic.component';
+import { catchError, throwError } from 'rxjs';
+import { GlobalFormInputsMessage } from '@shared/enums/globals-form-messages.enum';
 
 @Component({
   selector: 'ai-list-requests-for-transfers-downgrades',
@@ -11,8 +14,8 @@ import { MatDialog } from '@angular/material/dialog';
   styleUrl: './list-requests-for-transfers-downgrades.component.scss',
 })
 export class ListRequestsForTransfersDowngradesComponent {
-  @ViewChild('tabla')
-  tabla!: DataGridComponent<IRequestsForTransfersDowngrades>;
+  @ViewChild('table')
+  table!: DataGridComponent<IRequestsForTransfersDowngrades>;
 
   data: IRequestsForTransfersDowngrades[] = [];
 
@@ -22,11 +25,45 @@ export class ListRequestsForTransfersDowngradesComponent {
     public dialog: MatDialog,
   ) {}
 
+  //SelectionFunctions
   get dataSelectId(): string[] {
-    return this.tabla?.selection.selected ?? [];
+    return this.table?.selection.selected ?? [];
   }
 
   get hasDataSelected(): boolean {
-    return this.tabla?.selection.hasValue() ?? false;
+    return this.table?.selection.hasValue() ?? false;
+  }
+
+  deleteMany() {
+    const ids = this.table.selection.selected;
+    this.dialog
+      .open(DialogBasicComponent, {
+        data: {
+          value: 1,
+        },
+      })
+      .afterClosed()
+      .subscribe((result: boolean) => {
+        if (result) {
+          this.service
+            .deleteRequestsForTransfersDowngrades(ids)
+            .pipe(
+              catchError((error) => {
+                this.snackBarService?.openSnackBar(
+                  GlobalFormInputsMessage.DELETE_ERROR,
+                  'error',
+                );
+                return throwError(error);
+              }),
+            )
+            .subscribe(() => {
+              this.table.reloadData();
+              this.table.selection.clear();
+              this.snackBarService?.openSnackBar(
+                GlobalFormInputsMessage.DELETE_SUCCESSFUL,
+              );
+            });
+        }
+      });
   }
 }
