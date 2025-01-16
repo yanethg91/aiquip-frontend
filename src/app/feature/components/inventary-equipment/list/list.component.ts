@@ -17,6 +17,7 @@ import { throwError } from 'rxjs';
 import * as pdfMake from 'pdfmake/build/pdfmake';
 import { TDocumentDefinitions } from 'pdfmake/interfaces';
 import { IPaginateOutDTO } from '@shared/components/data-grid/component/interface';
+import {IEquipment} from "@feature/components/inv-eq/interface/equipment.interface";
 
 @Component({
   selector: 'ai-list-equipment',
@@ -59,7 +60,7 @@ export class ListComponent {
       });
   }
 
-  darBaja(row: any): void {
+  darBaja(row: IEquipment): void {
     this.dialog
       .open(UnsubscribeComponent, {
         disableClose: true,
@@ -133,7 +134,6 @@ export class ListComponent {
   }
 
   depreciation(row: any): void {
-    console.log('Abre modal de depreciacion');
     this.dialog
       .open(DepreciationComponent, {
         disableClose: true,

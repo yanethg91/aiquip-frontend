@@ -25,6 +25,8 @@ export class InventaryEquipmentUpdateDto {
   public technicalState?: string; // OBJECT ID
   public legalPerson?: string; // OBJECT ID
   public province?: string; // OBJECT ID
+  public technicalDowngradeRequest?: string | null; // OBJECT ID
+  public transferDowngradeRequest?: string | null; // OBJECT ID
 
   constructor(element?: Partial<IInventaryEquipment>) {
     this.id = element!.id!;
@@ -58,6 +60,12 @@ export class InventaryEquipmentUpdateDto {
     this.legalPerson = element?.legalPerson
       ? element?.legalPerson.id
       : undefined; // Entidad
-    this.province = element?.province ? element?.province.id : undefined; // Pro
+    this.province = element?.province ? element?.province.id : undefined; // Province
+    this.technicalDowngradeRequest = element?.technicalDowngradeRequest
+      ? element?.technicalDowngradeRequest.id
+      : undefined; // Solicitud de baja tecnica
+    this.transferDowngradeRequest = element?.transferDowngradeRequest
+      ? element?.transferDowngradeRequest.id
+      : undefined; // Solicitud de baja por traslado
   }
 }

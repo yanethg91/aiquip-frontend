@@ -28,39 +28,34 @@
     <th colspan="2" class="text-center">D | M | A</th>
   </tr>
   <tr>
-    <th colspan="2" class="text-left">
-      <mat-form-field style="width: 100%;">
-        <mat-label>Fecha</mat-label>
-        <input matInput class="text-center" [matDatepicker]="pi1">
-        <mat-datepicker-toggle matSuffix  [for]="pi1"></mat-datepicker-toggle>
-        <mat-datepicker #pi1></mat-datepicker>
-      </mat-form-field>
+    <th colspan="2">
+      {{ formatedCurrentDate }}
     </th>
   </tr>
   <tr>
     <td colspan="8" class="text-left">1. -EMISOR</td>
   </tr>
   <tr>
-    <td colspan="4" class="text-left">CÓDIGO:</td>
-    <td colspan="4" class="text-left">ENTIDAD:</td>
+    <td colspan="4" class="text-left">CÓDIGO: {{ legalPersonCode }}</td>
+    <td colspan="4" class="text-left">ENTIDAD: {{ legalPerson }}</td>
   </tr>
   <tr>
     <td colspan="4" class="text-left">ORGANISMO:</td>
-    <td colspan="4" class="text-left">PROVINCIA:</td>
+    <td colspan="4" class="text-left">PROVINCIA: {{ province }}</td>
   </tr>
   <tr>
     <td colspan="8" class="text-left">2. -EQUIPO(MAQUINARIA)</td>
   </tr>
   <tr>
-    <td colspan="2" class="text-left">TIPO:</td>
-    <td colspan="2" class="text-left">MARCA:</td>
-    <td colspan="2" class="text-left">MODELO:</td>
-    <td colspan="2" class="text-left">NO-INV:</td>
+    <td colspan="2" class="text-left">TIPO: {{ equipmentType }}</td>
+    <td colspan="2" class="text-left">MARCA: {{ brand }}</td>
+    <td colspan="2" class="text-left">MODELO: {{ model }}</td>
+    <td colspan="2" class="text-left">NO-INV: {{ noInventary }}</td>
   </tr>
   <tr>
-    <td colspan="2" class="text-left">CHAPA:</td>
-    <td colspan="2" class="text-left">SERIE:</td>
-    <td colspan="2" class="text-left">AÑO FABRICACIÓN:</td>
+    <td colspan="2" class="text-left">CHAPA: {{ tuition }}</td>
+    <td colspan="2" class="text-left">SERIE: {{ sNumber }}</td>
+    <td colspan="2" class="text-left">AÑO FABRICACIÓN: {{ manofacturedYear }}</td>
     <td colspan="2" class="text-left">OTROS:</td>
   </tr>
   <tr>
@@ -74,7 +69,7 @@
     <td colspan="2" rowspan="2" class="text-left">
       <mat-form-field style="width: 100%;">
         <mat-label class="required">Inserte el valor</mat-label>
-        <input matInput type="number"/>
+        <input matInput type="number" formControlName="saleValue" name="saleValue"/>
       </mat-form-field>
     </td>
     <td colspan="3" class="text-center">REPOSICIÓN</td>
@@ -84,13 +79,13 @@
     <td colspan="3" class="text-left">
       <mat-form-field style="width: 100%;">
         <mat-label class="required">Inserte el valor</mat-label>
-        <input matInput type="number"/>
+        <input matInput type="number" formControlName="replacement" name="replacement"/>
       </mat-form-field>
     </td>
     <td colspan="3" class="text-left">
       <mat-form-field style="width: 100%;">
         <mat-label class="required">Inserte el valor</mat-label>
-        <input matInput type="number"/>
+        <input matInput type="number" formControlName="capRepair" name="capRepair"/>
       </mat-form-field>
     </td>
   </tr>
@@ -98,14 +93,14 @@
     <td colspan="8" class="text-left">4. -ESTADO TÉCNICO</td>
   </tr>
   <tr>
-    <td colspan="3" class="text-center">BUENO</td>
-    <td colspan="3" class="text-center">REGULAR</td>
-    <td colspan="2" class="text-center">MALO</td>
+    <td colspan="3" class="text-center">BUENO </td>
+    <td colspan="2" class="text-center">REGULAR</td>
+    <td colspan="3" class="text-center">MALO </td>
   </tr>
   <tr>
-    <td colspan="3" class="text-center"></td>
-    <td colspan="3" class="text-center"></td>
-    <td colspan="2" class="text-center"></td>
+    <td colspan="3" class="text-center"> {{ tsG }}</td>
+    <td colspan="2" class="text-center"> {{ tsR }}</td>
+    <td colspan="3" class="text-center">{{ tsB }}</td>
   </tr>
   <tr>
     <td colspan="8" class="text-left">5. -RAZÓN POR LA CUAL SE PROPONE LA VENTA</td>
@@ -114,13 +109,14 @@
     <td colspan="8" class="text-left">
       <mat-form-field style="width: 100%;">
         <mat-label class="required">Inserte razón</mat-label>
-        <input matInput type="text"/>
+        <input matInput type="text" formControlName="reason" name="reason"/>
       </mat-form-field>
     </td>
   </tr>
   <tr>
     <td colspan="8" class="text-left">6. -SOLICITANTES DE LA VENTA</td>
   </tr>
+
   <tr>
     <td colspan="3" class="text-center">NOMBRE Y APELLIDOS</td>
     <td class="text-center">CARGO</td>
@@ -131,14 +127,14 @@
     <td colspan="3" class="text-center">
       <mat-form-field style="width: 100%;">
         <mat-label class="required">Inserte nombre del interesado</mat-label>
-        <input matInput type="text"/>
+        <input matInput type="text" formControlName="applicantDirectorRol" name="applicantDirectorRol"/>
       </mat-form-field>
     </td>
     <td rowspan="2" class="text-center">Director</td>
     <td colspan="3" class="text-left">
       <mat-form-field style="width: 100%;">
         <mat-label class="required">Inserte nombre del interesado</mat-label>
-        <input matInput type="text"/>
+        <input matInput type="text" formControlName="applicantContRol" name="applicantContRol"/>
       </mat-form-field>
     </td>
     <td rowspan="2" class="text-center">Cont-Finz</td>
@@ -151,11 +147,20 @@
     <td colspan="8" class="text-left">7. -ENTIDAD INTERESADA EN COMPRARLO</td>
   </tr>
   <tr>
-    <td colspan="4" class="text-left">CÓDIGO:</td>
+    <td colspan="4" class="text-left">
+      <mat-form-field style="width: 100%;">
+        <mat-label>CÓDIGO:</mat-label>
+        <input matInput [value]="selectedLegalPersonCode" readonly>
+      </mat-form-field>
+    </td>
     <td colspan="4" class="text-left">
       <mat-form-field style="width: 100%;">
         <mat-label class="required">ENTIDAD</mat-label>
-        <input matInput type="text"/>
+        <mat-select (selectionChange)="onLegalPersonSelected($event.value)">
+          <mat-option *ngFor="let legalPerson of legalPeopleList" [value]="legalPerson">
+            {{ legalPerson.name }}
+          </mat-option>
+        </mat-select>
       </mat-form-field>
     </td>
   </tr>
@@ -164,7 +169,11 @@
     <td colspan="4" class="text-left">
       <mat-form-field style="width: 100%;">
         <mat-label class="required">PROVINCIA</mat-label>
-        <input matInput type="text"/>
+        <mat-select (selectionChange)="onProvinceSelected($event.value)">
+          <mat-option *ngFor="let province of provincesList " [value]="province">
+            {{ province.name }}
+          </mat-option>
+        </mat-select>
       </mat-form-field>
     </td>
   </tr>
@@ -178,14 +187,14 @@
     <td colspan="3" class="text-center">
       <mat-form-field style="width: 100%;">
         <mat-label class="required">Inserte nombre del interesado</mat-label>
-        <input matInput type="text"/>
+        <input matInput type="text" formControlName="interestedDirectorRol" name="interestedDirectorRol"/>
       </mat-form-field>
     </td>
     <td rowspan="2" class="text-center">Director</td>
     <td colspan="3" class="text-left">
       <mat-form-field style="width: 100%;">
         <mat-label class="required">Inserte nombre del interesado</mat-label>
-        <input matInput type="text"/>
+        <input matInput type="text" formControlName="interestedContRol" name="interestedContRol"/>
       </mat-form-field>
     </td>
     <td rowspan="2" class="text-center">Cont-Finz</td>
@@ -198,7 +207,7 @@
     <td colspan="2" class="text-left">8. -SOLICITUD</td>
     <td colspan="2" class="text-left">No:</td>
     <td colspan="4" class="text-center">
-      <mat-radio-group aria-labelledby="example-radio-group-label" class="example-radio-group" [(ngModel)]="selectAprov">
+      <mat-radio-group aria-labelledby="example-radio-group-label" class="example-radio-group">
         <mat-radio-button class="example-radio-button" *ngFor="let a of aprov" [value]="a">
           {{a}}
         </mat-radio-button>
