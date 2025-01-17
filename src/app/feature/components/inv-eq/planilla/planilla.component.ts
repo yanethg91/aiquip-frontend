@@ -1,4 +1,7 @@
+import { DragDropModule } from '@angular/cdk/drag-drop';
+import { CommonModule } from '@angular/common';
 import { Component, Inject, OnInit } from '@angular/core';
+import { FlexModule } from '@angular/flex-layout';
 import {
   FormControl,
   FormGroup,
@@ -6,46 +9,43 @@ import {
   ReactiveFormsModule,
   Validators,
 } from '@angular/forms';
-import { FormMaxLengthEnum } from '@shared/enums/form-max-length.enum';
-import { ICreateFormPlanillaInv } from '@shared/interfaces/create-form-inv-eq-planilla';
-import { AiValidators } from '@shared/validators/ai-validators.class';
+import { MatButtonModule } from '@angular/material/button';
+import { MatCardModule } from '@angular/material/card';
+import { MatCheckboxModule } from '@angular/material/checkbox';
 import {
   MAT_DIALOG_DATA,
   MatDialogModule,
   MatDialogRef,
 } from '@angular/material/dialog';
-import { CreateDialogData } from '@shared/interfaces';
-import { CommonModule } from '@angular/common';
 import { MatIconModule } from '@angular/material/icon';
-import { FlexModule } from '@angular/flex-layout';
-import { MatCardModule } from '@angular/material/card';
-import { MatButtonModule } from '@angular/material/button';
 import { MatInputModule } from '@angular/material/input';
-import { DragDropModule } from '@angular/cdk/drag-drop';
-import { TitleComponent } from '@shared/components/title/title.component';
 import { MatRadioModule } from '@angular/material/radio';
-import { MatCheckboxModule } from '@angular/material/checkbox';
-import { InventaryEquipmentService } from '@feature/components/inventary-equipment/inventary-equipment.service';
 import { MatSelectModule } from '@angular/material/select';
+import { BrandService } from '@feature/components/brands/brands.service';
+import { ClasEqService } from '@feature/components/clas-eq/clas-eq.service';
+import { CountryService } from '@feature/components/clas-eq/country.service';
+import { EquipTypesService } from '@feature/components/equip-types/equip-types.service';
+import { GestModelsService } from '@feature/components/gest-models/gest-models.service';
+import { IBatteryData } from '@feature/components/inventary-equipment/interface/battery-data.interface';
+import { IEngineData } from '@feature/components/inventary-equipment/interface/engine-data.interface';
+import { IWheelData } from '@feature/components/inventary-equipment/interface/wheel-data.interface';
+import { InventaryEquipmentService } from '@feature/components/inventary-equipment/inventary-equipment.service';
 import { IPeople } from '@feature/components/people/interfaces/people.interface';
 import { PeopleService } from '@feature/components/people/people.service';
 import { IPaginateOutDTO } from '@shared/components/data-grid/component/interface';
+import { TitleComponent } from '@shared/components/title/title.component';
+import { FormMaxLengthEnum } from '@shared/enums/form-max-length.enum';
+import { CreateDialogData } from '@shared/interfaces';
+import { ICreateFormPlanillaInv } from '@shared/interfaces/create-form-inv-eq-planilla';
+import { AiValidators } from '@shared/validators/ai-validators.class';
 import { Observable } from 'rxjs';
-import { ClasEqService } from '@feature/components/clas-eq/clas-eq.service';
-import { CountryService } from '@feature/components/clas-eq/country.service';
-import { BrandService } from '@feature/components/brands/brands.service';
-import { GestModelsService } from '@feature/components/gest-models/gest-models.service';
-import { EquipTypesService } from '@feature/components/equip-types/equip-types.service';
-import { IEngineData } from '@feature/components/inventary-equipment/interface/engine-data.interface';
-import { IWheelData } from '@feature/components/inventary-equipment/interface/wheel-data.interface';
-import { IBatteryData } from '@feature/components/inventary-equipment/interface/battery-data.interface';
 
 //PDFMake
 import pdfMake from 'pdfmake/build/pdfmake';
 import pdfFonts from 'pdfmake/build/vfs_fonts';
 import { PageSize } from 'pdfmake/interfaces';
 
-pdfMake.vfs = pdfFonts.pdfMake.vfs;
+
 
 @Component({
   selector: 'ai-planilla',
@@ -1000,7 +1000,7 @@ export class PlanillaComponent implements OnInit {
         },
       },
     };
-
+    pdfMake.vfs = pdfFonts.pdfMake.vfs;
     pdfMake.createPdf(docDefinition).open();
   }
 }
