@@ -25,7 +25,7 @@ import {
 } from '@angular/material/dialog';
 import { ICreateFormInvEq } from '@shared/interfaces/create-form- inv-eq';
 import { InvEqService } from '../../inv-eq.service';
-import { MatRadioChange, MatRadioModule } from '@angular/material/radio';
+import { MatRadioModule } from '@angular/material/radio';
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatDatepickerModule } from '@angular/material/datepicker';
 import { MatNativeDateModule } from '@angular/material/core';
@@ -36,13 +36,25 @@ import { IPeople } from '@feature/components/people/interfaces/people.interface'
 import { Observable } from 'rxjs/internal/Observable';
 import { IPaginateOutDTO } from '@shared/components/data-grid/component/interface';
 import { MatSelectModule } from '@angular/material/select';
+import { RequestsForTechnicalDowngradesService } from '@feature/components/requests-for-downgrades/list-requests-for-technical-downgrades/requests-for-technical-downgrades.service';
+import { SnackBarService } from '@core/components/snack-bar/snack-bar.service';
+import { GlobalFormInputsMessage } from '@shared/enums/globals-form-messages.enum';
+import { InventaryEquipmentService } from '@feature/components/inventary-equipment/inventary-equipment.service';
+import { UnsubscribeComponent } from '@feature/components/inv-eq/unsubscribe/unsubscribe.component';
+import { RequestForDowngradeStatesService } from '@feature/components/requests-for-downgrades/request-for-downgrade-states/request-for-downgrade-states.service';
 
 @Component({
   selector: 'ai-inv-eq-dbaja-tecnica',
   templateUrl: './unsubscribe-tecn.component.html',
   styleUrls: ['./_unsubscribe-tecn-theme.scss'],
   standalone: true,
-  providers: [InvEqService, PeopleService],
+  providers: [
+    InvEqService,
+    PeopleService,
+    InventaryEquipmentService,
+    RequestsForTechnicalDowngradesService,
+    RequestForDowngradeStatesService,
+  ],
   imports: [
     CommonModule,
     FormsModule,
@@ -63,12 +75,12 @@ import { MatSelectModule } from '@angular/material/select';
   ],
 })
 export class UnsubscribeTecnComponent implements OnInit {
-  selectAprov?: string;
-  aprov: string[] = ['APROBADA', 'DENEGADA'];
-
   //System-Date
   currentDate: Date;
   formatedCurrentDate: string;
+
+  //Downgrade ID
+  createdTDID: string = '';
 
   //Form
   bajaForm!: FormGroup;
@@ -164,8 +176,14 @@ export class UnsubscribeTecnComponent implements OnInit {
   personPosition1: string = '';
   personPosition2: string = '';
 
+  //RequestForDowngradeState
+  stateID: string = '';
+
   constructor(
     private peopleService: PeopleService,
+    private requestForDowngradeStatesService: RequestForDowngradeStatesService,
+    private techDowngradeService: RequestsForTechnicalDowngradesService,
+    private snackBarService: SnackBarService,
     public dialogRef: MatDialogRef<ICreateFormInvEq>,
     @Inject(MAT_DIALOG_DATA)
     public data: CreateDialogData,
@@ -209,10 +227,12 @@ export class UnsubscribeTecnComponent implements OnInit {
 
   ngOnInit() {
     this.chargeData();
+    this.loadState('Solicitada Empresa');
     this.ts();
   }
 
   chargeData() {
+    console.log(this.data.obj);
     this.equipmentCode = this.data.obj.classifier.code; //Classifier code
     this.equipmentType = this.data.obj.classifier.equipmentType.name; //EquipmentType
     this.equipmentCountry = this.data.obj.classifier.country.name; //Country
@@ -457,6 +477,21 @@ export class UnsubscribeTecnComponent implements OnInit {
     this.dialogRef.close(false);
   }
 
+  loadState(name: string): void {
+    this.requestForDowngradeStatesService.findByName(name).subscribe({
+      next: (response) => {
+        if (response && response.id) {
+          this.stateID = response.id;
+        } else {
+          console.error('Response structure is not as expected:', response);
+        }
+      },
+      error: (error) => {
+        console.error('Estado no encontrado', error);
+      },
+    });
+  }
+
   ts() {
     this.techStates.forEach((caso) => {
       caso.value = this.selectedOption;
@@ -465,9 +500,45 @@ export class UnsubscribeTecnComponent implements OnInit {
   }
 
   accept(): void {
-    //Todo: Hacer aquí la llamada a crear
-    // this.saveTechState();
-    this.ts();
+    this.techDowngradeService
+      .createRequestForTechnicalDowngrade({
+        inventaryNumber: this.data.obj.noInventary.toString(),
+        legalPersonCode: this.data.obj.legalPerson.registryCode,
+        legalPersonName: this.data.obj.legalPerson.name,
+        province: this.data.obj.province.name,
+        requestDate: this.formatedCurrentDate,
+        state: this.stateID,
+        equipment: this.data.obj.id,
+      })
+      .subscribe({
+        next: (res) => {
+          // this.createdTDID = res.data.id;
+          console.log('Res: ', res);
+          console.log('Res.data: ', res.data);
+
+          this.snackBarService.openSnackBar(
+            GlobalFormInputsMessage.TECHNICAL_DOWNGRADE_SUCCESSFUL,
+          );
+          this.dialogRef.close(false);
+        },
+        error: () => {
+          this.snackBarService.openSnackBar(
+            GlobalFormInputsMessage.TECHNICAL_DOWNGRADE_ERROR,
+            'error',
+          );
+        },
+      });
+
+    // this.invEqService.edit({
+    //
+    // });
+
+    // this.invEqService.edit()
+    this.dialogRef.close(false);
+  }
+
+  save(): void {
+    // if(this.data.obj.unsubscribeTech)
     this.dialogRef.close(false);
   }
 }
