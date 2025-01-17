@@ -22,12 +22,6 @@ export const FIND_ALL_PAGINATION_EQUIPMENT = gql`
         price
         weigthG
         observation
-        depreciation {
-          bookValue
-          rateDepreciation
-          accumulatedDepreciation
-          residualValue
-        }
 
         uomPF {
           id
@@ -135,13 +129,151 @@ export const FIND_ALL_PAGINATION_EQUIPMENT = gql`
           name
           address
           titular
+          registryCode
+        }
+
+        technicalDowngradeRequest {
+          id
+          inventaryNumber
+          legalPersonCode
+          legalPersonName
+          province
+          requestDate
+          state {
+            id
+            name
+          }
+        }
+
+        transferDowngradeRequest {
+          id
+          requestNumber
+          saleValue
+          replacement
+          capRepair
+          reason
+          applicantDirectorRol
+          applicantContRol
+          interestedDirectorRol
+          interestedContRol
+          requestDate
+          issuingLegalPerson {
+            id
+            name
+            registryCode
+          }
+          receivingLegalPerson {
+            id
+            name
+            registryCode
+          }
+
+          typeOfTransfer {
+            id
+            name
+          }
+
+          state {
+            id
+            name
+          }
         }
       }
     }
   }
 `;
 
-// export const FIND_ONE_BY_ID_EQUIPMENT = FIND_ALL_PAGINATION_EQUIPMENT;
+export const FIND_ALL_FOR_PRINT = gql`
+  query getEquipment($page: PaginateDTO!) {
+    getEquipment(paginationDto: $page) {
+      items {
+        noInventary
+        tuition
+
+        classifier {
+          code
+
+          equipmentType {
+            name
+            initials
+          }
+
+          brand {
+            name
+          }
+
+          model {
+            name
+          }
+        }
+
+        sNumber
+
+        currentSituation {
+          name
+          initials
+        }
+
+        technicalState {
+          name
+          initials
+        }
+
+        legalPerson {
+          name
+        }
+
+        technicalDowngradeRequest {
+          id
+          inventaryNumber
+          legalPersonCode
+          legalPersonName
+          province
+          requestDate
+          state {
+            id
+            name
+          }
+        }
+
+        transferDowngradeRequest {
+          id
+          requestNumber
+          requestDate
+          saleValue
+          replacement
+          capRepair
+          applicantDirectorRol
+          applicantContRol
+          interestedDirectorRol
+          interestedContRol
+          reason
+          issuingLegalPerson {
+            id
+            name
+          }
+          receivingLegalPerson {
+            id
+            name
+          }
+          province {
+            id
+            name
+          }
+          typeOfTransfer {
+            id
+            name
+          }
+          state {
+            id
+            name
+          }
+        }
+      }
+    }
+  }
+`;
+
 export const FIND_EQUIPMENT_BY_ID = gql`
   query getEquipmentById($id: ID!) {
     getEquipmentById(id: $id) {
@@ -270,6 +402,53 @@ export const FIND_EQUIPMENT_BY_ID = gql`
         address
         titular
       }
+
+      technicalDowngradeRequest {
+        id
+        inventaryNumber
+        legalPersonCode
+        legalPersonName
+        province
+        requestDate
+        state {
+          id
+          name
+        }
+      }
+
+      transferDowngradeRequest {
+        id
+        requestNumber
+        requestDate
+        saleValue
+        replacement
+        capRepair
+        applicantDirectorRol
+        applicantContRol
+        interestedDirectorRol
+        interestedContRol
+        reason
+        issuingLegalPerson {
+          id
+          name
+        }
+        receivingLegalPerson {
+          id
+          name
+        }
+        province {
+          id
+          name
+        }
+        typeOfTransfer {
+          id
+          name
+        }
+        state {
+          id
+          name
+        }
+      }
     }
   }
 `;
@@ -323,6 +502,57 @@ export const FIND_DUPLICATE_PAGINATION_EQUIPMENT = gql`
       items {
         id
       }
+    }
+  }
+`;
+
+export const UPDATE_REQUEST_FOR_TRANSFER_IN_EQUIPMENT = gql`
+  mutation updateRequestForTransferDowngrade(
+    $equipmentID: String!
+    $downgradeRequestId: String!
+  ) {
+    updateRequestForTransferDowngrade(
+      equipmentID: $equipmentID
+      downgradeRequestId: $downgradeRequestId
+    ) {
+      id
+      transferDowngradeRequest {
+        id
+      }
+    }
+  }
+`;
+
+//UnsubscribeTechMutations:
+export const UNSUBSCRIBE_TECH_CREATE = gql`
+  mutation CreateUnsubscribeTech($input: CreateUnsubscribeTechInput!) {
+    createpdateUnsubscribeTech(input: $input) {
+      requestDate
+      approvalDate
+      description
+      technicalParametersBaseEquipment
+      baseParametersOther
+      baseParametersAttachment
+      madeBy
+      approvedBy
+      updatedDate
+      amountMade
+      stoppageDate
+      repairCost
+      technicalEvaluation
+      economicEvaluation
+      commissionConclusions
+      destination
+      commissionPresident
+      presidentDate
+      companyDirector
+      directorDate
+      financialChief
+      financialChiefDate
+      teamManager
+      teamManagerDate
+      reparationEntityDirector
+      reparationEntityDirectorDate
     }
   }
 `;

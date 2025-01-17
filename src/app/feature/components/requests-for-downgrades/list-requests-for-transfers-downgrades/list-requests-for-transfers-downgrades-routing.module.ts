@@ -4,7 +4,10 @@ import { RouterModule, Routes } from '@angular/router';
 const routes: Routes = [
   {
     path: 'list',
-    loadChildren: () => import('./List/list.module').then((m) => m.ListModule),
+    loadChildren: () =>
+      import(
+        '@feature/components/requests-for-downgrades/list-requests-for-transfers-downgrades/list/list-requests-for-transfers-downgrades.module'
+      ).then((m) => m.ListRequestsForTransfersDowngradesModule),
   },
   { path: '', redirectTo: 'list', pathMatch: 'full' },
 ];

@@ -74,6 +74,7 @@ export class EditComponent
 
   chargeData(): Promise<void> {
     return new Promise((resolve) => {
+      console.log('this.page', this.page);
       this.service
         .findAllPagination(
           this.page.skip,
@@ -85,6 +86,7 @@ export class EditComponent
         .subscribe((data) => {
           const equipmentData = data.items[0];
           if (equipmentData) {
+            console.log('Serial number', equipmentData.sNumber);
             const newData: IInventaryEquipment = {
               id: equipmentData.id,
               noInventary: equipmentData.noInventary,
@@ -92,7 +94,10 @@ export class EditComponent
               original: equipmentData.original,
               vin: equipmentData.vin,
               tuition: equipmentData.tuition,
-              sNumber: equipmentData.sNumber,
+              sNumber:
+                equipmentData.sNumber == null
+                  ? undefined
+                  : equipmentData.sNumber,
               fundamental: equipmentData.fundamental,
               uomPF: equipmentData.uomPF,
               manofactureYear: equipmentData.manofactureYear,
@@ -106,22 +111,17 @@ export class EditComponent
               uomWG: equipmentData.uomWG,
               initialValue: equipmentData.initialValue,
               observation: equipmentData.observation,
-              // sNumberE: equipmentData.sNumberE,
-              brandModelE: equipmentData.brandModelE,
-              // power: equipmentData.power,
-              // powerUom: equipmentData.powerUom,
-              // extent: equipmentData.extent,
-              // rin: equipmentData.rin,
-              // quantityT: equipmentData.quantityT,
-              // voltage: equipmentData.voltage,
-              // amperage: equipmentData.amperage,
-              // quantityB: equipmentData.quantityB,
+              // brandModelE: equipmentData.brandModelE,
               currentSituation: equipmentData.currentSituation,
               technicalState: equipmentData.technicalState,
               legalPerson: equipmentData.legalPerson,
               province: equipmentData.province,
+              equipmentBattery: equipmentData.equipmentBattery,
+              equipmentEngine: equipmentData.equipmentEngine,
+              equipmentWheel: equipmentData.equipmentWheel,
             };
 
+            console.log('Data a editar: ', equipmentData);
             this.formPresenter.fillData(newData);
 
             this.batteryService.filData(equipmentData.equipmentBattery ?? []);
@@ -156,6 +156,10 @@ export class EditComponent
       .subscribe({
         next: () => {
           this.dialogRef.close(true);
+          this.snackBarService.openSnackBar(
+            SnackBarMessageEnum.UPDATE_SUCCESSFUL,
+            'success',
+          );
         },
         error: () => {
           this.snackBarService.openSnackBar(
@@ -164,21 +168,5 @@ export class EditComponent
           );
         },
       });
-    // this.service
-    //   .edit({
-    //     id: this.id,
-    //     ...this.formPresenter.equipmentDataForm,
-    //   })
-    //   .subscribe({
-    //     next: () => {
-    //       this.dialogRef.close(true);
-    //     },
-    //     error: () => {
-    //       this.snackBarService.openSnackBar(
-    //         SnackBarMessageEnum.UPDATE_ERROR,
-    //         'error',
-    //       );
-    //     },
-    //   });
   }
 }

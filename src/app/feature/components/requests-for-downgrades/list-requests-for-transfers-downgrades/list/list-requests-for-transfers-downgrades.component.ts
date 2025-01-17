@@ -1,0 +1,69 @@
+import { Component, ViewChild } from '@angular/core';
+import { DataGridComponent } from '@shared/components/data-grid/component/data-grid.component';
+import { IRequestsForTransfersDowngrades } from '@feature/components/requests-for-downgrades/list-requests-for-transfers-downgrades/interfaces/request-for-transfers-downgrades.interface';
+import { RequestsForTransfersDowngradesService } from '../requests-for-transfers-downgrades.service';
+import { SnackBarService } from '@core/components/snack-bar/snack-bar.service';
+import { MatDialog } from '@angular/material/dialog';
+import { DialogBasicComponent } from '@core/components/dialog-basic/dialog-basic.component';
+import { catchError, throwError } from 'rxjs';
+import { GlobalFormInputsMessage } from '@shared/enums/globals-form-messages.enum';
+
+@Component({
+  selector: 'ai-list-requests-for-transfers-downgrades',
+  templateUrl: './list-requests-for-transfers-downgrades.component.html',
+  styleUrl: './list-requests-for-transfers-downgrades.component.scss',
+})
+export class ListRequestsForTransfersDowngradesComponent {
+  @ViewChild('table')
+  table!: DataGridComponent<IRequestsForTransfersDowngrades>;
+
+  data: IRequestsForTransfersDowngrades[] = [];
+
+  constructor(
+    public service: RequestsForTransfersDowngradesService,
+    private snackBarService: SnackBarService,
+    public dialog: MatDialog,
+  ) {}
+
+  //SelectionFunctions
+  get dataSelectId(): string[] {
+    return this.table?.selection.selected ?? [];
+  }
+
+  get hasDataSelected(): boolean {
+    return this.table?.selection.hasValue() ?? false;
+  }
+
+  deleteMany() {
+    const ids = this.table.selection.selected;
+    this.dialog
+      .open(DialogBasicComponent, {
+        data: {
+          value: 1,
+        },
+      })
+      .afterClosed()
+      .subscribe((result: boolean) => {
+        if (result) {
+          this.service
+            .deleteRequestsForTransfersDowngrades(ids)
+            .pipe(
+              catchError((error) => {
+                this.snackBarService?.openSnackBar(
+                  GlobalFormInputsMessage.DELETE_ERROR,
+                  'error',
+                );
+                return throwError(error);
+              }),
+            )
+            .subscribe(() => {
+              this.table.reloadData();
+              this.table.selection.clear();
+              this.snackBarService?.openSnackBar(
+                GlobalFormInputsMessage.DELETE_SUCCESSFUL,
+              );
+            });
+        }
+      });
+  }
+}

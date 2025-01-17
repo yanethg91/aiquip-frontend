@@ -17,20 +17,22 @@ import {
   MatDialogRef,
 } from '@angular/material/dialog';
 import { ICreateFormInvEq } from '@shared/interfaces/create-form- inv-eq';
-import { InvEqService } from '../inv-eq.service';
 
 import { UnsubscribeUebComponent } from './unsubscribe-tranfer-ueb/unsubscribe-tranfer-ueb.component';
 import { UnsubscribeSameOsdeComponent } from './unsubscribe-tranfer-same-osde/unsubscribe-tranfer-same-osde.component';
 import { UnsubscribeTranferAnotherOsdeComponent } from './unsubscribe-tranfer-another-osde/unsubscribe-tranfer-another-osde.component';
 import { UnsubscribeTranferExternalCompanyComponent } from './unsubscribe-tranfer-external-company/unsubscribe-tranfer-external-company.component';
 import { UnsubscribeTecnComponent } from './unsubscribe-tecn/unsubscribe-tecn.component';
+import { InventaryEquipmentService } from '@feature/components/inventary-equipment/inventary-equipment.service';
+import { SnackBarService } from '@core/components/snack-bar/snack-bar.service';
+import { IEquipment } from '@feature/components/inv-eq/interface/equipment.interface';
 
 @Component({
   selector: 'ai-inv-eq-dbaja',
   templateUrl: './unsubscribe.component.html',
   styleUrls: ['./unsubscribe.component.scss'],
   standalone: true,
-  providers: [InvEqService],
+  providers: [InventaryEquipmentService],
   imports: [
     CommonModule,
     FormsModule,
@@ -48,6 +50,7 @@ import { UnsubscribeTecnComponent } from './unsubscribe-tecn/unsubscribe-tecn.co
 })
 export class UnsubscribeComponent {
   selectTbaja?: string;
+  equipmenteSelectedData!: IEquipment;
 
   tbajas: string[] = [
     'Baja técnica',
@@ -58,83 +61,94 @@ export class UnsubscribeComponent {
   ];
 
   constructor(
-    private service: InvEqService,
     public dialogRef: MatDialogRef<ICreateFormInvEq>,
+    private snackBarService: SnackBarService,
     @Inject(MAT_DIALOG_DATA)
     public data: CreateDialogData,
     public dialog: MatDialog,
-  ) {
-    console.log('Esta es la data:', data);
-  }
+  ) {}
 
   cancel(): void {
     this.dialogRef.close(false);
   }
 
   accept(selected: unknown): void {
-    //Todo: Hacer aquí la llamada a crear
-    this.dialogRef.close(false);
+    //Validando si ya tiene una baja asociada
+    if (
+      this.data.obj.technicalDowngradeRequest != null ||
+      this.data.obj.transferDowngradeRequest != null
+    ) {
+      this.snackBarService.openSnackBar(
+        'Ese equipo ya tiene una solicitud de baja asociada',
+        'error',
+      );
+    } else {
+      this.dialogRef.close(false);
 
-    if (selected == this.tbajas[0]) {
-      this.dialog
-        .open(UnsubscribeTecnComponent, {
-          disableClose: true,
-          width: '1200px',
-        })
-        .afterClosed()
-        .subscribe((result: boolean) => {
-          console.log(result);
-        });
-    }
+      if (selected == this.tbajas[0]) {
+        this.dialog
+          .open(UnsubscribeTecnComponent, {
+            disableClose: true,
+            width: '1200px',
+            data: this.data,
+          })
+          .afterClosed()
+          .subscribe((result: boolean) => {
+            console.log(result);
+          });
+      }
 
-    if (selected == this.tbajas[1]) {
-      this.dialog
-        .open(UnsubscribeTranferExternalCompanyComponent, {
-          disableClose: true,
-          width: '1200px',
-        })
-        .afterClosed()
-        .subscribe((result: boolean) => {
-          console.log(result);
-        });
-    }
+      if (selected == this.tbajas[1]) {
+        this.dialog
+          .open(UnsubscribeTranferExternalCompanyComponent, {
+            disableClose: true,
+            width: '1200px',
+            data: this.data,
+          })
+          .afterClosed()
+          .subscribe((result: boolean) => {
+            console.log(result);
+          });
+      }
 
-    if (selected == this.tbajas[2]) {
-      this.dialog
-        .open(UnsubscribeTranferAnotherOsdeComponent, {
-          disableClose: true,
-          width: '1200px',
-        })
-        .afterClosed()
-        .subscribe((result: boolean) => {
-          console.log(result);
-        });
-    }
+      if (selected == this.tbajas[2]) {
+        this.dialog
+          .open(UnsubscribeTranferAnotherOsdeComponent, {
+            disableClose: true,
+            width: '1200px',
+            data: this.data,
+          })
+          .afterClosed()
+          .subscribe((result: boolean) => {
+            console.log(result);
+          });
+      }
 
-    if (selected == this.tbajas[3]) {
-      this.dialog
-        .open(UnsubscribeSameOsdeComponent, {
-          disableClose: true,
-          width: '1200px',
-        })
-        .afterClosed()
-        .subscribe((result: boolean) => {
-          console.log(result);
-        });
-    }
+      if (selected == this.tbajas[3]) {
+        this.dialog
+          .open(UnsubscribeSameOsdeComponent, {
+            disableClose: true,
+            width: '1200px',
+            data: this.data,
+          })
+          .afterClosed()
+          .subscribe((result: boolean) => {
+            console.log(result);
+          });
+      }
 
-    if (selected == this.tbajas[4]) {
-      this.dialog
-        .open(UnsubscribeUebComponent, {
-          disableClose: true,
-          width: '1200px',
-        })
-        .afterClosed()
-        .subscribe((result: boolean) => {
-          console.log(result);
-        });
+      if (selected == this.tbajas[4]) {
+        this.dialog
+          .open(UnsubscribeUebComponent, {
+            disableClose: true,
+            width: '1200px',
+            data: this.data,
+          })
+          .afterClosed()
+          .subscribe((result: boolean) => {
+            console.log(result);
+          });
+      }
     }
   }
-
-  /* Hacer un metodo que valide que el nombre y las siglas solo contienen letras */
 }

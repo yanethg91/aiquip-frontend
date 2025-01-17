@@ -48,9 +48,11 @@ import { InventaryEquipmentCreateDto } from '../class/inventary-equipment-create
 import { IInventaryEquipment } from '../interface/inventary-equipment.interface';
 import { ILegalPerson } from '@shared/interfaces/legalPerson.interface';
 import { LegalPersonService } from '@shared/services/legalPerson.service';
+import { AllowedOperation } from '@shared/components/data-grid/component/enum/paginate-operator.enum';
 
 @Injectable()
 export class ModalPresenter extends FormGroup<ICreateFormEquipment> {
+  //Classifier
   fieldValueC = '';
   classifierDataSource: IDatasourceAC<IPaginateOutDTO<IClasEq>> | undefined;
 
@@ -86,11 +88,10 @@ export class ModalPresenter extends FormGroup<ICreateFormEquipment> {
   provinceFields = ['province.name'];
   provinceFieldValue = '';
 
-  // UOM 1
-  uomDataSource: IDatasourceAC<IPaginateOutDTO<IUOM>> | undefined;
-  uomBaseFields = ['uom.name'];
-
   // UOM
+  uomDataSource: IDatasourceAC<IPaginateOutDTO<IUOM>> | undefined;
+  uomMassDataSource: IDatasourceAC<IPaginateOutDTO<IUOM>> | undefined;
+  uomBaseFields = ['uom.name'];
   uomBaseFieldValue = '';
   uomNetWeightFieldValue = '';
   uomGrossWeightFieldValue = '';
@@ -159,64 +160,107 @@ export class ModalPresenter extends FormGroup<ICreateFormEquipment> {
           validators: [AiValidators.isObjectValidator],
         }),
 
-        noInventary: new ENoIControl(), // Numero de inventario
-        tuition: new ETuitionControl(), // Matricula
-        manofactureYear: new EManofactureControl(), // Año de referencia
-        startUp: new EStartUpControl(), // año de puesta en marcha
+        // Numero de inventario
+        noInventary: new ENoIControl(),
+
+        // Matricula
+        tuition: new ETuitionControl(),
+
+        // Año de referencia
+        manofactureYear: new EManofactureControl(),
+
+        // Año de puesta en marcha
+        startUp: new EStartUpControl(),
+
+        //Valor inicial
         initialValue: new EInitialValueControl(),
-        vin: new EVinControl(), // VIN
-        sNumber: new ESNumberControl(), // número de serie
+
+        //VIN
+        vin: new EVinControl(),
+
+        // Número de serie
+        sNumber: new ESNumberControl(),
+
+        //Situación actual
         currentSituation: new FormControl<IActSit | undefined>(undefined, {
           nonNullable: true,
           validators: [
             AiValidators.isObjectValidator,
             AiValidators.isAutoCompleteRequired,
           ],
-        }), // situacion actual
-        adqValue: new EAdqValueControl(), // valor de adquisición
-        price: new EPriceControl(), // Precio
-        original: new EOriginalControl(), // Original
-        fundamental: new EFundamentalControl(), // parámetro fundamental
+        }),
+
+        // Valor de adquisición
+        adqValue: new EAdqValueControl(),
+
+        // Precio
+        price: new EPriceControl(),
+
+        // Original
+        original: new EOriginalControl(),
+
+        // Parámetro fundamental
+        fundamental: new EFundamentalControl(),
+
+        // Estado técnico
         technicalState: new FormControl<ITechStates | undefined>(undefined, {
           nonNullable: true,
           validators: [
             AiValidators.isObjectValidator,
             AiValidators.isAutoCompleteRequired,
           ],
-        }), // estado técnico
-        weigth: new EWeigthControl(), // Peso neto
-        weigthG: new EWeigthGControl(), // Peso bruto
-        useLife: new EUseLifeControl(), // vida util
+        }),
+
+        // Peso neto
+        weigth: new EWeigthControl(),
+
+        // Peso bruto
+        weigthG: new EWeigthGControl(),
+
+        // vida util
+        useLife: new EUseLifeControl(),
+
+        // UM de peso neto
         uomW: new FormControl<IUOM | undefined>(undefined, {
           nonNullable: true,
           validators: [
             AiValidators.isObjectValidator,
             AiValidators.isAutoCompleteRequired,
           ],
-        }), // UM de peso
+        }),
+
+        // Provincia
         province: new FormControl<IProvince | undefined>(undefined, {
           nonNullable: true,
           validators: [
             AiValidators.isObjectValidator,
             AiValidators.isAutoCompleteRequired,
           ],
-        }), // Provincia
+        }),
+
+        // UM de parámetro fundamental
         uomPF: new FormControl<IUOM | undefined>(undefined, {
           nonNullable: true,
           validators: [],
-        }), // UM de provincia
+        }),
+
+        // UM de peso bruto
         uomWG: new FormControl<IUOM | undefined>(undefined, {
           nonNullable: true,
           validators: [],
-        }), // UM de peso goma
-        observation: new EObservationControl(), // Observaciones
+        }),
+
+        //Observaciones
+        observation: new EObservationControl(),
+
+        //Entidad
         legalPerson: new FormControl<ILegalPerson | undefined>(undefined, {
           nonNullable: true,
           validators: [
             AiValidators.isObjectValidator,
             AiValidators.isAutoCompleteRequired,
           ],
-        }), // legalPerson
+        }),
       },
       {
         validators: AiValidators.checkDatesDifference(
@@ -230,6 +274,7 @@ export class ModalPresenter extends FormGroup<ICreateFormEquipment> {
     this.loadTechnicalState();
     this.loadProvince();
     this.loadUom();
+    this.loadMassUom();
     this.loadTypeMotor();
     this.loadLegalPerson();
   }
@@ -239,34 +284,37 @@ export class ModalPresenter extends FormGroup<ICreateFormEquipment> {
   }
 
   fillData(data: IInventaryEquipment): void {
+    console.log('Esta es mi data cargada', data);
     this.controls['currentSituation'].setValue(data.currentSituation);
-    this.controls['technicalState'].patchValue(data.technicalState);
-    this.controls['uomW'].patchValue(data.uomW);
-    this.controls['province'].patchValue(data.province);
-    this.controls['uomPF'].patchValue(data.uomPF);
-    this.controls['uomWG'].patchValue(data.uomWG);
-    this.controls['original'].patchValue(data.original);
+    this.controls['technicalState'].setValue(data.technicalState);
+    this.controls['province'].setValue(data.province);
+    this.controls['uomPF'].setValue(data.uomPF);
+    this.controls['uomW'].setValue(data.uomW);
+    this.controls['uomWG'].setValue(data.uomWG);
+    this.controls['original'].setValue(data.original);
 
-    this.loadSecond(data);
     this.loadFirst(data);
+    this.loadSecond(data);
     this.loadThird(data);
 
-    this.controls['tuition'].patchValue(data.tuition);
+    this.controls['tuition'].setValue(data.tuition);
 
-    this.controls['startUp'].patchValue(data.startUp);
-    this.controls['adqValue'].patchValue(data.adqValue);
+    this.controls['startUp'].setValue(data.startUp);
+    this.controls['adqValue'].setValue(data.adqValue);
 
     this.controls['initialValue'].setValue(data.initialValue);
 
-    this.controls['sNumber'].patchValue(data.sNumber);
+    if (data.sNumber != null) {
+      this.controls['sNumber'].setValue(data.sNumber);
+    }
 
-    this.controls['observation'].patchValue(data.observation);
-    this.controls['legalPerson'].patchValue(data.legalPerson);
+    this.controls['observation'].setValue(data.observation);
+    this.controls['legalPerson'].setValue(data.legalPerson);
   }
 
   loadFirst(data: IInventaryEquipment) {
-    this.controls['classifier'].patchValue(data.classifier);
-    this.controls['noInventary'].patchValue(data.noInventary);
+    this.controls['classifier'].setValue(data.classifier);
+    this.controls['noInventary'].setValue(data.noInventary);
   }
 
   loadSecond(data: IInventaryEquipment) {
@@ -275,11 +323,11 @@ export class ModalPresenter extends FormGroup<ICreateFormEquipment> {
   }
 
   loadThird(data: IInventaryEquipment) {
-    this.controls['manofactureYear'].patchValue(data.manofactureYear);
-    this.controls['vin'].patchValue(data.vin);
-    this.controls['useLife'].patchValue(data.useLife);
-    this.controls['weigth'].patchValue(data.weigth);
-    this.controls['weigthG'].patchValue(data.weigthG);
+    this.controls['manofactureYear'].setValue(data.manofactureYear);
+    this.controls['vin'].setValue(data.vin);
+    this.controls['useLife'].setValue(data.useLife);
+    this.controls['weigth'].setValue(data.weigth);
+    this.controls['weigthG'].setValue(data.weigthG);
   }
 
   bruteForceFormClean() {}
@@ -346,6 +394,26 @@ export class ModalPresenter extends FormGroup<ICreateFormEquipment> {
   loadUom() {
     this.uomDataSource = {
       load: (options: IPaginateDTO) => {
+        return this.uomService.findAllPagination(
+          options.skip,
+          options.take,
+          options.sortField,
+          options.orSearchFields,
+        );
+      },
+    };
+  }
+
+  loadMassUom() {
+    this.uomMassDataSource = {
+      load: (options: IPaginateDTO) => {
+        const filter = {
+          field: 'uomType.id',
+          operation: 'IN' as AllowedOperation,
+          values: ['68427b3c-660b-45f9-98b7-ee43f9fa8310'],
+        };
+        options.orSearchFields?.push(filter);
+
         return this.uomService.findAllPagination(
           options.skip,
           options.take,

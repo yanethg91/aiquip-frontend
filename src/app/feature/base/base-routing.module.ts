@@ -1,7 +1,6 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import { BaseComponent } from './base.component';
-import { ReportUnsuscribeRequestModule } from '@feature/components/reports/report-unsuscribe-request/report-unsuscribe-request.module';
 
 const routes: Routes = [
   {
@@ -255,12 +254,25 @@ const routes: Routes = [
           },
         ],
       },
+
       {
-        path: 'requests-for-transfers-downgrades',
-        loadChildren: () =>
-          import(
-            '../components/list-requests-for-transfers-downgrades/list-requests-for-transfers-downgrades.module'
-          ).then((m) => m.ListRequestsForTransfersDowngradesModule),
+        path: 'unsubscribe-requests',
+        children: [
+          {
+            path: 'unsubscribe-tech-requests',
+            loadChildren: () =>
+              import(
+                '../components/unsubscribes-requests/unsubscribes-tech-requests/unsubscribe-tech-requests.module'
+              ).then((m) => m.UnsubscribeTechRequestsModule),
+          },
+          {
+            path: 'requests-for-transfers-downgrades',
+            loadChildren: () =>
+              import(
+                '../components/list-requests-for-transfers-downgrades/list-requests-for-transfers-downgrades.module'
+              ).then((m) => m.ListRequestsForTransfersDowngradesModule),
+          },
+        ],
       },
     ],
   },

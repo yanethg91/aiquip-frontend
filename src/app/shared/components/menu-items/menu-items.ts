@@ -114,6 +114,22 @@ export class MenuItems {
         {
           displayName: 'Solicitudes de baja',
           route: '',
+          children: [
+            {
+              displayName: 'Solicitudes de bajas por traslado',
+              route:
+                'requests-for-downgrades/requests-for-transfers-downgrades',
+            },
+            {
+              displayName: 'Solicitudes de bajas técnicas',
+              route:
+                'requests-for-downgrades/requests-for-technical-downgrades',
+            },
+            {
+              displayName: 'Solicitudes de bajas aprobadas',
+              route: 'requests-for-downgrades/',
+            },
+          ],
         },
         {
           displayName: 'Reportes',
@@ -126,51 +142,6 @@ export class MenuItems {
               displayName: 'Reportes de inventario',
               route: 'reports/inv-reports',
             },
-            // {
-            //   displayName: 'Tabla 406',
-            //   route: 'reports/report406',
-            // },
-            // {
-            //   displayName: 'Tabla 411',
-            //   route: 'reports/report411',
-            // },
-            // {
-            //   displayName: 'Tabla 415',
-            //   route: 'reports/report415',
-            // },
-            // {
-            //   displayName: 'Equipos por entidad y marca',
-            //   route: 'reports/reportEntityAndBrand',
-            // },
-            // {
-            //   displayName: 'Equipos sin No. Serie',
-            //   route: 'reports/report-equipment-without-serial-number',
-            // },
-            // {
-            //   displayName: 'Equipos sin matrícula',
-            //   route: 'reports/report-unregistered-equipment',
-            // },
-            // {
-            //   displayName: 'Equipos con matrícula repetida',
-            //   route: 'reports/report110',
-            // },
-            // {
-            //   displayName: 'Listado de depreciación de equipos',
-            //   route: 'reports/report-depreciation',
-            // },
-            // {
-            //   displayName: 'Equipos por tipo de maquinaria',
-            //   route: 'reports/report-equipments-by-engine-type',
-            // },
-            // {
-            //   displayName: 'Equipos con motor sin núm. de serie',
-            //   route:
-            //     'reports/report-equipments-with-engine-without-serial-number',
-            // },
-            // {
-            //   displayName: 'Solicitud de bajas y traslados atrasados',
-            //   route: 'reports/report-unsuscribe-request',
-            // },
           ],
         },
       ],

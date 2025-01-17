@@ -7,6 +7,9 @@ import { IBatteryData } from './battery-data.interface';
 import { IEngineData } from './engine-data.interface';
 import { IWheelData } from './wheel-data.interface';
 import { ILegalPerson } from '@shared/interfaces/legalPerson.interface';
+import { IUnsubscribeTech } from '@shared/interfaces/unsubscribeTech.interface';
+import { IRequestsForTechnicalDowngrades } from '@feature/components/requests-for-downgrades/list-requests-for-technical-downgrades/interfaces/requests-for-technical-downgrades.interface';
+import { IRequestsForTransfersDowngrades } from '@feature/components/requests-for-downgrades/list-requests-for-transfers-downgrades/interfaces/request-for-transfers-downgrades.interface';
 
 export interface IInventaryEquipment {
   readonly id: string;
@@ -15,9 +18,9 @@ export interface IInventaryEquipment {
   readonly original: boolean;
   readonly vin: string;
   readonly tuition: string;
-  readonly sNumber: string;
+  readonly sNumber: string | undefined;
   readonly fundamental?: number;
-  readonly uomPF?: IUOM;
+  readonly uomPF: IUOM;
   readonly manofactureYear: number;
   readonly startUp: number;
   readonly adqValue: number;
@@ -30,15 +33,7 @@ export interface IInventaryEquipment {
   readonly uomWG: IUOM;
   readonly observation: string;
   readonly sNumberE?: string;
-  readonly brandModelE?: string;
-  // readonly power?: number;
-  // readonly powerUom?: IUOM;
-  // readonly extent?: string;
-  // readonly rin?: number;
-  // readonly quantityT?: number;
-  // readonly voltage?: number;
-  // readonly amperage?: number;
-  // readonly quantityB?: number;
+  // readonly brandModelE?: string;
   readonly currentSituation: IActSit;
   readonly technicalState: ITechStates;
   readonly legalPerson?: ILegalPerson;
@@ -46,4 +41,6 @@ export interface IInventaryEquipment {
   readonly equipmentBattery?: IBatteryData[];
   readonly equipmentEngine?: IEngineData[];
   readonly equipmentWheel?: IWheelData[];
+  readonly technicalDowngradeRequest?: IRequestsForTechnicalDowngrades;
+  readonly transferDowngradeRequest?: IRequestsForTransfersDowngrades;
 }

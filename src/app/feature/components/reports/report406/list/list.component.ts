@@ -127,7 +127,7 @@ export class ListComponent implements OnInit {
               currentSituation: 'Sin datos',
               legalPerson: 'Sin datos',
               depreciation: 'Sin datos',
-              codeReeup: 'Sin datos',
+              registryCode: 'Sin datos',
               entity: 'Sin datos',
               organism: 'Sin datos',
             });
