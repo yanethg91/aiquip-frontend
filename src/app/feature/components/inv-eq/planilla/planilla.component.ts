@@ -45,8 +45,6 @@ import pdfMake from 'pdfmake/build/pdfmake';
 import pdfFonts from 'pdfmake/build/vfs_fonts';
 import { PageSize } from 'pdfmake/interfaces';
 
-
-
 @Component({
   selector: 'ai-planilla',
   templateUrl: './planilla.component.html',
