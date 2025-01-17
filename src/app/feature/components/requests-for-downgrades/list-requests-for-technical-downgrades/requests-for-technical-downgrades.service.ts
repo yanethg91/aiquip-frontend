@@ -6,12 +6,15 @@ import {
   IServeData,
   ISorting,
 } from '@shared/components/data-grid/component/interface';
-import { map, Observable, take } from 'rxjs';
+import { map, Observable } from 'rxjs';
 import { Apollo } from 'apollo-angular';
-import { SnackBarService } from '@core/components/snack-bar/snack-bar.service';
-import { IRequestsForTechnicalDowngrades } from '@feature/components/requests-for-downgrades/list-requests-for-technical-downgrades/interfaces/requests-for-technical-downgrades.interface';
+import {
+  ICreateRequestsForTechnicalDowngrades,
+  IRequestsForTechnicalDowngrades,
+} from '@feature/components/requests-for-downgrades/list-requests-for-technical-downgrades/interfaces/requests-for-technical-downgrades.interface';
 import {
   CREATE_REQUEST_FOR_TECHNICAL_DOWNGRADE,
+  DELETE_REQUEST_FOR_TECHNICAL_DOWNGRADE,
   GET_ALL_REQUESTS_FOR_TECHNICAL_DOWNGRADES,
 } from '@feature/components/requests-for-downgrades/list-requests-for-technical-downgrades/requests-for-technical-downgrades.queries';
 
@@ -19,10 +22,7 @@ import {
 export class RequestsForTechnicalDowngradesService
   implements IServeData<IRequestsForTechnicalDowngrades>
 {
-  constructor(
-    private apollo: Apollo,
-    private readonly snackBarService: SnackBarService,
-  ) {}
+  constructor(private apollo: Apollo) {}
 
   findAllPagination(
     skip?: number,
@@ -35,10 +35,13 @@ export class RequestsForTechnicalDowngradesService
       skip,
       take,
       sortField,
+      select: [
+        { key: 'requestsForTechnicalDowngrades.equipment', alias: 'equipment' },
+        { key: 'requestsForTechnicalDowngrades.state', alias: 'state' },
+      ],
       searchFields,
       orSearchFields,
     };
-
     return this.getRequestsForTechnicalDowngrades(page);
   }
 
@@ -66,12 +69,21 @@ export class RequestsForTechnicalDowngradesService
   }
 
   createRequestForTechnicalDowngrade(
-    createInput: IRequestsForTechnicalDowngrades,
+    createInput: ICreateRequestsForTechnicalDowngrades,
   ) {
     return this.apollo.mutate({
       mutation: CREATE_REQUEST_FOR_TECHNICAL_DOWNGRADE,
       variables: {
         input: createInput,
+      },
+    });
+  }
+
+  deleteRequestsForTechnicalDowngrades(ids: string[]) {
+    return this.apollo.mutate({
+      mutation: DELETE_REQUEST_FOR_TECHNICAL_DOWNGRADE,
+      variables: {
+        ids: ids,
       },
     });
   }

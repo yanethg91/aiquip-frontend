@@ -117,7 +117,7 @@ export class ListComponent {
   }
 
   depreciation(): void {
-    console.log('Abre modal de depreciacion');
+    console.log('openDialog button');
     this.dialog
       .open(DepreciationComponent, {
         disableClose: true,

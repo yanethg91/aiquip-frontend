@@ -11,7 +11,13 @@ export const GET_ALL_REQUESTS_FOR_TECHNICAL_DOWNGRADES = gql`
         legalPersonName
         province
         requestDate
-        state
+        state {
+          id
+          name
+        }
+        equipment {
+          id
+        }
       }
     }
   }
@@ -30,7 +36,19 @@ export const CREATE_REQUEST_FOR_TECHNICAL_DOWNGRADE = gql`
       legalPersonName
       province
       requestDate
-      state
+      state {
+        id
+        name
+      }
+      equipment {
+        id
+      }
     }
+  }
+`;
+
+export const DELETE_REQUEST_FOR_TECHNICAL_DOWNGRADE = gql`
+  mutation removeRequestsForTechnicalDowngrades($ids: [String!]!) {
+    removeRequestsForTechnicalDowngrades(ids: $ids)
   }
 `;

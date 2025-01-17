@@ -6,4 +6,15 @@ export interface IRequestsForTechnicalDowngrades {
   readonly province: string;
   readonly requestDate: string;
   readonly state: string;
+  readonly equipment: string;
+}
+
+export interface ICreateRequestsForTechnicalDowngrades {
+  inventaryNumber: string;
+  legalPersonCode: string;
+  legalPersonName: string;
+  province: string;
+  requestDate: string;
+  state: string;
+  equipment: string;
 }
