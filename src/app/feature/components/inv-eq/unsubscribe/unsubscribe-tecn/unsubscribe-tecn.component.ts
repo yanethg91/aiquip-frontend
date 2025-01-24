@@ -87,9 +87,6 @@ export class UnsubscribeTecnComponent implements OnInit {
   //Downgrade ID
   createdTDID: string = '';
 
-  //Downgrade ID
-  createdTDID: string = '';
-
   //Form
   bajaForm!: FormGroup;
   selectedOption!: string;
