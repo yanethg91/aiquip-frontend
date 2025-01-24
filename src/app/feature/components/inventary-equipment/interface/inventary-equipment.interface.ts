@@ -7,8 +7,7 @@ import { IBatteryData } from './battery-data.interface';
 import { IEngineData } from './engine-data.interface';
 import { IWheelData } from './wheel-data.interface';
 import { ILegalPerson } from '@shared/interfaces/legalPerson.interface';
-import { IUnsubscribeTech } from '@shared/interfaces/unsubscribeTech.interface';
-import { IRequestsForTechnicalDowngrades } from '@feature/components/requests-for-downgrades/list-requests-for-technical-downgrades/interfaces/requests-for-technical-downgrades.interface';
+import { IRequestsTechnicalDowngrades } from '@feature/components/requests-for-downgrades/list-requests-for-technical-downgrades/interfaces/requests-for-technical-downgrades.interface';
 import { IRequestsForTransfersDowngrades } from '@feature/components/requests-for-downgrades/list-requests-for-transfers-downgrades/interfaces/request-for-transfers-downgrades.interface';
 
 export interface IInventaryEquipment {
@@ -41,6 +40,6 @@ export interface IInventaryEquipment {
   readonly equipmentBattery?: IBatteryData[];
   readonly equipmentEngine?: IEngineData[];
   readonly equipmentWheel?: IWheelData[];
-  readonly technicalDowngradeRequest?: IRequestsForTechnicalDowngrades;
+  readonly technicalDowngradeRequest?: IRequestsTechnicalDowngrades;
   readonly transferDowngradeRequest?: IRequestsForTransfersDowngrades;
 }

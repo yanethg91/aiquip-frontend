@@ -25,7 +25,7 @@ import {
 } from '@angular/material/dialog';
 import { ICreateFormInvEq } from '@shared/interfaces/create-form- inv-eq';
 import { InvEqService } from '../../inv-eq.service';
-import { MatRadioChange, MatRadioModule } from '@angular/material/radio';
+import { MatRadioModule } from '@angular/material/radio';
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatDatepickerModule } from '@angular/material/datepicker';
 import { MatNativeDateModule } from '@angular/material/core';
@@ -36,13 +36,29 @@ import { IPeople } from '@feature/components/people/interfaces/people.interface'
 import { Observable } from 'rxjs/internal/Observable';
 import { IPaginateOutDTO } from '@shared/components/data-grid/component/interface';
 import { MatSelectModule } from '@angular/material/select';
+import { RequestsForTechnicalDowngradesService } from '@feature/components/requests-for-downgrades/list-requests-for-technical-downgrades/requests-for-technical-downgrades.service';
+import { SnackBarService } from '@core/components/snack-bar/snack-bar.service';
+import { GlobalFormInputsMessage } from '@shared/enums/globals-form-messages.enum';
+import { InventaryEquipmentService } from '@feature/components/inventary-equipment/inventary-equipment.service';
+import { RequestForDowngradeStatesService } from '@feature/components/requests-for-downgrades/request-for-downgrade-states/request-for-downgrade-states.service';
+import { LegalPersonService } from '@shared/services/legalPerson.service';
+import { ProvinceService } from '@shared/services/province.service';
+import { IResponseRequestsTechnicalDowngrades } from '@feature/components/requests-for-downgrades/list-requests-for-technical-downgrades/interfaces/requests-for-technical-downgrades.interface';
 
 @Component({
   selector: 'ai-inv-eq-dbaja-tecnica',
   templateUrl: './unsubscribe-tecn.component.html',
   styleUrls: ['./_unsubscribe-tecn-theme.scss'],
   standalone: true,
-  providers: [InvEqService, PeopleService],
+  providers: [
+    InvEqService,
+    PeopleService,
+    LegalPersonService,
+    ProvinceService,
+    InventaryEquipmentService,
+    RequestsForTechnicalDowngradesService,
+    RequestForDowngradeStatesService,
+  ],
   imports: [
     CommonModule,
     FormsModule,
@@ -63,23 +79,16 @@ import { MatSelectModule } from '@angular/material/select';
   ],
 })
 export class UnsubscribeTecnComponent implements OnInit {
-  selectAprov?: string;
-  aprov: string[] = ['APROBADA', 'DENEGADA'];
-
   //System-Date
   currentDate: Date;
   formatedCurrentDate: string;
+  equipmentID: string = this.data.obj.id;
+
+  //Downgrade ID
+  createdTDID: string = '';
 
   //Form
   bajaForm!: FormGroup;
-  formC1 = '5';
-  formC2 = '11';
-  formC3 = '5';
-  formC4 = '0';
-  formC5 = '0';
-  formC6 = '0';
-  // formC = '';
-  // formValue = 0;
   selectedOption!: string;
 
   techStates: { key: string; value: string }[] = [
@@ -164,8 +173,39 @@ export class UnsubscribeTecnComponent implements OnInit {
   personPosition1: string = '';
   personPosition2: string = '';
 
+  //DataEntered
+  description: string = '';
+  techParams: string = '';
+  otherBasicParams: string = '';
+  attBasicParams: string = '';
+  madeBy: string = '';
+  approvedBy: string = '';
+  repairsNumber: number = 0;
+  stoppageDate: string = '';
+  estimatedRepairCost: number = 0;
+  techEvaluation: string = '';
+  commissionConclusions: string = '';
+  destination: string = '';
+  commissionPresident: string = '';
+  commissionPresidentDate: string = '';
+  generalDirector: string = '';
+  generalDirectorDate: string = '';
+  economicDirector: string = '';
+  economicDirectorDate: string = '';
+  equipmentDirector: string = '';
+  equipmentDirectorDate: string = '';
+  reparationEntityDirector: string = '';
+  reparationEntityDirectorDate: string = '';
+
+  //RequestForDowngradeState
+  stateID: string = '';
+
   constructor(
     private peopleService: PeopleService,
+    private requestForDowngradeStatesService: RequestForDowngradeStatesService,
+    private techDowngradeService: RequestsForTechnicalDowngradesService,
+    private equipmenteService: InventaryEquipmentService,
+    private snackBarService: SnackBarService,
     public dialogRef: MatDialogRef<ICreateFormInvEq>,
     @Inject(MAT_DIALOG_DATA)
     public data: CreateDialogData,
@@ -204,12 +244,164 @@ export class UnsubscribeTecnComponent implements OnInit {
           AiValidators.noInitialSpaceValidator,
         ],
       }),
+      description: new FormControl('', {
+        validators: [
+          Validators.required,
+          Validators.maxLength(FormMaxLengthEnum.LARGE_SIZE),
+          AiValidators.noInitialSpaceValidator,
+        ],
+      }),
+      techParams: new FormControl('', {
+        validators: [
+          Validators.required,
+          Validators.maxLength(FormMaxLengthEnum.MEDIUM_SIZE),
+          AiValidators.noInitialSpaceValidator,
+        ],
+      }),
+      otherBasicParams: new FormControl('', {
+        validators: [
+          Validators.required,
+          Validators.maxLength(FormMaxLengthEnum.LARGE_SIZE),
+          AiValidators.noInitialSpaceValidator,
+        ],
+      }),
+      attBasicParams: new FormControl('', {
+        validators: [
+          Validators.required,
+          Validators.maxLength(FormMaxLengthEnum.MEDIUM_SIZE),
+          AiValidators.noInitialSpaceValidator,
+        ],
+      }),
+      madeBy: new FormControl('', {
+        validators: [Validators.required],
+      }),
+      approvedBy: new FormControl('', {
+        validators: [Validators.required],
+      }),
+      repairsNumber: new FormControl(0, {
+        validators: [Validators.required],
+      }),
+      stoppageDate: new FormControl('', {
+        validators: [
+          Validators.required,
+          Validators.maxLength(FormMaxLengthEnum.MEDIUM_SIZE),
+          AiValidators.noInitialSpaceValidator,
+        ],
+      }),
+      updatedDate: new FormControl('', {
+        validators: [
+          Validators.required,
+          Validators.maxLength(FormMaxLengthEnum.MEDIUM_SIZE),
+          AiValidators.noInitialSpaceValidator,
+        ],
+      }),
+      estimatedRepairCost: new FormControl(0, {
+        validators: [Validators.required],
+      }),
+      techEvaluation: new FormControl('', {
+        validators: [
+          Validators.required,
+          Validators.maxLength(FormMaxLengthEnum.MEDIUM_SIZE),
+          AiValidators.noInitialSpaceValidator,
+        ],
+      }),
+      economicEvaluation: new FormControl('', {
+        validators: [
+          Validators.required,
+          Validators.maxLength(FormMaxLengthEnum.MEDIUM_SIZE),
+          AiValidators.noInitialSpaceValidator,
+        ],
+      }),
+      commissionConclusions: new FormControl('', {
+        validators: [
+          Validators.required,
+          Validators.maxLength(FormMaxLengthEnum.MEDIUM_SIZE),
+          AiValidators.noInitialSpaceValidator,
+        ],
+      }),
+      destination: new FormControl('', {
+        validators: [
+          Validators.required,
+          Validators.maxLength(FormMaxLengthEnum.MEDIUM_SIZE),
+          AiValidators.noInitialSpaceValidator,
+        ],
+      }),
+      commissionPresident: new FormControl('', {
+        validators: [
+          Validators.required,
+          Validators.maxLength(FormMaxLengthEnum.MEDIUM_SIZE),
+          AiValidators.noInitialSpaceValidator,
+        ],
+      }),
+      commissionPresidentDate: new FormControl('', {
+        validators: [
+          Validators.required,
+          Validators.maxLength(FormMaxLengthEnum.MEDIUM_SIZE),
+          AiValidators.noInitialSpaceValidator,
+        ],
+      }),
+      generalDirector: new FormControl('', {
+        validators: [
+          Validators.required,
+          Validators.maxLength(FormMaxLengthEnum.MEDIUM_SIZE),
+          AiValidators.noInitialSpaceValidator,
+        ],
+      }),
+      generalDirectorDate: new FormControl('', {
+        validators: [
+          Validators.required,
+          Validators.maxLength(FormMaxLengthEnum.MEDIUM_SIZE),
+          AiValidators.noInitialSpaceValidator,
+        ],
+      }),
+      economicDirector: new FormControl('', {
+        validators: [
+          Validators.required,
+          Validators.maxLength(FormMaxLengthEnum.MEDIUM_SIZE),
+          AiValidators.noInitialSpaceValidator,
+        ],
+      }),
+      economicDirectorDate: new FormControl('', {
+        validators: [
+          Validators.required,
+          Validators.maxLength(FormMaxLengthEnum.MEDIUM_SIZE),
+          AiValidators.noInitialSpaceValidator,
+        ],
+      }),
+      equipmentDirector: new FormControl('', {
+        validators: [
+          Validators.required,
+          Validators.maxLength(FormMaxLengthEnum.MEDIUM_SIZE),
+          AiValidators.noInitialSpaceValidator,
+        ],
+      }),
+      equipmentDirectorDate: new FormControl('', {
+        validators: [
+          Validators.required,
+          Validators.maxLength(FormMaxLengthEnum.MEDIUM_SIZE),
+          AiValidators.noInitialSpaceValidator,
+        ],
+      }),
+      reparationEntityDirector: new FormControl('', {
+        validators: [
+          Validators.required,
+          Validators.maxLength(FormMaxLengthEnum.MEDIUM_SIZE),
+          AiValidators.noInitialSpaceValidator,
+        ],
+      }),
+      reparationEntityDirectorDate: new FormControl('', {
+        validators: [
+          Validators.required,
+          Validators.maxLength(FormMaxLengthEnum.MEDIUM_SIZE),
+          AiValidators.noInitialSpaceValidator,
+        ],
+      }),
     });
   }
 
   ngOnInit() {
     this.chargeData();
-    this.ts();
+    this.loadState('Solicitada Empresa');
   }
 
   chargeData() {
@@ -258,216 +450,89 @@ export class UnsubscribeTecnComponent implements OnInit {
     this.personName2 = person.name;
   }
 
-  // saveTechState() {
-  //   // //Cabina o caseta
-  //   // switch (this.formC1) {
-  //   //   case '1':
-  //   //     this.techStates.push({ key: 'cabina', value: 'roto' });
-  //   //     break;
-  //   //
-  //   //   case '2':
-  //   //     this.techStates.push({ key: 'cabina', value: 'falta' });
-  //   //     break;
-  //   //
-  //   //   case '3':
-  //   //     this.techStates.push({ key: 'cabina', value: 'incomp' });
-  //   //     break;
-  //   //
-  //   //   case '4':
-  //   //     this.techStates.push({ key: 'cabina', value: 'emp' });
-  //   //     break;
-  //   //   case '5':
-  //   //     this.techStates.push({ key: 'cabina', value: 'no' });
-  //   //     break;
-  //   //
-  //   //   case '6':
-  //   //     this.techStates.push({ key: 'cabina', value: 'bueno' });
-  //   //     break;
-  //   // }
-  //   //
-  //   // //Careta
-  //   // switch (this.formC2) {
-  //   //   case '1':
-  //   //     this.techStates.push({ key: 'careta', value: 'roto' });
-  //   //     break;
-  //   //
-  //   //   case '2':
-  //   //     this.techStates.push({ key: 'careta', value: 'falta' });
-  //   //     break;
-  //   //
-  //   //   case '3':
-  //   //     this.techStates.push({ key: 'careta', value: 'incomp' });
-  //   //     break;
-  //   //
-  //   //   case '4':
-  //   //     this.techStates.push({ key: 'careta', value: 'emp' });
-  //   //     break;
-  //   //   case '5':
-  //   //     this.techStates.push({ key: 'careta', value: 'no' });
-  //   //     break;
-  //   //
-  //   //   case '6':
-  //   //     this.techStates.push({ key: 'careta', value: 'bueno' });
-  //   //     break;
-  //   // }
-  //   //
-  //   // //Guardafangos
-  //   // switch (this.formC3) {
-  //   //   case '1':
-  //   //     this.techStates.push({ key: 'guardafangos', value: 'roto' });
-  //   //     break;
-  //   //
-  //   //   case '2':
-  //   //     this.techStates.push({ key: 'guardafangos', value: 'falta' });
-  //   //     break;
-  //   //
-  //   //   case '3':
-  //   //     this.techStates.push({ key: 'guardafangos', value: 'incomp' });
-  //   //     break;
-  //   //
-  //   //   case '4':
-  //   //     this.techStates.push({ key: 'guardafangos', value: 'emp' });
-  //   //     break;
-  //   //   case '5':
-  //   //     this.techStates.push({ key: 'guardafangos', value: 'no' });
-  //   //     break;
-  //   //
-  //   //   case '6':
-  //   //     this.techStates.push({ key: 'guardafangos', value: 'bueno' });
-  //   //     break;
-  //   // }
-  //   //
-  //   // //Faroles
-  //   // switch (this.formC4) {
-  //   //   case '1':
-  //   //     this.techStates.push({ key: 'faroles', value: 'roto' });
-  //   //     break;
-  //   //
-  //   //   case '2':
-  //   //     this.techStates.push({ key: 'faroles', value: 'falta' });
-  //   //     break;
-  //   //
-  //   //   case '3':
-  //   //     this.techStates.push({ key: 'faroles', value: 'incomp' });
-  //   //     break;
-  //   //
-  //   //   case '4':
-  //   //     this.techStates.push({ key: 'faroles', value: 'emp' });
-  //   //     break;
-  //   //   case '5':
-  //   //     this.techStates.push({ key: 'faroles', value: 'no' });
-  //   //     break;
-  //   //
-  //   //   case '6':
-  //   //     this.techStates.push({ key: 'faroles', value: 'bueno' });
-  //   //     break;
-  //   // }
-  //   //
-  //   // //Parabrisas
-  //   // switch (this.formC4) {
-  //   //   case '1':
-  //   //     this.techStates.push({ key: 'parabrisas', value: 'roto' });
-  //   //     break;
-  //   //
-  //   //   case '2':
-  //   //     this.techStates.push({ key: 'parabrisas', value: 'falta' });
-  //   //     break;
-  //   //
-  //   //   case '3':
-  //   //     this.techStates.push({ key: 'parabrisas', value: 'incomp' });
-  //   //     break;
-  //   //
-  //   //   case '4':
-  //   //     this.techStates.push({ key: 'parabrisas', value: 'emp' });
-  //   //     break;
-  //   //   case '5':
-  //   //     this.techStates.push({ key: 'parabrisas', value: 'no' });
-  //   //     break;
-  //   //
-  //   //   case '6':
-  //   //     this.techStates.push({ key: 'parabrisas', value: 'bueno' });
-  //   //     break;
-  //   // }
-  //   //   for (let i = 0; i <= 5; i++) {
-  //   //     this.formC = `formC${i + 1}`;
-  //   //     this.formValue = i + 1;
-  //   //     switch (`this.${this.formC}`) {
-  //   //       case 1:
-  //   //         console.log('this.formC', this.formC);
-  //   //         console.log('antes: ', this.techStates[i]);
-  //   //         this.techStates[i].value = this.techStates[i].value.replace(
-  //   //           '',
-  //   //           'roto',
-  //   //         );
-  //   //         console.log('despues: ', this.techStates[i]);
-  //   //
-  //   //         break;
-  //   //
-  //   //       case 2:
-  //   //         console.log('this.formC', this.formC);
-  //   //         console.log('antes: ', this.techStates[i]);
-  //   //         this.techStates[i].value = this.techStates[i].value.replace(
-  //   //           '',
-  //   //           'falta',
-  //   //         );
-  //   //         console.log('despues: ', this.techStates[i]);
-  //   //         break;
-  //   //
-  //   //       case 3:
-  //   //         console.log('this.formC', this.formC);
-  //   //         console.log('antes: ', this.techStates[i]);
-  //   //         this.techStates[i].value = this.techStates[i].value.replace(
-  //   //           '',
-  //   //           'incomp',
-  //   //         );
-  //   //         console.log('despues: ', this.techStates[i]);
-  //   //         break;
-  //   //
-  //   //       case 4:
-  //   //         console.log('this.formC', this.formC);
-  //   //         console.log('antes: ', this.techStates[i]);
-  //   //         this.techStates[i].value = this.techStates[i].value.replace(
-  //   //           '',
-  //   //           'emp',
-  //   //         );
-  //   //         console.log('despues: ', this.techStates[i]);
-  //   //         break;
-  //   //
-  //   //       case 5:
-  //   //         console.log('this.formC', this.formC);
-  //   //         console.log('antes: ', this.techStates[i]);
-  //   //         this.techStates[i].value = this.techStates[i].value.replace('', 'no');
-  //   //         console.log('despues: ', this.techStates[i]);
-  //   //         break;
-  //   //
-  //   //       case 6:
-  //   //         console.log('this.formC', this.formC);
-  //   //         console.log('antes: ', this.techStates[i]);
-  //   //         this.techStates[i].value = this.techStates[i].value.replace(
-  //   //           '',
-  //   //           'bueno',
-  //   //         );
-  //   //         console.log('despues: ', this.techStates[i]);
-  //   //         break;
-  //   //     }
-  //   //   }
-  // }
-
   cancel(): void {
     this.dialogRef.close(false);
   }
 
-  ts() {
-    this.techStates.forEach((caso) => {
-      caso.value = this.selectedOption;
+  loadState(name: string): void {
+    this.requestForDowngradeStatesService.findByName(name).subscribe({
+      next: (response) => {
+        if (response && response.id) {
+          this.stateID = response.id;
+        } else {
+          console.error('Response structure is not as expected:', response);
+        }
+      },
+      error: (error) => {
+        console.error('Estado no encontrado', error);
+      },
     });
-    console.log(this.techStates);
   }
 
   accept(): void {
-    //Todo: Hacer aquí la llamada a crear
-    // this.saveTechState();
-    this.ts();
+    this.techDowngradeService
+      .createRequestForTechnicalDowngrade({
+        requestDate: this.formatedCurrentDate,
+        approvalDate: ' ',
+        description: this.bajaForm.controls['description'].value,
+        techParams: this.bajaForm.controls['techParams'].value,
+        otherBasicParams: this.bajaForm.controls['otherBasicParams'].value,
+        attBasicParams: this.bajaForm.controls['attBasicParams'].value,
+        madeBy: this.bajaForm.controls['madeBy'].value.name,
+        approvedBy: this.bajaForm.controls['approvedBy'].value.name,
+        repairsNumber: this.bajaForm.controls['repairsNumber'].value,
+        stoppageDate: this.bajaForm.controls['stoppageDate'].value,
+        updatedDate: this.bajaForm.controls['updatedDate'].value,
+        estimatedRepairCost:
+          this.bajaForm.controls['estimatedRepairCost'].value,
+        techEvaluation: this.bajaForm.controls['techEvaluation'].value,
+        economicEvaluation: this.bajaForm.controls['economicEvaluation'].value,
+        commissionConclusions:
+          this.bajaForm.controls['commissionConclusions'].value,
+        destination: this.bajaForm.controls['destination'].value,
+        commissionPresident:
+          this.bajaForm.controls['commissionPresident'].value,
+        commissionPresidentDate:
+          this.bajaForm.controls['commissionPresidentDate'].value,
+        generalDirector: this.bajaForm.controls['generalDirector'].value,
+        generalDirectorDate:
+          this.bajaForm.controls['generalDirectorDate'].value,
+        economicDirector: this.bajaForm.controls['economicDirector'].value,
+        economicDirectorDate:
+          this.bajaForm.controls['economicDirectorDate'].value,
+        equipmentDirector: this.bajaForm.controls['equipmentDirector'].value,
+        equipmentDirectorDate:
+          this.bajaForm.controls['equipmentDirectorDate'].value,
+        reparationEntityDirector:
+          this.bajaForm.controls['reparationEntityDirector'].value,
+        reparationEntityDirectorDate:
+          this.bajaForm.controls['reparationEntityDirectorDate'].value,
+        state: this.stateID,
+        equipment: this.data.obj.id,
+      })
+      .subscribe({
+        next: (res) => {
+          const response = res.data as IResponseRequestsTechnicalDowngrades;
+          this.createdTDID = response.createRequestForTechnicalDowngrade.id;
+
+          //Updating the TechnicalDowngrade on Equipment Table
+          this.equipmenteService
+            .updateRequestTechnicalDowngrade(this.equipmentID, this.createdTDID)
+            .subscribe();
+
+          this.snackBarService.openSnackBar(
+            GlobalFormInputsMessage.TECHNICAL_DOWNGRADE_SUCCESSFUL,
+          );
+          this.dialogRef.close(false);
+        },
+        error: () => {
+          this.snackBarService.openSnackBar(
+            GlobalFormInputsMessage.TECHNICAL_DOWNGRADE_ERROR,
+            'error',
+          );
+        },
+      });
+
     this.dialogRef.close(false);
   }
 }

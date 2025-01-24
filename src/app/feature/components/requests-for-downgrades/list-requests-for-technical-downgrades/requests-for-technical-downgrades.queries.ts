@@ -6,12 +6,47 @@ export const GET_ALL_REQUESTS_FOR_TECHNICAL_DOWNGRADES = gql`
       count
       items {
         id
-        inventaryNumber
-        legalPersonCode
-        legalPersonName
-        province
         requestDate
-        state
+        approvalDate
+        description
+        techParams
+        otherBasicParams
+        attBasicParams
+        madeBy
+        approvedBy
+        repairsNumber
+        stoppageDate
+        estimatedRepairCost
+        techEvaluation
+        commissionConclusions
+        destination
+        commissionPresident
+        commissionPresidentDate
+        generalDirector
+        generalDirectorDate
+        economicDirector
+        economicDirectorDate
+        equipmentDirector
+        equipmentDirectorDate
+        reparationEntityDirector
+        reparationEntityDirectorDate
+        state {
+          id
+          name
+        }
+        equipment {
+          id
+          noInventary
+          province {
+            id
+            name
+          }
+          legalPerson {
+            id
+            name
+            registryCode
+          }
+        }
       }
     }
   }
@@ -25,12 +60,12 @@ export const CREATE_REQUEST_FOR_TECHNICAL_DOWNGRADE = gql`
       createRequestForTechnicalDowngradeInput: $input
     ) {
       id
-      inventaryNumber
-      legalPersonCode
-      legalPersonName
-      province
-      requestDate
-      state
     }
+  }
+`;
+
+export const DELETE_REQUEST_FOR_TECHNICAL_DOWNGRADE = gql`
+  mutation removeRequestsForTechnicalDowngrades($ids: [String!]!) {
+    removeRequestsForTechnicalDowngrades(ids: $ids)
   }
 `;

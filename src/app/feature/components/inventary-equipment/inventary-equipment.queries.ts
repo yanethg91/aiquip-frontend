@@ -134,11 +134,30 @@ export const FIND_ALL_PAGINATION_EQUIPMENT = gql`
 
         technicalDowngradeRequest {
           id
-          inventaryNumber
-          legalPersonCode
-          legalPersonName
-          province
           requestDate
+          approvalDate
+          description
+          techParams
+          otherBasicParams
+          attBasicParams
+          madeBy
+          approvedBy
+          repairsNumber
+          stoppageDate
+          estimatedRepairCost
+          techEvaluation
+          commissionConclusions
+          destination
+          commissionPresident
+          commissionPresidentDate
+          generalDirector
+          generalDirectorDate
+          economicDirector
+          economicDirectorDate
+          equipmentDirector
+          equipmentDirectorDate
+          reparationEntityDirector
+          reparationEntityDirectorDate
           state {
             id
             name
@@ -225,11 +244,30 @@ export const FIND_ALL_FOR_PRINT = gql`
 
         technicalDowngradeRequest {
           id
-          inventaryNumber
-          legalPersonCode
-          legalPersonName
-          province
           requestDate
+          approvalDate
+          description
+          techParams
+          otherBasicParams
+          attBasicParams
+          madeBy
+          approvedBy
+          repairsNumber
+          stoppageDate
+          estimatedRepairCost
+          techEvaluation
+          commissionConclusions
+          destination
+          commissionPresident
+          commissionPresidentDate
+          generalDirector
+          generalDirectorDate
+          economicDirector
+          economicDirectorDate
+          equipmentDirector
+          equipmentDirectorDate
+          reparationEntityDirector
+          reparationEntityDirectorDate
           state {
             id
             name
@@ -405,11 +443,30 @@ export const FIND_EQUIPMENT_BY_ID = gql`
 
       technicalDowngradeRequest {
         id
-        inventaryNumber
-        legalPersonCode
-        legalPersonName
-        province
         requestDate
+        approvalDate
+        description
+        techParams
+        otherBasicParams
+        attBasicParams
+        madeBy
+        approvedBy
+        repairsNumber
+        stoppageDate
+        estimatedRepairCost
+        techEvaluation
+        commissionConclusions
+        destination
+        commissionPresident
+        commissionPresidentDate
+        generalDirector
+        generalDirectorDate
+        economicDirector
+        economicDirectorDate
+        equipmentDirector
+        equipmentDirectorDate
+        reparationEntityDirector
+        reparationEntityDirectorDate
         state {
           id
           name
@@ -523,36 +580,19 @@ export const UPDATE_REQUEST_FOR_TRANSFER_IN_EQUIPMENT = gql`
   }
 `;
 
-//UnsubscribeTechMutations:
-export const UNSUBSCRIBE_TECH_CREATE = gql`
-  mutation CreateUnsubscribeTech($input: CreateUnsubscribeTechInput!) {
-    createpdateUnsubscribeTech(input: $input) {
-      requestDate
-      approvalDate
-      description
-      technicalParametersBaseEquipment
-      baseParametersOther
-      baseParametersAttachment
-      madeBy
-      approvedBy
-      updatedDate
-      amountMade
-      stoppageDate
-      repairCost
-      technicalEvaluation
-      economicEvaluation
-      commissionConclusions
-      destination
-      commissionPresident
-      presidentDate
-      companyDirector
-      directorDate
-      financialChief
-      financialChiefDate
-      teamManager
-      teamManagerDate
-      reparationEntityDirector
-      reparationEntityDirectorDate
+export const UPDATE_REQUEST_TECHNICAL_IN_EQUIPMENT = gql`
+  mutation updateRequestTechnicalDowngrade(
+    $equipmentID: String!
+    $downgradeRequestId: String!
+  ) {
+    updateRequestTechnicalDowngrade(
+      equipmentID: $equipmentID
+      downgradeRequestId: $downgradeRequestId
+    ) {
+      id
+      technicalDowngradeRequest {
+        id
+      }
     }
   }
 `;

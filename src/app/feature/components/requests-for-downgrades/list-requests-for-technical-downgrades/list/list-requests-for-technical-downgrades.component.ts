@@ -2,8 +2,11 @@ import { Component, ViewChild } from '@angular/core';
 import { DataGridComponent } from '@shared/components/data-grid/component/data-grid.component';
 import { SnackBarService } from '@core/components/snack-bar/snack-bar.service';
 import { MatDialog } from '@angular/material/dialog';
-import { IRequestsForTechnicalDowngrades } from '@feature/components/requests-for-downgrades/list-requests-for-technical-downgrades/interfaces/requests-for-technical-downgrades.interface';
 import { RequestsForTechnicalDowngradesService } from '@feature/components/requests-for-downgrades/list-requests-for-technical-downgrades/requests-for-technical-downgrades.service';
+import { DialogBasicComponent } from '@core/components/dialog-basic/dialog-basic.component';
+import { catchError, throwError } from 'rxjs';
+import { GlobalFormInputsMessage } from '@shared/enums/globals-form-messages.enum';
+import { IRequestsTechnicalDowngrades } from '@feature/components/requests-for-downgrades/list-requests-for-technical-downgrades/interfaces/requests-for-technical-downgrades.interface';
 
 @Component({
   selector: 'ai-list-requests-for-technical-downgrades',
@@ -12,9 +15,9 @@ import { RequestsForTechnicalDowngradesService } from '@feature/components/reque
 })
 export class ListRequestsForTechnicalDowngradesComponent {
   @ViewChild('table')
-  table!: DataGridComponent<IRequestsForTechnicalDowngrades>;
+  table!: DataGridComponent<IRequestsTechnicalDowngrades>;
 
-  data: IRequestsForTechnicalDowngrades[] = [];
+  data: IRequestsTechnicalDowngrades[] = [];
 
   constructor(
     public service: RequestsForTechnicalDowngradesService,
@@ -29,5 +32,38 @@ export class ListRequestsForTechnicalDowngradesComponent {
 
   get hasDataSelected(): boolean {
     return this.table?.selection.hasValue() ?? false;
+  }
+
+  deleteMany() {
+    const ids = this.table.selection.selected;
+    this.dialog
+      .open(DialogBasicComponent, {
+        data: {
+          value: 1,
+        },
+      })
+      .afterClosed()
+      .subscribe((result: boolean) => {
+        if (result) {
+          this.service
+            .deleteRequestsForTechnicalDowngrades(ids)
+            .pipe(
+              catchError((error) => {
+                this.snackBarService?.openSnackBar(
+                  GlobalFormInputsMessage.DELETE_ERROR,
+                  'error',
+                );
+                return throwError(error);
+              }),
+            )
+            .subscribe(() => {
+              this.table.reloadData();
+              this.table.selection.clear();
+              this.snackBarService?.openSnackBar(
+                GlobalFormInputsMessage.DELETE_SUCCESSFUL,
+              );
+            });
+        }
+      });
   }
 }
