@@ -24,7 +24,6 @@ import {
   MatDialogRef,
 } from '@angular/material/dialog';
 import { ICreateFormInvEq } from '@shared/interfaces/create-form- inv-eq';
-import { UnsubscribeComponent } from '../unsubscribe.component';
 import { MatRadioModule } from '@angular/material/radio';
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatDatepickerModule } from '@angular/material/datepicker';
@@ -356,6 +355,8 @@ export class UnsubscribeTranferExternalCompanyComponent implements OnInit {
         next: (res) => {
           const response = res.data as IResponseRequestsForTransfersDowngrades;
           this.createdTDID = response.createRequestForTransferDowngrade.id;
+
+          //Updating the TransferDowngrade on Equipment Table
           this.equipmenteService
             .updateRequestForTransferDowngrade(
               this.equipmentID,
