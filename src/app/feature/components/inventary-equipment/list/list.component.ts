@@ -17,7 +17,7 @@ import { throwError } from 'rxjs';
 import * as pdfMake from 'pdfmake/build/pdfmake';
 import { TDocumentDefinitions } from 'pdfmake/interfaces';
 import { IPaginateOutDTO } from '@shared/components/data-grid/component/interface';
-import {IEquipment} from "@feature/components/inv-eq/interface/equipment.interface";
+import { IEquipment } from '@feature/components/inv-eq/interface/equipment.interface';
 
 @Component({
   selector: 'ai-list-equipment',

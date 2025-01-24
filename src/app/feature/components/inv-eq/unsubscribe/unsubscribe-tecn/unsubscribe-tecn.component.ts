@@ -87,6 +87,9 @@ export class UnsubscribeTecnComponent implements OnInit {
   //Downgrade ID
   createdTDID: string = '';
 
+  //Downgrade ID
+  createdTDID: string = '';
+
   //Form
   bajaForm!: FormGroup;
   selectedOption!: string;
@@ -405,6 +408,7 @@ export class UnsubscribeTecnComponent implements OnInit {
   }
 
   chargeData() {
+    console.log(this.data.obj);
     this.equipmentCode = this.data.obj.classifier.code; //Classifier code
     this.equipmentType = this.data.obj.classifier.equipmentType.name; //EquipmentType
     this.equipmentCountry = this.data.obj.classifier.country.name; //Country
