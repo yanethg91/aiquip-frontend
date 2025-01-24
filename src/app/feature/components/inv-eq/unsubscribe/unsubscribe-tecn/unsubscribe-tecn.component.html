@@ -77,7 +77,7 @@
         <td colspan="8">
           <mat-form-field style="width: 100%;">
             <mat-label class="required">Inserte Descripción</mat-label>
-            <textarea matInput ></textarea>
+            <textarea matInput formControlName = "description" name="description"></textarea>
           </mat-form-field>
         </td>
       </tr>
@@ -89,13 +89,13 @@
         <td colspan="4" class="text-left">
           <mat-form-field style="width: 100%;">
             <mat-label class="required">Inserte Parámetros-Técnicos-Equipo Base</mat-label>
-            <input matInput type="text"/>
+            <input matInput type="text" formControlName = "techParams" name="techParams"/>
           </mat-form-field>
         </td>
         <td colspan="4" class="text-left">
           <mat-form-field style="width: 100%;">
             <mat-label class="required">Inserte Parámetros Básicos-Otros</mat-label>
-            <input matInput type="text"/>
+            <input matInput type="text" formControlName = "otherBasicParams" name="otherBasicParams"/>
           </mat-form-field>
         </td>
       </tr>
@@ -107,7 +107,7 @@
         <td colspan="4" class="text-left">
           <mat-form-field style="width: 100%;">
             <mat-label class="required">Inserte Parámetros-Básicos-Aditamentos</mat-label>
-            <input matInput type="text"/>
+            <input matInput type="text" formControlName = "attBasicParams" name="attBasicParams"/>
           </mat-form-field>
         </td>
         <td colspan="4" class="text-center">
@@ -124,7 +124,7 @@
         <td colspan="3" rowspan="2" class="text-center">
           <mat-form-field style="width: 100%;">
             <mat-label class="required">Nombre y Apellidos</mat-label>
-            <mat-select (selectionChange)="onPersonSelected1($event.value)">
+            <mat-select (selectionChange)="onPersonSelected1($event.value)" formControlName = "madeBy" name="madeBy">
               <mat-option *ngFor="let person of peopleList" [value]="person">
                 {{ person.name }}
               </mat-option>
@@ -135,7 +135,7 @@
         <td colspan="3" rowspan="2" class="text-center">
           <mat-form-field style="width: 100%;">
             <mat-label class="required">Nombre y Apellidos</mat-label>
-            <mat-select (selectionChange)="onPersonSelected2($event.value)">
+            <mat-select (selectionChange)="onPersonSelected2($event.value)" formControlName = "approvedBy" name="approvedBy">
               <mat-option *ngFor="let person of peopleList" [value]="person">
                 {{ person.name }}
               </mat-option>
@@ -148,7 +148,7 @@
       <tr>
         <th colspan="2">
           <mat-form-field style="width: 100%;">
-            <input matInput class="text-center" [matDatepicker]="picker2">
+            <input matInput class="text-center" [matDatepicker]="picker2" formControlName = "updatedDate" name="updatedDate">
             <mat-datepicker-toggle matSuffix [for]="picker2"></mat-datepicker-toggle>
             <mat-datepicker #picker2></mat-datepicker>
           </mat-form-field>
@@ -212,7 +212,7 @@
         <td colspan="4" class="notb text-left">
           <mat-form-field style="width: 100%;">
             <mat-label class="required">CANTIDAD REP. GRALES EFECTUADAS:</mat-label>
-            <input matInput type="number"/>
+            <input matInput type="number" formControlName = "repairsNumber" name="repairsNumber"/>
           </mat-form-field>
         </td>
       </tr>
@@ -220,7 +220,7 @@
         <td colspan="4" class="notb text-left">
           FECHA DE PARALIZACIÓN:
           <mat-form-field style="width: 100%;">
-            <input matInput class="text-center" [matDatepicker]="picker3">
+            <input matInput class="text-center" [matDatepicker]="picker3" formControlName = "stoppageDate" name="stoppageDate">
             <mat-datepicker-toggle matSuffix [for]="picker3"></mat-datepicker-toggle>
             <mat-datepicker #picker3></mat-datepicker>
           </mat-form-field>
@@ -230,7 +230,7 @@
         <td colspan="4" class="notb text-left">
           <mat-form-field style="width: 100%;">
             <mat-label class="required">COSTO ESTIMADO DE LA REPARACIÓN</mat-label>
-            <input matInput type="number"/>
+            <input matInput type="number" formControlName = "estimatedRepairCost" name="estimatedRepairCost"/>
           </mat-form-field>
         </td>
       </tr>
@@ -239,7 +239,7 @@
           EVALUACIÓN TÉCNICA:
           <mat-form-field style="width: 100%;">
             <mat-label class="required">Descripción</mat-label>
-            <input matInput type="text"/>
+            <input matInput type="text" formControlName = "techEvaluation" name="techEvaluation"/>
           </mat-form-field>
         </td>
       </tr>
@@ -248,7 +248,7 @@
           EVALUACIÓN ECONÓMICA:
           <mat-form-field style="width: 100%;">
             <mat-label class="required">Descripción</mat-label>
-            <input matInput type="text"/>
+            <input matInput type="text" formControlName = "economicEvaluation" name="economicEvaluation"/>
           </mat-form-field>
         </td>
       </tr>
@@ -257,7 +257,7 @@
           <u>CONCLUSIONES DE LA COMISIÓN:</u>
           <mat-form-field style="width: 100%;">
             <mat-label class="required">Descripción</mat-label>
-            <input matInput type="text"/>
+            <input matInput type="text" formControlName = "commissionConclusions" name="commissionConclusions"/>
           </mat-form-field>
         </td>
       </tr>
@@ -266,7 +266,7 @@
           DESTINO:
           <mat-form-field style="width: 100%;">
             <mat-label class="required">Destino</mat-label>
-            <input matInput type="text"/>
+            <input matInput type="text" formControlName = "destination" name="destination"/>
           </mat-form-field>
         </td>
       </tr>
@@ -280,13 +280,13 @@
         <td colspan="2" class="notb text-left">
           <mat-form-field style="width: 100%;">
             <mat-label class="required">Nombre</mat-label>
-            <input matInput type="text"/>
+            <input matInput type="text" formControlName = "commissionPresident" name="commissionPresident"/>
           </mat-form-field>
         </td>
         <td colspan="2" class="notb text-left">
           <mat-form-field style="width: 100%;">
             <mat-label>Fecha</mat-label>
-            <input matInput class="text-center" [matDatepicker]="picker4">
+            <input matInput class="text-center" [matDatepicker]="picker4" formControlName = "commissionPresidentDate" name="commissionPresidentDate">
             <mat-datepicker-toggle matSuffix [for]="picker4"></mat-datepicker-toggle>
             <mat-datepicker #picker4></mat-datepicker>
           </mat-form-field>
@@ -299,13 +299,13 @@
         <td colspan="2" class="notb text-left">
           <mat-form-field style="width: 100%;">
             <mat-label class="required">Nombre</mat-label>
-            <input matInput type="text"/>
+            <input matInput type="text" formControlName = "generalDirector" name="generalDirector"/>
           </mat-form-field>
         </td>
         <td colspan="2" class="notb text-left">
           <mat-form-field style="width: 100%;">
             <mat-label>Fecha</mat-label>
-            <input matInput class="text-center" [matDatepicker]="picker5">
+            <input matInput class="text-center" [matDatepicker]="picker5" formControlName = "generalDirectorDate" name="generalDirectorDate">
             <mat-datepicker-toggle matSuffix [for]="picker5"></mat-datepicker-toggle>
             <mat-datepicker #picker5></mat-datepicker>
           </mat-form-field>
@@ -318,13 +318,13 @@
         <td colspan="2" class="notb text-left">
           <mat-form-field style="width: 100%;">
             <mat-label class="required">Nombre</mat-label>
-            <input matInput type="text"/>
+            <input matInput type="text" formControlName = "economicDirector" name="economicDirector"/>
           </mat-form-field>
         </td>
         <td colspan="2" class="notb text-left">
           <mat-form-field style="width: 100%;">
             <mat-label>Fecha</mat-label>
-            <input matInput class="text-center" [matDatepicker]="picker6">
+            <input matInput class="text-center" [matDatepicker]="picker6" formControlName = "economicDirectorDate" name="economicDirectorDate">
             <mat-datepicker-toggle matSuffix [for]="picker6"></mat-datepicker-toggle>
             <mat-datepicker #picker6></mat-datepicker>
           </mat-form-field>
@@ -337,13 +337,13 @@
         <td colspan="2" class="notb text-left">
           <mat-form-field style="width: 100%;">
             <mat-label class="required">Nombre</mat-label>
-            <input matInput type="text"/>
+            <input matInput type="text" formControlName = "equipmentDirector" name="equipmentDirector"/>
           </mat-form-field>
         </td>
         <td colspan="2" class="notb text-left">
           <mat-form-field style="width: 100%;">
             <mat-label>Fecha</mat-label>
-            <input matInput class="text-center" [matDatepicker]="picker7">
+            <input matInput class="text-center" [matDatepicker]="picker7" formControlName = "equipmentDirectorDate" name="equipmentDirectorDate">
             <mat-datepicker-toggle matSuffix [for]="picker7"></mat-datepicker-toggle>
             <mat-datepicker #picker7></mat-datepicker>
           </mat-form-field>
@@ -356,13 +356,13 @@
         <td colspan="2" class="notb text-left">
           <mat-form-field style="width: 100%;">
             <mat-label class="required">Nombre</mat-label>
-            <input matInput type="text"/>
+            <input matInput type="text" formControlName = "reparationEntityDirector" name="reparationEntityDirector"/>
           </mat-form-field>
         </td>
         <td colspan="2" class="notb text-left">
           <mat-form-field style="width: 100%;">
             <mat-label>Fecha</mat-label>
-            <input matInput class="text-center" [matDatepicker]="picker8">
+            <input matInput class="text-center" [matDatepicker]="picker8" formControlName = "reparationEntityDirectorDate" name="reparationEntityDirectorDate">
             <mat-datepicker-toggle matSuffix [for]="picker8"></mat-datepicker-toggle>
             <mat-datepicker #picker8></mat-datepicker>
           </mat-form-field>
@@ -387,7 +387,7 @@
       <tr>
         <td colspan="3" class="notb text-left">CABINA O CASETA</td>
         <td colspan="6" class="notb">
-          <mat-radio-group [(ngModel)]="selectedOption" >
+          <mat-radio-group >
             <mat-radio-button value="1" class="radioSpace1"></mat-radio-button>
 
             <mat-radio-button value="2" class="radioSpace2"></mat-radio-button>
@@ -409,7 +409,7 @@
       <tr>
         <td colspan="3" class="notb text-left">CARETA</td>
         <td colspan="6" class="notb">
-          <mat-radio-group [(ngModel)]="selectedOption">
+          <mat-radio-group>
             <mat-radio-button value="1" class="radioSpace1"></mat-radio-button>
 
             <mat-radio-button value="2" class="radioSpace2"></mat-radio-button>
@@ -431,7 +431,7 @@
       <tr>
         <td colspan="3" class="notb text-left">GUARDAFANGOS</td>
         <td colspan="6" class="notb">
-          <mat-radio-group [(ngModel)]="selectedOption">
+          <mat-radio-group>
             <mat-radio-button value="1" class="radioSpace1"></mat-radio-button>
 
             <mat-radio-button value="2" class="radioSpace2"></mat-radio-button>
@@ -453,7 +453,7 @@
       <tr>
         <td colspan="3" class="notb text-left">FAROLES</td>
         <td colspan="6" class="notb">
-          <mat-radio-group [(ngModel)]="selectedOption">
+          <mat-radio-group>
             <mat-radio-button value="1" class="radioSpace1"></mat-radio-button>
 
             <mat-radio-button value="2" class="radioSpace2"></mat-radio-button>
@@ -475,7 +475,7 @@
       <tr>
         <td colspan="3" class="notb text-left">PARABRISAS</td>
         <td colspan="6" class="notb">
-          <mat-radio-group [(ngModel)]="selectedOption">
+          <mat-radio-group>
             <mat-radio-button value="1" class="radioSpace1"></mat-radio-button>
 
             <mat-radio-button value="2" class="radioSpace2"></mat-radio-button>
@@ -497,7 +497,7 @@
       <tr>
         <td colspan="3" class="notb text-left">PUERTAS</td>
         <td colspan="6" class="notb">
-          <mat-radio-group [(ngModel)]="selectedOption">
+          <mat-radio-group>
             <mat-radio-button value="1" class="radioSpace1"></mat-radio-button>
 
             <mat-radio-button value="2" class="radioSpace2"></mat-radio-button>
@@ -519,7 +519,7 @@
       <tr>
         <td colspan="3" class="notb text-left">CRISTALES</td>
         <td colspan="6" class="notb">
-          <mat-radio-group [(ngModel)]="selectedOption">
+          <mat-radio-group>
             <mat-radio-button value="1" class="radioSpace1"></mat-radio-button>
 
             <mat-radio-button value="2" class="radioSpace2"></mat-radio-button>
@@ -541,7 +541,7 @@
       <tr>
         <td colspan="3" class="notb text-left">ASIENTOS</td>
         <td colspan="6" class="notb">
-          <mat-radio-group [(ngModel)]="selectedOption">
+          <mat-radio-group>
             <mat-radio-button value="1" class="radioSpace1"></mat-radio-button>
 
             <mat-radio-button value="2" class="radioSpace2"></mat-radio-button>
@@ -563,7 +563,7 @@
       <tr>
         <td colspan="3" class="notb text-left">VOLANTES DE DIRECCIÓN</td>
         <td colspan="6" class="notb">
-          <mat-radio-group [(ngModel)]="selectedOption">
+          <mat-radio-group>
             <mat-radio-button value="1" class="radioSpace1"></mat-radio-button>
 
             <mat-radio-button value="2" class="radioSpace2"></mat-radio-button>
@@ -585,7 +585,7 @@
       <tr>
         <td colspan="3" class="notb text-left">PALANCA O PEDALES</td>
         <td colspan="6" class="notb">
-          <mat-radio-group [(ngModel)]="selectedOption">
+          <mat-radio-group>
             <mat-radio-button value="1" class="radioSpace1"></mat-radio-button>
 
             <mat-radio-button value="2" class="radioSpace2"></mat-radio-button>
@@ -607,7 +607,7 @@
       <tr>
         <td colspan="3" class="notb text-left">INSTRUMENTOS DE CONTROL</td>
         <td colspan="6" class="notb">
-          <mat-radio-group [(ngModel)]="selectedOption">
+          <mat-radio-group>
             <mat-radio-button value="1" class="radioSpace1"></mat-radio-button>
 
             <mat-radio-button value="2" class="radioSpace2"></mat-radio-button>
@@ -629,7 +629,7 @@
       <tr>
         <td colspan="3" class="notb text-left">DEFENSA</td>
         <td colspan="6" class="notb">
-          <mat-radio-group [(ngModel)]="selectedOption">
+          <mat-radio-group>
             <mat-radio-button value="1" class="radioSpace1"></mat-radio-button>
 
             <mat-radio-button value="2" class="radioSpace2"></mat-radio-button>
@@ -651,7 +651,7 @@
       <tr>
         <td colspan="3" class="notb text-left">MOTOR PRINC. DE COMB.</td>
         <td colspan="6" class="notb">
-          <mat-radio-group [(ngModel)]="selectedOption">
+          <mat-radio-group>
             <mat-radio-button value="1" class="radioSpace1"></mat-radio-button>
 
             <mat-radio-button value="2" class="radioSpace2"></mat-radio-button>
@@ -673,7 +673,7 @@
       <tr>
         <td colspan="3" class="notb text-left">MOTOR AUX. DE COMB.</td>
         <td colspan="6" class="notb">
-          <mat-radio-group [(ngModel)]="selectedOption">
+          <mat-radio-group>
             <mat-radio-button value="1" class="radioSpace1"></mat-radio-button>
 
             <mat-radio-button value="2" class="radioSpace2"></mat-radio-button>
@@ -695,7 +695,7 @@
       <tr>
         <td colspan="3" class="notb text-left">RADIADOR</td>
         <td colspan="6" class="notb">
-          <mat-radio-group [(ngModel)]="selectedOption">
+          <mat-radio-group>
             <mat-radio-button value="1" class="radioSpace1"></mat-radio-button>
 
             <mat-radio-button value="2" class="radioSpace2"></mat-radio-button>
@@ -717,7 +717,7 @@
       <tr>
         <td colspan="3" class="notb text-left">BOMBA DE AGUA</td>
         <td colspan="6" class="notb">
-          <mat-radio-group [(ngModel)]="selectedOption">
+          <mat-radio-group>
             <mat-radio-button value="1" class="radioSpace1"></mat-radio-button>
 
             <mat-radio-button value="2" class="radioSpace2"></mat-radio-button>
@@ -739,7 +739,7 @@
       <tr>
         <td colspan="3" class="notb text-left">CARBURADOR</td>
         <td colspan="6" class="notb">
-          <mat-radio-group [(ngModel)]="selectedOption">
+          <mat-radio-group>
             <mat-radio-button value="1" class="radioSpace1"></mat-radio-button>
 
             <mat-radio-button value="2" class="radioSpace2"></mat-radio-button>
@@ -761,7 +761,7 @@
       <tr>
         <td colspan="3" class="notb text-left">BOMBA DE GASOLINA</td>
         <td colspan="6" class="notb">
-          <mat-radio-group [(ngModel)]="selectedOption">
+          <mat-radio-group>
             <mat-radio-button value="1" class="radioSpace1"></mat-radio-button>
 
             <mat-radio-button value="2" class="radioSpace2"></mat-radio-button>
@@ -783,7 +783,7 @@
       <tr>
         <td colspan="3" class="notb text-left">BOMBA DE INYECCIÓN COMBUST.</td>
         <td colspan="6" class="notb">
-          <mat-radio-group [(ngModel)]="selectedOption">
+          <mat-radio-group>
             <mat-radio-button value="1" class="radioSpace1"></mat-radio-button>
 
             <mat-radio-button value="2" class="radioSpace2"></mat-radio-button>
@@ -805,7 +805,7 @@
       <tr>
         <td colspan="3" class="notb text-left">INYECTORES</td>
         <td colspan="6" class="notb">
-          <mat-radio-group [(ngModel)]="selectedOption">
+          <mat-radio-group>
             <mat-radio-button value="1" class="radioSpace1"></mat-radio-button>
 
             <mat-radio-button value="2" class="radioSpace2"></mat-radio-button>
@@ -827,7 +827,7 @@
       <tr>
         <td colspan="3" class="notb text-left">TANQUE COMBUSTIBLE</td>
         <td colspan="6" class="notb">
-          <mat-radio-group [(ngModel)]="selectedOption">
+          <mat-radio-group>
             <mat-radio-button value="1" class="radioSpace1"></mat-radio-button>
 
             <mat-radio-button value="2" class="radioSpace2"></mat-radio-button>
@@ -849,7 +849,7 @@
       <tr>
         <td colspan="3" class="notb text-left">PURIFICADOR DE AIRE</td>
         <td colspan="6" class="notb">
-          <mat-radio-group [(ngModel)]="selectedOption">
+          <mat-radio-group>
             <mat-radio-button value="1" class="radioSpace1"></mat-radio-button>
 
             <mat-radio-button value="2" class="radioSpace2"></mat-radio-button>
@@ -871,7 +871,7 @@
       <tr>
         <td colspan="3" class="notb text-left">MOTOR DE ARRANQUE ELEC.</td>
         <td colspan="6" class="notb">
-          <mat-radio-group [(ngModel)]="selectedOption">
+          <mat-radio-group>
             <mat-radio-button value="1" class="radioSpace1"></mat-radio-button>
 
             <mat-radio-button value="2" class="radioSpace2"></mat-radio-button>
@@ -893,7 +893,7 @@
       <tr>
         <td colspan="3" class="notb text-left">DISTR. ENCENDIDO</td>
         <td colspan="6" class="notb">
-          <mat-radio-group [(ngModel)]="selectedOption">
+          <mat-radio-group>
             <mat-radio-button value="1" class="radioSpace1"></mat-radio-button>
 
             <mat-radio-button value="2" class="radioSpace2"></mat-radio-button>
@@ -915,7 +915,7 @@
       <tr>
         <td colspan="3" class="notb text-left">PUENTE TRASERO</td>
         <td colspan="6" class="notb">
-          <mat-radio-group [(ngModel)]="selectedOption">
+          <mat-radio-group>
             <mat-radio-button value="1" class="radioSpace1"></mat-radio-button>
 
             <mat-radio-button value="2" class="radioSpace2"></mat-radio-button>
@@ -937,7 +937,7 @@
       <tr>
         <td colspan="3" class="notb text-left">NEUMÁTICOS EN USO</td>
         <td colspan="6" class="notb">
-          <mat-radio-group [(ngModel)]="selectedOption">
+          <mat-radio-group>
             <mat-radio-button value="1" class="radioSpace1"></mat-radio-button>
 
             <mat-radio-button value="2" class="radioSpace2"></mat-radio-button>
@@ -959,7 +959,7 @@
       <tr>
         <td colspan="3" class="notb text-left">LLANTAS</td>
         <td colspan="6" class="notb">
-          <mat-radio-group [(ngModel)]="selectedOption">
+          <mat-radio-group>
             <mat-radio-button value="1" class="radioSpace1"></mat-radio-button>
 
             <mat-radio-button value="2" class="radioSpace2"></mat-radio-button>
@@ -981,7 +981,7 @@
       <tr>
         <td colspan="3" class="notb text-left">ESTERAS</td>
         <td colspan="6" class="notb">
-          <mat-radio-group [(ngModel)]="selectedOption">
+          <mat-radio-group>
             <mat-radio-button value="1" class="radioSpace1"></mat-radio-button>
 
             <mat-radio-button value="2" class="radioSpace2"></mat-radio-button>
@@ -1003,7 +1003,7 @@
       <tr>
         <td colspan="3" class="notb text-left">RUEDA GUÍA</td>
         <td colspan="6" class="notb">
-          <mat-radio-group [(ngModel)]="selectedOption">
+          <mat-radio-group>
             <mat-radio-button value="1" class="radioSpace1"></mat-radio-button>
 
             <mat-radio-button value="2" class="radioSpace2"></mat-radio-button>
@@ -1025,7 +1025,7 @@
       <tr>
         <td colspan="3" class="notb text-left">RODILLOS SUP. E INF.</td>
         <td colspan="6" class="notb">
-          <mat-radio-group [(ngModel)]="selectedOption">
+          <mat-radio-group>
             <mat-radio-button value="1" class="radioSpace1"></mat-radio-button>
 
             <mat-radio-button value="2" class="radioSpace2"></mat-radio-button>
@@ -1047,7 +1047,7 @@
       <tr>
         <td colspan="3" class="notb text-left">SPROCK (CATALINAS ESTERAS)</td>
         <td colspan="6" class="notb">
-          <mat-radio-group [(ngModel)]="selectedOption">
+          <mat-radio-group>
             <mat-radio-button value="1" class="radioSpace1"></mat-radio-button>
 
             <mat-radio-button value="2" class="radioSpace2"></mat-radio-button>
@@ -1069,7 +1069,7 @@
       <tr>
         <td colspan="3" class="notb text-left">EMBRAGUE DE DIRECCIÓN</td>
         <td colspan="6" class="notb">
-          <mat-radio-group [(ngModel)]="selectedOption">
+          <mat-radio-group>
             <mat-radio-button value="1" class="radioSpace1"></mat-radio-button>
 
             <mat-radio-button value="2" class="radioSpace2"></mat-radio-button>
@@ -1091,7 +1091,7 @@
       <tr>
         <td colspan="3" class="notb text-left">REDUCTORES FINALES</td>
         <td colspan="6" class="notb">
-          <mat-radio-group [(ngModel)]="selectedOption">
+          <mat-radio-group>
             <mat-radio-button value="1" class="radioSpace1"></mat-radio-button>
 
             <mat-radio-button value="2" class="radioSpace2"></mat-radio-button>
@@ -1113,7 +1113,7 @@
       <tr>
         <td colspan="3" class="notb text-left">BOMBA HIDRAÚLICA</td>
         <td colspan="6" class="notb">
-          <mat-radio-group [(ngModel)]="selectedOption">
+          <mat-radio-group>
             <mat-radio-button value="1" class="radioSpace1"></mat-radio-button>
 
             <mat-radio-button value="2" class="radioSpace2"></mat-radio-button>
@@ -1135,7 +1135,7 @@
       <tr>
         <td colspan="3" class="notb text-left">MOTOR HIDRAÚLICO</td>
         <td colspan="6" class="notb">
-          <mat-radio-group [(ngModel)]="selectedOption">
+          <mat-radio-group>
             <mat-radio-button value="1" class="radioSpace1"></mat-radio-button>
 
             <mat-radio-button value="2" class="radioSpace2"></mat-radio-button>
@@ -1157,7 +1157,7 @@
       <tr>
         <td colspan="3" class="notb text-left">DISTR. HIDRAÚLICO</td>
         <td colspan="6" class="notb">
-          <mat-radio-group [(ngModel)]="selectedOption">
+          <mat-radio-group>
             <mat-radio-button value="1" class="radioSpace1"></mat-radio-button>
 
             <mat-radio-button value="2" class="radioSpace2"></mat-radio-button>
@@ -1179,7 +1179,7 @@
       <tr>
         <td colspan="3" class="notb text-left">CILINDROS HIDRAÚLICOS</td>
         <td colspan="6" class="notb">
-          <mat-radio-group [(ngModel)]="selectedOption">
+          <mat-radio-group>
             <mat-radio-button value="1" class="radioSpace1"></mat-radio-button>
 
             <mat-radio-button value="2" class="radioSpace2"></mat-radio-button>
@@ -1201,7 +1201,7 @@
       <tr>
         <td colspan="3" class="notb text-left">WINCHES O DROMOS</td>
         <td colspan="6" class="notb">
-          <mat-radio-group [(ngModel)]="selectedOption">
+          <mat-radio-group>
             <mat-radio-button value="1" class="radioSpace1"></mat-radio-button>
 
             <mat-radio-button value="2" class="radioSpace2"></mat-radio-button>
@@ -1223,7 +1223,7 @@
       <tr>
         <td colspan="3" class="notb text-left">COMPRESOR</td>
         <td colspan="6" class="notb">
-          <mat-radio-group [(ngModel)]="selectedOption">
+          <mat-radio-group>
             <mat-radio-button value="1" class="radioSpace1"></mat-radio-button>
 
             <mat-radio-button value="2" class="radioSpace2"></mat-radio-button>
@@ -1245,7 +1245,7 @@
       <tr>
         <td colspan="3" class="notb text-left">MOTORES ELÉCTRICOS</td>
         <td colspan="6" class="notb">
-          <mat-radio-group [(ngModel)]="selectedOption">
+          <mat-radio-group>
             <mat-radio-button value="1" class="radioSpace1"></mat-radio-button>
 
             <mat-radio-button value="2" class="radioSpace2"></mat-radio-button>
@@ -1267,7 +1267,7 @@
       <tr>
         <td colspan="3" class="notb text-left">GENERADOR ELÉCTRICO</td>
         <td colspan="6" class="notb">
-          <mat-radio-group [(ngModel)]="selectedOption">
+          <mat-radio-group>
             <mat-radio-button value="1" class="radioSpace1"></mat-radio-button>
 
             <mat-radio-button value="2" class="radioSpace2"></mat-radio-button>
@@ -1289,7 +1289,7 @@
       <tr>
         <td colspan="3" class="notb text-left">ADITAMENTOS DE TRABAJO</td>
         <td colspan="6" class="notb">
-          <mat-radio-group [(ngModel)]="selectedOption">
+          <mat-radio-group>
             <mat-radio-button value="1" class="radioSpace1"></mat-radio-button>
 
             <mat-radio-button value="2" class="radioSpace2"></mat-radio-button>
@@ -1311,7 +1311,7 @@
       <tr>
         <td colspan="3" class="notb text-left">OTROS</td>
         <td colspan="6" class="notb">
-          <mat-radio-group [(ngModel)]="selectedOption">
+          <mat-radio-group>
             <mat-radio-button value="1" class="radioSpace1"></mat-radio-button>
 
             <mat-radio-button value="2" class="radioSpace2"></mat-radio-button>
@@ -1333,7 +1333,7 @@
       <tr>
         <td colspan="3" class="notb text-left">BOBINA DE INCENDIOS</td>
         <td colspan="6" class="notb">
-          <mat-radio-group [(ngModel)]="selectedOption">
+          <mat-radio-group>
             <mat-radio-button value="1" class="radioSpace1"></mat-radio-button>
 
             <mat-radio-button value="2" class="radioSpace2"></mat-radio-button>

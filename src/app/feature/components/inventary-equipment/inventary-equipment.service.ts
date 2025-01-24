@@ -26,6 +26,7 @@ import {
   REMOVE_EQUIPMENT,
   UPDATE_EQUIPMENT,
   UPDATE_REQUEST_FOR_TRANSFER_IN_EQUIPMENT,
+  UPDATE_REQUEST_TECHNICAL_IN_EQUIPMENT,
 } from './inventary-equipment.queries';
 
 @Injectable()
@@ -297,6 +298,19 @@ export class InventaryEquipmentService
   ) {
     return this.apollo.mutate({
       mutation: UPDATE_REQUEST_FOR_TRANSFER_IN_EQUIPMENT,
+      variables: {
+        equipmentID: equipmentID,
+        downgradeRequestId: downgradeRequestId,
+      },
+    });
+  }
+
+  updateRequestTechnicalDowngrade(
+    equipmentID: string,
+    downgradeRequestId: string,
+  ) {
+    return this.apollo.mutate({
+      mutation: UPDATE_REQUEST_TECHNICAL_IN_EQUIPMENT,
       variables: {
         equipmentID: equipmentID,
         downgradeRequestId: downgradeRequestId,

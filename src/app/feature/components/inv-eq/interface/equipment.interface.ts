@@ -1,5 +1,4 @@
 import { IClasEq } from '@feature/components/clas-eq/interface/clas-eq.interface';
-import { IUnsubscribeTech } from '@shared/interfaces/unsubscribeTech.interface';
 import { IRequestsForTransfersDowngrades } from '@feature/components/requests-for-downgrades/list-requests-for-transfers-downgrades/interfaces/request-for-transfers-downgrades.interface';
 import { IBrand } from '@feature/components/brands/interfaces/brands.interface';
 import { IProvince } from '@shared/interfaces/province.interface';
@@ -16,6 +15,7 @@ import {
   IEquipmentEngine,
   IEquipmentWheel,
 } from '@shared/interfaces/equipment-components.interface';
+import { IRequestsTechnicalDowngrades } from '@feature/components/requests-for-downgrades/list-requests-for-technical-downgrades/interfaces/requests-for-technical-downgrades.interface';
 
 export interface IEquipment {
   readonly id: string;
@@ -53,7 +53,7 @@ export interface IEquipment {
   readonly currentSituation: ICurrentSituation;
   readonly legalPerson: ILegalPerson;
   readonly equipmentType: IEquipTypes;
-  readonly technicalDowngradeRequest: IUnsubscribeTech;
+  readonly technicalDowngradeRequest: IRequestsTechnicalDowngrades;
   readonly transferDowngradeRequest: IRequestsForTransfersDowngrades;
   readonly equipmentBattery: IEquipmentBattery;
   readonly equipmentWheel: IEquipmentWheel;

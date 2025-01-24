@@ -9,8 +9,8 @@ import {
 import { map, Observable } from 'rxjs';
 import { Apollo } from 'apollo-angular';
 import {
-  ICreateRequestsForTechnicalDowngrades,
-  IRequestsForTechnicalDowngrades,
+  ICreateRequestsTechnicalDowngrades,
+  IRequestsTechnicalDowngrades,
 } from '@feature/components/requests-for-downgrades/list-requests-for-technical-downgrades/interfaces/requests-for-technical-downgrades.interface';
 import {
   CREATE_REQUEST_FOR_TECHNICAL_DOWNGRADE,
@@ -20,7 +20,7 @@ import {
 
 @Injectable()
 export class RequestsForTechnicalDowngradesService
-  implements IServeData<IRequestsForTechnicalDowngrades>
+  implements IServeData<IRequestsTechnicalDowngrades>
 {
   constructor(private apollo: Apollo) {}
 
@@ -30,7 +30,7 @@ export class RequestsForTechnicalDowngradesService
     sortField?: ISorting | undefined,
     searchFields?: ISearchFilter[],
     orSearchFields?: ISearchFilter[],
-  ): Observable<IPaginateOutDTO<IRequestsForTechnicalDowngrades>> {
+  ): Observable<IPaginateOutDTO<IRequestsTechnicalDowngrades>> {
     const page: IPaginateDTO = {
       skip,
       take,
@@ -38,6 +38,8 @@ export class RequestsForTechnicalDowngradesService
       select: [
         { key: 'requestsForTechnicalDowngrades.equipment', alias: 'equipment' },
         { key: 'requestsForTechnicalDowngrades.state', alias: 'state' },
+        { key: 'equipment.legalPerson', alias: 'legalPerson' },
+        { key: 'equipment.province', alias: 'province' },
       ],
       searchFields,
       orSearchFields,
@@ -47,10 +49,10 @@ export class RequestsForTechnicalDowngradesService
 
   getRequestsForTechnicalDowngrades(
     page: IPaginateDTO,
-  ): Observable<IPaginateOutDTO<IRequestsForTechnicalDowngrades>> {
+  ): Observable<IPaginateOutDTO<IRequestsTechnicalDowngrades>> {
     return this.apollo
       .watchQuery<{
-        getRequestsForTechnicalDowngrades: IPaginateOutDTO<IRequestsForTechnicalDowngrades>;
+        getRequestsForTechnicalDowngrades: IPaginateOutDTO<IRequestsTechnicalDowngrades>;
       }>({
         query: GET_ALL_REQUESTS_FOR_TECHNICAL_DOWNGRADES,
         variables: {
@@ -61,7 +63,7 @@ export class RequestsForTechnicalDowngradesService
         map((res) => {
           return (
             res.data as {
-              getRequestsForTechnicalDowngrades: IPaginateOutDTO<IRequestsForTechnicalDowngrades>;
+              getRequestsForTechnicalDowngrades: IPaginateOutDTO<IRequestsTechnicalDowngrades>;
             }
           ).getRequestsForTechnicalDowngrades;
         }),
@@ -69,7 +71,7 @@ export class RequestsForTechnicalDowngradesService
   }
 
   createRequestForTechnicalDowngrade(
-    createInput: ICreateRequestsForTechnicalDowngrades,
+    createInput: ICreateRequestsTechnicalDowngrades,
   ) {
     return this.apollo.mutate({
       mutation: CREATE_REQUEST_FOR_TECHNICAL_DOWNGRADE,

@@ -2,11 +2,11 @@ import { Component, ViewChild } from '@angular/core';
 import { DataGridComponent } from '@shared/components/data-grid/component/data-grid.component';
 import { SnackBarService } from '@core/components/snack-bar/snack-bar.service';
 import { MatDialog } from '@angular/material/dialog';
-import { IRequestsForTechnicalDowngrades } from '@feature/components/requests-for-downgrades/list-requests-for-technical-downgrades/interfaces/requests-for-technical-downgrades.interface';
 import { RequestsForTechnicalDowngradesService } from '@feature/components/requests-for-downgrades/list-requests-for-technical-downgrades/requests-for-technical-downgrades.service';
 import { DialogBasicComponent } from '@core/components/dialog-basic/dialog-basic.component';
 import { catchError, throwError } from 'rxjs';
 import { GlobalFormInputsMessage } from '@shared/enums/globals-form-messages.enum';
+import { IRequestsTechnicalDowngrades } from '@feature/components/requests-for-downgrades/list-requests-for-technical-downgrades/interfaces/requests-for-technical-downgrades.interface';
 
 @Component({
   selector: 'ai-list-requests-for-technical-downgrades',
@@ -15,9 +15,9 @@ import { GlobalFormInputsMessage } from '@shared/enums/globals-form-messages.enu
 })
 export class ListRequestsForTechnicalDowngradesComponent {
   @ViewChild('table')
-  table!: DataGridComponent<IRequestsForTechnicalDowngrades>;
+  table!: DataGridComponent<IRequestsTechnicalDowngrades>;
 
-  data: IRequestsForTechnicalDowngrades[] = [];
+  data: IRequestsTechnicalDowngrades[] = [];
 
   constructor(
     public service: RequestsForTechnicalDowngradesService,

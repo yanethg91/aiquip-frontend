@@ -39,50 +39,50 @@
 
       <ai-mat-column-table
         title="No. inventario"
-        matColumnDef="requests_for_technical_downgrades.inventaryNumber"
-        type="number"
+        matColumnDef="requests_for_technical_downgrades.equipment.noInventary"
+        type="string"
         defaultFilter="LESS_THAN"
         [sort]="true"
         minWidth="50px"
       >
         <td mat-cell *matCellDef="let row" class="text-left">
-          {{ row.inventaryNumber }}
+          {{ row.equipment.noInventary }}
         </td>
       </ai-mat-column-table>
 
       <ai-mat-column-table
         title="Código de Empresa"
-        matColumnDef="requests_for_technical_downgrades.legalPersonCode"
+        matColumnDef="requests_for_technical_downgrades.equipment.legalPerson.registryCode"
         type="string"
         [sort]="true"
         minWidth="50px"
       >
         <td mat-cell *matCellDef="let row" class="text-left">
-          {{ row.legalPersonCode}}
+          {{ row.equipment.legalPerson.registryCode}}
         </td>
       </ai-mat-column-table>
 
       <ai-mat-column-table
         title="Nombre de Empresa"
-        matColumnDef="requests_for_technical_downgrades.legalPersonName"
+        matColumnDef="requests_for_technical_downgrades.equipment.legalPerson.name"
         type="string"
         [sort]="true"
         minWidth="50px"
       >
         <td mat-cell *matCellDef="let row" class="text-left">
-          {{ row.legalPersonName }}
+          {{ row.equipment.legalPerson.name }}
         </td>
       </ai-mat-column-table>
 
       <ai-mat-column-table
         title="Provincia"
-        matColumnDef="requests_for_technical_downgrades.province"
+        matColumnDef="requests_for_technical_downgrades.equipment.province.name"
         type="string"
         [sort]="true"
         minWidth="50px"
       >
         <td mat-cell *matCellDef="let row" class="text-left">
-          {{ row.province}}
+          {{ row.equipment.province.name}}
         </td>
       </ai-mat-column-table>
 
