@@ -67,7 +67,6 @@ export class EditComponent {
   createForm = new FormGroup<ICreateFormGestModels>({
     name: new FormControl('', {
       validators: [
-        Validators.required,
         Validators.maxLength(FormMaxLengthEnum.MEDIUM_SIZE),
         AiValidators.noInitialSpaceValidator,
       ],
@@ -81,7 +80,6 @@ export class EditComponent {
     }),
     code: new FormControl('', {
       validators: [
-        Validators.required,
         Validators.maxLength(FormMaxLengthEnum.SMALL_SIZE),
         AiValidators.noInitialSpaceValidator,
       ],
@@ -93,9 +91,7 @@ export class EditComponent {
         ),
       ],
     }),
-    brand: new FormControl('', {
-      validators: [Validators.required],
-    }),
+    brand: new FormControl(''),
   });
 
   // Mensajes para los inputs
@@ -104,9 +100,7 @@ export class EditComponent {
 
   myBrands: IBrand[] = [];
 
-  selectData = new FormControl<string>('', {
-    validators: [Validators.required],
-  });
+  selectData = new FormControl<string>('');
 
   constructor(
     private service: GestModelsService,
