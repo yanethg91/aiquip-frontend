@@ -34,7 +34,7 @@
     </mat-form-field>
 
     <mat-form-field appearance="fill" class="type_input">
-      <mat-label>Marcas:</mat-label>
+      <mat-label class="required">Marcas:</mat-label>
       <mat-select [formControl]="selectData" name="fdata" (selectionChange)="loadFormControl()">
         <mat-option *ngFor="let fdata of myBrands" [value]="fdata.id">
 
