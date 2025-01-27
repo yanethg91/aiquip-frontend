@@ -65,7 +65,6 @@ export class CreateComponent {
   createForm = new FormGroup<ICreateFormEquipmentGroups>({
     name: new FormControl('', {
       validators: [
-        Validators.required,
         Validators.maxLength(FormMaxLengthEnum.LARGE_SIZE),
         AiValidators.noInitialSpaceValidator,
       ],
@@ -79,7 +78,6 @@ export class CreateComponent {
     }),
     code: new FormControl('', {
       validators: [
-        Validators.required,
         Validators.maxLength(FormMaxLengthEnum.LARGE_SIZE),
         AiValidators.noInitialSpaceValidator,
       ],
@@ -93,7 +91,6 @@ export class CreateComponent {
     }),
     initials: new FormControl('', {
       validators: [
-        Validators.required,
         Validators.maxLength(FormMaxLengthEnum.LARGE_SIZE),
         AiValidators.noInitialSpaceValidator,
       ],
