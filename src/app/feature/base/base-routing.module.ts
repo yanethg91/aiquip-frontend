@@ -255,25 +255,25 @@ const routes: Routes = [
         ],
       },
 
-      // {
-      //   path: 'unsubscribe-requests',
-      //   children: [
-      //     {
-      //       path: 'unsubscribe-tech-requests',
-      //       loadChildren: () =>
-      //         import(
-      //           '../components/unsubscribes-requests/unsubscribes-tech-requests/unsubscribe-tech-requests.module'
-      //         ).then((m) => m.UnsubscribeTechRequestsModule),
-      //     },
-      //     {
-      //       path: 'requests-for-transfers-downgrades',
-      //       loadChildren: () =>
-      //         import(
-      //           '../components/list-requests-for-transfers-downgrades/list-requests-for-transfers-downgrades.module'
-      //         ).then((m) => m.ListRequestsForTransfersDowngradesModule),
-      //     },
-      //   ],
-      // },
+      {
+        path: 'requests-for-downgrades',
+        children: [
+          {
+            path: 'requests-for-technical-downgrades',
+            loadChildren: () =>
+              import(
+                '@feature/components/requests-for-downgrades/list-requests-for-technical-downgrades/requests-for-technical-downgrades.module'
+              ).then((m) => m.RequestsForTechnicalDowngradesModule),
+          },
+          {
+            path: 'requests-for-transfers-downgrades',
+            loadChildren: () =>
+              import(
+                '../components/requests-for-downgrades/list-requests-for-transfers-downgrades/list-requests-for-transfers-downgrades.module'
+              ).then((m) => m.ListRequestsForTransfersDowngradesModule),
+          },
+        ],
+      },
     ],
   },
 
