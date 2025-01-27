@@ -67,7 +67,6 @@ export class CreateComponent {
   createForm = new FormGroup<ICreateFormEquipTypes>({
     name: new FormControl('', {
       validators: [
-        Validators.required,
         Validators.maxLength(FormMaxLengthEnum.MEDIUM_SIZE),
         AiValidators.noInitialSpaceValidator,
       ],
@@ -81,7 +80,6 @@ export class CreateComponent {
     }),
     code: new FormControl('', {
       validators: [
-        Validators.required,
         Validators.maxLength(FormMaxLengthEnum.SMALL_SIZE),
         AiValidators.noInitialSpaceValidator,
       ],
@@ -95,14 +93,11 @@ export class CreateComponent {
     }),
     initials: new FormControl('', {
       validators: [
-        Validators.required,
         Validators.maxLength(FormMaxLengthEnum.SMALL_SIZE),
         AiValidators.noInitialSpaceValidator,
       ],
     }),
-    equipmentGroup: new FormControl('', {
-      validators: [Validators.required],
-    }),
+    equipmentGroup: new FormControl(''),
   });
 
   // Mensajes para los inputs
@@ -111,9 +106,7 @@ export class CreateComponent {
 
   myEquipsGroups: IEqGroups[] = [];
 
-  selectData = new FormControl<string>('', {
-    validators: [Validators.required],
-  });
+  selectData = new FormControl<string>('');
 
   constructor(
     private service: EquipTypesService,
