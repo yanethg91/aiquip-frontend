@@ -256,20 +256,20 @@ const routes: Routes = [
       },
 
       {
-        path: 'unsubscribe-requests',
+        path: 'requests-for-downgrades',
         children: [
           {
-            path: 'unsubscribe-tech-requests',
+            path: 'requests-for-technical-downgrades',
             loadChildren: () =>
               import(
-                '../components/unsubscribes-requests/unsubscribes-tech-requests/unsubscribe-tech-requests.module'
-              ).then((m) => m.UnsubscribeTechRequestsModule),
+                '@feature/components/requests-for-downgrades/list-requests-for-technical-downgrades/requests-for-technical-downgrades.module'
+              ).then((m) => m.RequestsForTechnicalDowngradesModule),
           },
           {
             path: 'requests-for-transfers-downgrades',
             loadChildren: () =>
               import(
-                '../components/list-requests-for-transfers-downgrades/list-requests-for-transfers-downgrades.module'
+                '../components/requests-for-downgrades/list-requests-for-transfers-downgrades/list-requests-for-transfers-downgrades.module'
               ).then((m) => m.ListRequestsForTransfersDowngradesModule),
           },
         ],
