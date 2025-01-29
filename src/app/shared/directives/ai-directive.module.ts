@@ -6,6 +6,7 @@ import { InputNoSpecialCharacterDirective } from './input-no-special-character.d
 import { InputNoInitialZeroDirective } from './input-not-initial-zero.directive';
 import { InputNumberDirective } from './input-number.directive';
 import { InputOnlyLettersWithSpaceDirective } from './input-only-letters.directivev2';
+import { InputSpecialCharactersLimitedDirective } from '@shared/directives/input-special-character-limited.directive';
 
 const directives = [
   InputNumberDirective,
@@ -15,6 +16,7 @@ const directives = [
   InputNoSpecialCharacterDirective,
   InputNoInitialZeroDirective,
   InputFourDecimalDirective,
+  InputSpecialCharactersLimitedDirective,
 ];
 
 @NgModule({
