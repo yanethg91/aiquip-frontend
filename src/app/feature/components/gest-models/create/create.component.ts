@@ -67,6 +67,7 @@ export class CreateComponent {
   createForm = new FormGroup<ICreateFormGestModels>({
     name: new FormControl('', {
       validators: [
+        Validators.required,
         Validators.maxLength(FormMaxLengthEnum.MEDIUM_SIZE),
         AiValidators.noInitialSpaceValidator,
       ],
@@ -80,6 +81,7 @@ export class CreateComponent {
     }),
     code: new FormControl('', {
       validators: [
+        Validators.required,
         Validators.maxLength(FormMaxLengthEnum.SMALL_SIZE),
         AiValidators.noInitialSpaceValidator,
       ],
@@ -91,7 +93,7 @@ export class CreateComponent {
         ),
       ],
     }),
-    brand: new FormControl(''),
+    brand: new FormControl('', { validators: [Validators.required] }),
   });
 
   // Mensajes para los inputs
@@ -100,7 +102,9 @@ export class CreateComponent {
 
   myBrands: IBrand[] = [];
 
-  selectData = new FormControl<string>('');
+  selectData = new FormControl<string>('', {
+    validators: [Validators.required],
+  });
 
   constructor(
     private service: GestModelsService,

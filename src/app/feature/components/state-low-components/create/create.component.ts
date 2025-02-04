@@ -66,6 +66,7 @@ export class CreateComponent {
   createForm = new FormGroup<ICreateFormStateLowComponents>({
     name: new FormControl('', {
       validators: [
+        Validators.required,
         Validators.maxLength(FormMaxLengthEnum.LARGE_SIZE),
         AiValidators.noInitialSpaceValidator,
       ],
