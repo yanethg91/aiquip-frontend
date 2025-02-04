@@ -76,6 +76,10 @@
     left: 0 !important;
   }
 
+  .mat-mdc-form-field-required-marker {
+    display: none !important;
+  }
+
   mat-card {
     box-shadow: mat.get-color-from-palette($b, sidenav-shadow) !important;
   }
