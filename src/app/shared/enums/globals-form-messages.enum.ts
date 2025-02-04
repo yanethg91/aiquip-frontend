@@ -23,6 +23,7 @@ export enum GlobalFormInputsMessage {
   INPUT_DATE_AFTER = 'Las fechas fin debe ser mayor que la fecha de inicio',
   INPUT_FLOAT_ERROR = 'El elemento no es un número decimal',
   INPUT_AUTO_SELECT_ERROR = 'Debe seleccionar un elemento válido',
+  INPUT_ITEM = 'Sólo permiten números hasta 100 caracteres.',
 
   CREATE_SUCCESSFUL = 'El elemento ha sido registrado satisfactoriamente.',
   CREATE_ERROR = 'Ocurrio un error al tratar de crear el archivo.',
