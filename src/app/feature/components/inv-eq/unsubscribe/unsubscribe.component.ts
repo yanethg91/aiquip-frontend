@@ -86,16 +86,27 @@ export class UnsubscribeComponent {
       this.dialogRef.close(false);
 
       if (selected == this.tbajas[0]) {
-        this.dialog
-          .open(UnsubscribeTecnComponent, {
-            disableClose: true,
-            width: '1200px',
-            data: this.data,
-          })
-          .afterClosed()
-          .subscribe((result: boolean) => {
-            console.log(result);
-          });
+        if (
+          (this.data.obj.technicalState.name == 'Bueno' ||
+            this.data.obj.technicalState.name == 'Regular') &&
+          this.data.obj.currentSituation.name == 'Producción'
+        ) {
+          this.snackBarService.openSnackBar(
+            'Ese equipo no cumple con los requisitos para darle de baja técnica',
+            'error',
+          );
+        } else {
+          this.dialog
+            .open(UnsubscribeTecnComponent, {
+              disableClose: true,
+              width: '1200px',
+              data: this.data,
+            })
+            .afterClosed()
+            .subscribe((result: boolean) => {
+              console.log(result);
+            });
+        }
       }
 
       if (selected == this.tbajas[1]) {
