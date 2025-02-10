@@ -16,8 +16,9 @@
   >
     <mat-form-field appearance="fill">
       <mat-label class="required">Nombre(s) y apellidos:</mat-label>
-      <input matInput formControlName="name" type="text" appInputNoEmoji [formControlDirective]="this.createForm.get('name')"
-      appInputOnlyLettersWithSpace [placeholder]="globalFormInputsMessage.INPUT_LAE" [maxlength]="100"/>
+      <input matInput formControlName="name" type="text"  [formControlDirective]="this.createForm.get('name')"
+      appInputOnlyLettersWithMidSpace  appInputNoEmoji
+             [placeholder]="globalFormInputsMessage.INPUT_LAE" [maxlength]="100"/>
       <mat-error *ngIf="this.createForm.controls['name'].hasError(formValidationErrorNameEnum.REQUIRED)">
         {{globalFormInputsMessage.INPUT_REQUIERED}}
       </mat-error>
@@ -27,8 +28,9 @@
     </mat-form-field>
     <mat-form-field appearance="fill">
       <mat-label class="required">Cargo:</mat-label>
-      <input matInput formControlName="position" type="text" appInputNoEmoji [formControlDirective]="this.createForm.get('position')"
-      appInputOnlyLettersWithSpace [placeholder]="globalFormInputsMessage.INPUT_LAE" [maxlength]="100"/>
+      <input matInput formControlName="position" type="text"  [formControlDirective]="this.createForm.get('position')"
+      appInputOnlyLettersWithMidSpace appInputNoEmoji
+             [placeholder]="globalFormInputsMessage.INPUT_LAE" [maxlength]="100"/>
       <mat-error *ngIf="this.createForm.controls['position'].hasError(formValidationErrorNameEnum.REQUIRED)">
         {{globalFormInputsMessage.INPUT_REQUIERED}}
       </mat-error>
@@ -49,7 +51,7 @@
     mat-raised-button
     type="submit"
     color="primary"
-    [disabled]="!createForm.valid"
+    [disabled]="!createForm.valid || !hasChanges()"
   >
     Aceptar
   </button>

@@ -69,7 +69,12 @@
         <td colspan="2" rowspan="2" class="text-left">
           <mat-form-field style="width: 100%;">
             <mat-label class="required">Inserte el valor</mat-label>
-            <input matInput type="number" formControlName="saleValue" name="saleValue"/>
+            <input matInput type="text" formControlName="saleValue" name="saleValue"
+                   appOnlyDecimalNumber [maxlength]="10"
+                   [placeholder]="globalFormInputsMessage.INPUT_CODE_S"/>
+            <mat-error *ngIf="this.bajaForm.controls['saleValue'].hasError(formValidationErrorNameEnum.REQUIRED)">
+              {{globalFormInputsMessage.INPUT_REQUIERED}}
+            </mat-error>
           </mat-form-field>
         </td>
         <td colspan="3" class="text-center">REPOSICIÓN</td>
@@ -79,13 +84,23 @@
         <td colspan="3" class="text-left">
           <mat-form-field style="width: 100%;">
             <mat-label class="required">Inserte el valor</mat-label>
-            <input matInput type="number" formControlName="replacement" name="replacement"/>
+            <input matInput type="text" formControlName="replacement" name="replacement"
+                   appOnlyDecimalNumber [maxlength]="10"
+                   [placeholder]="globalFormInputsMessage.INPUT_CODE_S"/>
+            <mat-error *ngIf="this.bajaForm.controls['replacement'].hasError(formValidationErrorNameEnum.REQUIRED)">
+              {{globalFormInputsMessage.INPUT_REQUIERED}}
+            </mat-error>
           </mat-form-field>
         </td>
         <td colspan="3" class="text-left">
           <mat-form-field style="width: 100%;">
             <mat-label class="required">Inserte el valor</mat-label>
-            <input matInput type="number" formControlName="capRepair" name="capRepair"/>
+            <input matInput type="text" formControlName="capRepair" name="capRepair"
+                   appOnlyDecimalNumber [maxlength]="10"
+                   [placeholder]="globalFormInputsMessage.INPUT_CODE_S"/>
+            <mat-error *ngIf="this.bajaForm.controls['capRepair'].hasError(formValidationErrorNameEnum.REQUIRED)">
+              {{globalFormInputsMessage.INPUT_REQUIERED}}
+            </mat-error>
           </mat-form-field>
         </td>
       </tr>
@@ -109,7 +124,12 @@
         <td colspan="8" class="text-left">
           <mat-form-field style="width: 100%;">
             <mat-label class="required">Inserte razón</mat-label>
-            <input matInput type="text" formControlName="reason" name="reason"/>
+            <input matInput type="text" formControlName="reason" name="reason"
+                   appTrimSpacesAllChars [maxlength]="255"
+                   [placeholder]="globalFormInputsMessage.INPUT_FULL"/>
+            <mat-error *ngIf="this.bajaForm.controls['reason'].hasError(formValidationErrorNameEnum.REQUIRED)">
+              {{globalFormInputsMessage.INPUT_REQUIERED}}
+            </mat-error>
           </mat-form-field>
         </td>
       </tr>
@@ -127,14 +147,26 @@
         <td colspan="3" class="text-center">
           <mat-form-field style="width: 100%;">
             <mat-label class="required">Inserte nombre del interesado</mat-label>
-            <input matInput type="text" formControlName="applicantDirectorRol" name="applicantDirectorRol"/>
+            <input matInput type="text" formControlName="applicantDirectorRol" name="applicantDirectorRol"
+                   appInputOnlyLettersWithMidSpace [maxlength]="100"
+                   [placeholder]="globalFormInputsMessage.INPUT_LAE_S"
+            />
+            <mat-error *ngIf="this.bajaForm.controls['applicantDirectorRol'].hasError(formValidationErrorNameEnum.REQUIRED)">
+              {{globalFormInputsMessage.INPUT_REQUIERED}}
+            </mat-error>
           </mat-form-field>
         </td>
         <td rowspan="2" class="text-center">Director</td>
         <td colspan="3" class="text-left">
           <mat-form-field style="width: 100%;">
             <mat-label class="required">Inserte nombre del interesado</mat-label>
-            <input matInput type="text" formControlName="applicantContRol" name="applicantContRol"/>
+            <input matInput type="text" formControlName="applicantContRol" name="applicantContRol"
+                   appInputOnlyLettersWithMidSpace [maxlength]="100"
+                   [placeholder]="globalFormInputsMessage.INPUT_LAE_S"
+            />
+            <mat-error *ngIf="this.bajaForm.controls['applicantContRol'].hasError(formValidationErrorNameEnum.REQUIRED)">
+              {{globalFormInputsMessage.INPUT_REQUIERED}}
+            </mat-error>
           </mat-form-field>
         </td>
         <td rowspan="2" class="text-center">Cont-Finz</td>
@@ -156,11 +188,15 @@
         <td colspan="4" class="text-left">
           <mat-form-field style="width: 100%;">
             <mat-label class="required">ENTIDAD</mat-label>
-            <mat-select (selectionChange)="onLegalPersonSelected($event.value)">
+            <mat-select formControlName = "legalPerson" name="legalPerson"
+                        (selectionChange)="onLegalPersonSelected($event.value)">
               <mat-option *ngFor="let legalPerson of legalPeopleList" [value]="legalPerson">
                 {{ legalPerson.name }}
               </mat-option>
             </mat-select>
+            <mat-error *ngIf="this.bajaForm.controls['legalPerson'].hasError(formValidationErrorNameEnum.REQUIRED)">
+              {{globalFormInputsMessage.INPUT_REQUIERED}}
+            </mat-error>
           </mat-form-field>
         </td>
       </tr>
@@ -169,10 +205,14 @@
         <td colspan="4" class="text-left">
           <mat-form-field style="width: 100%;">
             <mat-label class="required">PROVINCIA</mat-label>
-            <mat-select (selectionChange)="onProvinceSelected($event.value)">
+            <mat-select  formControlName = "province" name="province"
+                         (selectionChange)="onProvinceSelected($event.value)">
               <mat-option *ngFor="let province of provincesList " [value]="province">
                 {{ province.name }}
               </mat-option>
+              <mat-error *ngIf="this.bajaForm.controls['province'].hasError(formValidationErrorNameEnum.REQUIRED)">
+                {{globalFormInputsMessage.INPUT_REQUIERED}}
+              </mat-error>
             </mat-select>
           </mat-form-field>
         </td>
@@ -187,14 +227,27 @@
         <td colspan="3" class="text-center">
           <mat-form-field style="width: 100%;">
             <mat-label class="required">Inserte nombre del interesado</mat-label>
-            <input matInput type="text" formControlName="interestedDirectorRol" name="interestedDirectorRol"/>
+            <input matInput type="text"
+                   formControlName="interestedDirectorRol" name="interestedDirectorRol"
+                   appInputOnlyLettersWithMidSpace [maxlength]="100"
+                   [placeholder]="globalFormInputsMessage.INPUT_LAE_S"/>
+            <mat-error *ngIf="this.bajaForm.controls['interestedDirectorRol'].hasError(formValidationErrorNameEnum.REQUIRED)">
+              {{globalFormInputsMessage.INPUT_REQUIERED}}
+            </mat-error>
           </mat-form-field>
         </td>
         <td rowspan="2" class="text-center">Director</td>
         <td colspan="3" class="text-left">
           <mat-form-field style="width: 100%;">
             <mat-label class="required">Inserte nombre del interesado</mat-label>
-            <input matInput type="text" formControlName="interestedContRol" name="interestedContRol"/>
+            <input matInput type="text"
+                   formControlName="interestedContRol" name="interestedContRol"
+                   appInputOnlyLettersWithMidSpace [maxlength]="100"
+                   [placeholder]="globalFormInputsMessage.INPUT_LAE_S"/>
+
+            <mat-error *ngIf="this.bajaForm.controls['interestedContRol'].hasError(formValidationErrorNameEnum.REQUIRED)">
+              {{globalFormInputsMessage.INPUT_REQUIERED}}
+            </mat-error>
           </mat-form-field>
         </td>
         <td rowspan="2" class="text-center">Cont-Finz</td>
@@ -207,7 +260,7 @@
         <td colspan="2" class="text-left">8. -SOLICITUD</td>
         <td colspan="2" class="text-left">No:</td>
         <td colspan="4" class="text-center">
-          <mat-radio-group aria-labelledby="example-radio-group-label" class="example-radio-group">
+          <mat-radio-group aria-labelledby="example-radio-group-label" class="example-radio-group" [disabled]="true">
             <mat-radio-button class="example-radio-button" *ngFor="let a of aprov" [value]="a">
               {{a}}
             </mat-radio-button>
@@ -232,7 +285,7 @@
       </tr>
       <tr>
         <td colspan="8" class="text-left">9. -APROBACIÓN:
-          <mat-checkbox class="example-margin">VISTO BUENO</mat-checkbox>
+          <mat-checkbox class="example-margin" disabled>VISTO BUENO</mat-checkbox>
         </td>
       </tr>
       <tr>
@@ -262,6 +315,7 @@
     mat-raised-button
     type="submit"
     color="primary"
+    [disabled]="!bajaForm.valid"
   >
     Aceptar
   </button>

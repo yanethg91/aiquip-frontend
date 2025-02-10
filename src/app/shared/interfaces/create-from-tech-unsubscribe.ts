@@ -1,9 +1,6 @@
 import { FormControl } from '@angular/forms';
 
 export interface ICreateFormTechUnsubscrbe {
-  id: FormControl<string | null>;
-  person: FormControl<string | null>;
-  position: FormControl<string | null>;
   description: FormControl<string | null>;
   techParams: FormControl<string | null>;
   otherBasicParams: FormControl<string | null>;
@@ -11,9 +8,9 @@ export interface ICreateFormTechUnsubscrbe {
   madeBy: FormControl<string | null>;
   approvedBy: FormControl<string | null>;
   updatedDate: FormControl<string | null>;
-  repairsNumber: FormControl<number | null>;
+  repairsNumber: FormControl<string | null>;
   stoppageDate: FormControl<string | null>;
-  estimatedRepairCost: FormControl<number | null>;
+  estimatedRepairCost: FormControl<string | null>;
   techEvaluation: FormControl<string | null>;
   economicEvaluation: FormControl<string | null>;
   commissionConclusions: FormControl<string | null>;

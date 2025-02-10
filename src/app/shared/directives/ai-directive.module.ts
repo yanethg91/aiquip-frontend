@@ -7,6 +7,10 @@ import { InputNoInitialZeroDirective } from './input-not-initial-zero.directive'
 import { InputNumberDirective } from './input-number.directive';
 import { InputOnlyLettersWithSpaceDirective } from './input-only-letters.directivev2';
 import { InputSpecialCharactersLimitedDirective } from '@shared/directives/input-special-character-limited.directive';
+import { InputOnlyLettersWithMidSpaceDirective } from '@shared/directives/input-only-letters-with-mid-space.directivev';
+import { InputTrimSpacesAllCharsDirective } from '@shared/directives/input-trim-spaces-all-chars.directive';
+import { InputOnlyIntegerNumberDirective } from '@shared/directives/input-only-integers.directive';
+import { InputOnlyDecimalNumberDirective } from '@shared/directives/input-only-decimal.directive';
 
 const directives = [
   InputNumberDirective,
@@ -17,6 +21,10 @@ const directives = [
   InputNoInitialZeroDirective,
   InputFourDecimalDirective,
   InputSpecialCharactersLimitedDirective,
+  InputOnlyLettersWithMidSpaceDirective,
+  InputTrimSpacesAllCharsDirective,
+  InputOnlyIntegerNumberDirective,
+  InputOnlyDecimalNumberDirective,
 ];
 
 @NgModule({

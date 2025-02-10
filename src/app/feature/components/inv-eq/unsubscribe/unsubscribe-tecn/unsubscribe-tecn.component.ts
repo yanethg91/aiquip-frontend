@@ -44,6 +44,16 @@ import { RequestForDowngradeStatesService } from '@feature/components/requests-f
 import { LegalPersonService } from '@shared/services/legalPerson.service';
 import { ProvinceService } from '@shared/services/province.service';
 import { IResponseRequestsTechnicalDowngrades } from '@feature/components/requests-for-downgrades/list-requests-for-technical-downgrades/interfaces/requests-for-technical-downgrades.interface';
+import { FormValidationErrorNameEnum } from '@shared/enums/form-validation-error-name.enum';
+import { AiDirectiveModule } from '@shared/directives/ai-directive.module';
+
+//Format Date Imports
+import { DateAdapter, MAT_DATE_FORMATS } from '@angular/material/core';
+import { MomentDateAdapter } from '@angular/material-moment-adapter';
+import * as _moment from 'moment';
+import { default as _rollupMoment } from 'moment';
+import { AI_DATE_FORMATS } from '@shared/class/format-date';
+const moment = _rollupMoment || _moment;
 
 @Component({
   selector: 'ai-inv-eq-dbaja-tecnica',
@@ -58,6 +68,8 @@ import { IResponseRequestsTechnicalDowngrades } from '@feature/components/reques
     InventaryEquipmentService,
     RequestsForTechnicalDowngradesService,
     RequestForDowngradeStatesService,
+    { provide: DateAdapter, useClass: MomentDateAdapter },
+    { provide: MAT_DATE_FORMATS, useValue: AI_DATE_FORMATS },
   ],
   imports: [
     CommonModule,
@@ -76,6 +88,7 @@ import { IResponseRequestsTechnicalDowngrades } from '@feature/components/reques
     MatDatepickerModule,
     MatSelectModule,
     MatNativeDateModule,
+    AiDirectiveModule,
   ],
 })
 export class UnsubscribeTecnComponent implements OnInit {
@@ -200,6 +213,10 @@ export class UnsubscribeTecnComponent implements OnInit {
   //RequestForDowngradeState
   stateID: string = '';
 
+  //Msgs
+  globalFormInputsMessage = GlobalFormInputsMessage;
+  formValidationErrorNameEnum = FormValidationErrorNameEnum;
+
   constructor(
     private peopleService: PeopleService,
     private requestForDowngradeStatesService: RequestForDowngradeStatesService,
@@ -223,53 +240,28 @@ export class UnsubscribeTecnComponent implements OnInit {
 
     //Form
     this.bajaForm = new FormGroup<ICreateFormTechUnsubscrbe>({
-      id: new FormControl('', {
-        validators: [
-          Validators.required,
-          Validators.maxLength(FormMaxLengthEnum.MEDIUM_SIZE),
-          AiValidators.noInitialSpaceValidator,
-        ],
-      }),
-      person: new FormControl('', {
-        validators: [
-          Validators.required,
-          Validators.maxLength(FormMaxLengthEnum.MEDIUM_SIZE),
-          AiValidators.noInitialSpaceValidator,
-        ],
-      }),
-      position: new FormControl('', {
-        validators: [
-          Validators.required,
-          Validators.maxLength(FormMaxLengthEnum.MEDIUM_SIZE),
-          AiValidators.noInitialSpaceValidator,
-        ],
-      }),
       description: new FormControl('', {
         validators: [
           Validators.required,
-          Validators.maxLength(FormMaxLengthEnum.LARGE_SIZE),
-          AiValidators.noInitialSpaceValidator,
+          Validators.maxLength(FormMaxLengthEnum.LONG_SIZE),
         ],
       }),
       techParams: new FormControl('', {
         validators: [
           Validators.required,
-          Validators.maxLength(FormMaxLengthEnum.MEDIUM_SIZE),
-          AiValidators.noInitialSpaceValidator,
+          Validators.maxLength(FormMaxLengthEnum.LONG_SIZE),
         ],
       }),
       otherBasicParams: new FormControl('', {
         validators: [
           Validators.required,
-          Validators.maxLength(FormMaxLengthEnum.LARGE_SIZE),
-          AiValidators.noInitialSpaceValidator,
+          Validators.maxLength(FormMaxLengthEnum.LONG_SIZE),
         ],
       }),
       attBasicParams: new FormControl('', {
         validators: [
           Validators.required,
-          Validators.maxLength(FormMaxLengthEnum.MEDIUM_SIZE),
-          AiValidators.noInitialSpaceValidator,
+          Validators.maxLength(FormMaxLengthEnum.LONG_SIZE),
         ],
       }),
       madeBy: new FormControl('', {
@@ -278,123 +270,86 @@ export class UnsubscribeTecnComponent implements OnInit {
       approvedBy: new FormControl('', {
         validators: [Validators.required],
       }),
-      repairsNumber: new FormControl(0, {
+      repairsNumber: new FormControl('', {
         validators: [Validators.required],
       }),
       stoppageDate: new FormControl('', {
-        validators: [
-          Validators.required,
-          Validators.maxLength(FormMaxLengthEnum.MEDIUM_SIZE),
-          AiValidators.noInitialSpaceValidator,
-        ],
+        validators: [Validators.required],
       }),
       updatedDate: new FormControl('', {
-        validators: [
-          Validators.required,
-          Validators.maxLength(FormMaxLengthEnum.MEDIUM_SIZE),
-          AiValidators.noInitialSpaceValidator,
-        ],
+        validators: [Validators.required],
       }),
-      estimatedRepairCost: new FormControl(0, {
+      estimatedRepairCost: new FormControl('', {
         validators: [Validators.required],
       }),
       techEvaluation: new FormControl('', {
         validators: [
           Validators.required,
-          Validators.maxLength(FormMaxLengthEnum.MEDIUM_SIZE),
-          AiValidators.noInitialSpaceValidator,
+          Validators.maxLength(FormMaxLengthEnum.LONG_SIZE),
         ],
       }),
       economicEvaluation: new FormControl('', {
         validators: [
           Validators.required,
-          Validators.maxLength(FormMaxLengthEnum.MEDIUM_SIZE),
-          AiValidators.noInitialSpaceValidator,
+          Validators.maxLength(FormMaxLengthEnum.LONG_SIZE),
         ],
       }),
       commissionConclusions: new FormControl('', {
         validators: [
           Validators.required,
-          Validators.maxLength(FormMaxLengthEnum.MEDIUM_SIZE),
-          AiValidators.noInitialSpaceValidator,
+          Validators.maxLength(FormMaxLengthEnum.LONG_SIZE),
         ],
       }),
       destination: new FormControl('', {
         validators: [
           Validators.required,
           Validators.maxLength(FormMaxLengthEnum.MEDIUM_SIZE),
-          AiValidators.noInitialSpaceValidator,
         ],
       }),
       commissionPresident: new FormControl('', {
         validators: [
           Validators.required,
-          Validators.maxLength(FormMaxLengthEnum.MEDIUM_SIZE),
-          AiValidators.noInitialSpaceValidator,
+          Validators.maxLength(FormMaxLengthEnum.LONG_SIZE),
         ],
       }),
       commissionPresidentDate: new FormControl('', {
-        validators: [
-          Validators.required,
-          Validators.maxLength(FormMaxLengthEnum.MEDIUM_SIZE),
-          AiValidators.noInitialSpaceValidator,
-        ],
+        validators: [Validators.required],
       }),
       generalDirector: new FormControl('', {
         validators: [
           Validators.required,
-          Validators.maxLength(FormMaxLengthEnum.MEDIUM_SIZE),
-          AiValidators.noInitialSpaceValidator,
+          Validators.maxLength(FormMaxLengthEnum.LARGE_SIZE),
         ],
       }),
       generalDirectorDate: new FormControl('', {
-        validators: [
-          Validators.required,
-          Validators.maxLength(FormMaxLengthEnum.MEDIUM_SIZE),
-          AiValidators.noInitialSpaceValidator,
-        ],
+        validators: [Validators.required],
       }),
       economicDirector: new FormControl('', {
         validators: [
           Validators.required,
-          Validators.maxLength(FormMaxLengthEnum.MEDIUM_SIZE),
-          AiValidators.noInitialSpaceValidator,
+          Validators.maxLength(FormMaxLengthEnum.LARGE_SIZE),
         ],
       }),
       economicDirectorDate: new FormControl('', {
-        validators: [
-          Validators.required,
-          Validators.maxLength(FormMaxLengthEnum.MEDIUM_SIZE),
-          AiValidators.noInitialSpaceValidator,
-        ],
+        validators: [Validators.required],
       }),
       equipmentDirector: new FormControl('', {
         validators: [
           Validators.required,
-          Validators.maxLength(FormMaxLengthEnum.MEDIUM_SIZE),
-          AiValidators.noInitialSpaceValidator,
+          Validators.maxLength(FormMaxLengthEnum.LARGE_SIZE),
         ],
       }),
       equipmentDirectorDate: new FormControl('', {
-        validators: [
-          Validators.required,
-          Validators.maxLength(FormMaxLengthEnum.MEDIUM_SIZE),
-          AiValidators.noInitialSpaceValidator,
-        ],
+        validators: [Validators.required],
       }),
       reparationEntityDirector: new FormControl('', {
         validators: [
           Validators.required,
-          Validators.maxLength(FormMaxLengthEnum.MEDIUM_SIZE),
-          AiValidators.noInitialSpaceValidator,
+          Validators.maxLength(FormMaxLengthEnum.LARGE_SIZE),
         ],
       }),
       reparationEntityDirectorDate: new FormControl('', {
-        validators: [
-          Validators.required,
-          Validators.maxLength(FormMaxLengthEnum.MEDIUM_SIZE),
-          AiValidators.noInitialSpaceValidator,
-        ],
+        validators: [Validators.required],
       }),
     });
   }
@@ -471,6 +426,11 @@ export class UnsubscribeTecnComponent implements OnInit {
   }
 
   accept(): void {
+    const repairsNumberValue: string = this.bajaForm.controls['repairsNumber']
+      .value as string;
+    const estimatedRepairCostValue: string = this.bajaForm.controls[
+      'estimatedRepairCost'
+    ].value as string;
     this.techDowngradeService
       .createRequestForTechnicalDowngrade({
         requestDate: this.formatedCurrentDate,
@@ -481,11 +441,10 @@ export class UnsubscribeTecnComponent implements OnInit {
         attBasicParams: this.bajaForm.controls['attBasicParams'].value,
         madeBy: this.bajaForm.controls['madeBy'].value.name,
         approvedBy: this.bajaForm.controls['approvedBy'].value.name,
-        repairsNumber: this.bajaForm.controls['repairsNumber'].value,
+        repairsNumber: parseInt(repairsNumberValue, 10),
         stoppageDate: this.bajaForm.controls['stoppageDate'].value,
         updatedDate: this.bajaForm.controls['updatedDate'].value,
-        estimatedRepairCost:
-          this.bajaForm.controls['estimatedRepairCost'].value,
+        estimatedRepairCost: parseInt(estimatedRepairCostValue, 10),
         techEvaluation: this.bajaForm.controls['techEvaluation'].value,
         economicEvaluation: this.bajaForm.controls['economicEvaluation'].value,
         commissionConclusions:
