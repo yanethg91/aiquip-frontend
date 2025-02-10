@@ -1,4 +1,4 @@
-import { Component, Inject } from '@angular/core';
+import { ChangeDetectorRef, Component, Inject, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import {
   FormControl,
@@ -33,11 +33,12 @@ import { GlobalFormInputsMessage } from '@shared/enums/globals-form-messages.enu
 import { SnackBarService } from '@core/components/snack-bar/snack-bar.service';
 import { AiDirectiveModule } from '@shared/directives/ai-directive.module';
 import { FormValidationErrorNameEnum } from '@shared/enums/form-validation-error-name.enum';
-import {
-  createDialogIdFn,
-  createFindOneResourceFnPeople,
-} from '@shared/functions';
 import { ICreateFormPeople } from '@shared/interfaces/create-form-people.interface';
+import { IPeople } from '@feature/components/people/interfaces/people.interface';
+import {
+  IPaginateDTO,
+  IPaginateOutDTO,
+} from '@shared/components/data-grid/component/interface';
 
 @Component({
   selector: 'ai-technical-committees-modal',
@@ -61,34 +62,33 @@ import { ICreateFormPeople } from '@shared/interfaces/create-form-people.interfa
     AiDirectiveModule,
   ],
 })
-export class CreateComponent {
+export class CreateComponent implements OnInit {
   createForm = new FormGroup<ICreateFormPeople>({
     name: new FormControl('', {
       validators: [
+        Validators.required,
         Validators.maxLength(FormMaxLengthEnum.LARGE_SIZE),
         AiValidators.noInitialSpaceValidator,
-      ],
-      asyncValidators: [
-        AiValidators.uniqFieldAsyncValidator(
-          'name',
-          createFindOneResourceFnPeople(PeopleService),
-          createDialogIdFn(),
-        ),
       ],
     }),
     position: new FormControl('', {
       validators: [
+        Validators.required,
         Validators.maxLength(FormMaxLengthEnum.LARGE_SIZE),
         AiValidators.noInitialSpaceValidator,
       ],
     }),
   });
 
+  //People array
+  people: IPeople[] = [];
+
+  //DataValidate
+  originalData: { name: string; position: string } | null = null;
+
   // Mensajes para los inputs
   globalFormInputsMessage = GlobalFormInputsMessage;
   formValidationErrorNameEnum = FormValidationErrorNameEnum;
-  inputRequeried = GlobalFormInputsMessage.INPUT_REQUIERED;
-  nameMsg = GlobalFormInputsMessage.INPUT_BRAND;
 
   constructor(
     private service: PeopleService,
@@ -96,13 +96,24 @@ export class CreateComponent {
     private snackBarService: SnackBarService,
     @Inject(MAT_DIALOG_DATA)
     public data: CreateDialogData,
+    private changeDetectorRef: ChangeDetectorRef,
   ) {
     if (this.data.createType === CrudDialogTypeEnum.EDIT) {
+      this.originalData = {
+        name: this.data.obj.name,
+        position: this.data.obj.position,
+      };
       this.createForm.setValue({
         name: this.data.obj.name,
         position: this.data.obj.position,
       });
     }
+
+    // Cargar las personas existentes desde el servicio
+    const page: IPaginateDTO = {}; // Configura tus parámetros de paginación según sea necesario
+    this.service.getPeople(page).subscribe((data: IPaginateOutDTO<IPeople>) => {
+      this.people = data.items;
+    });
   }
 
   get name() {
@@ -119,38 +130,50 @@ export class CreateComponent {
     return getLabelCreateDialog(CrudDialogTypeEnum.CREATE);
   }
 
+  ngOnInit(): void {
+    this.createForm.valueChanges.subscribe(() => {
+      // Forzar la actualización de la vista para que el botón se actualice
+      this.changeDetectorRef.detectChanges();
+    });
+  }
+
   cancel(): void {
     this.dialogRef.close(false);
   }
 
   accept(): void {
+    const name = this.createForm.controls['name'].value!;
+    const position = this.createForm.controls['position'].value!;
+
+    if (!this.validatePeople(name, position)) {
+      this.snackBarService?.openSnackBar(
+        'Ya existe una persona registrada con el mismo nombre y cargo.',
+        'error',
+      );
+      return;
+    }
+
     if (this.data.createType === CrudDialogTypeEnum.CREATE) {
-      this.service
-        .createPeople({
-          name: this.createForm.controls['name'].value!,
-          position: this.createForm.controls['position'].value!,
-        })
-        .subscribe({
-          next: () => {
-            this.snackBarService?.openSnackBar(
-              GlobalFormInputsMessage.CREATE_SUCCESSFUL,
-            );
-            this.dialogRef.close(false);
-          },
-          error: () => {
-            console.log('Entro aqui???');
-            this.snackBarService?.openSnackBar(
-              GlobalFormInputsMessage.CREATE_ERROR,
-              'error',
-            );
-          },
-        });
+      this.service.createPeople({ name, position }).subscribe({
+        next: () => {
+          this.snackBarService?.openSnackBar(
+            GlobalFormInputsMessage.CREATE_SUCCESSFUL,
+          );
+          this.dialogRef.close(false);
+        },
+        error: () => {
+          this.snackBarService?.openSnackBar(
+            GlobalFormInputsMessage.CREATE_ERROR,
+            'error',
+          );
+        },
+      });
     } else {
       this.service
         .updatePeople({
           id: this.data.obj.id,
-          name: this.createForm.controls['name'].value!,
-          position: this.createForm.controls['position'].value!,
+          name,
+          position,
         })
         .subscribe({
           next: () => {
@@ -160,7 +183,6 @@ export class CreateComponent {
             this.dialogRef.close(false);
           },
           error: () => {
-            console.log('Entro aqui???');
             this.snackBarService?.openSnackBar(
               GlobalFormInputsMessage.UPDATE_ERROR,
               'error',
@@ -168,5 +190,20 @@ export class CreateComponent {
           },
         });
     }
+  }
+
+  validatePeople(nombre: string, cargo: string): boolean {
+    return !this.people.some(
+      (person) => person.name === nombre && person.position === cargo,
+    );
+  }
+
+  hasChanges(): boolean {
+    if (!this.originalData) return true;
+    const name = this.createForm.controls['name'].value!;
+    const position = this.createForm.controls['position'].value!;
+    return (
+      name !== this.originalData.name || position !== this.originalData.position
+    );
   }
 }
