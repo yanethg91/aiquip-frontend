@@ -77,7 +77,13 @@
         <td colspan="8">
           <mat-form-field style="width: 100%;">
             <mat-label class="required">Inserte Descripción</mat-label>
-            <textarea matInput formControlName = "description" name="description"></textarea>
+            <textarea matInput formControlName = "description" name="description"
+                      appTrimSpacesAllChars [maxlength]="255"
+                      [placeholder]="globalFormInputsMessage.INPUT_FULL"
+            ></textarea>
+            <mat-error *ngIf="this.bajaForm.controls['description'].hasError(formValidationErrorNameEnum.REQUIRED)">
+              {{globalFormInputsMessage.INPUT_REQUIERED}}
+            </mat-error>
           </mat-form-field>
         </td>
       </tr>
@@ -89,13 +95,25 @@
         <td colspan="4" class="text-left">
           <mat-form-field style="width: 100%;">
             <mat-label class="required">Inserte Parámetros-Técnicos-Equipo Base</mat-label>
-            <input matInput type="text" formControlName = "techParams" name="techParams"/>
+            <input matInput type="text" formControlName = "techParams" name="techParams"
+                   appTrimSpacesAllChars [maxlength]="255"
+                   [placeholder]="globalFormInputsMessage.INPUT_FULL"
+            />
+            <mat-error *ngIf="this.bajaForm.controls['techParams'].hasError(formValidationErrorNameEnum.REQUIRED)">
+              {{globalFormInputsMessage.INPUT_REQUIERED}}
+            </mat-error>
           </mat-form-field>
         </td>
         <td colspan="4" class="text-left">
           <mat-form-field style="width: 100%;">
             <mat-label class="required">Inserte Parámetros Básicos-Otros</mat-label>
-            <input matInput type="text" formControlName = "otherBasicParams" name="otherBasicParams"/>
+            <input matInput type="text" formControlName = "otherBasicParams" name="otherBasicParams"
+                   appTrimSpacesAllChars [maxlength]="255"
+                   [placeholder]="globalFormInputsMessage.INPUT_FULL"
+            />
+            <mat-error *ngIf="this.bajaForm.controls['otherBasicParams'].hasError(formValidationErrorNameEnum.REQUIRED)">
+              {{globalFormInputsMessage.INPUT_REQUIERED}}
+            </mat-error>
           </mat-form-field>
         </td>
       </tr>
@@ -107,7 +125,13 @@
         <td colspan="4" class="text-left">
           <mat-form-field style="width: 100%;">
             <mat-label class="required">Inserte Parámetros-Básicos-Aditamentos</mat-label>
-            <input matInput type="text" formControlName = "attBasicParams" name="attBasicParams"/>
+            <input matInput type="text" formControlName = "attBasicParams" name="attBasicParams"
+                   appTrimSpacesAllChars [maxlength]="255"
+                   [placeholder]="globalFormInputsMessage.INPUT_FULL"
+            />
+            <mat-error *ngIf="this.bajaForm.controls['attBasicParams'].hasError(formValidationErrorNameEnum.REQUIRED)">
+              {{globalFormInputsMessage.INPUT_REQUIERED}}
+            </mat-error>
           </mat-form-field>
         </td>
         <td colspan="4" class="text-center">
@@ -124,22 +148,30 @@
         <td colspan="3" rowspan="2" class="text-center">
           <mat-form-field style="width: 100%;">
             <mat-label class="required">Nombre y Apellidos</mat-label>
-            <mat-select (selectionChange)="onPersonSelected1($event.value)" formControlName = "madeBy" name="madeBy">
-              <mat-option *ngFor="let person of peopleList" [value]="person">
-                {{ person.name }}
+            <mat-select formControlName = "madeBy" name="madeBy"
+                        (selectionChange)="onPersonSelected1($event.value)" >
+              <mat-option *ngFor="let madeBy of peopleList" [value]="madeBy">
+                {{ madeBy.name }}
               </mat-option>
             </mat-select>
+            <mat-error *ngIf="this.bajaForm.controls['madeBy'].hasError(formValidationErrorNameEnum.REQUIRED)">
+              {{globalFormInputsMessage.INPUT_REQUIERED}}
+            </mat-error>
           </mat-form-field>
         </td>
 
         <td colspan="3" rowspan="2" class="text-center">
           <mat-form-field style="width: 100%;">
             <mat-label class="required">Nombre y Apellidos</mat-label>
-            <mat-select (selectionChange)="onPersonSelected2($event.value)" formControlName = "approvedBy" name="approvedBy">
-              <mat-option *ngFor="let person of peopleList" [value]="person">
-                {{ person.name }}
+            <mat-select formControlName = "approvedBy" name="approvedBy"
+                        (selectionChange)="onPersonSelected2($event.value)">
+              <mat-option *ngFor="let approvedBy of peopleList" [value]="approvedBy">
+                {{ approvedBy.name }}
               </mat-option>
             </mat-select>
+            <mat-error *ngIf="this.bajaForm.controls['approvedBy'].hasError(formValidationErrorNameEnum.REQUIRED)">
+              {{globalFormInputsMessage.INPUT_REQUIERED}}
+            </mat-error>
           </mat-form-field>
         </td>
 
@@ -148,9 +180,15 @@
       <tr>
         <th colspan="2">
           <mat-form-field style="width: 100%;">
-            <input matInput class="text-center" [matDatepicker]="picker2" formControlName = "updatedDate" name="updatedDate">
+            <input matInput class="text-center" [matDatepicker]="picker2"
+                   formControlName = "updatedDate" name="updatedDate" readonly
+                   [placeholder]="globalFormInputsMessage.INPUT_DATE"
+            >
             <mat-datepicker-toggle matSuffix [for]="picker2"></mat-datepicker-toggle>
             <mat-datepicker #picker2></mat-datepicker>
+            <mat-error *ngIf="this.bajaForm.controls['updatedDate'].hasError(formValidationErrorNameEnum.REQUIRED)">
+              {{globalFormInputsMessage.INPUT_REQUIERED}}
+            </mat-error>
           </mat-form-field>
         </th>
       </tr>
@@ -212,17 +250,28 @@
         <td colspan="4" class="notb text-left">
           <mat-form-field style="width: 100%;">
             <mat-label class="required">CANTIDAD REP. GRALES EFECTUADAS:</mat-label>
-            <input matInput type="number" formControlName = "repairsNumber" name="repairsNumber"/>
+            <input matInput type="text" formControlName="repairsNumber" name="repairsNumber"
+                   appOnlyIntegerNumber [maxlength]="10"
+                   [placeholder]="globalFormInputsMessage.INPUT_YEAR"/>
+            <mat-error *ngIf="this.bajaForm.controls['repairsNumber'].hasError(formValidationErrorNameEnum.REQUIRED)">
+              {{globalFormInputsMessage.INPUT_REQUIERED}}
+            </mat-error>
           </mat-form-field>
+
         </td>
       </tr>
       <tr>
         <td colspan="4" class="notb text-left">
           FECHA DE PARALIZACIÓN:
           <mat-form-field style="width: 100%;">
-            <input matInput class="text-center" [matDatepicker]="picker3" formControlName = "stoppageDate" name="stoppageDate">
+            <input matInput class="text-center" [matDatepicker]="picker3"
+                   formControlName = "stoppageDate" name="stoppageDate"  readonly
+                   [placeholder]="globalFormInputsMessage.INPUT_DATE">
             <mat-datepicker-toggle matSuffix [for]="picker3"></mat-datepicker-toggle>
             <mat-datepicker #picker3></mat-datepicker>
+            <mat-error *ngIf="this.bajaForm.controls['stoppageDate'].hasError(formValidationErrorNameEnum.REQUIRED)">
+              {{globalFormInputsMessage.INPUT_REQUIERED}}
+            </mat-error>
           </mat-form-field>
         </td>
       </tr>
@@ -230,7 +279,12 @@
         <td colspan="4" class="notb text-left">
           <mat-form-field style="width: 100%;">
             <mat-label class="required">COSTO ESTIMADO DE LA REPARACIÓN</mat-label>
-            <input matInput type="number" formControlName = "estimatedRepairCost" name="estimatedRepairCost"/>
+            <input matInput type="text" formControlName = "estimatedRepairCost" name="estimatedRepairCost"
+                   appOnlyDecimalNumber [maxlength]="10"
+                   [placeholder]="globalFormInputsMessage.INPUT_YEAR"/>
+            <mat-error *ngIf="this.bajaForm.controls['estimatedRepairCost'].hasError(formValidationErrorNameEnum.REQUIRED)">
+              {{globalFormInputsMessage.INPUT_REQUIERED}}
+            </mat-error>
           </mat-form-field>
         </td>
       </tr>
@@ -239,7 +293,12 @@
           EVALUACIÓN TÉCNICA:
           <mat-form-field style="width: 100%;">
             <mat-label class="required">Descripción</mat-label>
-            <input matInput type="text" formControlName = "techEvaluation" name="techEvaluation"/>
+            <input matInput type="text" formControlName = "techEvaluation" name="techEvaluation"
+                   appTrimSpacesAllChars [maxlength]="255"
+                   [placeholder]="globalFormInputsMessage.INPUT_FULL"/>
+            <mat-error *ngIf="this.bajaForm.controls['techEvaluation'].hasError(formValidationErrorNameEnum.REQUIRED)">
+              {{globalFormInputsMessage.INPUT_REQUIERED}}
+            </mat-error>
           </mat-form-field>
         </td>
       </tr>
@@ -248,7 +307,12 @@
           EVALUACIÓN ECONÓMICA:
           <mat-form-field style="width: 100%;">
             <mat-label class="required">Descripción</mat-label>
-            <input matInput type="text" formControlName = "economicEvaluation" name="economicEvaluation"/>
+            <input matInput type="text" formControlName = "economicEvaluation" name="economicEvaluation"
+                   appTrimSpacesAllChars [maxlength]="255"
+                   [placeholder]="globalFormInputsMessage.INPUT_FULL"/>
+            <mat-error *ngIf="this.bajaForm.controls['economicEvaluation'].hasError(formValidationErrorNameEnum.REQUIRED)">
+              {{globalFormInputsMessage.INPUT_REQUIERED}}
+            </mat-error>
           </mat-form-field>
         </td>
       </tr>
@@ -257,7 +321,12 @@
           <u>CONCLUSIONES DE LA COMISIÓN:</u>
           <mat-form-field style="width: 100%;">
             <mat-label class="required">Descripción</mat-label>
-            <input matInput type="text" formControlName = "commissionConclusions" name="commissionConclusions"/>
+            <input matInput type="text" formControlName = "commissionConclusions" name="commissionConclusions"
+                   appTrimSpacesAllChars [maxlength]="255"
+                   [placeholder]="globalFormInputsMessage.INPUT_FULL"/>
+            <mat-error *ngIf="this.bajaForm.controls['commissionConclusions'].hasError(formValidationErrorNameEnum.REQUIRED)">
+              {{globalFormInputsMessage.INPUT_REQUIERED}}
+            </mat-error>
           </mat-form-field>
         </td>
       </tr>
@@ -266,7 +335,12 @@
           DESTINO:
           <mat-form-field style="width: 100%;">
             <mat-label class="required">Destino</mat-label>
-            <input matInput type="text" formControlName = "destination" name="destination"/>
+            <input matInput type="text" formControlName = "destination" name="destination"
+                   appTrimSpacesAllChars [maxlength]="255"
+                   [placeholder]="globalFormInputsMessage.INPUT_FULL"/>
+            <mat-error *ngIf="this.bajaForm.controls['destination'].hasError(formValidationErrorNameEnum.REQUIRED)">
+              {{globalFormInputsMessage.INPUT_REQUIERED}}
+            </mat-error>
           </mat-form-field>
         </td>
       </tr>
@@ -280,15 +354,25 @@
         <td colspan="2" class="notb text-left">
           <mat-form-field style="width: 100%;">
             <mat-label class="required">Nombre</mat-label>
-            <input matInput type="text" formControlName = "commissionPresident" name="commissionPresident"/>
+            <input matInput type="text" formControlName = "commissionPresident" name = "commissionPresident"
+                   appInputOnlyLettersWithMidSpace [maxlength]="100"
+                   [placeholder]="globalFormInputsMessage.INPUT_LAE" />
+            <mat-error *ngIf="this.bajaForm.controls['commissionPresident'].hasError(formValidationErrorNameEnum.REQUIRED)">
+              {{globalFormInputsMessage.INPUT_REQUIERED}}
+            </mat-error>
           </mat-form-field>
         </td>
         <td colspan="2" class="notb text-left">
           <mat-form-field style="width: 100%;">
             <mat-label>Fecha</mat-label>
-            <input matInput class="text-center" [matDatepicker]="picker4" formControlName = "commissionPresidentDate" name="commissionPresidentDate">
+            <input matInput class="text-center" [matDatepicker]="picker4"
+                   formControlName = "commissionPresidentDate" name="commissionPresidentDate"  readonly
+                   [placeholder]="globalFormInputsMessage.INPUT_DATE">
             <mat-datepicker-toggle matSuffix [for]="picker4"></mat-datepicker-toggle>
             <mat-datepicker #picker4></mat-datepicker>
+            <mat-error *ngIf="this.bajaForm.controls['commissionPresidentDate'].hasError(formValidationErrorNameEnum.REQUIRED)">
+              {{globalFormInputsMessage.INPUT_REQUIERED}}
+            </mat-error>
           </mat-form-field>
         </td>
       </tr>
@@ -299,15 +383,25 @@
         <td colspan="2" class="notb text-left">
           <mat-form-field style="width: 100%;">
             <mat-label class="required">Nombre</mat-label>
-            <input matInput type="text" formControlName = "generalDirector" name="generalDirector"/>
+            <input matInput type="text" formControlName = "generalDirector" name="generalDirector"
+                   appInputOnlyLettersWithMidSpace [maxlength]="100"
+                   [placeholder]="globalFormInputsMessage.INPUT_LAE" />
+            <mat-error *ngIf="this.bajaForm.controls['generalDirector'].hasError(formValidationErrorNameEnum.REQUIRED)">
+              {{globalFormInputsMessage.INPUT_REQUIERED}}
+            </mat-error>
           </mat-form-field>
         </td>
         <td colspan="2" class="notb text-left">
           <mat-form-field style="width: 100%;">
             <mat-label>Fecha</mat-label>
-            <input matInput class="text-center" [matDatepicker]="picker5" formControlName = "generalDirectorDate" name="generalDirectorDate">
+            <input matInput class="text-center" [matDatepicker]="picker5"
+                   formControlName = "generalDirectorDate" name="generalDirectorDate" readonly
+                   [placeholder]="globalFormInputsMessage.INPUT_DATE">
             <mat-datepicker-toggle matSuffix [for]="picker5"></mat-datepicker-toggle>
             <mat-datepicker #picker5></mat-datepicker>
+            <mat-error *ngIf="this.bajaForm.controls['generalDirectorDate'].hasError(formValidationErrorNameEnum.REQUIRED)">
+              {{globalFormInputsMessage.INPUT_REQUIERED}}
+            </mat-error>
           </mat-form-field>
         </td>
       </tr>
@@ -318,15 +412,25 @@
         <td colspan="2" class="notb text-left">
           <mat-form-field style="width: 100%;">
             <mat-label class="required">Nombre</mat-label>
-            <input matInput type="text" formControlName = "economicDirector" name="economicDirector"/>
+            <input matInput type="text" formControlName = "economicDirector" name="economicDirector"
+                   appInputOnlyLettersWithMidSpace [maxlength]="100"
+                   [placeholder]="globalFormInputsMessage.INPUT_LAE" />
+            <mat-error *ngIf="this.bajaForm.controls['economicDirector'].hasError(formValidationErrorNameEnum.REQUIRED)">
+              {{globalFormInputsMessage.INPUT_REQUIERED}}
+            </mat-error>
           </mat-form-field>
         </td>
         <td colspan="2" class="notb text-left">
           <mat-form-field style="width: 100%;">
             <mat-label>Fecha</mat-label>
-            <input matInput class="text-center" [matDatepicker]="picker6" formControlName = "economicDirectorDate" name="economicDirectorDate">
+            <input matInput class="text-center" [matDatepicker]="picker6"
+                   formControlName = "economicDirectorDate" name="economicDirectorDate" readonly
+                   [placeholder]="globalFormInputsMessage.INPUT_DATE">
             <mat-datepicker-toggle matSuffix [for]="picker6"></mat-datepicker-toggle>
             <mat-datepicker #picker6></mat-datepicker>
+            <mat-error *ngIf="this.bajaForm.controls['economicDirectorDate'].hasError(formValidationErrorNameEnum.REQUIRED)">
+              {{globalFormInputsMessage.INPUT_REQUIERED}}
+            </mat-error>
           </mat-form-field>
         </td>
       </tr>
@@ -337,15 +441,25 @@
         <td colspan="2" class="notb text-left">
           <mat-form-field style="width: 100%;">
             <mat-label class="required">Nombre</mat-label>
-            <input matInput type="text" formControlName = "equipmentDirector" name="equipmentDirector"/>
+            <input matInput type="text" formControlName = "equipmentDirector" name="equipmentDirector"
+                   appInputOnlyLettersWithMidSpace [maxlength]="100"
+                   [placeholder]="globalFormInputsMessage.INPUT_LAE" />
+            <mat-error *ngIf="this.bajaForm.controls['equipmentDirector'].hasError(formValidationErrorNameEnum.REQUIRED)">
+              {{globalFormInputsMessage.INPUT_REQUIERED}}
+            </mat-error>
           </mat-form-field>
         </td>
         <td colspan="2" class="notb text-left">
           <mat-form-field style="width: 100%;">
             <mat-label>Fecha</mat-label>
-            <input matInput class="text-center" [matDatepicker]="picker7" formControlName = "equipmentDirectorDate" name="equipmentDirectorDate">
+            <input matInput class="text-center" [matDatepicker]="picker7"
+                   formControlName = "equipmentDirectorDate" name="equipmentDirectorDate" readonly
+                   [placeholder]="globalFormInputsMessage.INPUT_DATE">
             <mat-datepicker-toggle matSuffix [for]="picker7"></mat-datepicker-toggle>
             <mat-datepicker #picker7></mat-datepicker>
+            <mat-error *ngIf="this.bajaForm.controls['equipmentDirectorDate'].hasError(formValidationErrorNameEnum.REQUIRED)">
+              {{globalFormInputsMessage.INPUT_REQUIERED}}
+            </mat-error>
           </mat-form-field>
         </td>
       </tr>
@@ -356,15 +470,25 @@
         <td colspan="2" class="notb text-left">
           <mat-form-field style="width: 100%;">
             <mat-label class="required">Nombre</mat-label>
-            <input matInput type="text" formControlName = "reparationEntityDirector" name="reparationEntityDirector"/>
+            <input matInput type="text" formControlName = "reparationEntityDirector" name="reparationEntityDirector"
+                   appInputOnlyLettersWithMidSpace [maxlength]="100"
+                   [placeholder]="globalFormInputsMessage.INPUT_LAE" />
+            <mat-error *ngIf="this.bajaForm.controls['reparationEntityDirector'].hasError(formValidationErrorNameEnum.REQUIRED)">
+              {{globalFormInputsMessage.INPUT_REQUIERED}}
+            </mat-error>
           </mat-form-field>
         </td>
         <td colspan="2" class="notb text-left">
           <mat-form-field style="width: 100%;">
             <mat-label>Fecha</mat-label>
-            <input matInput class="text-center" [matDatepicker]="picker8" formControlName = "reparationEntityDirectorDate" name="reparationEntityDirectorDate">
+            <input matInput class="text-center" [matDatepicker]="picker8"
+                   formControlName = "reparationEntityDirectorDate" name="reparationEntityDirectorDate" readonly
+                   [placeholder]="globalFormInputsMessage.INPUT_DATE">
             <mat-datepicker-toggle matSuffix [for]="picker8"></mat-datepicker-toggle>
             <mat-datepicker #picker8></mat-datepicker>
+            <mat-error *ngIf="this.bajaForm.controls['reparationEntityDirectorDate'].hasError(formValidationErrorNameEnum.REQUIRED)">
+              {{globalFormInputsMessage.INPUT_REQUIERED}}
+            </mat-error>
           </mat-form-field>
         </td>
       </tr>
@@ -1366,6 +1490,7 @@
     mat-raised-button
     type="submit"
     color="primary"
+    [disabled]="!bajaForm.valid"
   >
     Aceptar
   </button>

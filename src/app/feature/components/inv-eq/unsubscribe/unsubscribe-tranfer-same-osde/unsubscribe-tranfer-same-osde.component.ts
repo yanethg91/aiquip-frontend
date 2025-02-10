@@ -41,6 +41,7 @@ import { RequestForDowngradeStatesService } from '@feature/components/requests-f
 import { TransferDowngradeTypesService } from '@feature/components/transfer-downgrade-types/transfer-downgrade-types.service';
 import { ICreateFormUnsubscrbeForTransfer } from '@shared/interfaces/create-unsubscrite-for-transfer';
 import { InventaryEquipmentService } from '@feature/components/inventary-equipment/inventary-equipment.service';
+import {FormValidationErrorNameEnum} from "@shared/enums/form-validation-error-name.enum";
 
 @Component({
   selector: 'ai-inv-eq-dbaja-mismo-osde',
@@ -139,6 +140,10 @@ export class UnsubscribeSameOsdeComponent implements OnInit {
   //TypeOfTransfer
   typeID: string = '';
 
+  //Msgs
+  globalFormInputsMessage = GlobalFormInputsMessage;
+  formValidationErrorNameEnum = FormValidationErrorNameEnum;
+
   constructor(
     private legalPersonService: LegalPersonService,
     private provincesService: ProvinceService,
@@ -164,34 +169,13 @@ export class UnsubscribeSameOsdeComponent implements OnInit {
 
     //Form
     this.bajaForm = new FormGroup<ICreateFormUnsubscrbeForTransfer>({
-      id: new FormControl('', {
-        validators: [
-          Validators.required,
-          Validators.maxLength(FormMaxLengthEnum.MEDIUM_SIZE),
-          AiValidators.noInitialSpaceValidator,
-        ],
-      }),
-      person: new FormControl('', {
-        validators: [
-          Validators.required,
-          Validators.maxLength(FormMaxLengthEnum.MEDIUM_SIZE),
-          AiValidators.noInitialSpaceValidator,
-        ],
-      }),
-      position: new FormControl('', {
-        validators: [
-          Validators.required,
-          Validators.maxLength(FormMaxLengthEnum.MEDIUM_SIZE),
-          AiValidators.noInitialSpaceValidator,
-        ],
-      }),
-      saleValue: new FormControl(0, {
+      saleValue: new FormControl('', {
         validators: [Validators.required],
       }),
-      replacement: new FormControl(0, {
+      replacement: new FormControl('', {
         validators: [Validators.required],
       }),
-      capRepair: new FormControl(0, {
+      capRepair: new FormControl('', {
         validators: [Validators.required],
       }),
       applicantDirectorRol: new FormControl('', {
@@ -207,6 +191,12 @@ export class UnsubscribeSameOsdeComponent implements OnInit {
           Validators.maxLength(FormMaxLengthEnum.MEDIUM_SIZE),
           AiValidators.noInitialSpaceValidator,
         ],
+      }),
+      legalPerson: new FormControl('', {
+        validators: [Validators.required],
+      }),
+      province: new FormControl('', {
+        validators: [Validators.required],
       }),
       interestedDirectorRol: new FormControl('', {
         validators: [
@@ -328,13 +318,19 @@ export class UnsubscribeSameOsdeComponent implements OnInit {
   }
 
   accept(): void {
+    const saleValueValue: string = this.bajaForm.controls['saleValue']
+      .value as string;
+    const replacementValue: string = this.bajaForm.controls['replacement']
+      .value as string;
+    const capRepairValue: string = this.bajaForm.controls['capRepair']
+      .value as string;
     this.transferDowngradeService
       .createRequestForTransferDowngrade({
         requestNumber: this.requestNumber,
         requestDate: this.requestDate,
-        saleValue: this.bajaForm.controls['saleValue'].value,
-        replacement: this.bajaForm.controls['replacement'].value,
-        capRepair: this.bajaForm.controls['capRepair'].value,
+        saleValue: parseFloat(saleValueValue),
+        replacement: parseFloat(replacementValue),
+        capRepair: parseFloat(capRepairValue),
         applicantDirectorRol:
           this.bajaForm.controls['applicantDirectorRol'].value,
         applicantContRol: this.bajaForm.controls['applicantContRol'].value,
