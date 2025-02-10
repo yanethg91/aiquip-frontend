@@ -13,9 +13,7 @@ import { Observable, map, take } from 'rxjs';
 
 @Injectable()
 export class UomService implements IServeData<IUOM> {
-  constructor(
-    private apollo: Apollo, // private readonly snackBarService: SnackBarService,
-  ) {}
+  constructor(private apollo: Apollo) {}
 
   findAllPagination(
     skip?: number,
@@ -32,8 +30,12 @@ export class UomService implements IServeData<IUOM> {
       searchFields,
       orSearchFields,
     };
+    return this.getUom(page);
+  }
+
+  getUom(page: IPaginateDTO): Observable<IPaginateOutDTO<IUOM>> {
     return this.apollo
-      .watchQuery({
+      .watchQuery<{ getUom: IPaginateOutDTO<IUOM> }>({
         query: FIND_ALL_PAGINATION_UOM,
         variables: {
           page,
@@ -42,11 +44,7 @@ export class UomService implements IServeData<IUOM> {
       .valueChanges.pipe(
         take(1),
         map((data) => {
-          return (
-            data.data as {
-              getUom: IPaginateOutDTO<IUOM>;
-            }
-          ).getUom;
+          return data.data.getUom;
         }),
       );
   }

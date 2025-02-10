@@ -1,6 +1,7 @@
 import { FormControl } from '@angular/forms';
 
 export interface ICreateFormModel126254 {
-  descripption: FormControl<string | null>;
+  item: FormControl<string | null>;
+  description: FormControl<string | null>;
   uom: FormControl<string | null>;
 }

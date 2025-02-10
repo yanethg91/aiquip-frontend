@@ -16,6 +16,7 @@ FROM 10.20.10.194/library/node:20-alpine AS installer
 
 ENV COMPOSE_HTTP_TIMEOUT=200 \
 	SASS_BINARY_PATH=/home/node/app/linux-x64-83_binding.node
+ENV NODE_OPTIONS=--max-old-space-size=10240
 
 WORKDIR /home/node/app
 
