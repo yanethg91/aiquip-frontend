@@ -303,6 +303,7 @@
                   <input
                     matInput
                     placeholder="Sólo admite números hasta 10 caracteres"
+                    appOnlyIntegerNumber
                     appInputNumber
                     appInputNoInitialZero
                     [formControlDirective]="
@@ -338,6 +339,7 @@
                   <mat-label>VIN:</mat-label>
                   <input
                     matInput
+                    appEquipmentVIN
                     appInputNoSpecialCharacters
                     [formControlDirective]="this.formPresenter.controls['vin']"
                     formControlName="vin"
@@ -472,6 +474,7 @@
                   <mat-label class="required">Parámetro fundamental:</mat-label>
                   <input
                     matInput
+                    appOnlyDecimalNumber
                     appInputNumber
                     placeholder="Sólo admite números enteros y decimales"
                     formControlName="fundamental"
@@ -570,6 +573,7 @@
                     matInput
                     placeholder=" Solo admite números enteros y positivos, no comenzando por cero, de hasta 4 caracteres"
                     maxlength="4"
+                    appOnlyIntegerNumber
                     appInputNumber
                     appInputNoInitialZero
                     formControlName="manofactureYear"
@@ -730,14 +734,15 @@
               <div fxFlex>
                 <mat-form-field style="width: 100%" appearance="fill">
                   <mat-label class="required"
-                    >Año de puesta en marcha:</mat-label
+                  >Año de puesta en marcha:</mat-label
                   >
                   <input
                     matInput
                     placeholder=" Solo admite números enteros y positivos, no comenzando por cero, de hasta 4 caracteres"
+                    appOnlyIntegerNumber
                     appInputNumber
-                    maxlength="4"
                     appInputNoInitialZero
+                    maxlength="4"
                     formControlName="startUp"
                     type="string"
                   />
@@ -782,6 +787,7 @@
                   <input
                     matInput
                     placeholder="Sólo admite números hasta 10 caracteres"
+                    appOnlyDecimalNumber
                     appInputNumber
                     appFourDecimal
                     [floatNumber]="true"
@@ -846,6 +852,7 @@
                   <input
                     matInput
                     placeholder="Sólo admite números hasta 10 caracteres"
+                    appOnlyDecimalNumber
                     appInputNumber
                     appFourDecimal
                     maxlength="10"
@@ -934,6 +941,7 @@
                   <mat-label class="required">Valor inicial:</mat-label>
                   <input
                     matInput
+                    appOnlyDecimalNumber
                     appInputNumber
                     appFourDecimal
                     [floatNumber]="true"
@@ -998,6 +1006,7 @@
                   <mat-label>Precio:</mat-label>
                   <input
                     matInput
+                    appOnlyDecimalNumber
                     appInputNumber
                     [floatNumber]="true"
                     appFourDecimal
@@ -1063,6 +1072,7 @@
                   <mat-label>Peso bruto:</mat-label>
                   <input
                     matInput
+                    appOnlyDecimalNumber
                     appInputNumber
                     appFourDecimal
                     placeholder="Sólo admite números hasta 10 caracteres"
@@ -1158,40 +1168,40 @@
 
           <!--Stepper Step#2-Entidad -->
           <div fxlayout="row" fxLayoutGap="5" style="width: 75%">
-              <ai-auto-complete
-                appearance="fill"
-                formControlName="legalPerson"
-                [datasource]="formPresenter.legalPersonDataSource"
-                [showExpr]="this.formPresenter.legalPersonShowExpression"
-                [label]="'Entidad'"
-                [fields]="formPresenter.legalPersonFields"
-                [ngClass]="{
+            <ai-auto-complete
+              appearance="fill"
+              formControlName="legalPerson"
+              [datasource]="formPresenter.legalPersonDataSource"
+              [showExpr]="this.formPresenter.legalPersonShowExpression"
+              [label]="'Entidad'"
+              [fields]="formPresenter.legalPersonFields"
+              [ngClass]="{
                     'error-full':
                       formPresenter.controls['legalPerson'] &&
                       formPresenter.controls['legalPerson'].invalid &&
                       (formPresenter.controls['legalPerson'].dirty ||
                         formPresenter.controls['legalPerson'].touched)
                   }"
-              >
-              </ai-auto-complete>
-              <ng-container
-                *ngIf="this.formPresenter.controls['legalPerson'].invalid"
-              >
-                <div class="form-error">
-                  <p
-                    *ngIf="
+            >
+            </ai-auto-complete>
+            <ng-container
+              *ngIf="this.formPresenter.controls['legalPerson'].invalid"
+            >
+              <div class="form-error">
+                <p
+                  *ngIf="
                         formPresenter.controls['legalPerson'].hasError(
                           'isObject'
                         )
                       "
-                    style="color: red; font-size: 12px"
-                    mat-hint
-                  >
-                    {{ formMessages.INPUT_AUTO_SELECT_ERROR }}
-                  </p>
-                </div>
-              </ng-container>
-            </div>
+                  style="color: red; font-size: 12px"
+                  mat-hint
+                >
+                  {{ formMessages.INPUT_AUTO_SELECT_ERROR }}
+                </p>
+              </div>
+            </ng-container>
+          </div>
 
           }
         </ng-template>
@@ -1206,7 +1216,7 @@
           <!-- Engine Data -->
           <mat-card style="overflow: auto; min-width: 100%; padding-left: 5px">
             <label style="font-weight: bold; font-size: 15px"
-              >Datos de motor</label
+            >Datos de motor</label
             >
             <mat-card-content>
               <ai-mat-data-table
@@ -1286,6 +1296,7 @@
                       <mat-label class="requeried">Número de serie</mat-label>
                       <input
                         matInput
+                        appOnlyIntegerNumber
                         formControlName="serialNumber"
                         #brigade_input_internal
                         #input_elements
@@ -1363,6 +1374,7 @@
                       <mat-label class="requeried">Potencia</mat-label>
                       <input
                         matInput
+                        appOnlyDecimalNumber
                         appInputNumber
                         formControlName="power"
                         #brigade_input_internal
@@ -1424,7 +1436,7 @@
                         mat-icon-button
                       >
                         <mat-icon fontSet="material-icons-outlined"
-                          >add</mat-icon
+                        >add</mat-icon
                         >
                       </button>
 
@@ -1436,7 +1448,7 @@
                           mat-icon-button
                         >
                           <mat-icon fontSet="material-icons-outlined"
-                            >clear</mat-icon
+                          >clear</mat-icon
                           >
                         </button>
                       </ng-template>
@@ -1461,7 +1473,7 @@
                           "
                         >
                           <mat-icon fontSet="material-icons-outlined"
-                            >delete</mat-icon
+                          >delete</mat-icon
                           >
                         </button>
                       </div>
@@ -1493,7 +1505,7 @@
                           [disabled]="!this.engineDataFormGroup.valid"
                         >
                           <mat-icon fontSet="material-icons-outlined"
-                            >check</mat-icon
+                          >check</mat-icon
                           >
                         </button>
                       </div>
@@ -1528,7 +1540,7 @@
         >
           <mat-card style="min-width: 100%; overflow: auto; padding-left: 5px">
             <label style="font-weight: bold; font-size: 15px"
-              >Datos de neumáticos</label
+            >Datos de neumáticos</label
             >
             <mat-card-content>
               <ai-mat-data-table
@@ -1572,6 +1584,7 @@
                       <mat-label class="requeried">Medida</mat-label>
                       <input
                         matInput
+                        appOnlyIntegerNumber
                         formControlName="measure"
                         #brigade_input_internal
                         #input_elements
@@ -1608,6 +1621,7 @@
                       <mat-label class="requeried">Rin</mat-label>
                       <input
                         matInput
+                        appOnlyIntegerNumber
                         appInputNumber
                         formControlName="rin"
                         #brigade_input_internal
@@ -1646,6 +1660,7 @@
                       <mat-label class="requeried">Cantidad</mat-label>
                       <input
                         matInput
+                        appOnlyIntegerNumber
                         appInputNumber
                         formControlName="amount"
                         #brigade_input_internal
@@ -1670,7 +1685,7 @@
                         mat-icon-button
                       >
                         <mat-icon fontSet="material-icons-outlined"
-                          >add</mat-icon
+                        >add</mat-icon
                         >
                       </button>
 
@@ -1682,7 +1697,7 @@
                           mat-icon-button
                         >
                           <mat-icon fontSet="material-icons-outlined"
-                            >clear</mat-icon
+                          >clear</mat-icon
                           >
                         </button>
                       </ng-template>
@@ -1703,7 +1718,7 @@
                           "
                         >
                           <mat-icon fontSet="material-icons-outlined"
-                            >delete</mat-icon
+                          >delete</mat-icon
                           >
                         </button>
                       </div>
@@ -1733,7 +1748,7 @@
                           (click)="addElementToWheel(this.wheelTable)"
                         >
                           <mat-icon fontSet="material-icons-outlined"
-                            >check</mat-icon
+                          >check</mat-icon
                           >
                         </button>
                       </div>
@@ -1767,7 +1782,7 @@
         >
           <mat-card style="overflow: auto; min-width: 100%; padding-left: 5px">
             <label style="font-weight: bold; font-size: 15px"
-              >Datos de batería</label
+            >Datos de batería</label
             >
             <mat-card-content>
               <ai-mat-data-table
@@ -1813,6 +1828,7 @@
                       <mat-label class="requeried">Voltaje</mat-label>
                       <input
                         matInput
+                        appOnlyDecimalNumber
                         appInputNumber
                         formControlName="voltage"
                         #brigade_input_internal
@@ -1853,6 +1869,7 @@
                       <mat-label class="requeried">Amperaje</mat-label>
                       <input
                         matInput
+                        appOnlyDecimalNumber
                         appInputNumber
                         formControlName="amperage"
                         #brigade_input_internal
@@ -1892,6 +1909,7 @@
                       <mat-label class="requeried">Cantidad</mat-label>
                       <input
                         matInput
+                        appOnlyIntegerNumber
                         appInputNumber
                         type="string"
                         formControlName="amountBattery"
@@ -1917,7 +1935,7 @@
                         mat-icon-button
                       >
                         <mat-icon fontSet="material-icons-outlined"
-                          >add</mat-icon
+                        >add</mat-icon
                         >
                       </button>
 
@@ -1929,7 +1947,7 @@
                           mat-icon-button
                         >
                           <mat-icon fontSet="material-icons-outlined"
-                            >clear</mat-icon
+                          >clear</mat-icon
                           >
                         </button>
                       </ng-template>
@@ -1954,7 +1972,7 @@
                           "
                         >
                           <mat-icon fontSet="material-icons-outlined"
-                            >delete</mat-icon
+                          >delete</mat-icon
                           >
                         </button>
                       </div>
@@ -1986,7 +2004,7 @@
                           (click)="addElementToBattery(this.batteryTable)"
                         >
                           <mat-icon fontSet="material-icons-outlined"
-                            >check</mat-icon
+                          >check</mat-icon
                           >
                         </button>
                       </div>

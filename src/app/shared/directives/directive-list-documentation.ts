@@ -10,6 +10,7 @@ import { InputAcronymDirective } from '@shared/directives/input-acronym.directiv
 import { InputNoEmojiDirective } from '@shared/directives/input-no-emoji.directive';
 import { InputNoSpecialCharacterDirective } from '@shared/directives/input-no-special-character.directive';
 import { InputSpecialCharactersLimitedDirective } from '@shared/directives/input-special-character-limited.directive';
+import { InputEquipmentVINDirective } from '@shared/directives/input-equipment-vin.directive';
 
 export class DirectiveListDocumentation {
   static directives: { name: string; component: any; description: string }[] = [
@@ -24,6 +25,13 @@ export class DirectiveListDocumentation {
       component: InputOnlyIntegerNumberDirective,
       description:
         'Permite solo números enteros de hasta 10 dígitos, sin espacios al inicio ni al final.',
+    },
+    {
+      //Fue creado específicamente para el VIN de equipos
+      name: 'appEquipmentVIN',
+      component: InputEquipmentVINDirective,
+      description:
+        'Permite solo números enteros de hasta 17 dígitos, sin espacios al inicio ni al final.',
     },
     {
       name: 'appOnlyDecimalNumber',
