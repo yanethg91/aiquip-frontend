@@ -11,6 +11,7 @@ import { InputOnlyLettersWithMidSpaceDirective } from '@shared/directives/input-
 import { InputTrimSpacesAllCharsDirective } from '@shared/directives/input-trim-spaces-all-chars.directive';
 import { InputOnlyIntegerNumberDirective } from '@shared/directives/input-only-integers.directive';
 import { InputOnlyDecimalNumberDirective } from '@shared/directives/input-only-decimal.directive';
+import { InputEquipmentVINDirective } from '@shared/directives/input-equipment-vin.directive';
 
 const directives = [
   InputNumberDirective,
@@ -25,6 +26,7 @@ const directives = [
   InputTrimSpacesAllCharsDirective,
   InputOnlyIntegerNumberDirective,
   InputOnlyDecimalNumberDirective,
+  InputEquipmentVINDirective,
 ];
 
 @NgModule({
