@@ -11,6 +11,7 @@ import { InputNoEmojiDirective } from '@shared/directives/input-no-emoji.directi
 import { InputNoSpecialCharacterDirective } from '@shared/directives/input-no-special-character.directive';
 import { InputSpecialCharactersLimitedDirective } from '@shared/directives/input-special-character-limited.directive';
 import { InputEquipmentVINDirective } from '@shared/directives/input-equipment-vin.directive';
+import { InputLifeIntegerNumberDirective } from '@shared/directives/input-life.directive';
 
 export class DirectiveListDocumentation {
   static directives: { name: string; component: any; description: string }[] = [
@@ -32,6 +33,20 @@ export class DirectiveListDocumentation {
       component: InputEquipmentVINDirective,
       description:
         'Permite solo números enteros de hasta 17 dígitos, sin espacios al inicio ni al final.',
+    },
+    {
+      //Fue creado específicamente para la vida util de equipos
+      name: 'appLifeIntegerNumber',
+      component: InputLifeIntegerNumberDirective,
+      description:
+        'Permite solo números enteros, sin ceros iniciales, con un máximo de 3 dígitos.',
+    },
+    {
+      //Fue creado específicamente para el numero de inventario de equipos
+      name: 'appLifeIntegerNumber',
+      component: InputLifeIntegerNumberDirective,
+      description:
+        'Permite solo números enteros, con un máximo de 10 caracteres.',
     },
     {
       name: 'appOnlyDecimalNumber',
