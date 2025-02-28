@@ -302,16 +302,12 @@
                   <mat-label class="required">No. inventario:</mat-label>
                   <input
                     matInput
-                    placeholder="Sólo admite números hasta 10 caracteres"
-                    appOnlyIntegerNumber
-                    appInputNumber
-                    appInputNoInitialZero
-                    [formControlDirective]="
-                      this.formPresenter.controls['noInventary']
-                    "
-                    maxlength="10"
+                    appInventoryNumber
+
                     formControlName="noInventary"
-                    type="string"
+                    maxlength="10"
+                    type="text"
+                    placeholder="Sólo admite números hasta 10 caracteres"
                   />
                 </mat-form-field>
                 <ng-container
@@ -419,10 +415,9 @@
                   <mat-label>Vida útil:</mat-label>
                   <input
                     matInput
-                    appInputNumber
+                    appLifeIntegerNumber
                     maxlength="3"
                     placeholder="Sólo admite números hasta 3 caracteres"
-                    appInputNoInitialZero
                     formControlName="useLife"
                     type="string"
                   />
