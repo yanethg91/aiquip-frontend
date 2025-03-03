@@ -19,10 +19,12 @@ export const GET_ALL_REQUESTS_FOR_TRANSFERS_DOWNGRADES = gql`
         issuingLegalPerson {
           id
           name
+          registryCode
         }
         receivingLegalPerson {
           id
           name
+          registryCode
         }
         province {
           id
@@ -39,6 +41,30 @@ export const GET_ALL_REQUESTS_FOR_TRANSFERS_DOWNGRADES = gql`
         equipment {
           id
           noInventary
+          tuition
+          sNumber
+          classifier {
+            equipmentType {
+              id
+              name
+            }
+            brand {
+              id
+              name
+            }
+            model {
+              id
+              name
+            }
+          }
+          province {
+            id
+            name
+          }
+          technicalState {
+            id
+            name
+          }
         }
       }
     }
