@@ -7,6 +7,7 @@ import { MatDialog } from '@angular/material/dialog';
 import { DialogBasicComponent } from '@core/components/dialog-basic/dialog-basic.component';
 import { catchError, throwError } from 'rxjs';
 import { GlobalFormInputsMessage } from '@shared/enums/globals-form-messages.enum';
+import { Cg20Component } from '@feature/components/requests-for-downgrades/list-requests-for-transfers-downgrades/cg20/cg20.component';
 
 @Component({
   selector: 'ai-list-requests-for-transfers-downgrades',
@@ -18,6 +19,7 @@ export class ListRequestsForTransfersDowngradesComponent {
   table!: DataGridComponent<IRequestsForTransfersDowngrades>;
 
   data: IRequestsForTransfersDowngrades[] = [];
+  selectedID?: string;
 
   constructor(
     public service: RequestsForTransfersDowngradesService,
@@ -65,5 +67,16 @@ export class ListRequestsForTransfersDowngradesComponent {
             });
         }
       });
+  }
+
+  cg20(row: any): void {
+    this.dialog
+      .open(Cg20Component, {
+        disableClose: true,
+        width: '1200px',
+        data: { id: row.id, obj: row },
+      })
+      .afterClosed()
+      .subscribe(() => {});
   }
 }
