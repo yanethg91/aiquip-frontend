@@ -7,6 +7,7 @@ import { DialogBasicComponent } from '@core/components/dialog-basic/dialog-basic
 import { catchError, throwError } from 'rxjs';
 import { GlobalFormInputsMessage } from '@shared/enums/globals-form-messages.enum';
 import { IRequestsTechnicalDowngrades } from '@feature/components/requests-for-downgrades/list-requests-for-technical-downgrades/interfaces/requests-for-technical-downgrades.interface';
+import { RequestComponent } from '@feature/components/requests-for-downgrades/list-requests-for-technical-downgrades/request/request.component';
 
 @Component({
   selector: 'ai-list-requests-for-technical-downgrades',
@@ -65,5 +66,16 @@ export class ListRequestsForTechnicalDowngradesComponent {
             });
         }
       });
+  }
+
+  request(row: any): void {
+    this.dialog
+      .open(RequestComponent, {
+        disableClose: true,
+        width: '1200px',
+        data: { id: row.id, obj: row },
+      })
+      .afterClosed()
+      .subscribe(() => {});
   }
 }
