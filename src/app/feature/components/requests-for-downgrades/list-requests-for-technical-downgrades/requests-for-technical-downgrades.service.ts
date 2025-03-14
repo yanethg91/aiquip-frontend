@@ -38,8 +38,23 @@ export class RequestsForTechnicalDowngradesService
       select: [
         { key: 'requestsForTechnicalDowngrades.equipment', alias: 'equipment' },
         { key: 'requestsForTechnicalDowngrades.state', alias: 'state' },
+        {
+          key: 'requestsForTechnicalDowngrades.madeBy',
+          alias: 'madeBy',
+        },
+        {
+          key: 'requestsForTechnicalDowngrades.approvedBy',
+          alias: 'approvedBy',
+        },
         { key: 'equipment.legalPerson', alias: 'legalPerson' },
+        { key: 'equipment.technicalState', alias: 'technicalState' },
         { key: 'equipment.province', alias: 'province' },
+        { key: 'equipment.classifier', alias: 'classifier' },
+        { key: 'classifier.equipmentType', alias: 'equipmentType' },
+        { key: 'classifier.brand', alias: 'brand' },
+        { key: 'classifier.model', alias: 'model' },
+        { key: 'classifier.country', alias: 'country' },
+        { key: 'equipment.equipmentEngine', alias: 'equipmentEngine' },
       ],
       searchFields,
       orSearchFields,

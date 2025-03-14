@@ -178,6 +178,8 @@ export class UnsubscribeTecnComponent implements OnInit {
   //PersonPosition
   people!: Observable<IPaginateOutDTO<IPeople>>;
   peopleList: IPeople[] = [];
+  selectedPerson1: string = '';
+  selectedPerson2: string = '';
   selectedPosition1: string = '';
   selectedPosition2: string = '';
 
@@ -394,12 +396,14 @@ export class UnsubscribeTecnComponent implements OnInit {
   }
 
   onPersonSelected1(person: IPeople) {
+    this.selectedPerson1 = person.id;
     this.selectedPosition1 = person.position;
     this.personPosition1 = person.position;
     this.personName1 = person.name;
   }
 
   onPersonSelected2(person: IPeople) {
+    this.selectedPerson2 = person.id;
     this.selectedPosition2 = person.position;
     this.personPosition2 = person.position;
     this.personName2 = person.name;
@@ -430,6 +434,55 @@ export class UnsubscribeTecnComponent implements OnInit {
     const estimatedRepairCostValue: string = this.bajaForm.controls[
       'estimatedRepairCost'
     ].value as string;
+
+    //Formating Dates
+    //stoppageDate
+    const stoppageDate = this.bajaForm.controls['stoppageDate'].value;
+    const formatedStoppageDate = stoppageDate
+      ? stoppageDate.format('DD/MM/YYYY')
+      : '';
+
+    //updatedDate
+    const updatedDate = this.bajaForm.controls['updatedDate'].value;
+    const formatedUpdatedDate = updatedDate
+      ? updatedDate.format('DD/MM/YYYY')
+      : '';
+
+    //commissionPresidentDate
+    const commissionPresidentDate =
+      this.bajaForm.controls['commissionPresidentDate'].value;
+    const formatedcCommissionPresidentDate = commissionPresidentDate
+      ? commissionPresidentDate.format('DD/MM/YYYY')
+      : '';
+
+    //generalDirectorDate
+    const generalDirectorDate =
+      this.bajaForm.controls['generalDirectorDate'].value;
+    const formatedGeneralDirectorDate = generalDirectorDate
+      ? generalDirectorDate.format('DD/MM/YYYY')
+      : '';
+
+    //economicDirectorDate
+    const economicDirectorDate =
+      this.bajaForm.controls['economicDirectorDate'].value;
+    const formatedEconomicDirectorDate = economicDirectorDate
+      ? economicDirectorDate.format('DD/MM/YYYY')
+      : '';
+
+    //equipmentDirectorDate
+    const equipmentDirectorDate =
+      this.bajaForm.controls['equipmentDirectorDate'].value;
+    const formatedEquipmentDirectorDate = equipmentDirectorDate
+      ? equipmentDirectorDate.format('DD/MM/YYYY')
+      : '';
+
+    //reparationEntityDirectorDate
+    const reparationEntityDirectorDate =
+      this.bajaForm.controls['reparationEntityDirectorDate'].value;
+    const formatedReparationEntityDirectorDate = reparationEntityDirectorDate
+      ? reparationEntityDirectorDate.format('DD/MM/YYYY')
+      : '';
+
     this.techDowngradeService
       .createRequestForTechnicalDowngrade({
         requestDate: this.formatedCurrentDate,
@@ -438,11 +491,11 @@ export class UnsubscribeTecnComponent implements OnInit {
         techParams: this.bajaForm.controls['techParams'].value,
         otherBasicParams: this.bajaForm.controls['otherBasicParams'].value,
         attBasicParams: this.bajaForm.controls['attBasicParams'].value,
-        madeBy: this.bajaForm.controls['madeBy'].value.name,
-        approvedBy: this.bajaForm.controls['approvedBy'].value.name,
+        madeBy: this.selectedPerson1,
+        approvedBy: this.selectedPerson2,
         repairsNumber: parseInt(repairsNumberValue, 10),
-        stoppageDate: this.bajaForm.controls['stoppageDate'].value,
-        updatedDate: this.bajaForm.controls['updatedDate'].value,
+        stoppageDate: formatedStoppageDate,
+        updatedDate: formatedUpdatedDate,
         estimatedRepairCost: parseInt(estimatedRepairCostValue, 10),
         techEvaluation: this.bajaForm.controls['techEvaluation'].value,
         economicEvaluation: this.bajaForm.controls['economicEvaluation'].value,
@@ -451,21 +504,16 @@ export class UnsubscribeTecnComponent implements OnInit {
         destination: this.bajaForm.controls['destination'].value,
         commissionPresident:
           this.bajaForm.controls['commissionPresident'].value,
-        commissionPresidentDate:
-          this.bajaForm.controls['commissionPresidentDate'].value,
+        commissionPresidentDate: formatedcCommissionPresidentDate,
         generalDirector: this.bajaForm.controls['generalDirector'].value,
-        generalDirectorDate:
-          this.bajaForm.controls['generalDirectorDate'].value,
+        generalDirectorDate: formatedGeneralDirectorDate,
         economicDirector: this.bajaForm.controls['economicDirector'].value,
-        economicDirectorDate:
-          this.bajaForm.controls['economicDirectorDate'].value,
+        economicDirectorDate: formatedEconomicDirectorDate,
         equipmentDirector: this.bajaForm.controls['equipmentDirector'].value,
-        equipmentDirectorDate:
-          this.bajaForm.controls['equipmentDirectorDate'].value,
+        equipmentDirectorDate: formatedEquipmentDirectorDate,
         reparationEntityDirector:
           this.bajaForm.controls['reparationEntityDirector'].value,
-        reparationEntityDirectorDate:
-          this.bajaForm.controls['reparationEntityDirectorDate'].value,
+        reparationEntityDirectorDate: formatedReparationEntityDirectorDate,
         state: this.stateID,
         equipment: this.data.obj.id,
       })

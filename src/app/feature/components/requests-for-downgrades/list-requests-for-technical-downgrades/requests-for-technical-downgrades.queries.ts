@@ -12,12 +12,22 @@ export const GET_ALL_REQUESTS_FOR_TECHNICAL_DOWNGRADES = gql`
         techParams
         otherBasicParams
         attBasicParams
-        madeBy
-        approvedBy
+        madeBy {
+          id
+          name
+          position
+        }
+        approvedBy {
+          id
+          name
+          position
+        }
         repairsNumber
+        updatedDate
         stoppageDate
         estimatedRepairCost
         techEvaluation
+        economicEvaluation
         commissionConclusions
         destination
         commissionPresident
@@ -37,7 +47,39 @@ export const GET_ALL_REQUESTS_FOR_TECHNICAL_DOWNGRADES = gql`
         equipment {
           id
           noInventary
+          fundamental
+          sNumber
+          manofactureYear
+          startUp
+          initialValue
+          price
+          tuition
+          observation
           province {
+            id
+            name
+          }
+          classifier {
+            id
+            code
+            country {
+              id
+              name
+            }
+            brand {
+              id
+              name
+            }
+            model {
+              id
+              name
+            }
+            equipmentType {
+              id
+              name
+            }
+          }
+          technicalState {
             id
             name
           }
@@ -45,6 +87,12 @@ export const GET_ALL_REQUESTS_FOR_TECHNICAL_DOWNGRADES = gql`
             id
             name
             registryCode
+          }
+          equipmentEngine {
+            id
+            serialNumber
+            brandModel
+            power
           }
         }
       }
