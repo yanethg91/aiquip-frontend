@@ -12,13 +12,10 @@ export class InputEquipmentVINDirective {
     const input = event.target as HTMLInputElement;
     let value = input.value;
 
-    // Elimina caracteres que no son dígitos numéricos
-    value = value.replace(/\D/g, '');
+    // Elimina caracteres que no sean alfanuméricos
+    value = value.replace(/[^a-zA-Z0-9]/g, '');
 
-    // Elimina espacios en blanco al inicio y al final
-    value = value.trim();
-
-    // Limita el valor a un máximo de 10 dígitos
+    // Limita el valor a un máximo de 17 caracteres
     if (value.length > 17) {
       value = value.slice(0, 17);
     }
@@ -34,12 +31,9 @@ export class InputEquipmentVINDirective {
     const clipboardData = event.clipboardData;
     const pastedText = clipboardData?.getData('text');
     if (pastedText) {
-      let value = pastedText.replace(/\D/g, '');
+      let value = pastedText.replace(/[^a-zA-Z0-9]/g, '');
 
-      // Elimina espacios en blanco al inicio y al final
-      value = value.trim();
-
-      // Limita el valor a un máximo de 10 dígitos
+      // Limita el valor a un máximo de 17 caracteres
       if (value.length > 17) {
         value = value.slice(0, 17);
       }
