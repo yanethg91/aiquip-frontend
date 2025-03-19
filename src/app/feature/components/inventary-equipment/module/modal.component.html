@@ -147,7 +147,8 @@
             <p
               style="
                 font-size: 12px;
-                color: red;
+                color: lightslategray;
+                font-weight: bold;
                 position: relative;
                 top: -10px;
               "
@@ -157,6 +158,7 @@
             <button
               mat-raised-button
               type="button"
+              color="primary"
               class="btn-width"
               [disabled]="this.classifierTable.selectionRaw.selected.length < 1"
               (click)="
@@ -309,24 +311,10 @@
                     type="text"
                     placeholder="Sólo admite números hasta 10 caracteres"
                   />
+                  <mat-error *ngIf="this.formPresenter.controls['noInventary'].hasError(formValidationErrorNameEnum.REQUIRED)">
+                    {{globalFormInputsMessage.INPUT_REQUIERED}}
+                  </mat-error>
                 </mat-form-field>
-                <ng-container
-                  *ngIf="this.formPresenter.controls['noInventary'].invalid"
-                >
-                  <div class="form-error">
-                    <p
-                      *ngIf="
-                        this.formPresenter.controls['noInventary'].hasError(
-                          'required'
-                        )
-                      "
-                      style="color: red; font-size: 12px"
-                      mat-hint
-                    >
-                      {{ this.formMessages.INPUT_REQUIERED }}
-                    </p>
-                  </div>
-                </ng-container>
               </div>
 
               <!--Stepper Step#2-VIN -->
@@ -343,39 +331,11 @@
                     maxlength="17"
                     type="text"
                   />
+                  <mat-error *ngIf="this.formPresenter.controls['vin'].hasError(formValidationErrorNameEnum.REQUIRED)">
+                    {{globalFormInputsMessage.INPUT_REQUIERED}}
+                  </mat-error>
                 </mat-form-field>
-                <ng-container
-                  *ngIf="this.formPresenter.controls['vin'].invalid"
-                >
-                  <div class="form-error">
-                    <p
-                      *ngIf="
-                        this.formPresenter.controls['vin'].hasError('required')
-                      "
-                      style="color: red; font-size: 12px"
-                      mat-hint
-                    >
-                      {{ this.formMessages.INPUT_REQUIERED }}
-                    </p>
-                    <ng-container
-                      *ngIf="
-                        !this.formPresenter.controls['vin'].hasError('required')
-                      "
-                    >
-                      <p
-                        *ngIf="
-                          this.formPresenter.controls['vin'].hasError(
-                            'maxlength'
-                          )
-                        "
-                        style="color: red; font-size: 12px"
-                        mat-hint
-                      >
-                        {{ this.formMessages.INPUT_VIN_LENGTH }}
-                      </p>
-                    </ng-container>
-                  </div>
-                </ng-container>
+
               </div>
 
               <!--Stepper Step#2-Original -->
@@ -389,24 +349,10 @@
                     <mat-option [value]="true">Si</mat-option>
                     <mat-option [value]="false">No</mat-option>
                   </mat-select>
+                  <mat-error *ngIf="this.formPresenter.controls['original'].hasError(formValidationErrorNameEnum.REQUIRED)">
+                    {{globalFormInputsMessage.INPUT_REQUIERED}}
+                  </mat-error>
                 </mat-form-field>
-                <ng-container
-                  *ngIf="this.formPresenter.controls['original'].invalid"
-                >
-                  <div class="form-error">
-                    <p
-                      *ngIf="
-                        this.formPresenter.controls['original'].hasError(
-                          'required'
-                        )
-                      "
-                      style="color: red; font-size: 12px"
-                      mat-hint
-                    >
-                      {{ this.formMessages.INPUT_REQUIERED }}
-                    </p>
-                  </div>
-                </ng-container>
               </div>
 
               <!--Stepper Step#2-Vida útil -->
@@ -440,11 +386,15 @@
                     matInput
                     placeholder="Sólo admite números y letras hasta 7 caracteres"
                     appInputNoEmoji
+                    appEquipmentTuition
                     maxlength="7"
-                    appInputNoSpecialCharacters
                     formControlName="tuition"
                     type="text"
                   />
+
+                  <mat-error *ngIf="this.formPresenter.controls['tuition'].hasError(formValidationErrorNameEnum.REQUIRED)">
+                    {{globalFormInputsMessage.INPUT_REQUIERED}}
+                  </mat-error>
                 </mat-form-field>
               </div>
 
@@ -454,9 +404,10 @@
                   <mat-label class="required">No. serie:</mat-label>
                   <input
                     placeholder="Sólo admite números hasta 10 caracteres"
-                    maxlength="10"
+                    maxlength="15"
                     matInput
                     appInputNoEmoji
+                    appEquipmentSNumber
                     formControlName="sNumber"
                     type="string"
                   />
@@ -469,50 +420,17 @@
                   <mat-label class="required">Parámetro fundamental:</mat-label>
                   <input
                     matInput
-                    appOnlyDecimalNumber
-                    appInputNumber
+                    appEquipmentFundamentalParameter
                     placeholder="Sólo admite números enteros y decimales"
                     formControlName="fundamental"
                     maxlength="10"
                     type="string"
                   />
+
+                  <mat-error *ngIf="this.formPresenter.controls['fundamental'].hasError(formValidationErrorNameEnum.REQUIRED)">
+                    {{globalFormInputsMessage.INPUT_REQUIERED}}
+                  </mat-error>
                 </mat-form-field>
-                <ng-container
-                  *ngIf="this.formPresenter.controls['fundamental'].invalid"
-                >
-                  <div class="form-error">
-                    <p
-                      *ngIf="
-                        this.formPresenter.controls['fundamental'].hasError(
-                          'required'
-                        )
-                      "
-                      style="color: red; font-size: 12px"
-                      mat-hint
-                    >
-                      {{ this.formMessages.INPUT_REQUIERED }}
-                    </p>
-                    <ng-container
-                      *ngIf="
-                        !this.formPresenter.controls['fundamental'].hasError(
-                          'required'
-                        )
-                      "
-                    >
-                      <p
-                        *ngIf="
-                          this.formPresenter.controls['fundamental'].hasError(
-                            'fieldExist'
-                          )
-                        "
-                        style="color: red; font-size: 12px"
-                        mat-hint
-                      >
-                        {{ this.formMessages.INPUT_FIELD_ALREADY_EXIST }}
-                      </p>
-                    </ng-container>
-                  </div>
-                </ng-container>
               </div>
 
               <!--Stepper Step#2-uomPF -->
@@ -531,22 +449,15 @@
                       (formPresenter.controls['uomPF'].dirty ||
                         formPresenter.controls['uomPF'].touched)
                   }"
-                ></ai-auto-complete>
-                <ng-container
-                  *ngIf="this.formPresenter.controls['uomPF'].invalid"
                 >
-                  <div class="form-error">
-                    <p
-                      *ngIf="
-                        formPresenter.controls['uomPF'].hasError('isObject')
-                      "
-                      style="color: red; font-size: 12px"
-                      mat-hint
-                    >
-                      {{ formMessages.INPUT_AUTO_SELECT_ERROR }}
-                    </p>
-                  </div>
-                </ng-container>
+                </ai-auto-complete>
+
+                <mat-error
+                  *ngIf="formPresenter.controls['uomPF'].hasError(formValidationErrorNameEnum.REQUIRED)
+                    && (formPresenter.controls['uomPF'].dirty
+                    || formPresenter.controls['uomPF'].touched)">
+                  {{ globalFormInputsMessage.INPUT_REQUIERED }}
+                </mat-error>
               </div>
             </div>
 
@@ -568,45 +479,16 @@
                     matInput
                     placeholder=" Solo admite números enteros y positivos, no comenzando por cero, de hasta 4 caracteres"
                     maxlength="4"
-                    appOnlyIntegerNumber
-                    appInputNumber
-                    appInputNoInitialZero
+                    appEquipmentYears
                     formControlName="manofactureYear"
                     type="string"
                   />
-                </mat-form-field>
-                <ng-container
-                  *ngIf="this.formPresenter.controls['manofactureYear'].invalid"
-                >
-                  <div class="form-error">
-                    <p
-                      *ngIf="
-                        this.formPresenter.controls['manofactureYear'].hasError(
-                          'required'
-                        )
-                      "
-                      style="color: red; font-size: 12px"
-                      mat-hint
-                    >
-                      {{ this.formMessages.INPUT_REQUIERED }}
-                    </p>
 
-                    <p
-                      *ngIf="
-                        !this.formPresenter.controls[
-                          'manofactureYear'
-                        ].hasError('required') &&
-                        this.formPresenter.controls['manofactureYear'].hasError(
-                          'badDate'
-                        )
-                      "
-                      style="color: red; font-size: 12px"
-                      mat-hint
-                    >
-                      {{ this.formMessages.INPUT_DATE_BEFORE }}
-                    </p>
-                  </div>
-                </ng-container>
+                  <mat-error *ngIf="this.formPresenter.controls['manofactureYear'].hasError(formValidationErrorNameEnum.REQUIRED)">
+                    {{globalFormInputsMessage.INPUT_REQUIERED}}
+                  </mat-error>
+                </mat-form-field>
+
               </div>
 
               <!--Stepper Step#2-Situación actual -->
@@ -627,25 +509,13 @@
                   }"
                 >
                 </ai-auto-complete>
-                <ng-container
-                  *ngIf="
-                    this.formPresenter.controls['currentSituation'].invalid
-                  "
-                >
-                  <div class="form-error">
-                    <p
-                      *ngIf="
-                        formPresenter.controls['currentSituation'].hasError(
-                          'isObject'
-                        )
-                      "
-                      style="color: red; font-size: 12px"
-                      mat-hint
-                    >
-                      {{ formMessages.INPUT_AUTO_SELECT_ERROR }}
-                    </p>
-                  </div>
-                </ng-container>
+
+                <mat-error
+                  *ngIf="formPresenter.controls['currentSituation'].hasError(formValidationErrorNameEnum.REQUIRED)
+                    && (formPresenter.controls['currentSituation'].dirty
+                    || formPresenter.controls['currentSituation'].touched)">
+                  {{ globalFormInputsMessage.INPUT_REQUIERED }}
+                </mat-error>
               </div>
 
               <!--Stepper Step#2-Estado Técnico -->
@@ -666,23 +536,13 @@
                   }"
                 >
                 </ai-auto-complete>
-                <ng-container
-                  *ngIf="this.formPresenter.controls['technicalState'].invalid"
-                >
-                  <div class="form-error">
-                    <p
-                      *ngIf="
-                        formPresenter.controls['technicalState'].hasError(
-                          'isObject'
-                        )
-                      "
-                      style="color: red; font-size: 12px"
-                      mat-hint
-                    >
-                      {{ formMessages.INPUT_AUTO_SELECT_ERROR }}
-                    </p>
-                  </div>
-                </ng-container>
+
+                <mat-error
+                  *ngIf="formPresenter.controls['technicalState'].hasError(formValidationErrorNameEnum.REQUIRED)
+                    && (formPresenter.controls['technicalState'].dirty
+                    || formPresenter.controls['technicalState'].touched)">
+                  {{ globalFormInputsMessage.INPUT_REQUIERED }}
+                </mat-error>
               </div>
 
               <!--Stepper Step#2-Provincia -->
@@ -702,21 +562,13 @@
                         formPresenter.controls['province'].touched)
                   }"
                 ></ai-auto-complete>
-                <ng-container
-                  *ngIf="this.formPresenter.controls['province'].invalid"
-                >
-                  <div class="form-error">
-                    <p
-                      *ngIf="
-                        formPresenter.controls['province'].hasError('isObject')
-                      "
-                      style="color: red; font-size: 12px"
-                      mat-hint
-                    >
-                      {{ formMessages.INPUT_AUTO_SELECT_ERROR }}
-                    </p>
-                  </div>
-                </ng-container>
+
+                <mat-error
+                  *ngIf="formPresenter.controls['province'].hasError(formValidationErrorNameEnum.REQUIRED)
+                    && (formPresenter.controls['province'].dirty
+                    || formPresenter.controls['province'].touched)">
+                  {{ globalFormInputsMessage.INPUT_REQUIERED }}
+                </mat-error>
               </div>
             </div>
             <!-- Part 4 -->
@@ -734,45 +586,16 @@
                   <input
                     matInput
                     placeholder=" Solo admite números enteros y positivos, no comenzando por cero, de hasta 4 caracteres"
-                    appOnlyIntegerNumber
-                    appInputNumber
-                    appInputNoInitialZero
+                    appEquipmentYears
                     maxlength="4"
                     formControlName="startUp"
                     type="string"
                   />
+
+                  <mat-error *ngIf="this.formPresenter.controls['startUp'].hasError(formValidationErrorNameEnum.REQUIRED)">
+                    {{globalFormInputsMessage.INPUT_REQUIERED}}
+                  </mat-error>
                 </mat-form-field>
-                <ng-container
-                  *ngIf="this.formPresenter.controls['startUp'].invalid"
-                >
-                  <div class="form-error">
-                    <p
-                      *ngIf="
-                        this.formPresenter.controls['startUp'].hasError(
-                          'required'
-                        )
-                      "
-                      style="color: red; font-size: 12px"
-                      mat-hint
-                    >
-                      {{ this.formMessages.INPUT_REQUIERED }}
-                    </p>
-                    <p
-                      *ngIf="
-                        !this.formPresenter.controls['startUp'].hasError(
-                          'required'
-                        ) &&
-                        this.formPresenter.controls['startUp'].hasError(
-                          'badDate'
-                        )
-                      "
-                      style="color: red; font-size: 12px"
-                      mat-hint
-                    >
-                      {{ this.formMessages.INPUT_DATE_AFTER }}
-                    </p>
-                  </div>
-                </ng-container>
               </div>
 
               <!--Stepper Step#2-Valor de adquisición -->
@@ -789,55 +612,12 @@
                     formControlName="adqValue"
                     type="string"
                   />
-                </mat-form-field>
-                <ng-container
-                  *ngIf="this.formPresenter.controls['adqValue'].invalid"
-                >
-                  <div class="form-error">
-                    <p
-                      *ngIf="
-                        this.formPresenter.controls['adqValue'].hasError(
-                          'required'
-                        )
-                      "
-                      style="color: red; font-size: 12px"
-                      mat-hint
-                    >
-                      {{ this.formMessages.INPUT_REQUIERED }}
-                    </p>
-                    <ng-container
-                      *ngIf="
-                        !this.formPresenter.controls['adqValue'].hasError(
-                          'required'
-                        )
-                      "
-                    >
-                      <p
-                        *ngIf="
-                          this.formPresenter.controls['adqValue'].hasError(
-                            'initialZeroNoFloat'
-                          )
-                        "
-                        style="color: red; font-size: 12px"
-                        mat-hint
-                      >
-                        {{ this.formMessages.INPUT_FLOAT_ERROR }}
-                      </p>
 
-                      <p
-                        *ngIf="
-                          this.formPresenter.controls['adqValue'].hasError(
-                            'maxlength'
-                          )
-                        "
-                        style="color: red; font-size: 12px"
-                        mat-hint
-                      >
-                        {{ this.formMessages.INPUT_CODE }}
-                      </p>
-                    </ng-container>
-                  </div>
-                </ng-container>
+                  <mat-error *ngIf="this.formPresenter.controls['startUp'].hasError(formValidationErrorNameEnum.REQUIRED)">
+                    {{globalFormInputsMessage.INPUT_REQUIERED}}
+                  </mat-error>
+                </mat-form-field>
+
               </div>
 
               <!--Stepper Step#2-Peso neto -->
@@ -900,26 +680,14 @@
                   [ngClass]="{
                     'error-full':
                       formPresenter.controls['uomW'] &&
-                      formPresenter.controls['uomW'].invalid &&
-                      (formPresenter.controls['uomW'].dirty ||
-                        formPresenter.controls['uomW'].touched)
+                      formPresenter.controls['uomW'].invalid
                   }"
-                ></ai-auto-complete>
-                <ng-container
-                  *ngIf="this.formPresenter.controls['uomW'].invalid"
-                >
-                  <div class="form-error">
-                    <p
-                      *ngIf="
-                        formPresenter.controls['uomW'].hasError('isObject')
-                      "
-                      style="color: red; font-size: 12px"
-                      mat-hint
-                    >
-                      {{ formMessages.INPUT_AUTO_SELECT_ERROR }}
-                    </p>
-                  </div>
-                </ng-container>
+                > </ai-auto-complete>
+
+                <mat-error
+                  *ngIf="formPresenter.controls['uomW'].invalid">
+                    {{ globalFormInputsMessage.INPUT_REQUIERED }}
+                </mat-error>
               </div>
             </div>
 
@@ -944,55 +712,11 @@
                     placeholder="Sólo admite números hasta 10 caracteres"
                     type="string"
                   />
+                  <mat-error *ngIf="this.formPresenter.controls['initialValue'].hasError(formValidationErrorNameEnum.REQUIRED)">
+                    {{globalFormInputsMessage.INPUT_REQUIERED}}
+                  </mat-error>
                 </mat-form-field>
-                <ng-container
-                  *ngIf="this.formPresenter.controls['initialValue'].invalid"
-                >
-                  <div class="form-error">
-                    <p
-                      *ngIf="
-                        this.formPresenter.controls['initialValue'].hasError(
-                          'required'
-                        )
-                      "
-                      style="color: red; font-size: 12px"
-                      mat-hint
-                    >
-                      {{ this.formMessages.INPUT_REQUIERED }}
-                    </p>
-                    <ng-container
-                      *ngIf="
-                        !this.formPresenter.controls['initialValue'].hasError(
-                          'required'
-                        )
-                      "
-                    >
-                      <p
-                        *ngIf="
-                          this.formPresenter.controls['initialValue'].hasError(
-                            'initialZeroNoFloat'
-                          )
-                        "
-                        style="color: red; font-size: 12px"
-                        mat-hint
-                      >
-                        {{ this.formMessages.INPUT_FLOAT_ERROR }}
-                      </p>
 
-                      <p
-                        *ngIf="
-                          this.formPresenter.controls['initialValue'].hasError(
-                            'maxlength'
-                          )
-                        "
-                        style="color: red; font-size: 12px"
-                        mat-hint
-                      >
-                        {{ this.formMessages.INPUT_CODE }}
-                      </p>
-                    </ng-container>
-                  </div>
-                </ng-container>
               </div>
 
               <!--Stepper Step#2-Precio -->
@@ -1121,26 +845,14 @@
                   [ngClass]="{
                     'error-full':
                       formPresenter.controls['uomWG'] &&
-                      formPresenter.controls['uomWG'].invalid &&
-                      (formPresenter.controls['uomWG'].dirty ||
-                        formPresenter.controls['uomWG'].touched)
+                      formPresenter.controls['uomWG'].invalid
                   }"
                 ></ai-auto-complete>
-                <ng-container
-                  *ngIf="this.formPresenter.controls['uomWG'].invalid"
-                >
-                  <div class="form-error">
-                    <p
-                      *ngIf="
-                        formPresenter.controls['uomWG'].hasError('isObject')
-                      "
-                      style="color: red; font-size: 12px"
-                      mat-hint
-                    >
-                      {{ formMessages.INPUT_AUTO_SELECT_ERROR }}
-                    </p>
-                  </div>
-                </ng-container>
+
+                <mat-error
+                  *ngIf="formPresenter.controls['uomWG'].invalid">
+                  {{ globalFormInputsMessage.INPUT_REQUIERED }}
+                </mat-error>
               </div>
             </div>
           </div>
@@ -1179,36 +891,45 @@
                   }"
             >
             </ai-auto-complete>
-            <ng-container
-              *ngIf="this.formPresenter.controls['legalPerson'].invalid"
-            >
-              <div class="form-error">
-                <p
-                  *ngIf="
-                        formPresenter.controls['legalPerson'].hasError(
-                          'isObject'
-                        )
-                      "
-                  style="color: red; font-size: 12px"
-                  mat-hint
-                >
-                  {{ formMessages.INPUT_AUTO_SELECT_ERROR }}
-                </p>
-              </div>
-            </ng-container>
+
+            <mat-error
+              *ngIf="formPresenter.controls['legalPerson'].hasError(formValidationErrorNameEnum.REQUIRED)
+                    && (formPresenter.controls['legalPerson'].dirty
+                    || formPresenter.controls['legalPerson'].touched)">
+              {{ globalFormInputsMessage.INPUT_REQUIERED }}
+            </mat-error>
           </div>
 
           }
         </ng-template>
       </mat-step>
 
+      <!--Stepper Step#3 -->
       <mat-step fxLayoutAlign="center center" label="Datos del componentes">
+        <div  class="container form-container"
+              fxLayout="row"
+              style="padding-bottom: 2%">
+
+            <mat-form-field style="min-width: 20%;" appearance="fill" >
+              <mat-label class="required">Capacidad de tanque:</mat-label>
+              <input
+                matInput
+                appOnlyDecimalNumber
+                appInputNumber
+                [floatNumber]="true"
+                placeholder="Enteros y decimales hasta 10 caracteres."
+                maxlength="10"
+                type="string"
+              />
+            </mat-form-field>
+        </div>
+
         <div
           class="container form-container"
           fxLayout="row"
           style="padding-bottom: 2%"
         >
-          <!-- Engine Data -->
+            <!-- Engine Data -->
           <mat-card style="overflow: auto; min-width: 100%; padding-left: 5px">
             <label style="font-weight: bold; font-size: 15px"
             >Datos de motor</label
@@ -1291,7 +1012,8 @@
                       <mat-label class="requeried">Número de serie</mat-label>
                       <input
                         matInput
-                        appOnlyIntegerNumber
+                        appEquipmentSNumber
+                        maxlength="10"
                         formControlName="serialNumber"
                         #brigade_input_internal
                         #input_elements
@@ -1331,6 +1053,8 @@
                       <mat-label class="requeried">Marca-Modelo</mat-label>
                       <input
                         matInput
+                        maxlength="50"
+                        appEquipmentEngineBrandModelInput
                         formControlName="brandModel"
                         #brigade_input_internal
                         #input_elements
@@ -1369,8 +1093,8 @@
                       <mat-label class="requeried">Potencia</mat-label>
                       <input
                         matInput
-                        appOnlyDecimalNumber
-                        appInputNumber
+                        maxlength="4"
+                        appEquipmentEnginePowerInput
                         formControlName="power"
                         #brigade_input_internal
                         #input_elements
@@ -1579,7 +1303,8 @@
                       <mat-label class="requeried">Medida</mat-label>
                       <input
                         matInput
-                        appOnlyIntegerNumber
+                        maxlength="20"
+                        appEquipmentWheelMeasureInput
                         formControlName="measure"
                         #brigade_input_internal
                         #input_elements
