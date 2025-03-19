@@ -17,7 +17,7 @@
     <mat-form-field appearance="fill">
       <mat-label class="required">Nombre:</mat-label>
       <input matInput formControlName="name" type="text"
-             appInputNoEmoji appInputNoSpecialCharacters
+             appInputNoEmoji appInputSpecialCharactersLimited
              [formControlDirective]="this.createForm.get('name')" [maxlength]="100"[placeholder]="globalFormInputsMessage.INPUT_BRAND"
       />
       <mat-error *ngIf="this.createForm.controls['name'].hasError(formValidationErrorNameEnum.REQUIRED)">

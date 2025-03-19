@@ -362,6 +362,7 @@ export class UnsubscribeTecnComponent implements OnInit {
   }
 
   chargeData() {
+    console.log(this.data.obj);
     this.equipmentCode = this.data.obj.classifier.code; //Classifier code
     this.equipmentType = this.data.obj.classifier.equipmentType.name; //EquipmentType
     this.equipmentCountry = this.data.obj.classifier.country.name; //Country
