@@ -1,0 +1,1237 @@
+<ai-title
+  mat-dialog-title
+  cdkDrag
+  cdkDragHandle
+  cdkDragRootElement=".cdk-overlay-pane"
+  class="title-dialog--drag"
+>
+  Solicitud de baja técnica
+
+  <button
+    class="btn-width"
+    mat-icon-button
+    type="submit"
+    style="float: right;"
+    (click)="print()"
+  >
+    <mat-icon>print</mat-icon>
+  </button>
+</ai-title>
+
+<div mat-dialog-content>
+  <form
+    class="container form-container"
+    fxLayout="column"
+  >
+    <table>
+      <tr>
+        <th colspan="3" rowspan="3" class="text-left">MINISTERIO DE LA CONSTRUCIÓN<br>
+          Dirección de Equipos<br>
+          Entidad: {{ equipmentLegalPerson }}
+        </th>
+        <th colspan="3" rowspan="3" class="text-center">Catálogo de Maquinaria<br>
+          de la construcción<br>
+          Parámetros-Técnicos
+        </th>
+        <th colspan="1" class="text-center">FECHA</th>
+        <th colspan="1" rowspan="3" class="text-left">Página<br><br>
+          No. 1
+        </th>
+      </tr>
+      <tr>
+        <th colspan="1" class="text-center">D | M | A</th>
+      </tr>
+      <tr>
+        <th colspan="1">
+          {{ requestDate }}
+        </th>
+      </tr>
+      <tr>
+        <td colspan="8"></td>
+      </tr>
+      <tr>
+        <td colspan="4" class="text-left">Código: {{ equipmentCode }}</td>
+        <td colspan="2" class="text-left">Tipo: {{ equipmentType }}</td>
+        <td colspan="2" rowspan="3" class="text-left">Ubicación: {{ equipmentLocation }}</td>
+      </tr>
+      <tr>
+        <td colspan="4" class="text-left">Inventario: {{ equipmentInventary }}</td>
+        <td colspan="2" class="text-left">P.Básico: {{ equipmentFundamental }}</td>
+      </tr>
+      <tr>
+        <td colspan="4" class="text-left">País: {{ equipmentCountry }}</td>
+        <td colspan="2" class="text-left">Serie: {{ equipmentSNumber }}</td>
+      </tr>
+      <tr>
+        <td colspan="4" class="text-left">Marca: {{ equipmentBrand }}</td>
+        <td colspan="2" class="text-left">Año/Fabricación: {{ equipmentManofacturedYear }}</td>
+        <td colspan="2" class="text-left">P.Marcha: {{ equipmentStartUp }}</td>
+      </tr>
+      <tr>
+        <td colspan="4" class="text-left">Modelo: {{ equipmentModel }}</td>
+        <td colspan="2" class="text-left">Valor inicial: {{ equipmentInitialValue }}</td>
+        <td colspan="2" class="text-left">Actual: {{ equipmentCurrentValue }}</td>
+      </tr>
+      <tr>
+        <td colspan="4" class="text-left">Matrícula: {{ equipmentTuition }}</td>
+        <td colspan="4" class="text-left">Estado Técnico: {{ equipmentTechnicalState }}</td>
+      </tr>
+      <tr>
+        <td colspan="2" class="text-left">Motor-Marca: {{ equipmentEngineBrand }}</td>
+        <td colspan="2" class="text-left">Potencia: {{ equipmentEnginePower }}</td>
+        <td colspan="2" class="text-left">Serie: {{ equipmentEngineSerial }}</td>
+        <td colspan="2" class="text-left">Combustible-Consumo</td>
+      </tr>
+      <tr>
+        <td colspan="8" class="text-left"> Descripción: {{ description }} </td>
+      </tr>
+      <tr>
+        <td colspan="4" class="text-center">Parámetros-Técnicos-Equipo Base:</td>
+        <td colspan="4" class="text-center">Parámetros Básicos-Otros:</td>
+      </tr>
+      <tr>
+        <td colspan="4" class="text-left">{{ techParams }} </td>
+        <td colspan="4" class="text-left"> {{ otherBasicParams }} </td>
+      </tr>
+      <tr>
+        <td colspan="4" class="text-center">Parámetros-Básicos-Aditamentos:</td>
+        <td colspan="4" class="text-center">Foto del Equipo:</td>
+      </tr>
+      <tr>
+        <td colspan="4" class="text-left"> {{ attBasicParams }}</td>
+        <td colspan="4" class="text-center">
+          No tiene Imagen
+        </td>
+      </tr>
+      <tr>
+        <td colspan="3" class="text-center">Confeccionado:</td>
+        <td colspan="3" class="text-center">Aprobado:</td>
+        <td colspan="2" class="text-center">Fecha Actualización:</td>
+      </tr>
+      <tr>
+
+        <td colspan="3" rowspan="2" class="text-center"> {{ madeByName }}</td>
+
+        <td colspan="3" rowspan="2" class="text-center"> {{ approvedByName }}</td>
+
+        <td colspan="2" class="text-center">D | M | A</td>
+      </tr>
+      <tr>
+        <th colspan="2"  class="text-center" >{{ updatedDate }}</th>
+      </tr>
+      <tr>
+        <td colspan="3" class="text-left">Cargo: {{ madeByPosition }}</td>
+        <td colspan="5" class="text-left">Cargo: {{ approvedByPosition }}</td>
+      </tr>
+      <tr>
+        <td colspan="3" class="text-left">Firma y Cuño: </td>
+        <td colspan="5" class="text-left">Firma y Cuño: </td>
+      </tr>
+    </table>
+
+    <table>
+      <tr>
+        <td colspan="4" class="notb"><u>Resolución No.</u> </td>
+      </tr>
+      <tr>
+        <td colspan="4" class="notb text-left">
+          <u>Modelo: </u>
+        </td>
+      </tr>
+      <tr>
+        <td colspan="1" class="notb text-left">EMPRESA: {{ equipmentLegalPerson }}</td>
+        <td colspan="1" class="notb text-left">CÓDIGO: {{ equipmentLegalPersonCode }}</td>
+        <td colspan="2" class="notb text-left">PROVINCIA: {{ equipmentLocation }}</td>
+      </tr>
+
+      <tr>
+        <td colspan="4" class="notb text-left" style="padding-top: 2%">
+          <u>DATOS DEL EQUIPO</u>
+        </td>
+      </tr>
+      <tr>
+        <td colspan="1" class="notb text-left">TIPO: {{ equipmentType }}</td>
+        <td colspan="1" class="notb text-left">PAÍS: {{ equipmentCountry }}</td>
+        <td colspan="1" class="notb text-left">MARCA: {{ equipmentBrand }}</td>
+        <td colspan="1" class="notb text-left">MODELO: {{ equipmentModel }}</td>
+      </tr>
+      <tr>
+        <td colspan="1" class="notb text-left">SERIE: {{ equipmentSNumber }}</td>
+        <td colspan="1" class="notb text-left">AÑO DE FABRICACIÓN: {{ equipmentManofacturedYear }}</td>
+        <td colspan="2" class="notb text-left">CHAPA DE CIRCULACIÓN: {{ equipmentTuition }}</td>
+      </tr>
+      <tr>
+        <td colspan="1" class="notb text-left">SIGLA ALFABÉTICA:</td>
+        <td colspan="3" class="notb text-left">No. INVENTARIO: {{ equipmentInventary }}</td>
+      </tr>
+      <tr>
+        <td colspan="1" class="notb text-left">PRECIO INICIAL: {{ equipmentInitialValue }}</td>
+        <td colspan="3" class="notb text-left">VALOR RESIDUAL:</td>
+      </tr>
+      <tr>
+        <td colspan="4" class="notb text-left"> CANTIDAD REP. GRALES EFECTUADAS: {{ repairsNumber }} </td>
+      </tr>
+      <tr>
+        <td colspan="4" class="notb text-left">
+          FECHA DE PARALIZACIÓN: {{ stoppageDate }} </td>
+      </tr>
+      <tr>
+        <td colspan="4" class="notb text-left"> COSTO ESTIMADO DE LA REPARACIÓN: {{ estimatedRepairCost }}</td>
+      </tr>
+      <tr>
+        <td colspan="4" class="notb text-left">
+          EVALUACIÓN TÉCNICA: {{ techEvaluation }}</td>
+      </tr>
+      <tr>
+        <td colspan="4" class="notb text-left">
+          EVALUACIÓN ECONÓMICA: {{ economicEvaluation }} </td>
+      </tr>
+      <tr>
+        <td colspan="4" class="notb text-left">
+          <u> CONCLUSIONES DE LA COMISIÓN: </u>{{ commissionConclusions }}</td>
+      </tr>
+      <tr>
+        <td colspan="4" class="notb text-left">
+          DESTINO: {{ destination }}</td>
+      </tr>
+      <tr>
+        <td colspan="4" class="notb text-left">NIVEL DE APROBACIÓN:</td>
+      </tr>
+      <tr>
+        <td colspan="4" class="notb text-left">
+          <div style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+            <span>PRESIDENTE COMISIÓN EMPRESARIAL: {{ commissionPresident }}</span>
+            <span style="margin-right: 20%;">{{ generalDirectorDate }}</span>
+          </div>
+        </td>
+
+
+      </tr>
+      <tr>
+        <td colspan="4" class="notb text-left">
+          <div style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+            <span>DIRECTOR GRAL EMPRESA: {{ generalDirector }}</span>
+            <span  style="margin-right: 20%;">{{ generalDirectorDate }}</span>
+          </div>
+        </td>
+
+      </tr>
+      <tr>
+        <td colspan="4" class="notb text-left">
+          <div style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+            <span>DIRECTOR ECONÓMICO: {{ economicDirector }}</span>
+            <span  style="margin-right: 20%;">{{ economicDirectorDate }}</span>
+          </div>
+        </td>
+      </tr>
+      <tr>
+        <td colspan="4" class="notb text-left">
+          <div style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+            <span>DIRECTOR DE EQUIPOS: {{ equipmentDirector }}</span>
+            <span  style="margin-right: 20%;">{{ equipmentDirectorDate }}</span>
+          </div>
+        </td>
+      </tr>
+
+      <tr>
+        <td colspan="4" class="notb text-left">
+          <div style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+            <span>DIRECTOR ENTIDAD REPARADORA: {{ reparationEntityDirector }}</span>
+            <span  style="margin-right: 20%;">{{ reparationEntityDirectorDate }}</span>
+          </div>
+        </td>
+      </tr>
+
+    </table>
+
+    <table>
+      <tr>
+        <td colspan="12" class="notb text-left"><u>ESTADO TÉCNICO DEL EQUIPO:</u></td>
+      </tr>
+      <tr>
+        <td colspan="3" class="notb text-left">COMPONENTE</td>
+        <td colspan="1" class="notb text-left">ROTO</td>
+        <td colspan="1" class="notb text-left">FALTA</td>
+        <td colspan="1" class="notb text-left">INCOMP</td>
+        <td colspan="1" class="notb text-left">EMP</td>
+        <td colspan="1" class="notb text-left">NO</td>
+        <td colspan="1" class="notb text-left">BUENO</td>
+      </tr>
+
+      <tr>
+        <td colspan="3" class="notb text-left">CABINA O CASETA</td>
+        <td colspan="6" class="notb">
+          <mat-radio-group >
+            <mat-radio-button value="1" class="radioSpace1"></mat-radio-button>
+
+            <mat-radio-button value="2" class="radioSpace2"></mat-radio-button>
+
+
+            <mat-radio-button value="3" class="radioSpace1"></mat-radio-button>
+
+            <mat-radio-button value="4" class="radioSpace3"></mat-radio-button>
+
+
+            <mat-radio-button value="5" class="radioSpace4"></mat-radio-button>
+
+
+            <mat-radio-button value="6"></mat-radio-button>
+          </mat-radio-group>
+        </td>
+      </tr>
+
+      <tr>
+        <td colspan="3" class="notb text-left">CARETA</td>
+        <td colspan="6" class="notb">
+          <mat-radio-group>
+            <mat-radio-button value="1" class="radioSpace1"></mat-radio-button>
+
+            <mat-radio-button value="2" class="radioSpace2"></mat-radio-button>
+
+
+            <mat-radio-button value="3" class="radioSpace1"></mat-radio-button>
+
+            <mat-radio-button value="4" class="radioSpace3"></mat-radio-button>
+
+
+            <mat-radio-button value="5" class="radioSpace4"></mat-radio-button>
+
+
+            <mat-radio-button value="6"></mat-radio-button>
+          </mat-radio-group>
+        </td>
+      </tr>
+
+      <tr>
+        <td colspan="3" class="notb text-left">GUARDAFANGOS</td>
+        <td colspan="6" class="notb">
+          <mat-radio-group>
+            <mat-radio-button value="1" class="radioSpace1"></mat-radio-button>
+
+            <mat-radio-button value="2" class="radioSpace2"></mat-radio-button>
+
+
+            <mat-radio-button value="3" class="radioSpace1"></mat-radio-button>
+
+            <mat-radio-button value="4" class="radioSpace3"></mat-radio-button>
+
+
+            <mat-radio-button value="5" class="radioSpace4"></mat-radio-button>
+
+
+            <mat-radio-button value="6"></mat-radio-button>
+          </mat-radio-group>
+        </td>
+      </tr>
+
+      <tr>
+        <td colspan="3" class="notb text-left">FAROLES</td>
+        <td colspan="6" class="notb">
+          <mat-radio-group>
+            <mat-radio-button value="1" class="radioSpace1"></mat-radio-button>
+
+            <mat-radio-button value="2" class="radioSpace2"></mat-radio-button>
+
+
+            <mat-radio-button value="3" class="radioSpace1"></mat-radio-button>
+
+            <mat-radio-button value="4" class="radioSpace3"></mat-radio-button>
+
+
+            <mat-radio-button value="5" class="radioSpace4"></mat-radio-button>
+
+
+            <mat-radio-button value="6"></mat-radio-button>
+          </mat-radio-group>
+        </td>
+      </tr>
+
+      <tr>
+        <td colspan="3" class="notb text-left">PARABRISAS</td>
+        <td colspan="6" class="notb">
+          <mat-radio-group>
+            <mat-radio-button value="1" class="radioSpace1"></mat-radio-button>
+
+            <mat-radio-button value="2" class="radioSpace2"></mat-radio-button>
+
+
+            <mat-radio-button value="3" class="radioSpace1"></mat-radio-button>
+
+            <mat-radio-button value="4" class="radioSpace3"></mat-radio-button>
+
+
+            <mat-radio-button value="5" class="radioSpace4"></mat-radio-button>
+
+
+            <mat-radio-button value="6"></mat-radio-button>
+          </mat-radio-group>
+        </td>
+      </tr>
+
+      <tr>
+        <td colspan="3" class="notb text-left">PUERTAS</td>
+        <td colspan="6" class="notb">
+          <mat-radio-group>
+            <mat-radio-button value="1" class="radioSpace1"></mat-radio-button>
+
+            <mat-radio-button value="2" class="radioSpace2"></mat-radio-button>
+
+
+            <mat-radio-button value="3" class="radioSpace1"></mat-radio-button>
+
+            <mat-radio-button value="4" class="radioSpace3"></mat-radio-button>
+
+
+            <mat-radio-button value="5" class="radioSpace4"></mat-radio-button>
+
+
+            <mat-radio-button value="6"></mat-radio-button>
+          </mat-radio-group>
+        </td>
+      </tr>
+
+      <tr>
+        <td colspan="3" class="notb text-left">CRISTALES</td>
+        <td colspan="6" class="notb">
+          <mat-radio-group>
+            <mat-radio-button value="1" class="radioSpace1"></mat-radio-button>
+
+            <mat-radio-button value="2" class="radioSpace2"></mat-radio-button>
+
+
+            <mat-radio-button value="3" class="radioSpace1"></mat-radio-button>
+
+            <mat-radio-button value="4" class="radioSpace3"></mat-radio-button>
+
+
+            <mat-radio-button value="5" class="radioSpace4"></mat-radio-button>
+
+
+            <mat-radio-button value="6"></mat-radio-button>
+          </mat-radio-group>
+        </td>
+      </tr>
+
+      <tr>
+        <td colspan="3" class="notb text-left">ASIENTOS</td>
+        <td colspan="6" class="notb">
+          <mat-radio-group>
+            <mat-radio-button value="1" class="radioSpace1"></mat-radio-button>
+
+            <mat-radio-button value="2" class="radioSpace2"></mat-radio-button>
+
+
+            <mat-radio-button value="3" class="radioSpace1"></mat-radio-button>
+
+            <mat-radio-button value="4" class="radioSpace3"></mat-radio-button>
+
+
+            <mat-radio-button value="5" class="radioSpace4"></mat-radio-button>
+
+
+            <mat-radio-button value="6"></mat-radio-button>
+          </mat-radio-group>
+        </td>
+      </tr>
+
+      <tr>
+        <td colspan="3" class="notb text-left">VOLANTES DE DIRECCIÓN</td>
+        <td colspan="6" class="notb">
+          <mat-radio-group>
+            <mat-radio-button value="1" class="radioSpace1"></mat-radio-button>
+
+            <mat-radio-button value="2" class="radioSpace2"></mat-radio-button>
+
+
+            <mat-radio-button value="3" class="radioSpace1"></mat-radio-button>
+
+            <mat-radio-button value="4" class="radioSpace3"></mat-radio-button>
+
+
+            <mat-radio-button value="5" class="radioSpace4"></mat-radio-button>
+
+
+            <mat-radio-button value="6"></mat-radio-button>
+          </mat-radio-group>
+        </td>
+      </tr>
+
+      <tr>
+        <td colspan="3" class="notb text-left">PALANCA O PEDALES</td>
+        <td colspan="6" class="notb">
+          <mat-radio-group>
+            <mat-radio-button value="1" class="radioSpace1"></mat-radio-button>
+
+            <mat-radio-button value="2" class="radioSpace2"></mat-radio-button>
+
+
+            <mat-radio-button value="3" class="radioSpace1"></mat-radio-button>
+
+            <mat-radio-button value="4" class="radioSpace3"></mat-radio-button>
+
+
+            <mat-radio-button value="5" class="radioSpace4"></mat-radio-button>
+
+
+            <mat-radio-button value="6"></mat-radio-button>
+          </mat-radio-group>
+        </td>
+      </tr>
+
+      <tr>
+        <td colspan="3" class="notb text-left">INSTRUMENTOS DE CONTROL</td>
+        <td colspan="6" class="notb">
+          <mat-radio-group>
+            <mat-radio-button value="1" class="radioSpace1"></mat-radio-button>
+
+            <mat-radio-button value="2" class="radioSpace2"></mat-radio-button>
+
+
+            <mat-radio-button value="3" class="radioSpace1"></mat-radio-button>
+
+            <mat-radio-button value="4" class="radioSpace3"></mat-radio-button>
+
+
+            <mat-radio-button value="5" class="radioSpace4"></mat-radio-button>
+
+
+            <mat-radio-button value="6"></mat-radio-button>
+          </mat-radio-group>
+        </td>
+      </tr>
+
+      <tr>
+        <td colspan="3" class="notb text-left">DEFENSA</td>
+        <td colspan="6" class="notb">
+          <mat-radio-group>
+            <mat-radio-button value="1" class="radioSpace1"></mat-radio-button>
+
+            <mat-radio-button value="2" class="radioSpace2"></mat-radio-button>
+
+
+            <mat-radio-button value="3" class="radioSpace1"></mat-radio-button>
+
+            <mat-radio-button value="4" class="radioSpace3"></mat-radio-button>
+
+
+            <mat-radio-button value="5" class="radioSpace4"></mat-radio-button>
+
+
+            <mat-radio-button value="6"></mat-radio-button>
+          </mat-radio-group>
+        </td>
+      </tr>
+
+      <tr>
+        <td colspan="3" class="notb text-left">MOTOR PRINC. DE COMB.</td>
+        <td colspan="6" class="notb">
+          <mat-radio-group>
+            <mat-radio-button value="1" class="radioSpace1"></mat-radio-button>
+
+            <mat-radio-button value="2" class="radioSpace2"></mat-radio-button>
+
+
+            <mat-radio-button value="3" class="radioSpace1"></mat-radio-button>
+
+            <mat-radio-button value="4" class="radioSpace3"></mat-radio-button>
+
+
+            <mat-radio-button value="5" class="radioSpace4"></mat-radio-button>
+
+
+            <mat-radio-button value="6"></mat-radio-button>
+          </mat-radio-group>
+        </td>
+      </tr>
+
+      <tr>
+        <td colspan="3" class="notb text-left">MOTOR AUX. DE COMB.</td>
+        <td colspan="6" class="notb">
+          <mat-radio-group>
+            <mat-radio-button value="1" class="radioSpace1"></mat-radio-button>
+
+            <mat-radio-button value="2" class="radioSpace2"></mat-radio-button>
+
+
+            <mat-radio-button value="3" class="radioSpace1"></mat-radio-button>
+
+            <mat-radio-button value="4" class="radioSpace3"></mat-radio-button>
+
+
+            <mat-radio-button value="5" class="radioSpace4"></mat-radio-button>
+
+
+            <mat-radio-button value="6"></mat-radio-button>
+          </mat-radio-group>
+        </td>
+      </tr>
+
+      <tr>
+        <td colspan="3" class="notb text-left">RADIADOR</td>
+        <td colspan="6" class="notb">
+          <mat-radio-group>
+            <mat-radio-button value="1" class="radioSpace1"></mat-radio-button>
+
+            <mat-radio-button value="2" class="radioSpace2"></mat-radio-button>
+
+
+            <mat-radio-button value="3" class="radioSpace1"></mat-radio-button>
+
+            <mat-radio-button value="4" class="radioSpace3"></mat-radio-button>
+
+
+            <mat-radio-button value="5" class="radioSpace4"></mat-radio-button>
+
+
+            <mat-radio-button value="6"></mat-radio-button>
+          </mat-radio-group>
+        </td>
+      </tr>
+
+      <tr>
+        <td colspan="3" class="notb text-left">BOMBA DE AGUA</td>
+        <td colspan="6" class="notb">
+          <mat-radio-group>
+            <mat-radio-button value="1" class="radioSpace1"></mat-radio-button>
+
+            <mat-radio-button value="2" class="radioSpace2"></mat-radio-button>
+
+
+            <mat-radio-button value="3" class="radioSpace1"></mat-radio-button>
+
+            <mat-radio-button value="4" class="radioSpace3"></mat-radio-button>
+
+
+            <mat-radio-button value="5" class="radioSpace4"></mat-radio-button>
+
+
+            <mat-radio-button value="6"></mat-radio-button>
+          </mat-radio-group>
+        </td>
+      </tr>
+
+      <tr>
+        <td colspan="3" class="notb text-left">CARBURADOR</td>
+        <td colspan="6" class="notb">
+          <mat-radio-group>
+            <mat-radio-button value="1" class="radioSpace1"></mat-radio-button>
+
+            <mat-radio-button value="2" class="radioSpace2"></mat-radio-button>
+
+
+            <mat-radio-button value="3" class="radioSpace1"></mat-radio-button>
+
+            <mat-radio-button value="4" class="radioSpace3"></mat-radio-button>
+
+
+            <mat-radio-button value="5" class="radioSpace4"></mat-radio-button>
+
+
+            <mat-radio-button value="6"></mat-radio-button>
+          </mat-radio-group>
+        </td>
+      </tr>
+
+      <tr>
+        <td colspan="3" class="notb text-left">BOMBA DE GASOLINA</td>
+        <td colspan="6" class="notb">
+          <mat-radio-group>
+            <mat-radio-button value="1" class="radioSpace1"></mat-radio-button>
+
+            <mat-radio-button value="2" class="radioSpace2"></mat-radio-button>
+
+
+            <mat-radio-button value="3" class="radioSpace1"></mat-radio-button>
+
+            <mat-radio-button value="4" class="radioSpace3"></mat-radio-button>
+
+
+            <mat-radio-button value="5" class="radioSpace4"></mat-radio-button>
+
+
+            <mat-radio-button value="6"></mat-radio-button>
+          </mat-radio-group>
+        </td>
+      </tr>
+
+      <tr>
+        <td colspan="3" class="notb text-left">BOMBA DE INYECCIÓN COMBUST.</td>
+        <td colspan="6" class="notb">
+          <mat-radio-group>
+            <mat-radio-button value="1" class="radioSpace1"></mat-radio-button>
+
+            <mat-radio-button value="2" class="radioSpace2"></mat-radio-button>
+
+
+            <mat-radio-button value="3" class="radioSpace1"></mat-radio-button>
+
+            <mat-radio-button value="4" class="radioSpace3"></mat-radio-button>
+
+
+            <mat-radio-button value="5" class="radioSpace4"></mat-radio-button>
+
+
+            <mat-radio-button value="6"></mat-radio-button>
+          </mat-radio-group>
+        </td>
+      </tr>
+
+      <tr>
+        <td colspan="3" class="notb text-left">INYECTORES</td>
+        <td colspan="6" class="notb">
+          <mat-radio-group>
+            <mat-radio-button value="1" class="radioSpace1"></mat-radio-button>
+
+            <mat-radio-button value="2" class="radioSpace2"></mat-radio-button>
+
+
+            <mat-radio-button value="3" class="radioSpace1"></mat-radio-button>
+
+            <mat-radio-button value="4" class="radioSpace3"></mat-radio-button>
+
+
+            <mat-radio-button value="5" class="radioSpace4"></mat-radio-button>
+
+
+            <mat-radio-button value="6"></mat-radio-button>
+          </mat-radio-group>
+        </td>
+      </tr>
+
+      <tr>
+        <td colspan="3" class="notb text-left">TANQUE COMBUSTIBLE</td>
+        <td colspan="6" class="notb">
+          <mat-radio-group>
+            <mat-radio-button value="1" class="radioSpace1"></mat-radio-button>
+
+            <mat-radio-button value="2" class="radioSpace2"></mat-radio-button>
+
+
+            <mat-radio-button value="3" class="radioSpace1"></mat-radio-button>
+
+            <mat-radio-button value="4" class="radioSpace3"></mat-radio-button>
+
+
+            <mat-radio-button value="5" class="radioSpace4"></mat-radio-button>
+
+
+            <mat-radio-button value="6"></mat-radio-button>
+          </mat-radio-group>
+        </td>
+      </tr>
+
+      <tr>
+        <td colspan="3" class="notb text-left">PURIFICADOR DE AIRE</td>
+        <td colspan="6" class="notb">
+          <mat-radio-group>
+            <mat-radio-button value="1" class="radioSpace1"></mat-radio-button>
+
+            <mat-radio-button value="2" class="radioSpace2"></mat-radio-button>
+
+
+            <mat-radio-button value="3" class="radioSpace1"></mat-radio-button>
+
+            <mat-radio-button value="4" class="radioSpace3"></mat-radio-button>
+
+
+            <mat-radio-button value="5" class="radioSpace4"></mat-radio-button>
+
+
+            <mat-radio-button value="6"></mat-radio-button>
+          </mat-radio-group>
+        </td>
+      </tr>
+
+      <tr>
+        <td colspan="3" class="notb text-left">MOTOR DE ARRANQUE ELEC.</td>
+        <td colspan="6" class="notb">
+          <mat-radio-group>
+            <mat-radio-button value="1" class="radioSpace1"></mat-radio-button>
+
+            <mat-radio-button value="2" class="radioSpace2"></mat-radio-button>
+
+
+            <mat-radio-button value="3" class="radioSpace1"></mat-radio-button>
+
+            <mat-radio-button value="4" class="radioSpace3"></mat-radio-button>
+
+
+            <mat-radio-button value="5" class="radioSpace4"></mat-radio-button>
+
+
+            <mat-radio-button value="6"></mat-radio-button>
+          </mat-radio-group>
+        </td>
+      </tr>
+
+      <tr>
+        <td colspan="3" class="notb text-left">DISTR. ENCENDIDO</td>
+        <td colspan="6" class="notb">
+          <mat-radio-group>
+            <mat-radio-button value="1" class="radioSpace1"></mat-radio-button>
+
+            <mat-radio-button value="2" class="radioSpace2"></mat-radio-button>
+
+
+            <mat-radio-button value="3" class="radioSpace1"></mat-radio-button>
+
+            <mat-radio-button value="4" class="radioSpace3"></mat-radio-button>
+
+
+            <mat-radio-button value="5" class="radioSpace4"></mat-radio-button>
+
+
+            <mat-radio-button value="6"></mat-radio-button>
+          </mat-radio-group>
+        </td>
+      </tr>
+
+      <tr>
+        <td colspan="3" class="notb text-left">PUENTE TRASERO</td>
+        <td colspan="6" class="notb">
+          <mat-radio-group>
+            <mat-radio-button value="1" class="radioSpace1"></mat-radio-button>
+
+            <mat-radio-button value="2" class="radioSpace2"></mat-radio-button>
+
+
+            <mat-radio-button value="3" class="radioSpace1"></mat-radio-button>
+
+            <mat-radio-button value="4" class="radioSpace3"></mat-radio-button>
+
+
+            <mat-radio-button value="5" class="radioSpace4"></mat-radio-button>
+
+
+            <mat-radio-button value="6"></mat-radio-button>
+          </mat-radio-group>
+        </td>
+      </tr>
+
+      <tr>
+        <td colspan="3" class="notb text-left">NEUMÁTICOS EN USO</td>
+        <td colspan="6" class="notb">
+          <mat-radio-group>
+            <mat-radio-button value="1" class="radioSpace1"></mat-radio-button>
+
+            <mat-radio-button value="2" class="radioSpace2"></mat-radio-button>
+
+
+            <mat-radio-button value="3" class="radioSpace1"></mat-radio-button>
+
+            <mat-radio-button value="4" class="radioSpace3"></mat-radio-button>
+
+
+            <mat-radio-button value="5" class="radioSpace4"></mat-radio-button>
+
+
+            <mat-radio-button value="6"></mat-radio-button>
+          </mat-radio-group>
+        </td>
+      </tr>
+
+      <tr>
+        <td colspan="3" class="notb text-left">LLANTAS</td>
+        <td colspan="6" class="notb">
+          <mat-radio-group>
+            <mat-radio-button value="1" class="radioSpace1"></mat-radio-button>
+
+            <mat-radio-button value="2" class="radioSpace2"></mat-radio-button>
+
+
+            <mat-radio-button value="3" class="radioSpace1"></mat-radio-button>
+
+            <mat-radio-button value="4" class="radioSpace3"></mat-radio-button>
+
+
+            <mat-radio-button value="5" class="radioSpace4"></mat-radio-button>
+
+
+            <mat-radio-button value="6"></mat-radio-button>
+          </mat-radio-group>
+        </td>
+      </tr>
+
+      <tr>
+        <td colspan="3" class="notb text-left">ESTERAS</td>
+        <td colspan="6" class="notb">
+          <mat-radio-group>
+            <mat-radio-button value="1" class="radioSpace1"></mat-radio-button>
+
+            <mat-radio-button value="2" class="radioSpace2"></mat-radio-button>
+
+
+            <mat-radio-button value="3" class="radioSpace1"></mat-radio-button>
+
+            <mat-radio-button value="4" class="radioSpace3"></mat-radio-button>
+
+
+            <mat-radio-button value="5" class="radioSpace4"></mat-radio-button>
+
+
+            <mat-radio-button value="6"></mat-radio-button>
+          </mat-radio-group>
+        </td>
+      </tr>
+
+      <tr>
+        <td colspan="3" class="notb text-left">RUEDA GUÍA</td>
+        <td colspan="6" class="notb">
+          <mat-radio-group>
+            <mat-radio-button value="1" class="radioSpace1"></mat-radio-button>
+
+            <mat-radio-button value="2" class="radioSpace2"></mat-radio-button>
+
+
+            <mat-radio-button value="3" class="radioSpace1"></mat-radio-button>
+
+            <mat-radio-button value="4" class="radioSpace3"></mat-radio-button>
+
+
+            <mat-radio-button value="5" class="radioSpace4"></mat-radio-button>
+
+
+            <mat-radio-button value="6"></mat-radio-button>
+          </mat-radio-group>
+        </td>
+      </tr>
+
+      <tr>
+        <td colspan="3" class="notb text-left">RODILLOS SUP. E INF.</td>
+        <td colspan="6" class="notb">
+          <mat-radio-group>
+            <mat-radio-button value="1" class="radioSpace1"></mat-radio-button>
+
+            <mat-radio-button value="2" class="radioSpace2"></mat-radio-button>
+
+
+            <mat-radio-button value="3" class="radioSpace1"></mat-radio-button>
+
+            <mat-radio-button value="4" class="radioSpace3"></mat-radio-button>
+
+
+            <mat-radio-button value="5" class="radioSpace4"></mat-radio-button>
+
+
+            <mat-radio-button value="6"></mat-radio-button>
+          </mat-radio-group>
+        </td>
+      </tr>
+
+      <tr>
+        <td colspan="3" class="notb text-left">SPROCK (CATALINAS ESTERAS)</td>
+        <td colspan="6" class="notb">
+          <mat-radio-group>
+            <mat-radio-button value="1" class="radioSpace1"></mat-radio-button>
+
+            <mat-radio-button value="2" class="radioSpace2"></mat-radio-button>
+
+
+            <mat-radio-button value="3" class="radioSpace1"></mat-radio-button>
+
+            <mat-radio-button value="4" class="radioSpace3"></mat-radio-button>
+
+
+            <mat-radio-button value="5" class="radioSpace4"></mat-radio-button>
+
+
+            <mat-radio-button value="6"></mat-radio-button>
+          </mat-radio-group>
+        </td>
+      </tr>
+
+      <tr>
+        <td colspan="3" class="notb text-left">EMBRAGUE DE DIRECCIÓN</td>
+        <td colspan="6" class="notb">
+          <mat-radio-group>
+            <mat-radio-button value="1" class="radioSpace1"></mat-radio-button>
+
+            <mat-radio-button value="2" class="radioSpace2"></mat-radio-button>
+
+
+            <mat-radio-button value="3" class="radioSpace1"></mat-radio-button>
+
+            <mat-radio-button value="4" class="radioSpace3"></mat-radio-button>
+
+
+            <mat-radio-button value="5" class="radioSpace4"></mat-radio-button>
+
+
+            <mat-radio-button value="6"></mat-radio-button>
+          </mat-radio-group>
+        </td>
+      </tr>
+
+      <tr>
+        <td colspan="3" class="notb text-left">REDUCTORES FINALES</td>
+        <td colspan="6" class="notb">
+          <mat-radio-group>
+            <mat-radio-button value="1" class="radioSpace1"></mat-radio-button>
+
+            <mat-radio-button value="2" class="radioSpace2"></mat-radio-button>
+
+
+            <mat-radio-button value="3" class="radioSpace1"></mat-radio-button>
+
+            <mat-radio-button value="4" class="radioSpace3"></mat-radio-button>
+
+
+            <mat-radio-button value="5" class="radioSpace4"></mat-radio-button>
+
+
+            <mat-radio-button value="6"></mat-radio-button>
+          </mat-radio-group>
+        </td>
+      </tr>
+
+      <tr>
+        <td colspan="3" class="notb text-left">BOMBA HIDRAÚLICA</td>
+        <td colspan="6" class="notb">
+          <mat-radio-group>
+            <mat-radio-button value="1" class="radioSpace1"></mat-radio-button>
+
+            <mat-radio-button value="2" class="radioSpace2"></mat-radio-button>
+
+
+            <mat-radio-button value="3" class="radioSpace1"></mat-radio-button>
+
+            <mat-radio-button value="4" class="radioSpace3"></mat-radio-button>
+
+
+            <mat-radio-button value="5" class="radioSpace4"></mat-radio-button>
+
+
+            <mat-radio-button value="6"></mat-radio-button>
+          </mat-radio-group>
+        </td>
+      </tr>
+
+      <tr>
+        <td colspan="3" class="notb text-left">MOTOR HIDRAÚLICO</td>
+        <td colspan="6" class="notb">
+          <mat-radio-group>
+            <mat-radio-button value="1" class="radioSpace1"></mat-radio-button>
+
+            <mat-radio-button value="2" class="radioSpace2"></mat-radio-button>
+
+
+            <mat-radio-button value="3" class="radioSpace1"></mat-radio-button>
+
+            <mat-radio-button value="4" class="radioSpace3"></mat-radio-button>
+
+
+            <mat-radio-button value="5" class="radioSpace4"></mat-radio-button>
+
+
+            <mat-radio-button value="6"></mat-radio-button>
+          </mat-radio-group>
+        </td>
+      </tr>
+
+      <tr>
+        <td colspan="3" class="notb text-left">DISTR. HIDRAÚLICO</td>
+        <td colspan="6" class="notb">
+          <mat-radio-group>
+            <mat-radio-button value="1" class="radioSpace1"></mat-radio-button>
+
+            <mat-radio-button value="2" class="radioSpace2"></mat-radio-button>
+
+
+            <mat-radio-button value="3" class="radioSpace1"></mat-radio-button>
+
+            <mat-radio-button value="4" class="radioSpace3"></mat-radio-button>
+
+
+            <mat-radio-button value="5" class="radioSpace4"></mat-radio-button>
+
+
+            <mat-radio-button value="6"></mat-radio-button>
+          </mat-radio-group>
+        </td>
+      </tr>
+
+      <tr>
+        <td colspan="3" class="notb text-left">CILINDROS HIDRAÚLICOS</td>
+        <td colspan="6" class="notb">
+          <mat-radio-group>
+            <mat-radio-button value="1" class="radioSpace1"></mat-radio-button>
+
+            <mat-radio-button value="2" class="radioSpace2"></mat-radio-button>
+
+
+            <mat-radio-button value="3" class="radioSpace1"></mat-radio-button>
+
+            <mat-radio-button value="4" class="radioSpace3"></mat-radio-button>
+
+
+            <mat-radio-button value="5" class="radioSpace4"></mat-radio-button>
+
+
+            <mat-radio-button value="6"></mat-radio-button>
+          </mat-radio-group>
+        </td>
+      </tr>
+
+      <tr>
+        <td colspan="3" class="notb text-left">WINCHES O DROMOS</td>
+        <td colspan="6" class="notb">
+          <mat-radio-group>
+            <mat-radio-button value="1" class="radioSpace1"></mat-radio-button>
+
+            <mat-radio-button value="2" class="radioSpace2"></mat-radio-button>
+
+
+            <mat-radio-button value="3" class="radioSpace1"></mat-radio-button>
+
+            <mat-radio-button value="4" class="radioSpace3"></mat-radio-button>
+
+
+            <mat-radio-button value="5" class="radioSpace4"></mat-radio-button>
+
+
+            <mat-radio-button value="6"></mat-radio-button>
+          </mat-radio-group>
+        </td>
+      </tr>
+
+      <tr>
+        <td colspan="3" class="notb text-left">COMPRESOR</td>
+        <td colspan="6" class="notb">
+          <mat-radio-group>
+            <mat-radio-button value="1" class="radioSpace1"></mat-radio-button>
+
+            <mat-radio-button value="2" class="radioSpace2"></mat-radio-button>
+
+
+            <mat-radio-button value="3" class="radioSpace1"></mat-radio-button>
+
+            <mat-radio-button value="4" class="radioSpace3"></mat-radio-button>
+
+
+            <mat-radio-button value="5" class="radioSpace4"></mat-radio-button>
+
+
+            <mat-radio-button value="6"></mat-radio-button>
+          </mat-radio-group>
+        </td>
+      </tr>
+
+      <tr>
+        <td colspan="3" class="notb text-left">MOTORES ELÉCTRICOS</td>
+        <td colspan="6" class="notb">
+          <mat-radio-group>
+            <mat-radio-button value="1" class="radioSpace1"></mat-radio-button>
+
+            <mat-radio-button value="2" class="radioSpace2"></mat-radio-button>
+
+
+            <mat-radio-button value="3" class="radioSpace1"></mat-radio-button>
+
+            <mat-radio-button value="4" class="radioSpace3"></mat-radio-button>
+
+
+            <mat-radio-button value="5" class="radioSpace4"></mat-radio-button>
+
+
+            <mat-radio-button value="6"></mat-radio-button>
+          </mat-radio-group>
+        </td>
+      </tr>
+
+      <tr>
+        <td colspan="3" class="notb text-left">GENERADOR ELÉCTRICO</td>
+        <td colspan="6" class="notb">
+          <mat-radio-group>
+            <mat-radio-button value="1" class="radioSpace1"></mat-radio-button>
+
+            <mat-radio-button value="2" class="radioSpace2"></mat-radio-button>
+
+
+            <mat-radio-button value="3" class="radioSpace1"></mat-radio-button>
+
+            <mat-radio-button value="4" class="radioSpace3"></mat-radio-button>
+
+
+            <mat-radio-button value="5" class="radioSpace4"></mat-radio-button>
+
+
+            <mat-radio-button value="6"></mat-radio-button>
+          </mat-radio-group>
+        </td>
+      </tr>
+
+      <tr>
+        <td colspan="3" class="notb text-left">ADITAMENTOS DE TRABAJO</td>
+        <td colspan="6" class="notb">
+          <mat-radio-group>
+            <mat-radio-button value="1" class="radioSpace1"></mat-radio-button>
+
+            <mat-radio-button value="2" class="radioSpace2"></mat-radio-button>
+
+
+            <mat-radio-button value="3" class="radioSpace1"></mat-radio-button>
+
+            <mat-radio-button value="4" class="radioSpace3"></mat-radio-button>
+
+
+            <mat-radio-button value="5" class="radioSpace4"></mat-radio-button>
+
+
+            <mat-radio-button value="6"></mat-radio-button>
+          </mat-radio-group>
+        </td>
+      </tr>
+
+      <tr>
+        <td colspan="3" class="notb text-left">OTROS</td>
+        <td colspan="6" class="notb">
+          <mat-radio-group>
+            <mat-radio-button value="1" class="radioSpace1"></mat-radio-button>
+
+            <mat-radio-button value="2" class="radioSpace2"></mat-radio-button>
+
+
+            <mat-radio-button value="3" class="radioSpace1"></mat-radio-button>
+
+            <mat-radio-button value="4" class="radioSpace3"></mat-radio-button>
+
+
+            <mat-radio-button value="5" class="radioSpace4"></mat-radio-button>
+
+
+            <mat-radio-button value="6"></mat-radio-button>
+          </mat-radio-group>
+        </td>
+      </tr>
+
+      <tr>
+        <td colspan="3" class="notb text-left">BOBINA DE INCENDIOS</td>
+        <td colspan="6" class="notb">
+          <mat-radio-group>
+            <mat-radio-button value="1" class="radioSpace1"></mat-radio-button>
+
+            <mat-radio-button value="2" class="radioSpace2"></mat-radio-button>
+
+
+            <mat-radio-button value="3" class="radioSpace1"></mat-radio-button>
+
+            <mat-radio-button value="4" class="radioSpace3"></mat-radio-button>
+
+
+            <mat-radio-button value="5" class="radioSpace4"></mat-radio-button>
+
+
+            <mat-radio-button value="6"></mat-radio-button>
+          </mat-radio-group>
+        </td>
+      </tr>
+
+    </table>
+  </form>
+</div>
+
+<div mat-dialog-actions align="end">
+  <button mat-raised-button type="button" class="btn-width" (click)="cancel()">
+    Cancelar
+  </button>
+</div>

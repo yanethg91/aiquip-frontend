@@ -10,6 +10,15 @@ import { InputAcronymDirective } from '@shared/directives/input-acronym.directiv
 import { InputNoEmojiDirective } from '@shared/directives/input-no-emoji.directive';
 import { InputNoSpecialCharacterDirective } from '@shared/directives/input-no-special-character.directive';
 import { InputSpecialCharactersLimitedDirective } from '@shared/directives/input-special-character-limited.directive';
+import { InputEquipmentVINDirective } from '@shared/directives/input-equipment-vin.directive';
+import { InputLifeIntegerNumberDirective } from '@shared/directives/input-life.directive';
+import { InputEquipmentTuitionDirective } from '@shared/directives/input-equipment-tuition.directive';
+import { InputEquipmentSnumberDirective } from '@shared/directives/input-equipment-snumber.directive';
+import { InputEquipmentFundamentalParameterDirective } from '@shared/directives/input-equipment-fundamental.directive';
+import { InputEquipmentYearsDirective } from '@shared/directives/input-equipment-years.directive';
+import { InputEquipmentEngineBrandModelDirective } from '@shared/directives/input-equipment-engine-brandmodel.directive';
+import { InputEquipmentEnginePowerDirective } from '@shared/directives/input-equipment-engine-power.directive';
+import { InputEquipmentWheelMeasureDirective } from '@shared/directives/input-equipment-wheel-measure.directive';
 
 export class DirectiveListDocumentation {
   static directives: { name: string; component: any; description: string }[] = [
@@ -25,6 +34,81 @@ export class DirectiveListDocumentation {
       description:
         'Permite solo números enteros de hasta 10 dígitos, sin espacios al inicio ni al final.',
     },
+    {
+      //Fue creado específicamente para el VIN de equipos
+      name: 'appEquipmentVIN',
+      component: InputEquipmentVINDirective,
+      description:
+        'Permite solo caracteres alfanuméricos de hasta 17 dígitos, eliminando espacios y caracteres no válidos.',
+    },
+    {
+      //Fue creado específicamente para la vida util de equipos
+      name: 'appLifeIntegerNumber',
+      component: InputLifeIntegerNumberDirective,
+      description:
+        'Permite solo números enteros, sin ceros iniciales, con un máximo de 3 dígitos.',
+    },
+    {
+      //Fue creado específicamente para el número de inventario de equipos
+      name: 'appLifeIntegerNumber',
+      component: InputLifeIntegerNumberDirective,
+      description:
+        'Permite solo números enteros, con un máximo de 10 caracteres.',
+    },
+
+    {
+      //Fue creado específicamente para la matrícula de equipos
+      name: 'appEquipmentTuition',
+      component: InputEquipmentTuitionDirective,
+      description:
+        'Permite solo caracteres alfanuméricos de hasta 7 dígitos, sin espacios al inicio ni al final.',
+    },
+
+    {
+      //Fue creado específicamente para el número de series de equipos
+      name: 'appEquipmentSNumber',
+      component: InputEquipmentSnumberDirective,
+      description:
+        'Permite solo caracteres alfanuméricos de hasta 15 dígitos, sin espacios al inicio ni al final.',
+    },
+
+    {
+      //Fue creado específicamente para el parámetro fundamental de equipos
+      name: 'appEquipmentFundamentalParameter',
+      component: InputEquipmentFundamentalParameterDirective,
+      description:
+        'Permite solo números enteros de hasta 10 dígitos, eliminando ceros a la izquierda si hay más dígitos detrás.',
+    },
+
+    {
+      //Fue creado específicamente para el año de fabricación y el de puesta en marcha de equipos
+      name: 'appEquipmentYears',
+      component: InputEquipmentYearsDirective,
+      description:
+        'Permite solo números enteros de hasta 4 dígitos, eliminando ceros a la izquierda excepto si no hay más dígitos.',
+    },
+    //Fue creado específicamente para la marca-modelo del motor de equipos
+    {
+      name: 'appEquipmentEngineBrandModelInput',
+      component: InputEquipmentEngineBrandModelDirective,
+      description:
+        'Permite solo letras y números, separados por espacio, slash (/), punto (.), guión (-) o guión bajo (_), con un máximo de 50 caracteres.',
+    },
+    //Fue creado específicamente para la potencia del motor de equipos
+    {
+      name: 'appEquipmentEnginePowerInput',
+      component: InputEquipmentEnginePowerDirective,
+      description:
+        'Permite solo números enteros o decimales de hasta 4 caracteres, eliminando ceros a la izquierda si hay más dígitos detrás y eliminando el punto si no tiene dígitos después.',
+    },
+    //Fue creado específicamente para la medida de las ruedas de equipos
+    {
+      name: 'appEquipmentWheelMeasureInput',
+      component: InputEquipmentWheelMeasureDirective,
+      description:
+        'Valida las medidas de una llanta permitiendo solo números, un punto decimal, y una "x" como separador. Quita ceros a la izquierda en las partes numéricas y elimina caracteres inválidos, con un máximo de 20 caracteres.',
+    },
+
     {
       name: 'appOnlyDecimalNumber',
       component: InputOnlyDecimalNumberDirective,

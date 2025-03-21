@@ -1,5 +1,5 @@
 import { Injectable, inject } from '@angular/core';
-import { FormControl, FormGroup } from '@angular/forms';
+import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { ActSitService } from '@feature/components/act-sit/act-sit.service';
 import { IActSit } from '@feature/components/act-sit/interfaces/act-sit.interface';
 import { IBrand } from '@feature/components/brands/interfaces/brands.interface';
@@ -185,6 +185,7 @@ export class ModalPresenter extends FormGroup<ICreateFormEquipment> {
         currentSituation: new FormControl<IActSit | undefined>(undefined, {
           nonNullable: true,
           validators: [
+            Validators.required,
             AiValidators.isObjectValidator,
             AiValidators.isAutoCompleteRequired,
           ],
@@ -206,6 +207,7 @@ export class ModalPresenter extends FormGroup<ICreateFormEquipment> {
         technicalState: new FormControl<ITechStates | undefined>(undefined, {
           nonNullable: true,
           validators: [
+            Validators.required,
             AiValidators.isObjectValidator,
             AiValidators.isAutoCompleteRequired,
           ],
@@ -223,16 +225,14 @@ export class ModalPresenter extends FormGroup<ICreateFormEquipment> {
         // UM de peso neto
         uomW: new FormControl<IUOM | undefined>(undefined, {
           nonNullable: true,
-          validators: [
-            AiValidators.isObjectValidator,
-            AiValidators.isAutoCompleteRequired,
-          ],
+          validators: [Validators.required],
         }),
 
         // Provincia
         province: new FormControl<IProvince | undefined>(undefined, {
           nonNullable: true,
           validators: [
+            Validators.required,
             AiValidators.isObjectValidator,
             AiValidators.isAutoCompleteRequired,
           ],
@@ -241,13 +241,13 @@ export class ModalPresenter extends FormGroup<ICreateFormEquipment> {
         // UM de parámetro fundamental
         uomPF: new FormControl<IUOM | undefined>(undefined, {
           nonNullable: true,
-          validators: [],
+          validators: [Validators.required],
         }),
 
         // UM de peso bruto
         uomWG: new FormControl<IUOM | undefined>(undefined, {
           nonNullable: true,
-          validators: [],
+          validators: [Validators.required],
         }),
 
         //Observaciones
@@ -257,6 +257,7 @@ export class ModalPresenter extends FormGroup<ICreateFormEquipment> {
         legalPerson: new FormControl<ILegalPerson | undefined>(undefined, {
           nonNullable: true,
           validators: [
+            Validators.required,
             AiValidators.isObjectValidator,
             AiValidators.isAutoCompleteRequired,
           ],

@@ -140,8 +140,16 @@ export const FIND_ALL_PAGINATION_EQUIPMENT = gql`
           techParams
           otherBasicParams
           attBasicParams
-          madeBy
-          approvedBy
+          madeBy {
+            id
+            name
+            position
+          }
+          approvedBy {
+            id
+            name
+            position
+          }
           repairsNumber
           stoppageDate
           estimatedRepairCost
@@ -250,8 +258,16 @@ export const FIND_ALL_FOR_PRINT = gql`
           techParams
           otherBasicParams
           attBasicParams
-          madeBy
-          approvedBy
+          madeBy {
+            id
+            name
+            position
+          }
+          approvedBy {
+            id
+            name
+            position
+          }
           repairsNumber
           stoppageDate
           estimatedRepairCost

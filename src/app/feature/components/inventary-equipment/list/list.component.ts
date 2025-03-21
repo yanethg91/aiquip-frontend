@@ -14,10 +14,14 @@ import { EditComponent } from '../module/edit.component';
 import { catchError } from 'rxjs/operators';
 import { GlobalFormInputsMessage } from '@shared/enums/globals-form-messages.enum';
 import { throwError } from 'rxjs';
-import * as pdfMake from 'pdfmake/build/pdfmake';
-import { TDocumentDefinitions } from 'pdfmake/interfaces';
 import { IPaginateOutDTO } from '@shared/components/data-grid/component/interface';
 import { IEquipment } from '@feature/components/inv-eq/interface/equipment.interface';
+
+//PDFMake
+import pdfMake from 'pdfmake/build/pdfmake';
+import pdfFonts from 'pdfmake/build/vfs_fonts';
+import { TDocumentDefinitions } from 'pdfmake/interfaces';
+pdfMake.vfs = pdfFonts.pdfMake.vfs;
 
 @Component({
   selector: 'ai-list-equipment',

@@ -41,7 +41,7 @@ import { RequestForDowngradeStatesService } from '@feature/components/requests-f
 import { TransferDowngradeTypesService } from '@feature/components/transfer-downgrade-types/transfer-downgrade-types.service';
 import { ICreateFormUnsubscrbeForTransfer } from '@shared/interfaces/create-unsubscrite-for-transfer';
 import { InventaryEquipmentService } from '@feature/components/inventary-equipment/inventary-equipment.service';
-import {FormValidationErrorNameEnum} from "@shared/enums/form-validation-error-name.enum";
+import { FormValidationErrorNameEnum } from '@shared/enums/form-validation-error-name.enum';
 
 @Component({
   selector: 'ai-inv-eq-dbaja-empresa-externa',

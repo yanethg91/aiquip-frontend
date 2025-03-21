@@ -174,15 +174,13 @@ export class ListComponent implements OnInit {
     if (
       !this.lastValueInTable.has(
         data[
-          EQUIPMENT_TABLE_CONFIG_EQUIPMENTS_WITH_REPEATED_INVENTORY_NUMBER
-            .groupByField!
+          EQUIPMENT_TABLE_CONFIG_EQUIPMENTS_WITH_REPEATED_INVENTORY_NUMBER.groupByField!
         ] as string,
       )
     ) {
       this.lastValueInTable.add(
         data[
-          EQUIPMENT_TABLE_CONFIG_EQUIPMENTS_WITH_REPEATED_INVENTORY_NUMBER
-            .groupByField!
+          EQUIPMENT_TABLE_CONFIG_EQUIPMENTS_WITH_REPEATED_INVENTORY_NUMBER.groupByField!
         ] as string,
       );
       return true;
@@ -197,12 +195,10 @@ export class ListComponent implements OnInit {
     }
     if (
       this.data.data[index + 1][
-        EQUIPMENT_TABLE_CONFIG_EQUIPMENTS_WITH_REPEATED_INVENTORY_NUMBER
-          .groupByField!
+        EQUIPMENT_TABLE_CONFIG_EQUIPMENTS_WITH_REPEATED_INVENTORY_NUMBER.groupByField!
       ] ==
       data[
-        EQUIPMENT_TABLE_CONFIG_EQUIPMENTS_WITH_REPEATED_INVENTORY_NUMBER
-          .groupByField!
+        EQUIPMENT_TABLE_CONFIG_EQUIPMENTS_WITH_REPEATED_INVENTORY_NUMBER.groupByField!
       ]
     ) {
       return false;

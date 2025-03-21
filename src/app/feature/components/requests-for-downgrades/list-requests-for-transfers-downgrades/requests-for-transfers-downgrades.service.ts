@@ -37,6 +37,12 @@ export class RequestsForTransfersDowngradesService
       sortField,
       select: [
         { key: 'requestsForTransfersDowngrades.equipment', alias: 'equipment' },
+        { key: 'equipment.classifier', alias: 'classifier' },
+        { key: 'classifier.equipmentType', alias: 'equipmentType' },
+        { key: 'classifier.brand', alias: 'brand' },
+        { key: 'classifier.model', alias: 'model' },
+        { key: 'equipment.technicalState', alias: 'technicalState' },
+        { key: 'equipment.province', alias: 'eqProvince' },
         { key: 'requestsForTransfersDowngrades.state', alias: 'state' },
         {
           key: 'requestsForTransfersDowngrades.typeOfTransfer',
@@ -50,6 +56,8 @@ export class RequestsForTransfersDowngradesService
           key: 'requestsForTransfersDowngrades.receivingLegalPerson',
           alias: 'receivingLegalPerson',
         },
+
+        { key: 'requestsForTransfersDowngrades.province', alias: 'province' },
       ],
       searchFields,
       orSearchFields,

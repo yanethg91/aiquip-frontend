@@ -25,8 +25,8 @@ export class SnackBarService {
       config.duration = config.duration
         ? config.duration
         : message.length > 300
-          ? message.length * 100
-          : 3000;
+        ? message.length * 100
+        : 3000;
       config.horizontalPosition = config.horizontalPosition
         ? config.horizontalPosition
         : 'right';
