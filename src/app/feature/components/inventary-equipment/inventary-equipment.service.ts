@@ -78,6 +78,14 @@ export class InventaryEquipmentService
           alias: 'technicalDowngradeRequestState',
         },
         {
+          key: 'technicalDowngradeRequest.madeBy',
+          alias: 'madeBy',
+        },
+        {
+          key: 'technicalDowngradeRequest.approvedBy',
+          alias: 'approvedBy',
+        },
+        {
           key: 'equipment.transferDowngradeRequest',
           alias: 'transferDowngradeRequest',
         },
