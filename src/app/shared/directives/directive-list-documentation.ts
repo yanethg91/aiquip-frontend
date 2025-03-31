@@ -73,11 +73,11 @@ export class DirectiveListDocumentation {
     },
 
     {
-      //Fue creado específicamente para el parámetro fundamental de equipos
+      // Fue creado específicamente para el parámetro fundamental de equipos
       name: 'appEquipmentFundamentalParameter',
       component: InputEquipmentFundamentalParameterDirective,
       description:
-        'Permite solo números enteros de hasta 10 dígitos, eliminando ceros a la izquierda si hay más dígitos detrás.',
+        'Permite números decimales de hasta 10 dígitos, asegurando solo un punto decimal detrás de un dígito. Elimina ceros innecesarios al inicio. Si el último carácter es un punto, se elimina automáticamente después de 2 segundos si no hay caracteres detrás, o al salir del campo de texto.',
     },
 
     {
@@ -106,7 +106,7 @@ export class DirectiveListDocumentation {
       name: 'appEquipmentWheelMeasureInput',
       component: InputEquipmentWheelMeasureDirective,
       description:
-        'Valida las medidas de una llanta permitiendo solo números, un punto decimal, y una "x" como separador. Quita ceros a la izquierda en las partes numéricas y elimina caracteres inválidos, con un máximo de 20 caracteres.',
+        'Restringe el input a números y letras, eliminando caracteres inválidos y limitando la entrada a un máximo de 20 caracteres.',
     },
 
     {
