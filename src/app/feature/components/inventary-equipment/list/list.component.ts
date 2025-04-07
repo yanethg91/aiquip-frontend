@@ -1,4 +1,10 @@
-import { Component, ViewChild } from '@angular/core';
+import {
+  AfterViewInit,
+  Component,
+  QueryList,
+  ViewChild,
+  ViewChildren,
+} from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { DialogBasicComponent } from '@core/components/dialog-basic/dialog-basic.component';
 import { SnackBarService } from '@core/components/snack-bar/snack-bar.service';
@@ -33,6 +39,7 @@ export class ListComponent {
   tabla!: DataGridComponent<IInventaryEquipment>;
 
   data: IInventaryEquipment[] = [];
+  public hasBlockedRows: boolean = false;
 
   constructor(
     public service: InventaryEquipmentService,
@@ -138,6 +145,7 @@ export class ListComponent {
   }
 
   depreciation(row: any): void {
+    console.log('Abrir modal depreciación...');
     this.dialog
       .open(DepreciationComponent, {
         disableClose: true,
@@ -151,6 +159,14 @@ export class ListComponent {
       .subscribe((result: boolean) => {
         console.log(result);
       });
+  }
+
+  isRowBlocked(row: IInventaryEquipment): boolean {
+    if (row.isBlocked === true) {
+      this.hasBlockedRows = true;
+      return true;
+    }
+    return false;
   }
 
   print() {
