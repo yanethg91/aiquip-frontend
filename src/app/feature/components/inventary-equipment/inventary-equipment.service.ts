@@ -111,6 +111,8 @@ export class InventaryEquipmentService
       .valueChanges.pipe(
         take(1),
         map((data) => {
+          console.log('Equipos: ', data);
+
           return (
             data.data as {
               getEquipment: IPaginateOutDTO<IInventaryEquipment>;

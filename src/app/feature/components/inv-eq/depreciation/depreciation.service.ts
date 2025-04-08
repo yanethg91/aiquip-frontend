@@ -4,7 +4,7 @@ import { SnackBarService } from '@core/components/snack-bar/snack-bar.service';
 import { DepreciationCreateDto } from '@feature/components/inv-eq/depreciation/class/depreciation-create-dto';
 import {
   CREATE_DEPRECIATION,
-  FIND_DEPRECIATION_BY_EQUIPMENT_ID,
+  FIND_DEPRECIATION_BY_EQUIPMENT_ID, UPDATE_DEPRECIATION,
 } from '@feature/components/inv-eq/depreciation/depreciation.queries';
 import { map, take } from 'rxjs';
 import { SnackBarMessageEnum } from '@shared/enums/snack-bar-message.enum copy';
@@ -25,6 +25,31 @@ export class DepreciationService {
       await this.apollo
         .mutate({
           mutation: CREATE_DEPRECIATION,
+          variables: {
+            input: depreciation,
+          },
+        })
+        .pipe(
+          map((data) => {
+            console.log('Datos enviados desde el backend: ', data);
+            this.snackBarService.openSnackBar(
+              SnackBarMessageEnum.CREATE_SUCCESSFUL,
+              'success',
+            );
+          }),
+        )
+        .toPromise();
+    } catch (e) {
+      console.log(e);
+    }
+  }
+
+  async update(depreciation: DepreciationCreateDto) {
+    console.log('Datos serializados: ', JSON.stringify(depreciation));
+    try {
+      await this.apollo
+        .mutate({
+          mutation: UPDATE_DEPRECIATION,
           variables: {
             input: depreciation,
           },

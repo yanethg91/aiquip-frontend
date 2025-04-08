@@ -42,4 +42,5 @@ export interface IInventaryEquipment {
   readonly equipmentWheel?: IWheelData[];
   readonly technicalDowngradeRequest?: IRequestsTechnicalDowngrades;
   readonly transferDowngradeRequest?: IRequestsForTransfersDowngrades;
+  readonly isBlocked?: boolean;
 }

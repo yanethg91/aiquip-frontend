@@ -22,7 +22,7 @@ export const FIND_ALL_PAGINATION_EQUIPMENT = gql`
         price
         weigthG
         observation
-
+        isBlocked
         uomPF {
           id
           name
@@ -204,6 +204,15 @@ export const FIND_ALL_PAGINATION_EQUIPMENT = gql`
             id
             name
           }
+        }
+
+        depreciation {
+          id
+          accumulatedDepreciation
+          bookValue
+          initialValue
+          rateDepreciation
+          residualValue
         }
       }
     }

@@ -68,6 +68,7 @@ export class DepreciationComponent implements OnInit {
   formValidationErrorNameEnum = FormValidationErrorNameEnum;
 
   previousAccumulatedDepreciation: number = 0;
+  currentDepreciationId: string = '';
 
   constructor(
     private service: InvEqService,
@@ -76,24 +77,25 @@ export class DepreciationComponent implements OnInit {
     public data: CreateDialogData,
     public depreciationService: DepreciationService,
   ) {
-    console.log(data.obj.depreciation);
-    if (data.obj.depreciation) {
+    console.log('Depreciación: ', data.obj.depreciation);
+    if (data.obj.depreciation && data.obj.depreciation.length > 0) {
+      this.currentDepreciationId = data.obj.depreciation[0].id;
       this.previousAccumulatedDepreciation =
-        data.obj.depreciation.accumulatedDepreciation;
+        data.obj.depreciation[0].accumulatedDepreciation;
 
       this.createForm = new FormGroup<ICreateFormDepreciation>({
         initialValue: new FormControl({
-          value: data.obj.depreciation.initialValue,
+          value: data.obj.depreciation[0].initialValue,
           disabled: true,
         }),
-        bookValue: new FormControl(data.obj.depreciation.initialValue, {
+        bookValue: new FormControl(data.obj.depreciation[0].initialValue, {
           validators: [
             Validators.required,
             Validators.maxLength(FormMaxLengthEnum.SMALL_SIZE),
           ],
         }),
         rateToDepreciate: new FormControl(
-          data.obj.depreciation.rateDepreciation,
+          data.obj.depreciation[0].rateDepreciation,
           {
             validators: [
               Validators.required,
@@ -102,11 +104,11 @@ export class DepreciationComponent implements OnInit {
           },
         ),
         accumulatedDepreciation: new FormControl({
-          value: data.obj.depreciation.accumulatedDepreciation,
+          value: data.obj.depreciation[0].accumulatedDepreciation,
           disabled: true,
         }),
         residualValue: new FormControl({
-          value: data.obj.depreciation.residualValue,
+          value: data.obj.depreciation[0].residualValue,
           disabled: true,
         }),
       });
@@ -133,12 +135,18 @@ export class DepreciationComponent implements OnInit {
           value: null,
           disabled: true,
         }),
-        residualValue: new FormControl(null, {
-          validators: [
-            Validators.required,
-            Validators.maxLength(FormMaxLengthEnum.SMALL_SIZE),
-          ],
-        }),
+        residualValue: new FormControl(
+          {
+            value: null,
+            disabled: true,
+          },
+          {
+            validators: [
+              Validators.required,
+              Validators.maxLength(FormMaxLengthEnum.SMALL_SIZE),
+            ],
+          },
+        ),
       });
     }
   }
@@ -147,37 +155,19 @@ export class DepreciationComponent implements OnInit {
     const rateToDepreciate: number = Number(this.rateToDepreciate);
     const bookValue: number = Number(this.bookValue);
     if (!isNaN(rateToDepreciate) && !isNaN(bookValue)) {
+      const previousDepreciation: number = this.previousAccumulatedDepreciation;
+      const multiplication: number = bookValue * rateToDepreciate;
       const accumulatedDepreciation: number =
-        this.previousAccumulatedDepreciation + bookValue * rateToDepreciate;
+        previousDepreciation + multiplication;
+      const residualValue: number = bookValue - accumulatedDepreciation;
       this.createForm
         .get('accumulatedDepreciation')
         ?.setValue(accumulatedDepreciation);
+      this.createForm.get('residualValue')?.setValue(residualValue);
     } else {
       this.createForm.get('accumulatedDepreciation')?.setValue('');
     }
   }
-
-  updateResidualValue() {
-    const bookValue: number = Number(this.bookValue);
-    const accumulatedDepreciation: number = Number(
-      this.accumulatedDepreciation,
-    );
-    if (!isNaN(bookValue) && isNaN(accumulatedDepreciation)) {
-      const residualValue: number = bookValue - accumulatedDepreciation;
-      this.createForm.get('residualValue')?.setValue(residualValue);
-    } else {
-      this.createForm.get('residualValue')?.setValue('');
-    }
-  }
-
-  // onFocus() {
-  //   const rateToDepreciate: number = this.rateToDepreciate;
-  //   const bookValue = this.bookValue;
-  //   const accumulatedDepreciation: number = bookValue * rateToDepreciate;
-  //   this.createForm
-  //     .get('accumulatedDepreciation')
-  //     ?.setValue(accumulatedDepreciation);
-  // }
 
   ngOnInit(): void {
     this.initial = this.data.obj.initialValue;
@@ -185,12 +175,6 @@ export class DepreciationComponent implements OnInit {
     this.createForm.get('rateToDepreciate')?.valueChanges.subscribe(() => {
       this.updateAccumulatedDepreciation();
     });
-
-    this.createForm
-      .get('accumulatedDepreciation')
-      ?.valueChanges.subscribe(() => {
-        this.updateResidualValue();
-      });
   }
 
   // eslint-disable-next-line @typescript-eslint/member-ordering
@@ -246,6 +230,7 @@ export class DepreciationComponent implements OnInit {
 
     const depreciationCreateDto: DepreciationCreateDto =
       new DepreciationCreateDto({
+        id: this.currentDepreciationId,
         initialValue: this.createForm.controls['initialValue'].value,
         bookValue: this.createForm.controls['bookValue'].value,
         rateDepreciation: rateDepreciation,
@@ -257,7 +242,12 @@ export class DepreciationComponent implements OnInit {
         equipmentId: this.data.obj.id,
       });
     console.log('Antes de enviar al servicio: ', depreciationCreateDto);
-    this.depreciationService.create(depreciationCreateDto);
+    if (this.currentDepreciationId == '') {
+      this.depreciationService.create(depreciationCreateDto);
+    } else {
+      this.depreciationService.update(depreciationCreateDto);
+    }
+
     this.dialogRef.close(false);
   }
 }
