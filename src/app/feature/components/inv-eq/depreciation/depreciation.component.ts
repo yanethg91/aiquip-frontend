@@ -34,6 +34,7 @@ import { GlobalFormInputsMessage } from '@shared/enums/globals-form-messages.enu
 import { FormValidationErrorNameEnum } from '@shared/enums/form-validation-error-name.enum';
 import { DepreciationService } from '@feature/components/inv-eq/depreciation/depreciation.service';
 import { DepreciationCreateDto } from '@feature/components/inv-eq/depreciation/class/depreciation-create-dto';
+import { debounceTime } from 'rxjs/operators';
 
 @Component({
   selector: 'ai-depreciation',
@@ -152,7 +153,7 @@ export class DepreciationComponent implements OnInit {
   }
 
   updateAccumulatedDepreciation() {
-    const rateToDepreciate: number = Number(this.rateToDepreciate);
+    const rateToDepreciate: number = Number(this.rateToDepreciate) / 12;
     const bookValue: number = Number(this.bookValue);
     if (!isNaN(rateToDepreciate) && !isNaN(bookValue)) {
       const previousDepreciation: number = this.previousAccumulatedDepreciation;
@@ -172,9 +173,16 @@ export class DepreciationComponent implements OnInit {
   ngOnInit(): void {
     this.initial = this.data.obj.initialValue;
 
-    this.createForm.get('rateToDepreciate')?.valueChanges.subscribe(() => {
-      this.updateAccumulatedDepreciation();
-    });
+    this.createForm
+      .get('rateToDepreciate')
+      ?.valueChanges.pipe(debounceTime(300))
+      .subscribe(() => {
+        this.updateAccumulatedDepreciation();
+      });
+
+    // this.createForm.get('rateToDepreciate')?.valueChanges.subscribe(() => {
+    //   this.updateAccumulatedDepreciation();
+    // });
   }
 
   // eslint-disable-next-line @typescript-eslint/member-ordering
@@ -194,7 +202,7 @@ export class DepreciationComponent implements OnInit {
 
   // eslint-disable-next-line @typescript-eslint/member-ordering
   get rateToDepreciate() {
-    return Number(this.createForm.value.rateToDepreciate) / 12;
+    return Number(this.createForm.value.rateToDepreciate);
   }
 
   // eslint-disable-next-line @typescript-eslint/member-ordering
