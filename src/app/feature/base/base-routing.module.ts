@@ -25,6 +25,13 @@ const routes: Routes = [
               ),
           },
           {
+            path: 'workflow-status',
+            loadChildren: () =>
+              import(
+                '../components/workflow-status/workflow-status.module'
+              ).then((m) => m.WorkflowStatusModule),
+          },
+          {
             path: 'equips/types-motor',
             loadChildren: () =>
               import('../components/types-motor/types-motor.module').then(

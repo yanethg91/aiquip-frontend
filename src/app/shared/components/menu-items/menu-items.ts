@@ -101,6 +101,11 @@ export class MenuItems {
             },
           ],
         },
+        {
+          displayName: 'Estados de flujos de trabajo',
+          iconName: '',
+          route: 'nomenclators/workflow-status',
+        },
       ],
     },
     {
