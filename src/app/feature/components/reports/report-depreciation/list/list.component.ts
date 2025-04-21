@@ -79,7 +79,7 @@ export class ListComponent implements OnInit {
           console.log('Depreciaciones: ', data);
           for (const dataum of data.items) {
             this.data.data.push({
-              noInventory: dataum.equipment.sNumber,
+              noInventory: dataum.equipment.noInventary,
               brand: dataum.equipment.classifier.brand.name,
               model: dataum.equipment.classifier.model.name,
               equipmentType: dataum.equipment.classifier.equipmentType.name,

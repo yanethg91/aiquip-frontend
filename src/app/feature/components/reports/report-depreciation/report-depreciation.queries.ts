@@ -11,7 +11,7 @@ export const GET_ALL_DEPRECIATION = gql`
         accumulatedDepreciation
         residualValue
         equipment {
-          sNumber
+          noInventary
           classifier {
             brand {
               name
@@ -48,7 +48,7 @@ export const GET_ALL_DEPRECIATIONS_BY_LEGAL_PERSON = gql`
         accumulatedDepreciation
         residualValue
         equipment {
-          sNumber
+          noInventary
           classifier {
             brand {
               name

@@ -6,7 +6,7 @@ export interface IDepreciationInterface {
   accumulatedDepreciation: number;
   residualValue: number;
   equipment: {
-    sNumber: string;
+    noInventary: string;
     classifier: {
       equipmentType: {
         name: string;

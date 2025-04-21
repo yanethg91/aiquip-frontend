@@ -4,7 +4,8 @@ import { SnackBarService } from '@core/components/snack-bar/snack-bar.service';
 import { DepreciationCreateDto } from '@feature/components/inv-eq/depreciation/class/depreciation-create-dto';
 import {
   CREATE_DEPRECIATION,
-  FIND_DEPRECIATION_BY_EQUIPMENT_ID, UPDATE_DEPRECIATION,
+  FIND_DEPRECIATION_BY_EQUIPMENT_ID,
+  UPDATE_DEPRECIATION,
 } from '@feature/components/inv-eq/depreciation/depreciation.queries';
 import { map, take } from 'rxjs';
 import { SnackBarMessageEnum } from '@shared/enums/snack-bar-message.enum copy';
@@ -20,7 +21,10 @@ export class DepreciationService {
   ) {}
 
   async create(depreciation: DepreciationCreateDto) {
-    console.log('Datos serializados: ', JSON.stringify(depreciation));
+    console.log(
+      'Datos serializados desde el create: ',
+      JSON.stringify(depreciation),
+    );
     try {
       await this.apollo
         .mutate({
@@ -45,7 +49,10 @@ export class DepreciationService {
   }
 
   async update(depreciation: DepreciationCreateDto) {
-    console.log('Datos serializados: ', JSON.stringify(depreciation));
+    console.log(
+      'Datos serializados desde el update: ',
+      JSON.stringify(depreciation),
+    );
     try {
       await this.apollo
         .mutate({

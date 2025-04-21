@@ -84,13 +84,45 @@ export class ListComponent implements OnInit {
           dataTransfered.includeChilds,
         )
         .subscribe((data) => {
+          console.log('Equipos: ', data.items);
+          // for (const datum of data.items) {
+          //   const existingIndex = this.data.data.findIndex((item: any) => {
+          //     return (
+          //       item?.legalPerson === datum?.legalPerson?.name ||
+          //       (datum?.legalPerson?.registryCode != null &&
+          //         item?.legalPerson === datum?.legalPerson.registryCode)
+          //     );
+          //   });
+          //
+          //   if (existingIndex !== -1) {
+          //     this.data.data[existingIndex].count++;
+          //   } else {
+          //     this.data.data.push({
+          //       legalPerson: datum.legalPerson.name,
+          //       brand: `${datum.classifier.brand.name} / ${datum.classifier.model.name}`,
+          //       count: 1,
+          //       reeup: datum.legalPerson.registryCode,
+          //     });
+          //   }
+          // }
+
           for (const datum of data.items) {
             const existingIndex = this.data.data.findIndex((item: any) => {
-              return (
+              // Verificación por legalPerson (nombre o código de registro)
+              const legalPersonMatch =
                 item?.legalPerson === datum?.legalPerson?.name ||
                 (datum?.legalPerson?.registryCode != null &&
-                  item?.legalPerson === datum?.legalPerson.registryCode)
-              );
+                  item?.legalPerson === datum?.legalPerson.registryCode);
+
+              // Verificación por marca y modelo
+              const brandMatch =
+                item?.classifier === datum.classifier.model.name;
+
+              const modelMatch =
+                item?.classifier === datum.classifier.model.name;
+
+              // Retorna true si coinciden ambos criterios
+              return legalPersonMatch && brandMatch && modelMatch;
             });
 
             if (existingIndex !== -1) {
