@@ -160,7 +160,10 @@ export class DepreciationComponent implements OnInit {
       const multiplication: number = bookValue * rateToDepreciate;
       const accumulatedDepreciation: number =
         previousDepreciation + multiplication;
-      const residualValue: number = bookValue - accumulatedDepreciation;
+      const residualValue: number =
+        bookValue - accumulatedDepreciation > 0
+          ? bookValue - accumulatedDepreciation
+          : 0;
       this.createForm
         .get('accumulatedDepreciation')
         ?.setValue(accumulatedDepreciation);
