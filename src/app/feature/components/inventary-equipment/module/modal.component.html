@@ -685,7 +685,7 @@
                 > </ai-auto-complete>
 
                 <mat-error
-                  *ngIf="formPresenter.controls['uomW'].invalid">
+                  *ngIf="formPresenter.controls['uomW'].invalid && formPresenter.controls['uomW'].touched">
                     {{ globalFormInputsMessage.INPUT_REQUIERED }}
                 </mat-error>
               </div>
@@ -905,7 +905,7 @@
       </mat-step>
 
       <!--Stepper Step#3 -->
-      <mat-step fxLayoutAlign="center center" label="Datos del componentes">
+      <mat-step fxLayoutAlign="center center" label="Datos de componentes">
         <div  class="container form-container"
               fxLayout="row"
               style="padding-bottom: 2%">
@@ -1009,7 +1009,7 @@
 
                   <ng-template #serial_number>
                     <mat-form-field>
-                      <mat-label class="requeried">Número de serie</mat-label>
+                      <mat-label class="required">Número de serie</mat-label>
                       <input
                         matInput
                         appEquipmentSNumber
@@ -1050,7 +1050,7 @@
 
                   <ng-template #brand_model>
                     <mat-form-field>
-                      <mat-label class="requeried">Marca-Modelo</mat-label>
+                      <mat-label class="required">Marca-Modelo</mat-label>
                       <input
                         matInput
                         maxlength="50"
@@ -1090,7 +1090,7 @@
 
                   <ng-template #power>
                     <mat-form-field>
-                      <mat-label class="requeried">Potencia</mat-label>
+                      <mat-label class="required">Potencia</mat-label>
                       <input
                         matInput
                         maxlength="4"
@@ -1300,7 +1300,7 @@
 
                   <ng-template #measure>
                     <mat-form-field>
-                      <mat-label class="requeried">Medida</mat-label>
+                      <mat-label class="required">Medida</mat-label>
                       <input
                         matInput
                         maxlength="20"
@@ -1338,7 +1338,7 @@
 
                   <ng-template #rin>
                     <mat-form-field>
-                      <mat-label class="requeried">Rin</mat-label>
+                      <mat-label class="required">Rin</mat-label>
                       <input
                         matInput
                         appOnlyIntegerNumber
@@ -1377,7 +1377,7 @@
 
                   <ng-template #amount_wheel>
                     <mat-form-field>
-                      <mat-label class="requeried">Cantidad</mat-label>
+                      <mat-label class="required">Cantidad</mat-label>
                       <input
                         matInput
                         appOnlyIntegerNumber
@@ -1545,7 +1545,7 @@
 
                   <ng-template #voltage>
                     <mat-form-field>
-                      <mat-label class="requeried">Voltaje</mat-label>
+                      <mat-label class="required">Voltaje</mat-label>
                       <input
                         matInput
                         appOnlyDecimalNumber
@@ -1586,7 +1586,7 @@
 
                   <ng-template #amperage>
                     <mat-form-field>
-                      <mat-label class="requeried">Amperaje</mat-label>
+                      <mat-label class="required">Amperaje</mat-label>
                       <input
                         matInput
                         appOnlyDecimalNumber
@@ -1626,7 +1626,7 @@
 
                   <ng-template #amount>
                     <mat-form-field>
-                      <mat-label class="requeried">Cantidad</mat-label>
+                      <mat-label class="required">Cantidad</mat-label>
                       <input
                         matInput
                         appOnlyIntegerNumber
