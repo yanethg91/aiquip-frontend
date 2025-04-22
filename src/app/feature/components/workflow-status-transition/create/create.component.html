@@ -1,0 +1,37 @@
+<ai-title
+  mat-dialog-title
+  cdkDrag
+  cdkDragHandle
+  cdkDragRootElement=".cdk-overlay-pane"
+  class="title-dialog--drag"
+>
+  {{ labelTitle }} transición de flujo de trabajo
+</ai-title>
+
+<div mat-dialog-content>
+  <form class="container form-container" [formGroup]="createForm" fxLayout="column">
+    <div formGroupName="checkboxes" fxLayout="row" fxLayoutGap="50px">
+      <mat-checkbox formControlName="techDischarge">Baja técnica</mat-checkbox>
+      <mat-checkbox formControlName="transfExtStructure">Traslado a empresa externa</mat-checkbox>
+      <mat-checkbox formControlName="transfAnotherOsde">Traslado a otro OSDE</mat-checkbox>
+      <mat-checkbox formControlName="transfStructureSameOsde">Traslado a empresa del mismo OSDE</mat-checkbox>
+      <mat-checkbox formControlName="transfUebSameStructure">Traslado a UEB de la misma empresa</mat-checkbox>
+    </div>
+  </form>
+</div>
+
+<div mat-dialog-actions align="end">
+  <button mat-raised-button type="button" class="btn-width" (click)="cancel()">
+    Cancelar
+  </button>
+  <button
+    (click)="accept()"
+    class="left-space btn-width"
+    mat-raised-button
+    type="submit"
+    color="primary"
+    [disabled]="!createForm.valid"
+  >
+    Aceptar
+  </button>
+</div>

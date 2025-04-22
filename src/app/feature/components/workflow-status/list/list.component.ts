@@ -41,7 +41,7 @@ export class ListComponent {
     this.dialog
       .open(CreateComponent, {
         disableClose: true,
-        width: '600px',
+        width: '900px',
         data: {
           createType: CrudDialogTypeEnum.CREATE,
         },
@@ -58,7 +58,7 @@ export class ListComponent {
     this.dialog
       .open(CreateComponent, {
         disableClose: true,
-        width: '600px',
+        width: '900px',
         data: {
           createType: CrudDialogTypeEnum.EDIT,
           obj: row,
