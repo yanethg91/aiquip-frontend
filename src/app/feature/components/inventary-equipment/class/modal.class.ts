@@ -33,6 +33,13 @@ export abstract class ModalComponent<T> {
   formMessages = GlobalFormInputsMessage;
 
   // TableFormControl
+  
+  fuelFormGroup: FormGroup = new FormGroup({
+    tankCapacity: new FormControl<string | undefined>(undefined, {
+      validators: [Validators.required],
+    }),
+  });
+
   engineDataFormGroup: FormGroup = new FormGroup({
     engineType: new FormControl<ITypesMotor | undefined>(undefined, {
       validators: [AiValidators.isObjectValidator, Validators.required],
@@ -279,7 +286,7 @@ export abstract class ModalComponent<T> {
   }
 
   accept(): void {
-    if (!this.formPresenter.valid) return;
+    if (!this.formPresenter.valid || !this.fuelFormGroup.valid) return;
     this.submit();
   }
 
