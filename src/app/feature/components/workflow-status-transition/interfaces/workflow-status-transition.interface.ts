@@ -1,10 +1,10 @@
 export interface IWorkflowStatusTransition {
   readonly id: string;
-  readonly techDischarge: string;
-  readonly transfExtStructure: string;
-  readonly transfAnotherOsde: string;
-  readonly transfStructureSameOsde: string;
-  readonly transfUebSameStructure: string;
-  readonly initialWorkflowStatus: string;
-  readonly finalWorkflowStatus: string;
+  readonly techDischarge: boolean;
+  readonly transfExtStructure: boolean;
+  readonly transfAnotherOsde: boolean;
+  readonly transfStructureSameOsde: boolean;
+  readonly transfUebSameStructure: boolean;
+  readonly initialWorkflowStatusId: string;
+  readonly finalWorkflowStatusId: string;
 }
