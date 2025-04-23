@@ -9,28 +9,49 @@
 </ai-title>
 
 <div mat-dialog-content>
-  <form class="container form-container" [formGroup]="createForm" fxLayout="column">
-    <div formGroupName="checkboxes" fxLayout="row" fxLayoutGap="50px">
+  <form class="container form-container" [formGroup]="formPresenter">
+    <div fxLayout="row" fxLayoutGap="50px">
       <mat-checkbox formControlName="techDischarge">Baja técnica</mat-checkbox>
       <mat-checkbox formControlName="transfExtStructure">Traslado a empresa externa</mat-checkbox>
       <mat-checkbox formControlName="transfAnotherOsde">Traslado a otro OSDE</mat-checkbox>
       <mat-checkbox formControlName="transfStructureSameOsde">Traslado a empresa del mismo OSDE</mat-checkbox>
       <mat-checkbox formControlName="transfUebSameStructure">Traslado a UEB de la misma empresa</mat-checkbox>
     </div>
+    <br><br>
+    <div fxLayout="row" fxLayoutGap="30px">
+      <div fxFlex="50%">
+        <ai-auto-complete
+          appearance="fill"
+          formControlName="initialWorkflowStatus"
+          [datasource]="formPresenter.initialWorkflowStatusDataSource"
+          [showExpr]="formPresenter.initialWorkflowStatusShowExpression"
+          [label]="'Flujo inicial de estado de trabajo:'"
+          [fields]="formPresenter.initialWorkflowStatusFields"
+        ></ai-auto-complete>
+      </div>
+      <div fxFlex="50%">
+        <ai-auto-complete
+          appearance="fill"
+          formControlName="finalWorkflowStatus"
+          [datasource]="formPresenter.finalWorkflowStatusDataSource"
+          [showExpr]="formPresenter.finalWorkflowStatusShowExpression"
+          [label]="'Flujo final de estado de trabajo:'"
+          [fields]="formPresenter.finalWorkflowStatusFields"
+        ></ai-auto-complete>
+      </div>
+    </div>
   </form>
 </div>
 
 <div mat-dialog-actions align="end">
-  <button mat-raised-button type="button" class="btn-width" (click)="cancel()">
-    Cancelar
-  </button>
+  <button mat-raised-button type="button" class="btn-width" (click)="cancel()">Cancelar</button>
   <button
     (click)="accept()"
     class="left-space btn-width"
     mat-raised-button
     type="submit"
     color="primary"
-    [disabled]="!createForm.valid"
+    [disabled]="!formPresenter.valid"
   >
     Aceptar
   </button>
