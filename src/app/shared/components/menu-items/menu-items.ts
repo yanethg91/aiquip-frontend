@@ -106,6 +106,11 @@ export class MenuItems {
           iconName: '',
           route: 'nomenclators/workflow-status',
         },
+        {
+          displayName: 'Configurar Flujo de Trabajo',
+          iconName: '',
+          route: 'nomenclators/workflow-status-transition'
+        }
       ],
     },
     {

@@ -61,7 +61,7 @@ export class CreateComponent {
     name: new FormControl('', {
       validators: [
         Validators.required,
-        Validators.maxLength(FormMaxLengthEnum.LARGE_SIZE),
+        Validators.maxLength(FormMaxLengthEnum.ALMOST_LONG_SIZE),
         AiValidators.noInitialSpaceValidator,
       ],
       asyncValidators: [
