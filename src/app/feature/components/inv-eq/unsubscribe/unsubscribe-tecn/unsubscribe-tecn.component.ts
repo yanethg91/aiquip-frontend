@@ -276,7 +276,7 @@ export class UnsubscribeTecnComponent implements OnInit {
         validators: [Validators.required],
       }),
       stoppageDate: new FormControl('', {
-        validators: [Validators.required],
+        validators: [],
       }),
       updatedDate: new FormControl('', {
         validators: [Validators.required],
@@ -495,7 +495,7 @@ export class UnsubscribeTecnComponent implements OnInit {
         madeBy: this.selectedPerson1,
         approvedBy: this.selectedPerson2,
         repairsNumber: parseInt(repairsNumberValue, 10),
-        stoppageDate: formatedStoppageDate,
+        stoppageDate: formatedStoppageDate || 'No definida',
         updatedDate: formatedUpdatedDate,
         estimatedRepairCost: parseInt(estimatedRepairCostValue, 10),
         techEvaluation: this.bajaForm.controls['techEvaluation'].value,
