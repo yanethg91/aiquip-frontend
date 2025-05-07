@@ -34,7 +34,7 @@ export const UPDATE_TYPES_MOTOR = gql`
 `;
 
 export const REMOVE_TYPES_MOTOR = gql`
-  mutation remoreEngineType($ids: [String!]!) {
+  mutation removeEngineType($ids: [String!]!) {
     removeEngineType(ids: $ids)
   }
 `;
