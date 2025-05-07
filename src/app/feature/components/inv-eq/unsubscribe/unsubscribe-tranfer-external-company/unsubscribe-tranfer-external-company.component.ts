@@ -42,6 +42,7 @@ import { TransferDowngradeTypesService } from '@feature/components/transfer-down
 import { ICreateFormUnsubscrbeForTransfer } from '@shared/interfaces/create-unsubscrite-for-transfer';
 import { InventaryEquipmentService } from '@feature/components/inventary-equipment/inventary-equipment.service';
 import { FormValidationErrorNameEnum } from '@shared/enums/form-validation-error-name.enum';
+import { AiDirectiveModule } from '@shared/directives/ai-directive.module';
 
 @Component({
   selector: 'ai-inv-eq-dbaja-empresa-externa',
@@ -73,6 +74,7 @@ import { FormValidationErrorNameEnum } from '@shared/enums/form-validation-error
     MatDatepickerModule,
     MatSelectModule,
     MatNativeDateModule,
+    AiDirectiveModule,
   ],
 })
 export class UnsubscribeTranferExternalCompanyComponent implements OnInit {
