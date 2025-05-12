@@ -396,9 +396,11 @@
         </td>
       </tr>
       <tr>
-        <td colspan="4" class="notb text-left">
-          FECHA DE PARALIZACIÓN:
-          <mat-form-field style="width: 100%">
+        <td colspan="4" class="notb text-left" >
+          <mat-form-field  style="width: 100%">
+            <mat-label class="required"
+              > FECHA DE PARALIZACIÓN:</mat-label
+            >
             <input
               matInput
               class="text-center"
@@ -413,6 +415,15 @@
               [for]="picker3"
             ></mat-datepicker-toggle>
             <mat-datepicker #picker3></mat-datepicker>
+            <mat-error
+              *ngIf="
+                this.bajaForm.controls['stoppageDate'].hasError(
+                  formValidationErrorNameEnum.REQUIRED
+                )
+              "
+            >
+              {{ globalFormInputsMessage.INPUT_REQUIERED }}
+            </mat-error>
           </mat-form-field>
         </td>
       </tr>

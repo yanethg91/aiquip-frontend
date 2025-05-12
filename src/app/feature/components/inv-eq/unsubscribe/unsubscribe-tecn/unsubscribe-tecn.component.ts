@@ -276,7 +276,7 @@ export class UnsubscribeTecnComponent implements OnInit {
         validators: [Validators.required],
       }),
       stoppageDate: new FormControl('', {
-        validators: [],
+        validators: [Validators.required],
       }),
       updatedDate: new FormControl('', {
         validators: [Validators.required],
