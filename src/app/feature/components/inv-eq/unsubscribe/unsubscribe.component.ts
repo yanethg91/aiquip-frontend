@@ -55,8 +55,8 @@ export class UnsubscribeComponent {
   tbajas: string[] = [
     'Baja técnica',
     'Traslado a empresa externa',
-    'Traslado a otro Osde',
-    'Traslado a empresa del mismo Osde',
+    'Traslado a otro OSDE',
+    'Traslado a empresa del mismo OSDE',
     'Traslado a UEB de la misma empresa',
   ];
 
