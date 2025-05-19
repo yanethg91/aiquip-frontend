@@ -691,7 +691,7 @@
                         {{ globalFormInputsMessage.INPUT_REQUIERED }}
                       </ng-container>
 
-                      <!-- Validación: Si el año de puesta en marcha es menor que el año de fabricación -->
+                      <!-- Validación: Si el año de puesta en marcha es menor que el año de fabricación del equipo -->
                       <ng-container
                         *ngIf="
                           formPresenter.controls['startUp'].hasError('badDate')
