@@ -965,51 +965,83 @@
               </div>
             </div>
 
-            <!--Stepper Step#2-Observaciones -->
-            <div fxlayout="row" fxLayoutGap="5">
-              <mat-form-field appearance="fill" style="width: 75%">
-                <mat-label>Observaciones:</mat-label>
-                <input matInput type="text" formControlName="observation" />
-              </mat-form-field>
+            <!-- Contenedor principal -->
+            <div fxLayout="row" fxLayoutGap="1">
+              <!-- Sección izquierda (Capacidad del tanque, Observaciones y Entidad) -->
+              <div fxFlex="75%" fxLayout="column" fxLayoutGap="1">
+                <!-- Stepper Step#2-Capacidad del tanque -->
+                <mat-form-field appearance="fill" style="width: 25%">
+                  <mat-label class="required">Capacidad del tanque:</mat-label>
+                  <input
+                    matInput
+                    appOnlyDecimalNumber
+                    appInputNumber
+                    appFourDecimal
+                    placeholder="Sólo admite números hasta 10 caracteres"
+                    maxlength="10"
+                    [floatNumber]="true"
+                    formControlName="tankCapacity"
+                    type="string"
+                  />
+                  <mat-error
+                    *ngIf="
+                      formPresenter.controls['tankCapacity'].hasError(
+                        formValidationErrorNameEnum.REQUIRED
+                      ) &&
+                      (formPresenter.controls['tankCapacity'].dirty ||
+                        formPresenter.controls['tankCapacity'].touched)
+                    "
+                  >
+                    {{ globalFormInputsMessage.INPUT_REQUIERED }}
+                  </mat-error>
+                </mat-form-field>
 
-              <!--Stepper Step#2-Upload -->
-              <button mat-icon-button>
-                <div style="width: 200px; height: 200px">
-                  <ai-upload></ai-upload>
+                <!-- Stepper Step#2-Observaciones -->
+                <mat-form-field appearance="fill" style="width: 75%">
+                  <mat-label>Observaciones:</mat-label>
+                  <input matInput type="text" formControlName="observation" />
+                </mat-form-field>
+
+                <!-- Stepper Step#2-Entidad -->
+                <div style="width: 75%">
+                  <ai-auto-complete
+                    appearance="fill"
+                    formControlName="legalPerson"
+                    [datasource]="formPresenter.legalPersonDataSource"
+                    [showExpr]="formPresenter.legalPersonShowExpression"
+                    [label]="'Entidad'"
+                    [fields]="formPresenter.legalPersonFields"
+                    [ngClass]="{
+                      'error-full':
+                        formPresenter.controls['legalPerson'] &&
+                        formPresenter.controls['legalPerson'].invalid &&
+                        (formPresenter.controls['legalPerson'].dirty ||
+                          formPresenter.controls['legalPerson'].touched),
+                    }"
+                  >
+                  </ai-auto-complete>
+                  <mat-error
+                    *ngIf="
+                      formPresenter.controls['legalPerson'].hasError(
+                        formValidationErrorNameEnum.REQUIRED
+                      ) &&
+                      (formPresenter.controls['legalPerson'].dirty ||
+                        formPresenter.controls['legalPerson'].touched)
+                    "
+                  >
+                    {{ globalFormInputsMessage.INPUT_REQUIERED }}
+                  </mat-error>
                 </div>
-              </button>
-            </div>
+              </div>
 
-            <!--Stepper Step#2-Entidad -->
-            <div fxlayout="row" fxLayoutGap="5" style="width: 75%">
-              <ai-auto-complete
-                appearance="fill"
-                formControlName="legalPerson"
-                [datasource]="formPresenter.legalPersonDataSource"
-                [showExpr]="this.formPresenter.legalPersonShowExpression"
-                [label]="'Entidad'"
-                [fields]="formPresenter.legalPersonFields"
-                [ngClass]="{
-                  'error-full':
-                    formPresenter.controls['legalPerson'] &&
-                    formPresenter.controls['legalPerson'].invalid &&
-                    (formPresenter.controls['legalPerson'].dirty ||
-                      formPresenter.controls['legalPerson'].touched),
-                }"
-              >
-              </ai-auto-complete>
-
-              <mat-error
-                *ngIf="
-                  formPresenter.controls['legalPerson'].hasError(
-                    formValidationErrorNameEnum.REQUIRED
-                  ) &&
-                  (formPresenter.controls['legalPerson'].dirty ||
-                    formPresenter.controls['legalPerson'].touched)
-                "
-              >
-                {{ globalFormInputsMessage.INPUT_REQUIERED }}
-              </mat-error>
+              <!-- Sección derecha (Stepper Step#2-AI Upload) -->
+              <div fxFlex="25%">
+                <button mat-icon-button>
+                  <div style="width: 250px; height: 250px">
+                    <ai-upload></ai-upload>
+                  </div>
+                </button>
+              </div>
             </div>
           }
         </ng-template>
@@ -1017,37 +1049,6 @@
 
       <!--Stepper Step#3 -->
       <mat-step fxLayoutAlign="center center" label="Datos de componentes">
-        <div
-          class="container form-container"
-          fxLayout="row"
-          style="padding-bottom: 2%" 
-          [formGroup]="fuelFormGroup"
-        >
-          <mat-form-field style="min-width: 30%" appearance="fill">
-            <mat-label class="required">Capacidad de tanque:</mat-label>
-            <input
-              matInput
-              appOnlyDecimalNumber
-              appInputNumber
-              formControlName="tankCapacity"
-              [floatNumber]="true"
-              placeholder="Enteros y decimales hasta 10 caracteres."
-              maxlength="10"
-              type="string"
-            />
-
-            <mat-error
-              *ngIf="
-                this.fuelFormGroup.controls['tankCapacity'].hasError(
-                  formValidationErrorNameEnum.REQUIRED
-                )
-              "
-            >
-              {{ globalFormInputsMessage.INPUT_REQUIERED }}
-            </mat-error>
-          </mat-form-field>
-        </div>
-
         <div
           class="container form-container"
           fxLayout="row"

@@ -5,7 +5,7 @@ export class InventaryEquipmentUpdateDto {
   public classifier?: string; // OBJECT ID
   public noInventary: number;
   public original: boolean;
-  public vin: string;
+  public vin?: string | null;
   public tuition: string | null;
   public sNumber: string | null;
   public fundamental: number;
@@ -25,6 +25,7 @@ export class InventaryEquipmentUpdateDto {
   public technicalState?: string; // OBJECT ID
   public legalPerson?: string; // OBJECT ID
   public province?: string; // OBJECT ID
+  public tankCapacity: number;
   public technicalDowngradeRequest?: string | null; // OBJECT ID
   public transferDowngradeRequest?: string | null; // OBJECT ID
 
@@ -33,8 +34,8 @@ export class InventaryEquipmentUpdateDto {
     this.classifier = element?.classifier ? element?.classifier.id : undefined; // Clasificador
     this.noInventary = element?.noInventary ? +element?.noInventary : 0; // Numero de inventario
     this.original = element?.original ?? false; // ??
-    this.vin = element?.vin ?? ''; // VIN
-    this.initialValue = element?.initialValue ? +element?.initialValue : null; // VIN
+    this.vin = element?.vin ?? null; // VIN
+    this.initialValue = element?.initialValue ? +element?.initialValue : null; // InitialValue
     this.tuition = element?.tuition ?? null; // Matricula
     this.sNumber = element?.sNumber ?? null; // N'umero de serie
     this.fundamental = element?.fundamental ? +element?.fundamental : 0; // ??
@@ -61,11 +62,13 @@ export class InventaryEquipmentUpdateDto {
       ? element?.legalPerson.id
       : undefined; // Entidad
     this.province = element?.province ? element?.province.id : undefined; // Province
+    this.tankCapacity = element?.tankCapacity ? +element?.tankCapacity : 0; // Capacidad del tanque
     this.technicalDowngradeRequest = element?.technicalDowngradeRequest
       ? element?.technicalDowngradeRequest.id
-      : undefined; // Solicitud de baja tecnica
-    this.transferDowngradeRequest = element?.transferDowngradeRequest
-      ? element?.transferDowngradeRequest.id
-      : undefined; // Solicitud de baja por traslado
+      : null;
+    // Solicitud de baja tecnica
+    this.technicalDowngradeRequest = element?.technicalDowngradeRequest
+      ? element?.technicalDowngradeRequest.id
+      : null; // Solicitud de baja por traslado
   }
 }
