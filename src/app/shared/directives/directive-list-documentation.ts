@@ -18,7 +18,7 @@ import { InputEquipmentFundamentalParameterDirective } from '@shared/directives/
 import { InputEquipmentYearsDirective } from '@shared/directives/input-equipment-years.directive';
 import { InputEquipmentEngineBrandModelDirective } from '@shared/directives/input-equipment-engine-brandmodel.directive';
 import { InputEquipmentEnginePowerDirective } from '@shared/directives/input-equipment-engine-power.directive';
-import { InputEquipmentWheelMeasureDirective } from '@shared/directives/input-equipment-wheel-measure.directive';
+import { InputTireSizeInputDirective } from './input-equipment-tire-measure.directive';
 
 export class DirectiveListDocumentation {
   static directives: { name: string; component: any; description: string }[] = [
@@ -101,12 +101,12 @@ export class DirectiveListDocumentation {
       description:
         'Permite solo números enteros o decimales de hasta 4 caracteres, eliminando ceros a la izquierda si hay más dígitos detrás y eliminando el punto si no tiene dígitos después.',
     },
-    //Fue creado específicamente para la medida de las ruedas de equipos
     {
-      name: 'appEquipmentWheelMeasureInput',
-      component: InputEquipmentWheelMeasureDirective,
+      // Fue creada específicamente para la medida de los neumáticos de los equipos
+      name: 'appTireSizeInput',
+      component: InputTireSizeInputDirective,
       description:
-        'Restringe el input a números y letras, eliminando caracteres inválidos y limitando la entrada a un máximo de 20 caracteres.',
+        'Permite solo una "x" correctamente posicionada entre dos partes numéricas. Admite valores enteros o decimales con hasta 3 dígitos en la primera parte y hasta 3 dígitos en la segunda, asegurando que los puntos decimales estén correctamente ubicados y eliminando caracteres inválidos.',
     },
 
     {
