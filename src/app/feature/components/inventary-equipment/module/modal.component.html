@@ -664,7 +664,7 @@
                 fxLayout="row"
                 fxLayoutGap="10px"
               >
-                <!--Stepper Step#2-Año de puesta en marcha -->
+                <!--Stepper Step#2 - Año de puesta en marcha -->
                 <div fxFlex>
                   <mat-form-field style="width: 100%" appearance="fill">
                     <mat-label class="required"
@@ -672,21 +672,33 @@
                     >
                     <input
                       matInput
-                      placeholder=" Solo admite números enteros y positivos, no comenzando por cero, de hasta 4 caracteres"
+                      placeholder="Solo admite números enteros y positivos, no comenzando por cero, de hasta 4 caracteres"
                       appEquipmentYears
                       maxlength="4"
                       formControlName="startUp"
-                      type="string"
+                      type="text"
                     />
 
-                    <mat-error
-                      *ngIf="
-                        this.formPresenter.controls['startUp'].hasError(
-                          formValidationErrorNameEnum.REQUIRED
-                        )
-                      "
-                    >
-                      {{ globalFormInputsMessage.INPUT_REQUIERED }}
+                    <mat-error>
+                      <!-- Validación de campo requerido -->
+                      <ng-container
+                        *ngIf="
+                          this.formPresenter.controls['startUp'].hasError(
+                            formValidationErrorNameEnum.REQUIRED
+                          )
+                        "
+                      >
+                        {{ globalFormInputsMessage.INPUT_REQUIERED }}
+                      </ng-container>
+
+                      <!-- Validación: Si el año de puesta en marcha es menor que el año de fabricación -->
+                      <ng-container
+                        *ngIf="
+                          formPresenter.controls['startUp'].hasError('badDate')
+                        "
+                      >
+                        Debe ser mayor o igual al de fabricación.
+                      </ng-container>
                     </mat-error>
                   </mat-form-field>
                 </div>
@@ -1429,7 +1441,7 @@
                       <input
                         matInput
                         maxlength="20"
-                        appEquipmentWheelMeasureInput
+                        appTireSizeInput
                         formControlName="measure"
                         #brigade_input_internal
                         #input_elements
