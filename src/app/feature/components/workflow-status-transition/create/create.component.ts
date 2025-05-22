@@ -4,6 +4,7 @@ import { FormValidationErrorNameEnum } from '@shared/enums/form-validation-error
 import { MODAL_DEPENDENCIES } from '@feature/components/workflow-status-transition/create/create.dependencies';
 import { ModalComponent } from '@feature/components/workflow-status-transition/class/modal.class';
 import { CrudDialogTypeEnum } from '@shared/enums/dialog.enum';
+import { ITechLowType } from '@feature/components/workflow-status-transition/interfaces/workflow-status-transition.interface';
 
 @Component({
   selector: 'ai-create',
@@ -20,7 +21,7 @@ export class CreateComponent
   // Mensajes para los inputs
   globalFormInputsMessage = GlobalFormInputsMessage;
   formValidationErrorNameEnum = FormValidationErrorNameEnum;
-  inputRequeried = GlobalFormInputsMessage.INPUT_REQUIERED;
+  inputRequired = GlobalFormInputsMessage.INPUT_REQUIERED;
   nameMsg = GlobalFormInputsMessage.INPUT_BRAND;
 
   readonly isCreate = true;
@@ -28,8 +29,18 @@ export class CreateComponent
   readonly type: CrudDialogTypeEnum = CrudDialogTypeEnum.CREATE;
 
   ngOnInit(): void {
-    console.log('do something...');
+    setInterval(() => {
+      console.log('Form valid:', this.formPresenter.valid);
+      console.log('Form values:', this.formPresenter.value);
+      console.log('Form errors:', this.formPresenter.errors);
+    }, 10000);
   }
 
-  protected submit(): void {}
+  removeTechLowTypeSelected(item: ITechLowType) {
+    this.formPresenter.removeTechLowTypeItemFromSelection(item);
+  }
+
+  protected submit(): void {
+    this.accept();
+  }
 }

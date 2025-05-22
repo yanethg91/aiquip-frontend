@@ -5,6 +5,22 @@ export interface IWorkflowStatusTransition {
   readonly transfAnotherOsde: boolean;
   readonly transfStructureSameOsde: boolean;
   readonly transfUebSameStructure: boolean;
-  readonly initialWorkflowStatusId: string;
-  readonly finalWorkflowStatusId: string;
+  readonly initialWorkflowStatus: IInitialWorkflowStatus;
+  readonly finalWorkflowStatus: IFinalWorkflowStatus;
+  readonly techLowTypes: ITechLowType[];
+}
+
+export interface ITechLowType {
+  readonly id: string;
+  readonly name: string;
+}
+
+export interface IInitialWorkflowStatus {
+  readonly id: string;
+  readonly name: string;
+}
+
+export interface IFinalWorkflowStatus {
+  readonly id: string;
+  readonly name: string;
 }

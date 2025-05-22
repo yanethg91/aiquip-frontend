@@ -8,8 +8,13 @@ import {
 } from '@shared/components/data-grid/component/interface';
 import { Apollo } from 'apollo-angular';
 import { IWorkflowStatusTransition } from './interfaces/workflow-status-transition.interface';
-import { GET_ALL_WORKFLOW_STATUS_TRANSITIONS } from './workflow-status-transition.queries';
+import {
+  CREATE_WORKFLOW_STATUS_TRANSITION,
+  GET_ALL_WORKFLOW_STATUS_TRANSITIONS,
+} from './workflow-status-transition.queries';
 import { map, Observable, take } from 'rxjs';
+import { IWorkflowStatusTransitionDatagrid } from '@feature/components/workflow-status-transition/interfaces/workflow-status-transition-datagrid.interface';
+import { IWorkflowStatusTransitionDto } from '@feature/components/workflow-status-transition/dto/workflow-status-transition.dto';
 
 @Injectable({
   providedIn: 'root',
@@ -26,7 +31,7 @@ export class WorkflowStatusTransitionService {
     sortField?: ISorting,
     searchFields?: ISearchFilter[],
     orSearchFields?: ISearchFilter[],
-  ): Observable<IPaginateOutDTO<IWorkflowStatusTransition>> {
+  ): Observable<IPaginateOutDTO<IWorkflowStatusTransitionDatagrid>> {
     const page: IPaginateDTO = {
       skip,
       take,
@@ -60,7 +65,7 @@ export class WorkflowStatusTransitionService {
 
   findWorkflowStatusTransitions(
     page: IPaginateDTO,
-  ): Observable<IPaginateOutDTO<IWorkflowStatusTransition>> {
+  ): Observable<IPaginateOutDTO<IWorkflowStatusTransitionDatagrid>> {
     return this.apollo
       .watchQuery<{
         findAllPaginatedWorkflowStatusTransitions: IPaginateOutDTO<IWorkflowStatusTransition>;
@@ -74,8 +79,39 @@ export class WorkflowStatusTransitionService {
         take(1),
         map((data) => {
           console.log('Datos recuperados: ', data.data);
-          return data.data.findAllPaginatedWorkflowStatusTransitions;
+          const transformedData: IWorkflowStatusTransitionDatagrid[] = [];
+          for (const datum of data.data
+            .findAllPaginatedWorkflowStatusTransitions.items) {
+            for (const datumElement of datum.techLowTypes) {
+              transformedData.push({
+                id: datum.id,
+                initialWorkflowStatus: datum.initialWorkflowStatus,
+                finalWorkflowStatus: datum.finalWorkflowStatus,
+                techLowType: datumElement,
+              });
+            }
+          }
+          const dataResult: IPaginateOutDTO<IWorkflowStatusTransitionDatagrid> =
+            {
+              count: transformedData.length,
+              items: transformedData,
+            };
+          console.log('Datos transformados: ', dataResult);
+          return dataResult;
         }),
       );
+  }
+
+  create(workflowStatusTransition: IWorkflowStatusTransitionDto) {
+    console.log(
+      'Transicion de flujo de trabajo a crear:...',
+      workflowStatusTransition,
+    );
+    return this.apollo.mutate({
+      mutation: CREATE_WORKFLOW_STATUS_TRANSITION,
+      variables: {
+        input: workflowStatusTransition,
+      },
+    });
   }
 }

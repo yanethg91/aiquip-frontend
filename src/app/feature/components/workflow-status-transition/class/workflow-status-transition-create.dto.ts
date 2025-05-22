@@ -15,7 +15,7 @@ export class WorkflowStatusTransitionCreateDto {
     this.transfExtStructure = element?.transfExtStructure ?? false;
     this.transfStructureSameOsde = element?.transfStructureSameOsde ?? false;
     this.transfUebSameStructure = element?.transfUebSameStructure ?? false;
-    this.initialWorkflowStatusId = element?.initialWorkflowStatusId ?? '';
-    this.finalWorkflowStatusId = element?.finalWorkflowStatusId ?? '';
+    this.initialWorkflowStatusId = element?.initialWorkflowStatus?.id ?? '';
+    this.finalWorkflowStatusId = element?.finalWorkflowStatus?.id ?? '';
   }
 }

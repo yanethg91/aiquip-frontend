@@ -6,18 +6,32 @@ export const GET_ALL_WORKFLOW_STATUS_TRANSITIONS = gql`
       count
       items {
         id
-        techDischarge
-        transfExtStructure
-        transfAnotherOsde
-        transfStructureSameOsde
-        transfUebSameStructure
         initialWorkflowStatus {
           name
         }
         finalWorkflowStatus {
           name
         }
+        techLowTypes {
+          name
+        }
       }
     }
+  }
+`;
+
+export const CREATE_WORKFLOW_STATUS_TRANSITION = gql`
+  mutation createWorkflowStatusTransition(
+    $input: CreateWorkflowStatusTransitionInput!
+  ) {
+    createWorkflowStatusTransition(createWorkflowStatusTransitionInput: $input)
+  }
+`;
+
+export const UPDATE_WORKFLOW_STATUS_TRANSITION = gql`
+  mutation updateWorkflowStatusTransition(
+    $input: UpdateWorkflowStatusTransitionInput!
+  ) {
+    updateWorkflowStatusTransition(updateWorkflowStatusTransitionInput: $input)
   }
 `;

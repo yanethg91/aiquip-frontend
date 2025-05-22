@@ -11,13 +11,34 @@
 <div mat-dialog-content>
   <form class="container form-container" [formGroup]="formPresenter">
     <div fxLayout="row" fxLayoutGap="50px">
-      <mat-checkbox formControlName="techDischarge">Baja técnica</mat-checkbox>
-      <mat-checkbox formControlName="transfExtStructure">Traslado a empresa externa</mat-checkbox>
-      <mat-checkbox formControlName="transfAnotherOsde">Traslado a otro OSDE</mat-checkbox>
-      <mat-checkbox formControlName="transfStructureSameOsde">Traslado a empresa del mismo OSDE</mat-checkbox>
-      <mat-checkbox formControlName="transfUebSameStructure">Traslado a UEB de la misma empresa</mat-checkbox>
+      <mat-form-field appareance="fill" class="w-full">
+        <mat-label>Tipos de bajas</mat-label>
+        <mat-select
+          multiple
+          formControlName="techLowTypes"
+          [compareWith]="formPresenter.compareTechLowTypeItems"
+          [disabled]="formPresenter.isLoading || formPresenter.loadError"
+        >
+
+          <mat-option *ngFor="let item of formPresenter.techLowTypeItems" [value]="item">
+            {{ item.name }}
+          </mat-option>
+
+          <!-- Icono de error -->
+          <mat-icon matSuffix *ngIf="formPresenter.loadError" class="text-red-500">error</mat-icon>
+
+        </mat-select>
+      </mat-form-field>
+
+<!--      <ai-auto-complete-->
+<!--        appearance="fill"-->
+<!--        formControlName="techLowType"-->
+<!--        [datasource]="formPresenter.techLowTypeDataSource"-->
+<!--        [showExpr]="formPresenter.techLowTypeShowExpression"-->
+<!--        [label]="'Tipo de baja:'"-->
+<!--        [fields]="formPresenter.techLowTypeFields"-->
+<!--      ></ai-auto-complete>-->
     </div>
-    <br><br>
     <div fxLayout="row" fxLayoutGap="30px">
       <div fxFlex="50%">
         <ai-auto-complete
@@ -38,6 +59,40 @@
           [label]="'Flujo final de estado de trabajo:'"
           [fields]="formPresenter.finalWorkflowStatusFields"
         ></ai-auto-complete>
+      </div>
+    </div>
+    <br>
+    <div fxLayout="row" fxLayoutGap="100px">
+      <div class="container form-container" style="padding-bottom: 2%; width: 100%">
+        <mat-card style="overflow: auto; min-width: 100%; padding-left: 5px">
+          <mat-card-content>
+            <form class="container form-container">
+              <div fxLayout="row" fxLayoutGap="15px" style="margin-bottom: 15px;">
+                <!-- Columna 1 - Listado de entidades -->
+                <div fxFlex="50%">
+                  <div class="title-with-padB">
+                    <h2 class="title underline" style="margin-bottom: 15px">
+                      Listado de entidades
+                    </h2>
+                  </div>
+                  <br>
+                  <ai-all-legal-person></ai-all-legal-person>
+                </div>
+
+                <!-- Columna 2 - Entidades seleccionadas -->
+                <div fxFlex="50%">
+                  <div class="title-with-padB">
+                    <h2 class="title underline" style="margin-bottom: 15px">
+                      Entidades seleccionadas
+                    </h2>
+                  </div>
+                  <br>
+                  <ai-selected-legal-person></ai-selected-legal-person>
+                </div>
+              </div>
+            </form>
+          </mat-card-content>
+        </mat-card>
       </div>
     </div>
   </form>
