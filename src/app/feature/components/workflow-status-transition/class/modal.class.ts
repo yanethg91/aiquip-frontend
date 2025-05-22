@@ -10,11 +10,18 @@ import { SnackBarService } from '@core/components/snack-bar/snack-bar.service';
 import { WorkflowStatusDataService } from '@feature/components/workflow-status-transition/extra-data/workflow-status-data.service';
 import { CrudDialogTypeEnum } from '@shared/enums/dialog.enum';
 import { getLabelCreateDialog } from '@shared/constants/create-dialog.constant';
+import { ITechLowType } from '@feature/components/workflow-status-transition/interfaces/workflow-status-transition.interface';
 
 export abstract class ModalComponent<T> {
   public readonly formPresenter: CreatePresenter = inject(CreatePresenter);
 
   formMessages = GlobalFormInputsMessage;
+
+  techLowTypeDataFormGroup: FormGroup = new FormGroup({
+    techLowType: new FormControl<ITechLowType | undefined>(undefined, {
+      validators: [AiValidators.isObjectValidator, Validators.required],
+    }),
+  });
 
   initialWorkflowStatusDataFormGroup: FormGroup = new FormGroup({
     initialWorkflowStatus: new FormControl<IWorkflowStatus | undefined>(
@@ -53,7 +60,7 @@ export abstract class ModalComponent<T> {
 
   accept(): void {
     if (!this.formPresenter.valid) return;
-    this.submit();
+    this.formPresenter.submit();
   }
 
   cancel(): void {

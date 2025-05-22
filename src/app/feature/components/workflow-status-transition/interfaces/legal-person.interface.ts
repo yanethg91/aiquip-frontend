@@ -1,5 +1,5 @@
-export interface ILegalPerson {
+export interface ILegalPersonInterface {
   readonly id: string;
-  readonly reeup: string;
+  readonly registryCode: string;
   readonly name: string;
 }

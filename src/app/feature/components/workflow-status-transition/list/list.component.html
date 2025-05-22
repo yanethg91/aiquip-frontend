@@ -39,38 +39,9 @@
         </td>
       </ai-mat-column-table>
 
-      <ai-mat-column-table title="Baja técnica" matColumnDef="workflowStatusTransition.techDischarge" type="string" [sort]="true" minWidth="50px" defaultFilter="STARTS_WITH">
-        <td mat-cell *matCellDef="let row" class="text-center">
-          <mat-icon *ngIf="row.techDischarge === true">check_circle</mat-icon>
-          <span *ngIf="row.techDischarge !== true"></span>
-        </td>
-      </ai-mat-column-table>
-
-      <ai-mat-column-table title="Traslado a empresa ext." matColumnDef="workflowStatusTransition.transfExtStructure" type="string" [sort]="true" minWidth="50px" defaultFilter="STARTS_WITH">
-        <td mat-cell *matCellDef="let row" class="text-center">
-          <mat-icon *ngIf="row.transfExtStructure === true">check_circle</mat-icon>
-          <span *ngIf="row.transfExtStructure !== true"></span>
-        </td>
-      </ai-mat-column-table>
-
-      <ai-mat-column-table title="Traslado a otro OSDE" matColumnDef="workflowStatusTransition.transfAnotherOsde" type="string" [sort]="true" minWidth="50px" defaultFilter="STARTS_WITH">
-        <td mat-cell *matCellDef="let row" class="text-center">
-          <mat-icon *ngIf="row.transfAnotherOsde === true">check_circle</mat-icon>
-          <span *ngIf="row.transfAnotherOsde !== true"></span>
-        </td>
-      </ai-mat-column-table>
-
-      <ai-mat-column-table title="Traslado a empresa mismo OSDE" matColumnDef="workflowStatusTransition.transfStructureSameOsde" type="string" [sort]="true" minWidth="50px" defaultFilter="STARTS_WITH">
-        <td mat-cell *matCellDef="let row" class="text-center">
-          <mat-icon *ngIf="row.transfStructureSameOsde === true">check_circle</mat-icon>
-          <span *ngIf="row.transfStructureSameOsde !== true"></span>
-        </td>
-      </ai-mat-column-table>
-
-      <ai-mat-column-table title="Traslado a UEB de la misma emp." matColumnDef="workflowStatusTransition.transfUebSameStructure" type="string" [sort]="true" minWidth="50px" defaultFilter="STARTS_WITH">
-        <td mat-cell *matCellDef="let row" class="text-center">
-          <mat-icon *ngIf="row.transfUebSameStructure === true">check_circle</mat-icon>
-          <span *ngIf="row.transfUebSameStructure !== true"></span>
+      <ai-mat-column-table title="Tipo de baja" matColumnDef="workflowStatusTransition.techLowType" type="string" [sort]="true" minWidth="50px" defaultFilter="STARTS_WITH">
+        <td mat-cell *matCellDef="let row" class="text-left">
+          {{ row.techLowType.name }}
         </td>
       </ai-mat-column-table>
 

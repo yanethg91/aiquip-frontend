@@ -25,6 +25,18 @@ import { ExtraDataBase } from '@feature/components/inventary-equipment/extra-dat
 import { WorkflowStatusService } from '@feature/components/workflow-status/workflow-status.service';
 import { CreatePresenter } from '@feature/components/workflow-status-transition/create/create.presenter';
 import { WorkflowStatusDataService } from '@feature/components/workflow-status-transition/extra-data/workflow-status-data.service';
+import { TechLowTypeService } from '@feature/components/workflow-status-transition/tech-low-type.service';
+import { MatProgressSpinner } from '@angular/material/progress-spinner';
+import { AllLegalPersonComponent } from '@feature/components/workflow-status-transition/complementary/all-legal-person/all-legal-person.component';
+import { AllLegalPersonService } from '@feature/components/workflow-status-transition/complementary/all-legal-person/all-legal-person.service';
+import { SelectedLegalPersonService } from '@feature/components/workflow-status-transition/complementary/selected-legal-person/selected-legal-person.service';
+import { SelectedLegalPersonComponent } from '@feature/components/workflow-status-transition/complementary/selected-legal-person/selected-legal-person.component';
+import {
+  AllLegalPersonModule
+} from "@feature/components/workflow-status-transition/complementary/all-legal-person/all-legal-person.module";
+import {
+  SelectedLegalPersonModule
+} from "@feature/components/workflow-status-transition/complementary/selected-legal-person/selected-legal-person.module";
 
 export const MODAL_DEPENDENCIES = {
   imports: [
@@ -53,11 +65,17 @@ export const MODAL_DEPENDENCIES = {
     MatTableModule,
     AiDirectiveModule,
     UploadModule,
+    MatProgressSpinner,
+    AllLegalPersonModule,
+    SelectedLegalPersonModule,
   ],
   providers: [
     ExtraDataBase,
     WorkflowStatusService,
     CreatePresenter,
     WorkflowStatusDataService,
+    TechLowTypeService,
+    AllLegalPersonService,
+    SelectedLegalPersonService,
   ],
 };

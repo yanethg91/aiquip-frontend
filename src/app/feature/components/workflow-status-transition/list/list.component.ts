@@ -1,11 +1,11 @@
 import { Component, ViewChild } from '@angular/core';
 import { DataGridComponent } from '@shared/components/data-grid/component/data-grid.component';
-import { IWorkflowStatusTransition } from '../interfaces/workflow-status-transition.interface';
 import { WorkflowStatusTransitionService } from '../workflow-status-transition.service';
 import { SnackBarService } from '@core/components/snack-bar/snack-bar.service';
 import { MatDialog } from '@angular/material/dialog';
 import { CreateComponent } from '@feature/components/workflow-status-transition/create/create.component';
 import { CrudDialogTypeEnum } from '@shared/enums/dialog.enum';
+import { IWorkflowStatusTransitionDatagrid } from '@feature/components/workflow-status-transition/interfaces/workflow-status-transition-datagrid.interface';
 
 @Component({
   selector: 'ai-list',
@@ -14,9 +14,9 @@ import { CrudDialogTypeEnum } from '@shared/enums/dialog.enum';
 })
 export class ListComponent {
   @ViewChild('tabla')
-  tabla!: DataGridComponent<IWorkflowStatusTransition>;
+  tabla!: DataGridComponent<IWorkflowStatusTransitionDatagrid>;
 
-  data: IWorkflowStatusTransition[] = [];
+  data: IWorkflowStatusTransitionDatagrid[] = [];
 
   constructor(
     public service: WorkflowStatusTransitionService,
@@ -37,7 +37,8 @@ export class ListComponent {
     this.dialog
       .open(CreateComponent, {
         disableClose: true,
-        width: '1600px',
+        width: '1800px',
+        height: '720px',
         data: {
           createType: CrudDialogTypeEnum.CREATE,
         },
