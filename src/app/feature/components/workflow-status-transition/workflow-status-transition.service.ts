@@ -10,6 +10,7 @@ import { Apollo } from 'apollo-angular';
 import { IWorkflowStatusTransition } from './interfaces/workflow-status-transition.interface';
 import {
   CREATE_WORKFLOW_STATUS_TRANSITION,
+  DELETE_WORKFLOW_STATUS_TRANSITIONS,
   GET_ALL_WORKFLOW_STATUS_TRANSITIONS,
 } from './workflow-status-transition.queries';
 import { map, Observable, take } from 'rxjs';
@@ -111,6 +112,16 @@ export class WorkflowStatusTransitionService {
       mutation: CREATE_WORKFLOW_STATUS_TRANSITION,
       variables: {
         input: workflowStatusTransition,
+      },
+    });
+  }
+
+  delete(ids: string[]) {
+    console.log('Objetos a eliminar: ', ids);
+    return this.apollo.mutate({
+      mutation: DELETE_WORKFLOW_STATUS_TRANSITIONS,
+      variables: {
+        ids: ids,
       },
     });
   }

@@ -55,7 +55,13 @@ export abstract class ModalComponent<T> {
   abstract readonly type: CrudDialogTypeEnum;
 
   get labelTitle(): string {
-    return getLabelCreateDialog(this.type);
+    return getLabelCreateDialog(
+      this.data?.createType ? this.data.createType : CrudDialogTypeEnum.CREATE,
+    );
+  }
+
+  get labelCreate(): string {
+    return getLabelCreateDialog(CrudDialogTypeEnum.CREATE);
   }
 
   accept(): void {

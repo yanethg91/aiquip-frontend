@@ -10,10 +10,6 @@
     Adicionar
   </button>
   <button class="left-space btn-width" mat-raised-button color="primary" [disabled]="!hasDataSelected"
-          (click)="$event.stopPropagation(); double()">
-    Duplicar
-  </button>
-  <button class="left-space btn-width" mat-raised-button color="primary" [disabled]="!hasDataSelected"
           (click)="$event.stopPropagation(); deleteMany()">
     Eliminar
   </button>
