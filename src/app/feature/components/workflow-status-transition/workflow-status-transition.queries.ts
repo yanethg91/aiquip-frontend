@@ -35,3 +35,9 @@ export const UPDATE_WORKFLOW_STATUS_TRANSITION = gql`
     updateWorkflowStatusTransition(updateWorkflowStatusTransitionInput: $input)
   }
 `;
+
+export const DELETE_WORKFLOW_STATUS_TRANSITIONS = gql`
+  mutation deleteWorkflowStatusTransitions($ids: [String!]!) {
+    deleteWorkflowStatusTransitions(ids: $ids)
+  }
+`;
