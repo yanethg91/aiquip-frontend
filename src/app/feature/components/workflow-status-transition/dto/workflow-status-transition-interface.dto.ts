@@ -3,6 +3,7 @@ import { ITechLowType } from '@feature/components/workflow-status-transition/int
 import { ILegalPersonInterface } from '@feature/components/workflow-status-transition/interfaces/legal-person.interface';
 
 export interface IWorkflowStatusTransitionInterface {
+  id: string;
   initialWorkflowStatus: IWorkflowStatus | undefined;
   finalWorkflowStatus: IWorkflowStatus | undefined;
   techLowTypes: ITechLowType[] | undefined;

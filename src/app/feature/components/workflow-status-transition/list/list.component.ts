@@ -8,6 +8,7 @@ import { CrudDialogTypeEnum } from '@shared/enums/dialog.enum';
 import { IWorkflowStatusTransitionDatagrid } from '@feature/components/workflow-status-transition/interfaces/workflow-status-transition-datagrid.interface';
 import { DialogBasicComponent } from '@core/components/dialog-basic/dialog-basic.component';
 import { GlobalFormInputsMessage } from '@shared/enums/globals-form-messages.enum';
+import { IWorkflowStatusTransitionInterface } from '@feature/components/workflow-status-transition/dto/workflow-status-transition-interface.dto';
 
 @Component({
   selector: 'ai-list',
@@ -61,7 +62,10 @@ export class ListComponent {
         height: '720px',
         data: {
           createType: CrudDialogTypeEnum.EDIT,
-          obj: row,
+          obj: {
+            ...row,
+            techLowTypes: row.techLowType ? [row.techLowType] : [],
+          } as IWorkflowStatusTransitionInterface,
         },
       })
       .afterClosed()

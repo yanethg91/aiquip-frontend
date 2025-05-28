@@ -1,4 +1,4 @@
-import {Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { SelectedLegalPersonListClass } from '@feature/components/workflow-status-transition/complementary/selected-legal-person/selected-legal-person-list.class';
 import { DataGridComponent } from '@shared/components/data-grid/component/data-grid.component';
 import { ILegalPersonInterface } from '@feature/components/workflow-status-transition/interfaces/legal-person.interface';

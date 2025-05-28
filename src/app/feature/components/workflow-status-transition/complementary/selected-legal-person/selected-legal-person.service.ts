@@ -36,6 +36,12 @@ export class SelectedLegalPersonService
 
   fields: ISearchFilter[] = [this.name] ?? null;
 
+  public selectedLegalPersonsSubject = new BehaviorSubject<
+    ILegalPersonInterface[]
+  >([]);
+
+  selectedLegalPersons$ = this.selectedLegalPersonsSubject.asObservable();
+
   // Datos para actualizar el formControl selectedLegalPersons en el formulario principal
   private _selectedLegalPersons: BehaviorSubject<ILegalPersonInterface[]> =
     new BehaviorSubject<ILegalPersonInterface[]>([]);
@@ -167,5 +173,29 @@ export class SelectedLegalPersonService
           ).findAllPaginationLegalPerson.items[0];
         }),
       );
+  }
+
+  // Método para establecer los valores
+  setSelectedLegalPersons(persons: ILegalPersonInterface[]): void {
+    this.selectedLegalPersonsSubject.next(persons);
+  }
+
+  // Método para añadir una persona
+  addLegalPerson(person: ILegalPersonInterface): void {
+    const current = this.selectedLegalPersonsSubject.value;
+    this.selectedLegalPersonsSubject.next([...current, person]);
+  }
+
+  // Método para eliminar una persona
+  removeLegalPerson(personId: string): void {
+    const current = this.selectedLegalPersonsSubject.value;
+    this.selectedLegalPersonsSubject.next(
+      current.filter((p) => p.id !== personId),
+    );
+  }
+
+  // Método para limpiar la selección
+  clearSelection(): void {
+    this.selectedLegalPersonsSubject.next([]);
   }
 }

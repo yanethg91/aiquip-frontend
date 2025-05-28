@@ -11,11 +11,11 @@ import { IWorkflowStatusTransition } from './interfaces/workflow-status-transiti
 import {
   CREATE_WORKFLOW_STATUS_TRANSITION,
   DELETE_WORKFLOW_STATUS_TRANSITIONS,
-  GET_ALL_WORKFLOW_STATUS_TRANSITIONS,
+  GET_ALL_WORKFLOW_STATUS_TRANSITIONS, UPDATE_WORKFLOW_STATUS_TRANSITION,
 } from './workflow-status-transition.queries';
 import { map, Observable, take } from 'rxjs';
 import { IWorkflowStatusTransitionDatagrid } from '@feature/components/workflow-status-transition/interfaces/workflow-status-transition-datagrid.interface';
-import { IWorkflowStatusTransitionDto } from '@feature/components/workflow-status-transition/dto/workflow-status-transition.dto';
+import { IWorkflowStatusTransitionCreateDto } from '@feature/components/workflow-status-transition/dto/workflow-status-transition.dto';
 
 @Injectable({
   providedIn: 'root',
@@ -79,7 +79,6 @@ export class WorkflowStatusTransitionService {
       .valueChanges.pipe(
         take(1),
         map((data) => {
-          console.log('Datos recuperados: ', data.data);
           const transformedData: IWorkflowStatusTransitionDatagrid[] = [];
           for (const datum of data.data
             .findAllPaginatedWorkflowStatusTransitions.items) {
@@ -89,6 +88,7 @@ export class WorkflowStatusTransitionService {
                 initialWorkflowStatus: datum.initialWorkflowStatus,
                 finalWorkflowStatus: datum.finalWorkflowStatus,
                 techLowType: datumElement,
+                legalPersons: datum.legalPersons,
               });
             }
           }
@@ -97,19 +97,24 @@ export class WorkflowStatusTransitionService {
               count: transformedData.length,
               items: transformedData,
             };
-          console.log('Datos transformados: ', dataResult);
+          // console.log('Datos transformados: ', dataResult);
           return dataResult;
         }),
       );
   }
 
-  create(workflowStatusTransition: IWorkflowStatusTransitionDto) {
-    console.log(
-      'Transicion de flujo de trabajo a crear:...',
-      workflowStatusTransition,
-    );
+  create(workflowStatusTransition: IWorkflowStatusTransitionCreateDto) {
     return this.apollo.mutate({
       mutation: CREATE_WORKFLOW_STATUS_TRANSITION,
+      variables: {
+        input: workflowStatusTransition,
+      },
+    });
+  }
+
+  update(workflowStatusTransition: IWorkflowStatusTransitionCreateDto) {
+    return this.apollo.mutate({
+      mutation: UPDATE_WORKFLOW_STATUS_TRANSITION,
       variables: {
         input: workflowStatusTransition,
       },
