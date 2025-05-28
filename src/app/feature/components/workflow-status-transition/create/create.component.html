@@ -14,20 +14,26 @@
       <mat-form-field appareance="fill" class="w-full">
         <mat-label>Tipos de bajas</mat-label>
         <mat-select
+          #techLowTypeSelect
           multiple
           formControlName="techLowTypes"
           [compareWith]="formPresenter.compareTechLowTypeItems"
           [disabled]="formPresenter.isLoading || formPresenter.loadError"
         >
-
-          <mat-option *ngFor="let item of formPresenter.techLowTypeItems" [value]="item">
-            {{ item.name }}
-          </mat-option>
-
+          <!-- Debug de valores disponibles y seleccionados -->
+          <ng-container *ngIf="formPresenter.techLowTypeItems.length">
+            <mat-option *ngFor="let item of formPresenter.techLowTypeItems" [value]="item">
+              {{ item.name }}
+            </mat-option>
+          </ng-container>
           <!-- Icono de error -->
           <mat-icon matSuffix *ngIf="formPresenter.loadError" class="text-red-500">error</mat-icon>
-
         </mat-select>
+
+        <mat-hint *ngIf="!(formPresenter.techLowTypeItemsLoaded | async)">
+          Cargando tipos de bajas...
+        </mat-hint>
+
       </mat-form-field>
 
 <!--      <ai-auto-complete-->

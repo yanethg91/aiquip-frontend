@@ -1,3 +1,5 @@
+import { ILegalPersonInterface } from '@feature/components/workflow-status-transition/interfaces/legal-person.interface';
+
 export interface IWorkflowStatusTransition {
   readonly id: string;
   readonly techDischarge: boolean;
@@ -8,6 +10,7 @@ export interface IWorkflowStatusTransition {
   readonly initialWorkflowStatus: IInitialWorkflowStatus;
   readonly finalWorkflowStatus: IFinalWorkflowStatus;
   readonly techLowTypes: ITechLowType[];
+  readonly legalPersons: ILegalPersonInterface[];
 }
 
 export interface ITechLowType {

@@ -7,12 +7,20 @@ export const GET_ALL_WORKFLOW_STATUS_TRANSITIONS = gql`
       items {
         id
         initialWorkflowStatus {
+          id
           name
         }
         finalWorkflowStatus {
+          id
           name
         }
         techLowTypes {
+          id
+          name
+        }
+        legalPersons {
+          id
+          registryCode
           name
         }
       }

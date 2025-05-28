@@ -66,7 +66,7 @@ export abstract class ModalComponent<T> {
 
   accept(): void {
     if (!this.formPresenter.valid) return;
-    this.formPresenter.submit();
+    this.submit();
   }
 
   cancel(): void {
