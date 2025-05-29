@@ -201,7 +201,7 @@ export class ListComponent {
               ],
             },
             {
-              text: 'Inventario de Equipos',
+              text: 'Listado de Inventario de Equipos',
               style: 'header',
               alignment: 'center',
             },
