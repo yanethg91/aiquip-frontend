@@ -45,8 +45,8 @@ export class RequestsForTransfersDowngradesService
         { key: 'equipment.province', alias: 'eqProvince' },
         { key: 'requestsForTransfersDowngrades.state', alias: 'state' },
         {
-          key: 'requestsForTransfersDowngrades.typeOfTransfer',
-          alias: 'typeOfTransfer',
+          key: 'requestsForTransfersDowngrades.downgradeType',
+          alias: 'downgradeType',
         },
         {
           key: 'requestsForTransfersDowngrades.issuingLegalPerson',
