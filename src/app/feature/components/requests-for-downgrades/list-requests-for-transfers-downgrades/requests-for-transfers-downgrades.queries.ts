@@ -30,7 +30,7 @@ export const GET_ALL_REQUESTS_FOR_TRANSFERS_DOWNGRADES = gql`
           id
           name
         }
-        typeOfTransfer {
+        downgradeType {
           id
           name
         }

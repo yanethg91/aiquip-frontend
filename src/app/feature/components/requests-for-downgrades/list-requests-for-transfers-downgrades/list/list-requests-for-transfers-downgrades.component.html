@@ -125,13 +125,13 @@
 
       <ai-mat-column-table
         title="Tipo de traslado"
-        matColumnDef="requests_for_transfer_downgrades.typeOfTransfer.name"
+        matColumnDef="requests_for_transfer_downgrades.downgradeType.name"
         type="string"
         [sort]="true"
         minWidth="50px"
       >
         <td mat-cell *matCellDef="let row" class="text-left">
-          {{ row.typeOfTransfer.name }}
+          {{ row.downgradeType.name }}
         </td>
       </ai-mat-column-table>
 
