@@ -166,6 +166,10 @@ export const FIND_ALL_PAGINATION_EQUIPMENT = gql`
           equipmentDirectorDate
           reparationEntityDirector
           reparationEntityDirectorDate
+          downgradeType {
+            id
+            name
+          }
           state {
             id
             name
@@ -195,7 +199,7 @@ export const FIND_ALL_PAGINATION_EQUIPMENT = gql`
             registryCode
           }
 
-          typeOfTransfer {
+          downgradeType {
             id
             name
           }
@@ -293,6 +297,10 @@ export const FIND_ALL_FOR_PRINT = gql`
           equipmentDirectorDate
           reparationEntityDirector
           reparationEntityDirectorDate
+          downgradeType {
+            id
+            name
+          }
           state {
             id
             name
@@ -323,7 +331,7 @@ export const FIND_ALL_FOR_PRINT = gql`
             id
             name
           }
-          typeOfTransfer {
+          downgradeType {
             id
             name
           }
@@ -492,6 +500,10 @@ export const FIND_EQUIPMENT_BY_ID = gql`
         equipmentDirectorDate
         reparationEntityDirector
         reparationEntityDirectorDate
+        downgradeType {
+          id
+          name
+        }
         state {
           id
           name
@@ -522,7 +534,7 @@ export const FIND_EQUIPMENT_BY_ID = gql`
           id
           name
         }
-        typeOfTransfer {
+        downgradeType {
           id
           name
         }
