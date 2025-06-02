@@ -74,6 +74,10 @@ export class InventaryEquipmentService
           alias: 'technicalDowngradeRequest',
         },
         {
+          key: 'technicalDowngradeRequest.downgradeType',
+          alias: 'techDowngradeType',
+        },
+        {
           key: 'technicalDowngradeRequest.state',
           alias: 'technicalDowngradeRequestState',
         },
@@ -90,8 +94,8 @@ export class InventaryEquipmentService
           alias: 'transferDowngradeRequest',
         },
         {
-          key: 'transferDowngradeRequest.typeOfTransfer',
-          alias: 'typeOfTransfer',
+          key: 'transferDowngradeRequest.downgradeType',
+          alias: 'transferDowngradeType',
         },
         {
           key: 'transferDowngradeRequest.state',
