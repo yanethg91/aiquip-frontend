@@ -515,6 +515,7 @@ export class UnsubscribeTecnComponent implements OnInit {
         reparationEntityDirector:
           this.bajaForm.controls['reparationEntityDirector'].value,
         reparationEntityDirectorDate: formatedReparationEntityDirectorDate,
+        downgradeType: '', //Actualizar este campo para que tome los datos como la propiedad state
         state: this.stateID,
         equipment: this.data.obj.id,
       })

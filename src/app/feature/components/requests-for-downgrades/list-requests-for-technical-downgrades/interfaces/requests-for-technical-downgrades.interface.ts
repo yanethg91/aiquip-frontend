@@ -26,6 +26,7 @@ export interface IRequestsTechnicalDowngrades {
   readonly equipmentDirectorDate: string;
   readonly reparationEntityDirector: string;
   readonly reparationEntityDirectorDate: string;
+  readonly downgradeType: string;
   readonly state: string;
   readonly equipment: string;
 }
@@ -57,6 +58,7 @@ export interface ICreateRequestsTechnicalDowngrades {
   equipmentDirectorDate: string;
   reparationEntityDirector: string;
   reparationEntityDirectorDate: string;
+  downgradeType: string;
   state: string;
   equipment: string;
 }
@@ -90,6 +92,7 @@ export interface IResponseRequestsTechnicalDowngrades {
     equipmentDirectorDate: string;
     reparationEntityDirector: string;
     reparationEntityDirectorDate: string;
+    downgradeType: string;
     state: string;
     equipment: string;
   };
