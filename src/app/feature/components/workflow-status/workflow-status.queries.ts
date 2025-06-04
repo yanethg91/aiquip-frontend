@@ -30,3 +30,13 @@ export const DELETE_WORKFLOW_STATUS = gql`
     removeWorkflowStatus(ids: $ids)
   }
 `;
+
+export const GET_WORKFLOW_STATUS_BY_TYPE_ID = gql`
+  query findOneByTypeid($typeId: Int!) {
+    findOneWorkflowStatusByTypeId(typeId: $typeId) {
+      id
+      name
+      typeId
+    }
+  }
+`;

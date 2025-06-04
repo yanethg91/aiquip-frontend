@@ -15,9 +15,10 @@ import {
   CREATE_WORKFLOW_STATUS,
   DELETE_WORKFLOW_STATUS,
   GET_ALL_WORKFLOW_STATUS,
+  GET_WORKFLOW_STATUS_BY_TYPE_ID,
   UPDATE_WORKFLOW_STATUS,
 } from '@feature/components/workflow-status/workflow-status.queries';
-import { map, Observable, take } from 'rxjs';
+import { catchError, map, Observable, of, take, tap } from 'rxjs';
 
 @Injectable()
 export class WorkflowStatusService implements IServeData<IWorkflowStatus> {
@@ -112,5 +113,23 @@ export class WorkflowStatusService implements IServeData<IWorkflowStatus> {
         ids: workflowStatuesIds,
       },
     });
+  }
+
+  findByTypeId(typeId: number): Observable<IWorkflowStatus | null> {
+    return this.apollo
+      .watchQuery({
+        query: GET_WORKFLOW_STATUS_BY_TYPE_ID,
+        variables: { typeId },
+      })
+      .valueChanges.pipe(
+        take(1),
+        map((data) => {
+          const result = (
+            data.data as { findOneWorkflowStatusByTypeId: IWorkflowStatus }
+          ).findOneWorkflowStatusByTypeId;
+          return result ?? null;
+        }),
+        catchError(() => of(null)),
+      );
   }
 }
