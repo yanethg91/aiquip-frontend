@@ -102,14 +102,19 @@ export class MenuItems {
           ],
         },
         {
-          displayName: 'Estados de flujos de trabajo',
-          iconName: '',
-          route: 'nomenclators/workflow-status',
-        },
-        {
-          displayName: 'Configurar Flujo de Trabajo',
-          iconName: '',
-          route: 'nomenclators/workflow-status-transition'
+          displayName: 'Flujos de trabajo',
+          children: [
+            {
+              displayName: 'Estados de flujos de trabajo',
+              iconName: '',
+              route: 'nomenclators/workflow-status',
+            },
+            {
+              displayName: 'Configurar Flujo de Trabajo',
+              iconName: '',
+              route: 'nomenclators/workflow-status-transition'
+            }
+          ]
         }
       ],
     },

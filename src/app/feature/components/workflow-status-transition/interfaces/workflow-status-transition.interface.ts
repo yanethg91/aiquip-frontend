@@ -2,11 +2,11 @@ import { ILegalPersonInterface } from '@feature/components/workflow-status-trans
 
 export interface IWorkflowStatusTransition {
   readonly id: string;
-  readonly techDischarge: boolean;
-  readonly transfExtStructure: boolean;
-  readonly transfAnotherOsde: boolean;
-  readonly transfStructureSameOsde: boolean;
-  readonly transfUebSameStructure: boolean;
+  // readonly techDischarge: boolean;
+  // readonly transfExtStructure: boolean;
+  // readonly transfAnotherOsde: boolean;
+  // readonly transfStructureSameOsde: boolean;
+  // readonly transfUebSameStructure: boolean;
   readonly initialWorkflowStatus: IInitialWorkflowStatus;
   readonly finalWorkflowStatus: IFinalWorkflowStatus;
   readonly techLowTypes: ITechLowType[];
