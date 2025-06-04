@@ -37,7 +37,6 @@
         <mat-hint *ngIf="!(formPresenter.techLowTypeItemsLoaded | async)">
           Cargando tipos de bajas...
         </mat-hint>
-
       </mat-form-field>
 
 <!--      <ai-auto-complete-->
@@ -60,7 +59,10 @@
           [fields]="formPresenter.initialWorkflowStatusFields"
           [required]="true"
         ></ai-auto-complete>
-        <mat-error *ngIf="formPresenter.get('initialWorkflowStatus')?.hasError('required')">
+        <!-- Mensaje de error personalizado fuera del auto-complete -->
+        <mat-error *ngIf="formPresenter.get('initialWorkflowStatus')?.invalid &&
+            (formPresenter.get('initialWorkflowStatus')?.dirty ||
+             formPresenter.get('initialWorkflowStatus')?.touched)">
           Este campo es obligatorio
         </mat-error>
       </div>
@@ -74,7 +76,10 @@
           [fields]="formPresenter.finalWorkflowStatusFields"
           [required]="true"
         ></ai-auto-complete>
-        <mat-error *ngIf="formPresenter.get('finalWorkflowStatus')?.hasError('required')">
+        <!-- Mensaje de error personalizado fuera del auto-complete -->
+        <mat-error *ngIf="formPresenter.get('finalWorkflowStatus')?.invalid &&
+            (formPresenter.get('finalWorkflowStatus')?.dirty ||
+             formPresenter.get('finalWorkflowStatus')?.touched)">
           Este campo es obligatorio
         </mat-error>
       </div>
