@@ -12,7 +12,7 @@
   <form class="container form-container" [formGroup]="formPresenter">
     <div fxLayout="row" fxLayoutGap="50px">
       <mat-form-field appareance="fill" class="w-full">
-        <mat-label>Tipos de bajas</mat-label>
+        <mat-label>*Tipos de bajas</mat-label>
         <mat-select
           #techLowTypeSelect
           multiple
@@ -29,6 +29,10 @@
           <!-- Icono de error -->
           <mat-icon matSuffix *ngIf="formPresenter.loadError" class="text-red-500">error</mat-icon>
         </mat-select>
+
+        <mat-error *ngIf="formPresenter.get('techLowTypes')?.hasError('required')">
+          Este campo es obligatorio
+        </mat-error>
 
         <mat-hint *ngIf="!(formPresenter.techLowTypeItemsLoaded | async)">
           Cargando tipos de bajas...
@@ -54,7 +58,11 @@
           [showExpr]="formPresenter.initialWorkflowStatusShowExpression"
           [label]="'Flujo inicial de estado de trabajo:'"
           [fields]="formPresenter.initialWorkflowStatusFields"
+          [required]="true"
         ></ai-auto-complete>
+        <mat-error *ngIf="formPresenter.get('initialWorkflowStatus')?.hasError('required')">
+          Este campo es obligatorio
+        </mat-error>
       </div>
       <div fxFlex="50%">
         <ai-auto-complete
@@ -64,7 +72,11 @@
           [showExpr]="formPresenter.finalWorkflowStatusShowExpression"
           [label]="'Flujo final de estado de trabajo:'"
           [fields]="formPresenter.finalWorkflowStatusFields"
+          [required]="true"
         ></ai-auto-complete>
+        <mat-error *ngIf="formPresenter.get('finalWorkflowStatus')?.hasError('required')">
+          Este campo es obligatorio
+        </mat-error>
       </div>
     </div>
     <br>

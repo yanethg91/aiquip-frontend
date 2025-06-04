@@ -7,6 +7,7 @@ export const GET_ALL_WORKFLOW_STATUS = gql`
       items {
         id
         name
+        typeId
       }
     }
   }

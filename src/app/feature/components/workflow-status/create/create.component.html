@@ -21,6 +21,18 @@
         {{globalFormInputsMessage.INPUT_FIELD_ALREADY_EXIST}}
       </mat-error>
     </mat-form-field>
+
+    <mat-form-field appearance="fill">
+      <mat-label class="required">ID de tipo:</mat-label>
+      <input matInput formControlName="typeId" type="text" appInputNoEmoji [formControlDirective]="this.createForm.get('typeId')"
+             [placeholder]="globalFormInputsMessage.INPUT_LAE"/>
+      <mat-error *ngIf="this.createForm.controls['typeId'].hasError(formValidationErrorNameEnum.REQUIRED)">
+        {{globalFormInputsMessage.INPUT_REQUIERED}}
+      </mat-error>
+      <mat-error *ngIf="this.createForm.controls['typeId'].hasError(formValidationErrorNameEnum.FIELD_ALREADY_EXIST)">
+        {{globalFormInputsMessage.INPUT_FIELD_ALREADY_EXIST}}
+      </mat-error>
+    </mat-form-field>
   </form>
 </div>
 

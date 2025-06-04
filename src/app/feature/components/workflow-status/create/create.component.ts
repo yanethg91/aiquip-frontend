@@ -72,6 +72,16 @@ export class CreateComponent {
         ),
       ],
     }),
+    typeId: new FormControl(0, {
+      validators: [Validators.required],
+      asyncValidators: [
+        AiValidators.uniqFieldAsyncValidator(
+          'typeId',
+          createFindOneResourceFnWorkflowStatus(WorkflowStatusService),
+          createDialogIdFn(),
+        ),
+      ],
+    }),
   });
 
   // Mensajes para los inputs
@@ -90,6 +100,7 @@ export class CreateComponent {
     if (this.data.createType === CrudDialogTypeEnum.EDIT) {
       this.createForm.setValue({
         name: this.data.obj.name,
+        typeId: this.data.obj.typeId,
       });
     }
   }
@@ -118,6 +129,7 @@ export class CreateComponent {
       this.service
         .createWorkflowStatus({
           name: this.createForm.controls['name'].value!,
+          typeId: this.createForm.controls['typeId'].value!,
         })
         .subscribe({
           next: () => {
@@ -139,6 +151,7 @@ export class CreateComponent {
         .updateWorkflowStatus({
           id: this.data.obj.id,
           name: this.createForm.controls['name'].value!,
+          typeId: this.createForm.controls['typeId'].value!,
         })
         .subscribe({
           next: () => {
