@@ -162,8 +162,6 @@ export class UnsubscribeTranferExternalCompanyComponent implements OnInit {
     private equipmenteService: InventaryEquipmentService,
     private transferDowngradeService: RequestsForTransfersDowngradesService,
     private downgradeDataLoaderService: DowngradeDataLoaderService,
-    private requestForDowngradeStatesService: RequestForDowngradeStatesService,
-    private transferDowngradeTypesService: TransferDowngradeTypesService,
     public dialogRef: MatDialogRef<ICreateFormInvEq>,
     @Inject(MAT_DIALOG_DATA)
     public data: CreateDialogData,
