@@ -12,6 +12,7 @@ import { map, Observable, take } from 'rxjs';
 import {
   GET_ALL_TECH_LOW_TYPES,
   GET_ALL_TECH_LOW_TYPES_WITHOUT_PAGINATION,
+  GET_TECH_LOW_TYPE_BY_TYPE_ID,
 } from '@feature/components/workflow-status-transition/tech-low-type.queries';
 import { Injectable } from '@angular/core';
 
@@ -69,6 +70,24 @@ export class TechLowTypeService implements IServeData<ITechLowType> {
         map((data) => {
           return data.data.findAllPaginatedTechLowTypes;
         }),
+      );
+  }
+
+  findByTypeId(typeId: number): Observable<ITechLowType | null> {
+    return this.apollo
+      .watchQuery({
+        query: GET_TECH_LOW_TYPE_BY_TYPE_ID,
+        variables: { typeId },
+      })
+      .valueChanges.pipe(
+        take(1),
+        map((data) => {
+          const result = (
+            data.data as { findOneTechLowTypeByTypeId: ITechLowType }
+          ).findOneTechLowTypeByTypeId;
+          return result ?? null;
+        }),
+        //catchError(() => of(null)),
       );
   }
 }
