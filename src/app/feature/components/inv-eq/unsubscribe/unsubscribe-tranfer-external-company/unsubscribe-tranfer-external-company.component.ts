@@ -43,6 +43,7 @@ import { ICreateFormUnsubscrbeForTransfer } from '@shared/interfaces/create-unsu
 import { InventaryEquipmentService } from '@feature/components/inventary-equipment/inventary-equipment.service';
 import { FormValidationErrorNameEnum } from '@shared/enums/form-validation-error-name.enum';
 import { AiDirectiveModule } from '@shared/directives/ai-directive.module';
+import { ILegalPersonParentOrganism } from '@feature/components/transfer-downgrade-types/interfaces/transfer-downgrade-types.interface';
 
 @Component({
   selector: 'ai-inv-eq-dbaja-empresa-externa',
@@ -228,7 +229,7 @@ export class UnsubscribeTranferExternalCompanyComponent implements OnInit {
 
   ngOnInit(): void {
     this.chargeData();
-    this.loadState('Solicitada Empresa');
+    //this.loadState('Solicitada Empresa');
     this.loadtype('Traslado a empresa externa');
   }
 
@@ -311,6 +312,7 @@ export class UnsubscribeTranferExternalCompanyComponent implements OnInit {
       next: (response) => {
         if (response && response.id) {
           this.typeID = response.id;
+          this.stateID = response.id;
         } else {
           console.error('Response structure is not as expected:', response);
         }
@@ -321,13 +323,46 @@ export class UnsubscribeTranferExternalCompanyComponent implements OnInit {
     });
   }
 
-  accept(): void {
+  async accept(): Promise<void> {
+    console.log('Datos completos a enviar al backend: ', this.data.obj);
+    const incomingLegalPersonId: string = this.data.obj?.legalPerson.id;
+
+    const response = await this.transferDowngradeTypesService
+      .findLegalPersonParentById(incomingLegalPersonId)
+      .toPromise();
+    console.log('Organismo padre: ', response);
+
+    let idLegalPersonParent: string = '';
+    if (response && response?.id) {
+      idLegalPersonParent = response?.id;
+    } else {
+      console.log('Error al recuperar el organismo padre...');
+      throw new Error('Error al recuperar el organismo padre...');
+    }
+
+    console.log('ID del organismo padre: ', idLegalPersonParent);
+
+    const responseIsDirectChild = await this.transferDowngradeTypesService
+      .checkDirectChildNacionById(idLegalPersonParent)
+      .toPromise();
+
+    const responseWorkflowStatus = responseIsDirectChild
+      ? await this.transferDowngradeTypesService
+          .findOneWorkFlowByTypeId(10)
+          .toPromise()
+      : await this.transferDowngradeTypesService
+          .findOneWorkFlowByTypeId(9)
+          .toPromise();
+
+    console.log('WorkflowStatus: ', responseWorkflowStatus);
+
     const saleValueValue: string = this.bajaForm.controls['saleValue']
       .value as string;
     const replacementValue: string = this.bajaForm.controls['replacement']
       .value as string;
     const capRepairValue: string = this.bajaForm.controls['capRepair']
       .value as string;
+
     this.transferDowngradeService
       .createRequestForTransferDowngrade({
         requestNumber: this.requestNumber,
@@ -345,8 +380,8 @@ export class UnsubscribeTranferExternalCompanyComponent implements OnInit {
         issuingLegalPerson: this.data.obj.legalPerson.id,
         receivingLegalPerson: this.receivingLegalPersonId,
         province: this.provinceSelected,
-        state: this.stateID,
-        downgradeType: this.typeID,
+        state: responseWorkflowStatus?.id,
+        downgradeType: this.stateID,
         equipment: this.data.obj.id,
       })
       .subscribe({

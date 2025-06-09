@@ -32,8 +32,8 @@ export interface ICreateRequestsForTransfersDowngrades {
   issuingLegalPerson: string;
   receivingLegalPerson: string;
   province: string;
-  state: string;
-  downgradeType: string;
+  state: string | undefined;
+  downgradeType: string | undefined;
   equipment: string;
 }
 
