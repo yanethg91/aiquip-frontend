@@ -329,49 +329,49 @@ export class UnsubscribeTranferAnotherOsdeComponent implements OnInit {
       .value as string;
     const capRepairValue: string = this.bajaForm.controls['capRepair']
       .value as string;
-    this.transferDowngradeService
-      .createRequestForTransferDowngrade({
-        requestNumber: this.requestNumber,
-        requestDate: this.requestDate,
-        saleValue: parseFloat(saleValueValue),
-        replacement: parseFloat(replacementValue),
-        capRepair: parseFloat(capRepairValue),
-        applicantDirectorRol:
-          this.bajaForm.controls['applicantDirectorRol'].value,
-        applicantContRol: this.bajaForm.controls['applicantContRol'].value,
-        interestedDirectorRol:
-          this.bajaForm.controls['interestedDirectorRol'].value,
-        interestedContRol: this.bajaForm.controls['interestedContRol'].value,
-        reason: this.bajaForm.controls['reason'].value,
-        issuingLegalPerson: this.data.obj.legalPerson.id,
-        receivingLegalPerson: this.receivingLegalPersonId,
-        province: this.provinceSelected,
-        state: this.stateID,
-        downgradeType: this.typeID,
-        equipment: this.data.obj.id,
-      })
-      .subscribe({
-        next: (res) => {
-          const response = res.data as IResponseRequestsForTransfersDowngrades;
-          this.createdTDID = response.createRequestForTransferDowngrade.id;
-          this.equipmenteService
-            .updateRequestForTransferDowngrade(
-              this.equipmentID,
-              this.createdTDID,
-            )
-            .subscribe();
-          this.snackBarService.openSnackBar(
-            GlobalFormInputsMessage.TRANSFER_DOWNGRADE_SUCCESSFUL,
-          );
-          this.dialogRef.close(false);
-        },
-        error: () => {
-          this.snackBarService.openSnackBar(
-            GlobalFormInputsMessage.TRANSFER_DOWNGRADE_ERROR,
-            'error',
-          );
-        },
-      });
-    this.dialogRef.close(false);
+    // this.transferDowngradeService
+    //   .createRequestForTransferDowngrade({
+    //     requestNumber: this.requestNumber,
+    //     requestDate: this.requestDate,
+    //     saleValue: parseFloat(saleValueValue),
+    //     replacement: parseFloat(replacementValue),
+    //     capRepair: parseFloat(capRepairValue),
+    //     applicantDirectorRol:
+    //       this.bajaForm.controls['applicantDirectorRol'].value,
+    //     applicantContRol: this.bajaForm.controls['applicantContRol'].value,
+    //     interestedDirectorRol:
+    //       this.bajaForm.controls['interestedDirectorRol'].value,
+    //     interestedContRol: this.bajaForm.controls['interestedContRol'].value,
+    //     reason: this.bajaForm.controls['reason'].value,
+    //     issuingLegalPerson: this.data.obj.legalPerson.id,
+    //     receivingLegalPerson: this.receivingLegalPersonId,
+    //     province: this.provinceSelected,
+    //     state: this.stateID,
+    //     downgradeType: this.typeID,
+    //     equipment: this.data.obj.id,
+    //   })
+    //   .subscribe({
+    //     next: (res) => {
+    //       const response = res.data as IResponseRequestsForTransfersDowngrades;
+    //       this.createdTDID = response.createRequestForTransferDowngrade.id;
+    //       this.equipmenteService
+    //         .updateRequestForTransferDowngrade(
+    //           this.equipmentID,
+    //           this.createdTDID,
+    //         )
+    //         .subscribe();
+    //       this.snackBarService.openSnackBar(
+    //         GlobalFormInputsMessage.TRANSFER_DOWNGRADE_SUCCESSFUL,
+    //       );
+    //       this.dialogRef.close(false);
+    //     },
+    //     error: () => {
+    //       this.snackBarService.openSnackBar(
+    //         GlobalFormInputsMessage.TRANSFER_DOWNGRADE_ERROR,
+    //         'error',
+    //       );
+    //     },
+    //   });
+    // this.dialogRef.close(false);
   }
 }

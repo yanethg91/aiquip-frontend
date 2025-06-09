@@ -16,16 +16,22 @@ export const GET_ONE_REQUEST_FOR_DOWNGRADE_STATE = gql`
   query findRequestForDowngradeStateById($id: String!) {
     findRequestForDowngradeStateById(id: $id) {
       id
-      name
+      state {
+        typeId
+        name
+      }
     }
   }
 `;
 
 export const GET_REQUEST_FOR_DOWNGRADE_STATE_BY_NAME = gql`
-  query findRequestForDowngradeStateByName($name: String!) {
-    findRequestForDowngradeStateByName(name: $name) {
+  query findOneByTechLowName($name: String!) {
+    findOneByTechLowName(name: $name) {
       id
-      name
+      downgradeType {
+        typeId
+        name
+      }
     }
   }
 `;
