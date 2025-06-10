@@ -1,4 +1,4 @@
-import { Component, Inject } from '@angular/core';
+import { Component, Inject, OnInit } from '@angular/core';
 import { CreateDialogData } from '@shared/interfaces/create-dialog-data.interface';
 import { CommonModule } from '@angular/common';
 import { MatIconModule } from '@angular/material/icon';
@@ -26,13 +26,15 @@ import { UnsubscribeTecnComponent } from './unsubscribe-tecn/unsubscribe-tecn.co
 import { InventaryEquipmentService } from '@feature/components/inventary-equipment/inventary-equipment.service';
 import { SnackBarService } from '@core/components/snack-bar/snack-bar.service';
 import { IEquipment } from '@feature/components/inv-eq/interface/equipment.interface';
+import { IDowngradeType } from './interfaces/related -with-downgrades-interface';
+import { TechLowTypeService } from '@feature/components/workflow-status-transition/tech-low-type.service';
 
 @Component({
   selector: 'ai-inv-eq-dbaja',
   templateUrl: './unsubscribe.component.html',
   styleUrls: ['./unsubscribe.component.scss'],
   standalone: true,
-  providers: [InventaryEquipmentService],
+  providers: [InventaryEquipmentService, TechLowTypeService],
   imports: [
     CommonModule,
     FormsModule,
@@ -48,31 +50,46 @@ import { IEquipment } from '@feature/components/inv-eq/interface/equipment.inter
     MatRadioModule,
   ],
 })
-export class UnsubscribeComponent {
-  selectTbaja?: string;
+export class UnsubscribeComponent implements OnInit {
+  selectTbaja?: IDowngradeType;
   equipmenteSelectedData!: IEquipment;
 
-  tbajas: string[] = [
-    'Baja técnica',
-    'Traslado a empresa externa',
-    'Traslado a otro OSDE',
-    'Traslado a empresa del mismo OSDE',
-    'Traslado a UEB de la misma empresa',
-  ];
-
+  tbajas: { name: string; typeId: number }[] = [];
   constructor(
     public dialogRef: MatDialogRef<ICreateFormInvEq>,
     private snackBarService: SnackBarService,
     @Inject(MAT_DIALOG_DATA)
     public data: CreateDialogData,
     public dialog: MatDialog,
+    private techLowTypeService: TechLowTypeService,
   ) {}
+
+  ngOnInit(): void {
+    this.getLowTypes();
+  }
+
+  getLowTypes(): void {
+    const page = { skip: 0, take: 100 }; // Ajusta la paginación según necesites
+
+    this.techLowTypeService.findTechLowTypesFullData(page).subscribe(
+      (data) => {
+        this.tbajas = data.items.map((item: IDowngradeType) => ({
+          id: item.id,
+          name: item.name,
+          typeId: item.typeId,
+        }));
+      },
+      (error) => {
+        console.error('Error al obtener bajas:', error);
+      },
+    );
+  }
 
   cancel(): void {
     this.dialogRef.close(false);
   }
 
-  accept(selected: unknown): void {
+  accept(selected: IDowngradeType | undefined): void {
     //Validando si ya tiene una baja asociada
     if (
       this.data.obj.technicalDowngradeRequest != null ||
@@ -109,7 +126,7 @@ export class UnsubscribeComponent {
         }
       }
 
-      if (selected == this.tbajas[1]) {
+      if (selected?.typeId == 2) {
         this.dialog
           .open(UnsubscribeTranferExternalCompanyComponent, {
             disableClose: true,
@@ -122,7 +139,7 @@ export class UnsubscribeComponent {
           });
       }
 
-      if (selected == this.tbajas[2]) {
+      if (selected?.typeId == 3) {
         this.dialog
           .open(UnsubscribeTranferAnotherOsdeComponent, {
             disableClose: true,
@@ -135,7 +152,7 @@ export class UnsubscribeComponent {
           });
       }
 
-      if (selected == this.tbajas[3]) {
+      if (selected?.typeId == 4) {
         this.dialog
           .open(UnsubscribeSameOsdeComponent, {
             disableClose: true,
@@ -148,7 +165,7 @@ export class UnsubscribeComponent {
           });
       }
 
-      if (selected == this.tbajas[4]) {
+      if (selected?.typeId == 5) {
         this.dialog
           .open(UnsubscribeUebComponent, {
             disableClose: true,

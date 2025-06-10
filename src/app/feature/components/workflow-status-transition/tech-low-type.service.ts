@@ -15,6 +15,7 @@ import {
   GET_TECH_LOW_TYPE_BY_TYPE_ID,
 } from '@feature/components/workflow-status-transition/tech-low-type.queries';
 import { Injectable } from '@angular/core';
+import { IDowngradeType } from '../inv-eq/unsubscribe/interfaces/related -with-downgrades-interface';
 
 @Injectable()
 export class TechLowTypeService implements IServeData<ITechLowType> {
@@ -73,7 +74,27 @@ export class TechLowTypeService implements IServeData<ITechLowType> {
       );
   }
 
-  findByTypeId(typeId: number): Observable<ITechLowType | null> {
+  findTechLowTypesFullData(
+    page: IPaginateDTO,
+  ): Observable<IPaginateOutDTO<IDowngradeType>> {
+    return this.apollo
+      .watchQuery<{
+        findAllPaginatedTechLowTypes: IPaginateOutDTO<IDowngradeType>;
+      }>({
+        query: GET_ALL_TECH_LOW_TYPES,
+        variables: {
+          page,
+        },
+      })
+      .valueChanges.pipe(
+        take(1),
+        map((data) => {
+          return data.data.findAllPaginatedTechLowTypes;
+        }),
+      );
+  }
+
+  findByTypeId(typeId: number): Observable<IDowngradeType | null> {
     return this.apollo
       .watchQuery({
         query: GET_TECH_LOW_TYPE_BY_TYPE_ID,
@@ -83,7 +104,7 @@ export class TechLowTypeService implements IServeData<ITechLowType> {
         take(1),
         map((data) => {
           const result = (
-            data.data as { findOneTechLowTypeByTypeId: ITechLowType }
+            data.data as { findOneTechLowTypeByTypeId: IDowngradeType }
           ).findOneTechLowTypeByTypeId;
           return result ?? null;
         }),

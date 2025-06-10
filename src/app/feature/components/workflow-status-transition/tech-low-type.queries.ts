@@ -7,6 +7,7 @@ export const GET_ALL_TECH_LOW_TYPES = gql`
       items {
         id
         name
+        typeId
       }
     }
   }
@@ -17,6 +18,7 @@ export const GET_ALL_TECH_LOW_TYPES_WITHOUT_PAGINATION = gql`
     findAllTechLowType {
       id
       name
+      typeId
     }
   }
 `;
