@@ -1,7 +1,6 @@
 import { Component, Inject, OnInit } from '@angular/core';
 import { CreateDialogData } from '@shared/interfaces/create-dialog-data.interface';
 import { FormMaxLengthEnum } from '@shared/enums/form-max-length.enum';
-import { AiValidators } from '@shared/validators/ai-validators.class';
 import { CommonModule } from '@angular/common';
 import { MatIconModule } from '@angular/material/icon';
 import { FlexModule } from '@angular/flex-layout';
@@ -53,6 +52,9 @@ import { MomentDateAdapter } from '@angular/material-moment-adapter';
 import * as _moment from 'moment';
 import { default as _rollupMoment } from 'moment';
 import { AI_DATE_FORMATS } from '@shared/class/format-date';
+import { WorkflowStatusService } from '@feature/components/workflow-status/workflow-status.service';
+import { TechLowTypeService } from '@feature/components/workflow-status-transition/tech-low-type.service';
+import { DowngradeDataLoaderService } from '../downgrade-data-loader.service';
 const moment = _rollupMoment || _moment;
 
 @Component({
@@ -68,6 +70,9 @@ const moment = _rollupMoment || _moment;
     InventaryEquipmentService,
     RequestsForTechnicalDowngradesService,
     RequestForDowngradeStatesService,
+    DowngradeDataLoaderService,
+    WorkflowStatusService,
+    TechLowTypeService,
     { provide: DateAdapter, useClass: MomentDateAdapter },
     { provide: MAT_DATE_FORMATS, useValue: AI_DATE_FORMATS },
   ],
@@ -215,13 +220,16 @@ export class UnsubscribeTecnComponent implements OnInit {
   //RequestForDowngradeState
   stateID: string = '';
 
+  //RequestForDowngradeType
+  downgradeTypeID: string = '';
+
   //Msgs
   globalFormInputsMessage = GlobalFormInputsMessage;
   formValidationErrorNameEnum = FormValidationErrorNameEnum;
 
   constructor(
     private peopleService: PeopleService,
-    private requestForDowngradeStatesService: RequestForDowngradeStatesService,
+    private downgradeDataLoaderService: DowngradeDataLoaderService,
     private techDowngradeService: RequestsForTechnicalDowngradesService,
     private equipmenteService: InventaryEquipmentService,
     private snackBarService: SnackBarService,
@@ -358,11 +366,29 @@ export class UnsubscribeTecnComponent implements OnInit {
 
   ngOnInit() {
     this.chargeData();
-    this.loadState('Solicitada Empresa');
+
+    // Definir manualmente los typeId que queremos pasar
+    const techLowTypeTypeId = 1; // Tipo de baja
+    const workflowStatusTypeId = 9; // Estado de baja
+
+    /**
+     * Llamamos al servicio con los typeId manualmente definidos.
+     * Se ejecutarán ambas llamadas en paralelo y asignaremos los valores recibidos.
+     */
+    this.downgradeDataLoaderService
+      .loadStatusAndType(workflowStatusTypeId, techLowTypeTypeId)
+      .subscribe({
+        next: ({ stateID, downgradeTypeID }) => {
+          this.stateID = stateID; // Asigna el ID de WorkflowStatus
+          this.downgradeTypeID = downgradeTypeID; // Asigna el ID de TechLowType
+        },
+        error: (error) => {
+          console.error('Error cargando tipo y/o estado de baja:', error);
+        },
+      });
   }
 
   chargeData() {
-    console.log(this.data.obj);
     this.equipmentCode = this.data.obj.classifier.code; //Classifier code
     this.equipmentType = this.data.obj.classifier.equipmentType.name; //EquipmentType
     this.equipmentCountry = this.data.obj.classifier.country.name; //Country
@@ -412,21 +438,6 @@ export class UnsubscribeTecnComponent implements OnInit {
 
   cancel(): void {
     this.dialogRef.close(false);
-  }
-
-  loadState(name: string): void {
-    this.requestForDowngradeStatesService.findByName(name).subscribe({
-      next: (response) => {
-        if (response && response.id) {
-          this.stateID = response.id;
-        } else {
-          console.error('Response structure is not as expected:', response);
-        }
-      },
-      error: (error) => {
-        console.error('Estado no encontrado', error);
-      },
-    });
   }
 
   accept(): void {
@@ -515,7 +526,7 @@ export class UnsubscribeTecnComponent implements OnInit {
         reparationEntityDirector:
           this.bajaForm.controls['reparationEntityDirector'].value,
         reparationEntityDirectorDate: formatedReparationEntityDirectorDate,
-        downgradeType: '', //Actualizar este campo para que tome los datos como la propiedad state
+        downgradeType: this.downgradeTypeID,
         state: this.stateID,
         equipment: this.data.obj.id,
       })

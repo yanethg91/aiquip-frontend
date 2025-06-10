@@ -16,6 +16,7 @@ export interface IWorkflowStatusTransition {
 export interface ITechLowType {
   readonly id: string;
   readonly name: string;
+  readonly typeId: number;
 }
 
 export interface IInitialWorkflowStatus {
