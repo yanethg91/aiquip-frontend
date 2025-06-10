@@ -14,10 +14,11 @@ import { IWorkflowStatus } from '@feature/components/workflow-status/interfaces/
 import {
   CREATE_WORKFLOW_STATUS,
   DELETE_WORKFLOW_STATUS,
-  GET_ALL_WORKFLOW_STATUS, GET_WORKFLOW_STATUS_BY_TYPE_ID,
+  GET_ALL_WORKFLOW_STATUS,
+  GET_WORKFLOW_STATUS_BY_TYPE_ID,
   UPDATE_WORKFLOW_STATUS,
 } from '@feature/components/workflow-status/workflow-status.queries';
-import { map, Observable, take } from 'rxjs';
+import { catchError, map, Observable, of, take, tap } from 'rxjs';
 
 @Injectable()
 export class WorkflowStatusService implements IServeData<IWorkflowStatus> {
@@ -128,7 +129,7 @@ export class WorkflowStatusService implements IServeData<IWorkflowStatus> {
           ).findOneWorkflowStatusByTypeId;
           return result ?? null;
         }),
-        //catchError(() => of(null)),
+        catchError(() => of(null)),
       );
   }
 }

@@ -44,6 +44,10 @@ import { ICreateFormUnsubscrbeForTransfer } from '@shared/interfaces/create-unsu
 import { InventaryEquipmentService } from '@feature/components/inventary-equipment/inventary-equipment.service';
 import { AiDirectiveModule } from '@shared/directives/ai-directive.module';
 import { FormValidationErrorNameEnum } from '@shared/enums/form-validation-error-name.enum';
+import { UnsubscribeComponent } from '../unsubscribe.component';
+import { DowngradeDataLoaderService } from '../downgrade-data-loader.service';
+import { TechLowTypeService } from '@feature/components/workflow-status-transition/tech-low-type.service';
+import { WorkflowStatusService } from '@feature/components/workflow-status/workflow-status.service';
 
 @Component({
   selector: 'ai-inv-eq-dbaja-otro-osde',
@@ -57,6 +61,9 @@ import { FormValidationErrorNameEnum } from '@shared/enums/form-validation-error
     RequestForDowngradeStatesService,
     TransferDowngradeTypesService,
     InventaryEquipmentService,
+    DowngradeDataLoaderService,
+    WorkflowStatusService,
+    TechLowTypeService,
   ],
   imports: [
     CommonModule,
@@ -142,8 +149,8 @@ export class UnsubscribeTranferAnotherOsdeComponent implements OnInit {
   //RequestForDowngradeState
   stateID: string = '';
 
-  //TypeOfTransfer
-  typeID: string = '';
+  //DowngradeTypeID
+  downgradeTypeID: string = '';
 
   //Msgs
   globalFormInputsMessage = GlobalFormInputsMessage;
@@ -154,9 +161,8 @@ export class UnsubscribeTranferAnotherOsdeComponent implements OnInit {
     private provincesService: ProvinceService,
     private snackBarService: SnackBarService,
     private equipmenteService: InventaryEquipmentService,
+    private downgradeDataLoaderService: DowngradeDataLoaderService,
     private transferDowngradeService: RequestsForTransfersDowngradesService,
-    private requestForDowngradeStatesService: RequestForDowngradeStatesService,
-    private transferDowngradeTypesService: TransferDowngradeTypesService,
     public dialogRef: MatDialogRef<ICreateFormInvEq>,
     @Inject(MAT_DIALOG_DATA)
     public data: CreateDialogData,
@@ -229,8 +235,26 @@ export class UnsubscribeTranferAnotherOsdeComponent implements OnInit {
 
   ngOnInit() {
     this.chargeData();
-    this.loadState('Solicitada Empresa');
-    this.loadtype('Traslado a otro Osde');
+
+    // Definir manualmente los typeId que queremos pasar
+    const techLowTypeTypeId = 3; // Tipo de baja
+    const workflowStatusTypeId = 9; // Estado de baja
+
+    /**
+     * Llamamos al servicio con los typeId manualmente definidos.
+     * Se ejecutarán ambas llamadas en paralelo y asignaremos los valores recibidos.
+     */
+    this.downgradeDataLoaderService
+      .loadStatusAndType(workflowStatusTypeId, techLowTypeTypeId)
+      .subscribe({
+        next: ({ stateID, downgradeTypeID }) => {
+          this.stateID = stateID; // Asigna el ID de WorkflowStatus
+          this.downgradeTypeID = downgradeTypeID; // Asigna el ID de TechLowType
+        },
+        error: (error) => {
+          console.error('Error cargando tipo y/o estado de baja:', error);
+        },
+      });
   }
 
   chargeData() {
@@ -290,36 +314,15 @@ export class UnsubscribeTranferAnotherOsdeComponent implements OnInit {
 
   cancel(): void {
     this.dialogRef.close(false);
-  }
-
-  loadState(name: string): void {
-    this.requestForDowngradeStatesService.findByName(name).subscribe({
-      next: (response) => {
-        if (response && response.id) {
-          this.stateID = response.id;
-        } else {
-          console.error('Response structure is not as expected:', response);
-        }
-      },
-      error: (error) => {
-        console.error('Estado no encontrado', error);
-      },
-    });
-  }
-
-  loadtype(name: string): void {
-    this.transferDowngradeTypesService.findByName(name).subscribe({
-      next: (response) => {
-        if (response && response.id) {
-          this.typeID = response.id;
-        } else {
-          console.error('Response structure is not as expected:', response);
-        }
-      },
-      error: (error) => {
-        console.error('Tipo no encontrado', error);
-      },
-    });
+    this.dialog
+      .open(UnsubscribeComponent, {
+        disableClose: true,
+        width: '800px',
+      })
+      .afterClosed()
+      .subscribe((result: boolean) => {
+        console.log(result);
+      });
   }
 
   accept(): void {
@@ -329,49 +332,49 @@ export class UnsubscribeTranferAnotherOsdeComponent implements OnInit {
       .value as string;
     const capRepairValue: string = this.bajaForm.controls['capRepair']
       .value as string;
-    // this.transferDowngradeService
-    //   .createRequestForTransferDowngrade({
-    //     requestNumber: this.requestNumber,
-    //     requestDate: this.requestDate,
-    //     saleValue: parseFloat(saleValueValue),
-    //     replacement: parseFloat(replacementValue),
-    //     capRepair: parseFloat(capRepairValue),
-    //     applicantDirectorRol:
-    //       this.bajaForm.controls['applicantDirectorRol'].value,
-    //     applicantContRol: this.bajaForm.controls['applicantContRol'].value,
-    //     interestedDirectorRol:
-    //       this.bajaForm.controls['interestedDirectorRol'].value,
-    //     interestedContRol: this.bajaForm.controls['interestedContRol'].value,
-    //     reason: this.bajaForm.controls['reason'].value,
-    //     issuingLegalPerson: this.data.obj.legalPerson.id,
-    //     receivingLegalPerson: this.receivingLegalPersonId,
-    //     province: this.provinceSelected,
-    //     state: this.stateID,
-    //     downgradeType: this.typeID,
-    //     equipment: this.data.obj.id,
-    //   })
-    //   .subscribe({
-    //     next: (res) => {
-    //       const response = res.data as IResponseRequestsForTransfersDowngrades;
-    //       this.createdTDID = response.createRequestForTransferDowngrade.id;
-    //       this.equipmenteService
-    //         .updateRequestForTransferDowngrade(
-    //           this.equipmentID,
-    //           this.createdTDID,
-    //         )
-    //         .subscribe();
-    //       this.snackBarService.openSnackBar(
-    //         GlobalFormInputsMessage.TRANSFER_DOWNGRADE_SUCCESSFUL,
-    //       );
-    //       this.dialogRef.close(false);
-    //     },
-    //     error: () => {
-    //       this.snackBarService.openSnackBar(
-    //         GlobalFormInputsMessage.TRANSFER_DOWNGRADE_ERROR,
-    //         'error',
-    //       );
-    //     },
-    //   });
-    // this.dialogRef.close(false);
+    this.transferDowngradeService
+      .createRequestForTransferDowngrade({
+        requestNumber: this.requestNumber,
+        requestDate: this.requestDate,
+        saleValue: parseFloat(saleValueValue),
+        replacement: parseFloat(replacementValue),
+        capRepair: parseFloat(capRepairValue),
+        applicantDirectorRol:
+          this.bajaForm.controls['applicantDirectorRol'].value,
+        applicantContRol: this.bajaForm.controls['applicantContRol'].value,
+        interestedDirectorRol:
+          this.bajaForm.controls['interestedDirectorRol'].value,
+        interestedContRol: this.bajaForm.controls['interestedContRol'].value,
+        reason: this.bajaForm.controls['reason'].value,
+        issuingLegalPerson: this.data.obj.legalPerson.id,
+        receivingLegalPerson: this.receivingLegalPersonId,
+        province: this.provinceSelected,
+        state: this.stateID,
+        downgradeType: this.downgradeTypeID,
+        equipment: this.data.obj.id,
+      })
+      .subscribe({
+        next: (res) => {
+          const response = res.data as IResponseRequestsForTransfersDowngrades;
+          this.createdTDID = response.createRequestForTransferDowngrade.id;
+          this.equipmenteService
+            .updateRequestForTransferDowngrade(
+              this.equipmentID,
+              this.createdTDID,
+            )
+            .subscribe();
+          this.snackBarService.openSnackBar(
+            GlobalFormInputsMessage.TRANSFER_DOWNGRADE_SUCCESSFUL,
+          );
+          this.dialogRef.close(false);
+        },
+        error: () => {
+          this.snackBarService.openSnackBar(
+            GlobalFormInputsMessage.TRANSFER_DOWNGRADE_ERROR,
+            'error',
+          );
+        },
+      });
+    this.dialogRef.close(false);
   }
 }

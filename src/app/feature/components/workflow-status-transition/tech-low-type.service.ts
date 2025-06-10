@@ -8,7 +8,7 @@ import {
 import { ITechLowType } from '@feature/components/workflow-status-transition/interfaces/workflow-status-transition.interface';
 import { Apollo } from 'apollo-angular';
 import { SnackBarService } from '@core/components/snack-bar/snack-bar.service';
-import { map, Observable, take } from 'rxjs';
+import { catchError, map, Observable, of, take } from 'rxjs';
 import {
   GET_ALL_TECH_LOW_TYPES,
   GET_ALL_TECH_LOW_TYPES_WITHOUT_PAGINATION,
@@ -87,7 +87,7 @@ export class TechLowTypeService implements IServeData<ITechLowType> {
           ).findOneTechLowTypeByTypeId;
           return result ?? null;
         }),
-        //catchError(() => of(null)),
+        catchError(() => of(null)),
       );
   }
 }
