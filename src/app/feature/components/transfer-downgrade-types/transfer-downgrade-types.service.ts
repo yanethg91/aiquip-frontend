@@ -8,12 +8,20 @@ import {
 } from '@shared/components/data-grid/component/interface';
 import { Apollo } from 'apollo-angular';
 import { map, Observable, take } from 'rxjs';
-import { ITransferDowngradeTypes } from '@feature/components/transfer-downgrade-types/interfaces/transfer-downgrade-types.interface';
 import {
+  ILegalPersonParentOrganism,
+  INacionDirectChild,
+  ITransferDowngradeTypes,
+} from '@feature/components/transfer-downgrade-types/interfaces/transfer-downgrade-types.interface';
+import {
+  CHECK_NACION_DIRECT_CHILD_BY_ID,
+  FIND_WORKFLOW_STATUS_BY_TYPE_ID,
   GET_ALL_TRANSFER_DOWNGRADE_TYPES,
+  GET_LEGAL_PERSON_PARENT_BY_ID,
   GET_ONE_TRANSFER_DOWNGRADE_TYPE,
-  GET_TRANSFER_DOWNGRADE_TYPE_BY_NAME,
+  GET_REQUEST_FOR_DOWNGRADE_STATE_BY_NAME,
 } from '@feature/components/transfer-downgrade-types/transfer-downgrade-types.queries';
+import { IWorkflowStatus } from '@feature/components/workflow-status/interfaces/workflow-status.interface';
 
 @Injectable()
 export class TransferDowngradeTypesService
@@ -84,7 +92,7 @@ export class TransferDowngradeTypesService
   findByName(name: string) {
     return this.apollo
       .watchQuery({
-        query: GET_TRANSFER_DOWNGRADE_TYPE_BY_NAME,
+        query: GET_REQUEST_FOR_DOWNGRADE_STATE_BY_NAME,
         variables: {
           name,
         },
@@ -92,11 +100,72 @@ export class TransferDowngradeTypesService
       .valueChanges.pipe(
         take(1),
         map((data) => {
+          console.log('Data del backend: ', data.data);
           return (
             data.data as {
-              findTransferDowngradeTypeByName: ITransferDowngradeTypes;
+              findOneByTechLowName: ITransferDowngradeTypes;
             }
-          ).findTransferDowngradeTypeByName;
+          ).findOneByTechLowName;
+        }),
+      );
+  }
+
+  findLegalPersonParentById(legalPersonId: string) {
+    return this.apollo
+      .watchQuery({
+        query: GET_LEGAL_PERSON_PARENT_BY_ID,
+        variables: {
+          legalPersonId,
+        },
+      })
+      .valueChanges.pipe(
+        take(1),
+        map((data) => {
+          return (
+            data.data as {
+              findLegalPersonOrganismParent: ILegalPersonParentOrganism;
+            }
+          ).findLegalPersonOrganismParent;
+        }),
+      );
+  }
+
+  checkDirectChildNacionById(id: string) {
+    return this.apollo
+      .watchQuery({
+        query: CHECK_NACION_DIRECT_CHILD_BY_ID,
+        variables: {
+          id,
+        },
+      })
+      .valueChanges.pipe(
+        take(1),
+        map((data) => {
+          return (
+            data.data as {
+              checkDirectChildNacionById: INacionDirectChild;
+            }
+          ).checkDirectChildNacionById;
+        }),
+      );
+  }
+
+  findOneWorkFlowByTypeId(typeId: number) {
+    return this.apollo
+      .watchQuery({
+        query: FIND_WORKFLOW_STATUS_BY_TYPE_ID,
+        variables: {
+          typeId,
+        },
+      })
+      .valueChanges.pipe(
+        take(1),
+        map((data) => {
+          return (
+            data.data as {
+              findOneWorkflowStatusByTypeId: IWorkflowStatus;
+            }
+          ).findOneWorkflowStatusByTypeId;
         }),
       );
   }

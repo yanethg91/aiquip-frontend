@@ -94,9 +94,9 @@ export class RequestForDowngradeStatesService
         map((data) => {
           return (
             data.data as {
-              findRequestForDowngradeStateByName: IRequestForDowngradeStates;
+              findOneByTechLowName: IRequestForDowngradeStates;
             }
-          ).findRequestForDowngradeStateByName;
+          ).findOneByTechLowName;
         }),
       );
   }

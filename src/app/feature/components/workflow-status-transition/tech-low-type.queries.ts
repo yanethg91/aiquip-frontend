@@ -32,3 +32,13 @@ export const GET_TECH_LOW_TYPE_BY_TYPE_ID = gql`
     }
   }
 `;
+
+export const GET_TECH_LOW_TYPE_BY_TYPE_ID = gql`
+  query findOneByTypeid($typeId: Int!) {
+    findOneTechLowTypeByTypeId(typeId: $typeId) {
+      id
+      name
+      typeId
+    }
+  }
+`;

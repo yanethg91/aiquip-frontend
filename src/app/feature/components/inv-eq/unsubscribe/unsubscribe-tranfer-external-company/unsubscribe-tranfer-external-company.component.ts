@@ -324,13 +324,46 @@ export class UnsubscribeTranferExternalCompanyComponent implements OnInit {
       });
   }
 
-  accept(): void {
+  async accept(): Promise<void> {
+    console.log('Datos completos a enviar al backend: ', this.data.obj);
+    const incomingLegalPersonId: string = this.data.obj?.legalPerson.id;
+
+    const response = await this.transferDowngradeTypesService
+      .findLegalPersonParentById(incomingLegalPersonId)
+      .toPromise();
+    console.log('Organismo padre: ', response);
+
+    let idLegalPersonParent: string = '';
+    if (response && response?.id) {
+      idLegalPersonParent = response?.id;
+    } else {
+      console.log('Error al recuperar el organismo padre...');
+      throw new Error('Error al recuperar el organismo padre...');
+    }
+
+    console.log('ID del organismo padre: ', idLegalPersonParent);
+
+    const responseIsDirectChild = await this.transferDowngradeTypesService
+      .checkDirectChildNacionById(idLegalPersonParent)
+      .toPromise();
+
+    const responseWorkflowStatus = responseIsDirectChild
+      ? await this.transferDowngradeTypesService
+          .findOneWorkFlowByTypeId(10)
+          .toPromise()
+      : await this.transferDowngradeTypesService
+          .findOneWorkFlowByTypeId(9)
+          .toPromise();
+
+    console.log('WorkflowStatus: ', responseWorkflowStatus);
+
     const saleValueValue: string = this.bajaForm.controls['saleValue']
       .value as string;
     const replacementValue: string = this.bajaForm.controls['replacement']
       .value as string;
     const capRepairValue: string = this.bajaForm.controls['capRepair']
       .value as string;
+
     this.transferDowngradeService
       .createRequestForTransferDowngrade({
         requestNumber: this.requestNumber,
