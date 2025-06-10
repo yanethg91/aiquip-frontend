@@ -26,8 +26,8 @@ import { UnsubscribeTecnComponent } from './unsubscribe-tecn/unsubscribe-tecn.co
 import { InventaryEquipmentService } from '@feature/components/inventary-equipment/inventary-equipment.service';
 import { SnackBarService } from '@core/components/snack-bar/snack-bar.service';
 import { IEquipment } from '@feature/components/inv-eq/interface/equipment.interface';
+import { IDowngradeType } from './interfaces/related -with-downgrades-interface';
 import { TechLowTypeService } from '@feature/components/workflow-status-transition/tech-low-type.service';
-import { ITechLowType } from '@feature/components/workflow-status-transition/interfaces/workflow-status-transition.interface';
 
 @Component({
   selector: 'ai-inv-eq-dbaja',
@@ -51,12 +51,10 @@ import { ITechLowType } from '@feature/components/workflow-status-transition/int
   ],
 })
 export class UnsubscribeComponent implements OnInit {
-  selectTbaja?: ITechLowType;
+  selectTbaja?: IDowngradeType;
   equipmenteSelectedData!: IEquipment;
 
-  // tbajas: string[] = [];
   tbajas: { name: string; typeId: number }[] = [];
-
   constructor(
     public dialogRef: MatDialogRef<ICreateFormInvEq>,
     private snackBarService: SnackBarService,
@@ -73,9 +71,9 @@ export class UnsubscribeComponent implements OnInit {
   getLowTypes(): void {
     const page = { skip: 0, take: 100 }; // Ajusta la paginación según necesites
 
-    this.techLowTypeService.findTechLowTypes(page).subscribe(
+    this.techLowTypeService.findTechLowTypesFullData(page).subscribe(
       (data) => {
-        this.tbajas = data.items.map((item: ITechLowType) => ({
+        this.tbajas = data.items.map((item: IDowngradeType) => ({
           id: item.id,
           name: item.name,
           typeId: item.typeId,
@@ -91,7 +89,7 @@ export class UnsubscribeComponent implements OnInit {
     this.dialogRef.close(false);
   }
 
-  accept(selected: ITechLowType | undefined): void {
+  accept(selected: IDowngradeType | undefined): void {
     //Validando si ya tiene una baja asociada
     if (
       this.data.obj.technicalDowngradeRequest != null ||
