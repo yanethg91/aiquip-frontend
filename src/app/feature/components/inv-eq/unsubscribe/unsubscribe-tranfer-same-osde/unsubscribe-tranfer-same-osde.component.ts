@@ -365,6 +365,8 @@ export class UnsubscribeSameOsdeComponent implements OnInit {
   }
 
   cancel(): void {
+    this.dialogRef.close(false);
+
     this.dialog
       .open(UnsubscribeComponent, {
         disableClose: true,
