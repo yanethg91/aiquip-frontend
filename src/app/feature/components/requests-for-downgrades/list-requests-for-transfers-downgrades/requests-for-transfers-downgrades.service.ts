@@ -13,10 +13,12 @@ import {
 import { Observable, map } from 'rxjs';
 import { Apollo } from 'apollo-angular';
 import {
+  APPROVE_REQUEST_FOR_TRANSFER_DOWNGRADES,
   CREATE_REQUEST_FOR_TRANSFER_DOWNGRADE,
   DELETE_REQUEST_FOR_TRANSFER_DOWNGRADE,
   GET_ALL_REQUESTS_FOR_TRANSFERS_DOWNGRADES,
 } from '@feature/components/requests-for-downgrades/list-requests-for-transfers-downgrades/requests-for-transfers-downgrades.queries';
+import { IRequestForTransferDowngradesApprove } from '@feature/components/requests-for-downgrades/list-requests-for-transfers-downgrades/interfaces/request-for-transfer-downgrades-approve.interface';
 
 @Injectable()
 export class RequestsForTransfersDowngradesService
@@ -95,6 +97,17 @@ export class RequestsForTransfersDowngradesService
       mutation: CREATE_REQUEST_FOR_TRANSFER_DOWNGRADE,
       variables: {
         input: createInput,
+      },
+    });
+  }
+
+  approveRequestForTransferDowngrade(
+    requestForTransfersDowngrades: IRequestForTransferDowngradesApprove,
+  ) {
+    return this.apollo.mutate({
+      mutation: APPROVE_REQUEST_FOR_TRANSFER_DOWNGRADES,
+      variables: {
+        requestForTransfersDowngrades: requestForTransfersDowngrades,
       },
     });
   }
