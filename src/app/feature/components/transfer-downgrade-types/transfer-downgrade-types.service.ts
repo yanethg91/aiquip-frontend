@@ -7,7 +7,7 @@ import {
   ISorting,
 } from '@shared/components/data-grid/component/interface';
 import { Apollo } from 'apollo-angular';
-import { map, Observable, take } from 'rxjs';
+import { catchError, map, Observable, of, take } from 'rxjs';
 import {
   ILegalPersonParentOrganism,
   INacionDirectChild,
@@ -20,8 +20,10 @@ import {
   GET_LEGAL_PERSON_PARENT_BY_ID,
   GET_ONE_TRANSFER_DOWNGRADE_TYPE,
   GET_REQUEST_FOR_DOWNGRADE_STATE_BY_NAME,
+  GET_TECH_LOW_TYPE_BY_TYPE_ID,
 } from '@feature/components/transfer-downgrade-types/transfer-downgrade-types.queries';
 import { IWorkflowStatus } from '@feature/components/workflow-status/interfaces/workflow-status.interface';
+import { IDowngradeType } from '../inv-eq/unsubscribe/interfaces/related -with-downgrades-interface';
 
 @Injectable()
 export class TransferDowngradeTypesService
@@ -169,4 +171,42 @@ export class TransferDowngradeTypesService
         }),
       );
   }
+
+  findOneTechLowTypeByTypeId(typeId: number) {
+    return this.apollo
+      .watchQuery({
+        query: GET_TECH_LOW_TYPE_BY_TYPE_ID,
+        variables: {
+          typeId,
+        },
+      })
+      .valueChanges.pipe(
+        take(1),
+        map((data) => {
+          return (
+            data.data as {
+              findOneTechLowTypeByTypeId: IDowngradeType;
+            }
+          ).findOneTechLowTypeByTypeId;
+        }),
+      );
+  }
+
+  // findByTypeId(typeId: number): Observable<IDowngradeType | null> {
+  //   return this.apollo
+  //     .watchQuery({
+  //       query: GET_TECH_LOW_TYPE_BY_TYPE_ID,
+  //       variables: { typeId },
+  //     })
+  //     .valueChanges.pipe(
+  //       take(1),
+  //       map((data) => {
+  //         const result = (
+  //           data.data as { findOneTechLowTypeByTypeId: IDowngradeType }
+  //         ).findOneTechLowTypeByTypeId;
+  //         return result ?? null;
+  //       }),
+  //       catchError(() => of(null)),
+  //     );
+  // }
 }
