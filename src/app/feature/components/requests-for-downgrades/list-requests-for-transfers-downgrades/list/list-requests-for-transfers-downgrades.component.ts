@@ -8,6 +8,7 @@ import { DialogBasicComponent } from '@core/components/dialog-basic/dialog-basic
 import { catchError, throwError } from 'rxjs';
 import { GlobalFormInputsMessage } from '@shared/enums/globals-form-messages.enum';
 import { Cg20Component } from '@feature/components/requests-for-downgrades/list-requests-for-transfers-downgrades/cg20/cg20.component';
+import { IRequestForTransferDowngradesApprove } from '@feature/components/requests-for-downgrades/list-requests-for-transfers-downgrades/interfaces/request-for-transfer-downgrades-approve.interface';
 
 @Component({
   selector: 'ai-list-requests-for-transfers-downgrades',
@@ -34,6 +35,48 @@ export class ListRequestsForTransfersDowngradesComponent {
 
   get hasDataSelected(): boolean {
     return this.table?.selection.hasValue() ?? false;
+  }
+
+  approve() {
+    const ids = this.table.selection.selected;
+    this.dialog
+      .open(DialogBasicComponent, {
+        data: {
+          value: 1,
+          message:
+            '¿Está seguro que desea aprobar la(s) solicitud(es) aprobada(s)?',
+        },
+      })
+      .afterClosed()
+      .subscribe((result: boolean) => {
+        if (result) {
+          console.log(
+            'Llamar al servicio para aprobar las solicitudes...',
+            ids,
+          );
+          const approveInterface: IRequestForTransferDowngradesApprove = {
+            ids: this.table.selection.selected,
+          };
+          this.service
+            .approveRequestForTransferDowngrade(approveInterface)
+            .pipe(
+              catchError((error) => {
+                this.snackBarService?.openSnackBar(
+                  GlobalFormInputsMessage.DELETE_ERROR,
+                  'error',
+                );
+                return throwError(error);
+              }),
+            )
+            .subscribe(() => {
+              this.table.reloadData();
+              this.table.selection.clear();
+              this.snackBarService?.openSnackBar(
+                GlobalFormInputsMessage.DELETE_SUCCESSFUL,
+              );
+            });
+        }
+      });
   }
 
   deleteMany() {
