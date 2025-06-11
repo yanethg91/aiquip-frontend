@@ -349,23 +349,13 @@ export class UnsubscribeSameOsdeComponent implements OnInit {
         equipment: this.data.obj.id,
       })
       .subscribe({
-        // Maneja la respuesta exitosa y actualiza el equipo con la solicitud creada
-        next: (res) => {
-          const response = res.data as IResponseRequestsForTransfersDowngrades;
-          this.createdTDID = response.createRequestForTransferDowngrade.id;
-          this.equipmenteService
-            .updateRequestForTransferDowngrade(
-              this.equipmentID,
-              this.createdTDID,
-            )
-            .subscribe();
-
+        //Manejo de errores
+        next: () => {
           this.snackBarService.openSnackBar(
             GlobalFormInputsMessage.TRANSFER_DOWNGRADE_SUCCESSFUL,
           );
           this.dialogRef.close(false);
         },
-        // Manejo de errores al crear la solicitud
         error: () => {
           this.snackBarService.openSnackBar(
             GlobalFormInputsMessage.TRANSFER_DOWNGRADE_ERROR,
@@ -379,6 +369,8 @@ export class UnsubscribeSameOsdeComponent implements OnInit {
   }
 
   cancel(): void {
+    this.dialogRef.close(false);
+
     this.dialog
       .open(UnsubscribeComponent, {
         disableClose: true,

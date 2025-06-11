@@ -539,15 +539,8 @@ export class UnsubscribeTecnComponent implements OnInit {
         equipment: this.data.obj.id,
       })
       .subscribe({
-        next: (res) => {
-          const response = res.data as IResponseRequestsTechnicalDowngrades;
-          this.createdTDID = response.createRequestForTechnicalDowngrade.id;
-
-          //Updating the TechnicalDowngrade on Equipment Table
-          this.equipmenteService
-            .updateRequestTechnicalDowngrade(this.equipmentID, this.createdTDID)
-            .subscribe();
-
+        //Manejo de errores
+        next: () => {
           this.snackBarService.openSnackBar(
             GlobalFormInputsMessage.TECHNICAL_DOWNGRADE_SUCCESSFUL,
           );
@@ -565,6 +558,8 @@ export class UnsubscribeTecnComponent implements OnInit {
   }
 
   cancel(): void {
+    this.dialogRef.close(false);
+
     this.dialog
       .open(UnsubscribeComponent, {
         disableClose: true,
