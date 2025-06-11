@@ -132,84 +132,6 @@ export const FIND_ALL_PAGINATION_EQUIPMENT = gql`
           registryCode
         }
 
-        technicalDowngradeRequest {
-          id
-          requestDate
-          approvalDate
-          description
-          techParams
-          otherBasicParams
-          attBasicParams
-          madeBy {
-            id
-            name
-            position
-          }
-          approvedBy {
-            id
-            name
-            position
-          }
-          repairsNumber
-          stoppageDate
-          estimatedRepairCost
-          techEvaluation
-          commissionConclusions
-          destination
-          commissionPresident
-          commissionPresidentDate
-          generalDirector
-          generalDirectorDate
-          economicDirector
-          economicDirectorDate
-          equipmentDirector
-          equipmentDirectorDate
-          reparationEntityDirector
-          reparationEntityDirectorDate
-          downgradeType {
-            id
-            name
-          }
-          state {
-            id
-            name
-          }
-        }
-
-        transferDowngradeRequest {
-          id
-          requestNumber
-          saleValue
-          replacement
-          capRepair
-          reason
-          applicantDirectorRol
-          applicantContRol
-          interestedDirectorRol
-          interestedContRol
-          requestDate
-          issuingLegalPerson {
-            id
-            name
-            registryCode
-          }
-          receivingLegalPerson {
-            id
-            name
-            registryCode
-          }
-
-          downgradeType {
-            id
-            name
-          }
-
-          state {
-            id
-            name
-          }
-        }
-
         depreciation {
           id
           accumulatedDepreciation
@@ -218,6 +140,10 @@ export const FIND_ALL_PAGINATION_EQUIPMENT = gql`
           rateDepreciation
           residualValue
         }
+
+        isDecommissioned
+        downgradeDate
+        downgradeType
       }
     }
   }
@@ -261,84 +187,6 @@ export const FIND_ALL_FOR_PRINT = gql`
 
         legalPerson {
           name
-        }
-
-        technicalDowngradeRequest {
-          id
-          requestDate
-          approvalDate
-          description
-          techParams
-          otherBasicParams
-          attBasicParams
-          madeBy {
-            id
-            name
-            position
-          }
-          approvedBy {
-            id
-            name
-            position
-          }
-          repairsNumber
-          stoppageDate
-          estimatedRepairCost
-          techEvaluation
-          commissionConclusions
-          destination
-          commissionPresident
-          commissionPresidentDate
-          generalDirector
-          generalDirectorDate
-          economicDirector
-          economicDirectorDate
-          equipmentDirector
-          equipmentDirectorDate
-          reparationEntityDirector
-          reparationEntityDirectorDate
-          downgradeType {
-            id
-            name
-          }
-          state {
-            id
-            name
-          }
-        }
-
-        transferDowngradeRequest {
-          id
-          requestNumber
-          requestDate
-          saleValue
-          replacement
-          capRepair
-          applicantDirectorRol
-          applicantContRol
-          interestedDirectorRol
-          interestedContRol
-          reason
-          issuingLegalPerson {
-            id
-            name
-          }
-          receivingLegalPerson {
-            id
-            name
-          }
-          province {
-            id
-            name
-          }
-          downgradeType {
-            id
-            name
-          }
-          state {
-            id
-            name
-          }
         }
       }
     }
@@ -474,75 +322,9 @@ export const FIND_EQUIPMENT_BY_ID = gql`
         titular
       }
 
-      technicalDowngradeRequest {
-        id
-        requestDate
-        approvalDate
-        description
-        techParams
-        otherBasicParams
-        attBasicParams
-        madeBy
-        approvedBy
-        repairsNumber
-        stoppageDate
-        estimatedRepairCost
-        techEvaluation
-        commissionConclusions
-        destination
-        commissionPresident
-        commissionPresidentDate
-        generalDirector
-        generalDirectorDate
-        economicDirector
-        economicDirectorDate
-        equipmentDirector
-        equipmentDirectorDate
-        reparationEntityDirector
-        reparationEntityDirectorDate
-        downgradeType {
-          id
-          name
-        }
-        state {
-          id
-          name
-        }
-      }
-
-      transferDowngradeRequest {
-        id
-        requestNumber
-        requestDate
-        saleValue
-        replacement
-        capRepair
-        applicantDirectorRol
-        applicantContRol
-        interestedDirectorRol
-        interestedContRol
-        reason
-        issuingLegalPerson {
-          id
-          name
-        }
-        receivingLegalPerson {
-          id
-          name
-        }
-        province {
-          id
-          name
-        }
-        downgradeType {
-          id
-          name
-        }
-        state {
-          id
-          name
-        }
-      }
+      sDecommissioned
+      downgradeDate
+      downgradeType
     }
   }
 `;
