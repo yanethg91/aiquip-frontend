@@ -57,6 +57,9 @@ import { UnsubscribeComponent } from '../unsubscribe.component';
     RequestForDowngradeStatesService,
     TransferDowngradeTypesService,
     InventaryEquipmentService,
+    DowngradeDataLoaderService,
+    WorkflowStatusService,
+    TechLowTypeService,
   ],
   imports: [
     CommonModule,

@@ -57,6 +57,9 @@ import { UnsubscribeComponent } from '../unsubscribe.component';
     RequestForDowngradeStatesService,
     TransferDowngradeTypesService,
     InventaryEquipmentService,
+    DowngradeDataLoaderService,
+    WorkflowStatusService,
+    TechLowTypeService,
   ],
   imports: [
     CommonModule,
@@ -147,6 +150,7 @@ export class UnsubscribeSameOsdeComponent implements OnInit {
     private provincesService: ProvinceService,
     private snackBarService: SnackBarService,
     private equipmenteService: InventaryEquipmentService,
+    private downgradeDataLoaderService: DowngradeDataLoaderService,
     private transferDowngradeService: RequestsForTransfersDowngradesService,
     private transferDowngradeTypesService: TransferDowngradeTypesService,
     public dialogRef: MatDialogRef<ICreateFormInvEq>,

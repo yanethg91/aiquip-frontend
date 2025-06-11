@@ -102,7 +102,9 @@ export class UnsubscribeComponent implements OnInit {
     } else {
       this.dialogRef.close(false);
 
-      if (selected == this.tbajas[0]) {
+      console.log(selected?.typeId);
+
+      if (selected?.typeId == 1) {
         if (
           (this.data.obj.technicalState.name == 'Bueno' ||
             this.data.obj.technicalState.name == 'Regular') &&
