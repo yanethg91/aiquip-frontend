@@ -191,22 +191,4 @@ export class TransferDowngradeTypesService
         }),
       );
   }
-
-  // findByTypeId(typeId: number): Observable<IDowngradeType | null> {
-  //   return this.apollo
-  //     .watchQuery({
-  //       query: GET_TECH_LOW_TYPE_BY_TYPE_ID,
-  //       variables: { typeId },
-  //     })
-  //     .valueChanges.pipe(
-  //       take(1),
-  //       map((data) => {
-  //         const result = (
-  //           data.data as { findOneTechLowTypeByTypeId: IDowngradeType }
-  //         ).findOneTechLowTypeByTypeId;
-  //         return result ?? null;
-  //       }),
-  //       catchError(() => of(null)),
-  //     );
-  // }
 }

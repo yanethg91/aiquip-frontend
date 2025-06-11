@@ -356,7 +356,7 @@ export class UnsubscribeTranferExternalCompanyComponent implements OnInit {
               this.createdTDID,
             )
             .subscribe();
-            
+
           this.snackBarService.openSnackBar(
             GlobalFormInputsMessage.TRANSFER_DOWNGRADE_SUCCESSFUL,
           );
