@@ -43,7 +43,7 @@ import { ICreateFormUnsubscrbeForTransfer } from '@shared/interfaces/create-unsu
 import { InventaryEquipmentService } from '@feature/components/inventary-equipment/inventary-equipment.service';
 import { FormValidationErrorNameEnum } from '@shared/enums/form-validation-error-name.enum';
 import { AiDirectiveModule } from '@shared/directives/ai-directive.module';
-import { ILegalPersonParentOrganism } from '@feature/components/transfer-downgrade-types/interfaces/transfer-downgrade-types.interface';
+import { UnsubscribeComponent } from '../unsubscribe.component';
 
 @Component({
   selector: 'ai-inv-eq-dbaja-empresa-externa',
@@ -139,12 +139,6 @@ export class UnsubscribeTranferExternalCompanyComponent implements OnInit {
   reason: string = '';
   provinceSelected: string = '';
 
-  //RequestForDowngradeState
-  stateID: string = '';
-
-  //TypeOfTransfer
-  typeID: string = '';
-
   //Msgs
   globalFormInputsMessage = GlobalFormInputsMessage;
   formValidationErrorNameEnum = FormValidationErrorNameEnum;
@@ -155,7 +149,6 @@ export class UnsubscribeTranferExternalCompanyComponent implements OnInit {
     private snackBarService: SnackBarService,
     private equipmenteService: InventaryEquipmentService,
     private transferDowngradeService: RequestsForTransfersDowngradesService,
-    private requestForDowngradeStatesService: RequestForDowngradeStatesService,
     private transferDowngradeTypesService: TransferDowngradeTypesService,
     public dialogRef: MatDialogRef<ICreateFormInvEq>,
     @Inject(MAT_DIALOG_DATA)
@@ -229,8 +222,6 @@ export class UnsubscribeTranferExternalCompanyComponent implements OnInit {
 
   ngOnInit(): void {
     this.chargeData();
-    //this.loadState('Solicitada Empresa');
-    this.loadtype('Traslado a empresa externa');
   }
 
   chargeData() {
@@ -288,64 +279,28 @@ export class UnsubscribeTranferExternalCompanyComponent implements OnInit {
     this.provinceSelected = province.id;
   }
 
-  cancel(): void {
-    this.dialogRef.close(false);
-  }
-
-  loadState(name: string): void {
-    this.requestForDowngradeStatesService.findByName(name).subscribe({
-      next: (response) => {
-        if (response && response.id) {
-          this.stateID = response.id;
-        } else {
-          console.error('Response structure is not as expected:', response);
-        }
-      },
-      error: (error) => {
-        console.error('Estado no encontrado', error);
-      },
-    });
-  }
-
-  loadtype(name: string): void {
-    this.transferDowngradeTypesService.findByName(name).subscribe({
-      next: (response) => {
-        if (response && response.id) {
-          this.typeID = response.id;
-          this.stateID = response.id;
-        } else {
-          console.error('Response structure is not as expected:', response);
-        }
-      },
-      error: (error) => {
-        console.error('Tipo no encontrado', error);
-      },
-    });
-  }
-
   async accept(): Promise<void> {
-    console.log('Datos completos a enviar al backend: ', this.data.obj);
+    // Obtiene el ID de la persona jurídica que emite la solicitud
     const incomingLegalPersonId: string = this.data.obj?.legalPerson.id;
 
+    // Busca el organismo padre de la persona jurídica
     const response = await this.transferDowngradeTypesService
       .findLegalPersonParentById(incomingLegalPersonId)
       .toPromise();
-    console.log('Organismo padre: ', response);
 
     let idLegalPersonParent: string = '';
     if (response && response?.id) {
       idLegalPersonParent = response?.id;
     } else {
-      console.log('Error al recuperar el organismo padre...');
       throw new Error('Error al recuperar el organismo padre...');
     }
 
-    console.log('ID del organismo padre: ', idLegalPersonParent);
-
+    // Verifica si el organismo padre es un hijo directo
     const responseIsDirectChild = await this.transferDowngradeTypesService
       .checkDirectChildNacionById(idLegalPersonParent)
       .toPromise();
 
+    // Obtiene el estado del flujo de trabajo según la jerarquía del organismo
     const responseWorkflowStatus = responseIsDirectChild
       ? await this.transferDowngradeTypesService
           .findOneWorkFlowByTypeId(10)
@@ -354,8 +309,13 @@ export class UnsubscribeTranferExternalCompanyComponent implements OnInit {
           .findOneWorkFlowByTypeId(9)
           .toPromise();
 
-    console.log('WorkflowStatus: ', responseWorkflowStatus);
+    // Obtiene el tipo de baja
+    //Translado a empresa externa- 2
+    const downgradeTypeId = await this.transferDowngradeTypesService
+      .findOneTechLowTypeByTypeId(2)
+      .toPromise();
 
+    // Extrae valores del formulario y los convierte a número
     const saleValueValue: string = this.bajaForm.controls['saleValue']
       .value as string;
     const replacementValue: string = this.bajaForm.controls['replacement']
@@ -363,6 +323,7 @@ export class UnsubscribeTranferExternalCompanyComponent implements OnInit {
     const capRepairValue: string = this.bajaForm.controls['capRepair']
       .value as string;
 
+    // Crea la solicitud de transferencia de baja con los datos recopilados
     this.transferDowngradeService
       .createRequestForTransferDowngrade({
         requestNumber: this.requestNumber,
@@ -381,10 +342,11 @@ export class UnsubscribeTranferExternalCompanyComponent implements OnInit {
         receivingLegalPerson: this.receivingLegalPersonId,
         province: this.provinceSelected,
         state: responseWorkflowStatus?.id,
-        downgradeType: this.stateID,
+        downgradeType: downgradeTypeId?.id,
         equipment: this.data.obj.id,
       })
       .subscribe({
+        // Maneja la respuesta exitosa y actualiza el equipo con la solicitud creada
         next: (res) => {
           const response = res.data as IResponseRequestsForTransfersDowngrades;
           this.createdTDID = response.createRequestForTransferDowngrade.id;
@@ -394,11 +356,13 @@ export class UnsubscribeTranferExternalCompanyComponent implements OnInit {
               this.createdTDID,
             )
             .subscribe();
+            
           this.snackBarService.openSnackBar(
             GlobalFormInputsMessage.TRANSFER_DOWNGRADE_SUCCESSFUL,
           );
           this.dialogRef.close(false);
         },
+        // Manejo de errores al crear la solicitud
         error: () => {
           this.snackBarService.openSnackBar(
             GlobalFormInputsMessage.TRANSFER_DOWNGRADE_ERROR,
@@ -406,6 +370,18 @@ export class UnsubscribeTranferExternalCompanyComponent implements OnInit {
           );
         },
       });
+
+    // Cierra el diálogo independientemente del resultado
     this.dialogRef.close(false);
+  }
+
+  cancel(): void {
+    this.dialog
+      .open(UnsubscribeComponent, {
+        disableClose: true,
+        width: '800px',
+      })
+      .afterClosed()
+      .subscribe();
   }
 }
