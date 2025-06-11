@@ -58,8 +58,8 @@ export interface ICreateRequestsTechnicalDowngrades {
   equipmentDirectorDate: string;
   reparationEntityDirector: string;
   reparationEntityDirectorDate: string;
-  downgradeType: string;
-  state: string;
+  downgradeType: string | undefined;
+  state: string | undefined;
   equipment: string;
 }
 

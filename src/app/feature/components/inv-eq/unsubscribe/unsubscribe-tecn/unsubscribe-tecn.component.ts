@@ -52,9 +52,8 @@ import { MomentDateAdapter } from '@angular/material-moment-adapter';
 import * as _moment from 'moment';
 import { default as _rollupMoment } from 'moment';
 import { AI_DATE_FORMATS } from '@shared/class/format-date';
-import { WorkflowStatusService } from '@feature/components/workflow-status/workflow-status.service';
-import { TechLowTypeService } from '@feature/components/workflow-status-transition/tech-low-type.service';
-import { DowngradeDataLoaderService } from '../downgrade-data-loader.service';
+import { UnsubscribeComponent } from '../unsubscribe.component';
+import { TransferDowngradeTypesService } from '@feature/components/transfer-downgrade-types/transfer-downgrade-types.service';
 const moment = _rollupMoment || _moment;
 
 @Component({
@@ -69,10 +68,7 @@ const moment = _rollupMoment || _moment;
     ProvinceService,
     InventaryEquipmentService,
     RequestsForTechnicalDowngradesService,
-    RequestForDowngradeStatesService,
-    DowngradeDataLoaderService,
-    WorkflowStatusService,
-    TechLowTypeService,
+    TransferDowngradeTypesService,
     { provide: DateAdapter, useClass: MomentDateAdapter },
     { provide: MAT_DATE_FORMATS, useValue: AI_DATE_FORMATS },
   ],
@@ -229,8 +225,8 @@ export class UnsubscribeTecnComponent implements OnInit {
 
   constructor(
     private peopleService: PeopleService,
-    private downgradeDataLoaderService: DowngradeDataLoaderService,
     private techDowngradeService: RequestsForTechnicalDowngradesService,
+    private transferDowngradeTypesService: TransferDowngradeTypesService,
     private equipmenteService: InventaryEquipmentService,
     private snackBarService: SnackBarService,
     public dialogRef: MatDialogRef<ICreateFormInvEq>,
@@ -366,26 +362,6 @@ export class UnsubscribeTecnComponent implements OnInit {
 
   ngOnInit() {
     this.chargeData();
-
-    // Definir manualmente los typeId que queremos pasar
-    const techLowTypeTypeId = 1; // Tipo de baja
-    const workflowStatusTypeId = 9; // Estado de baja
-
-    /**
-     * Llamamos al servicio con los typeId manualmente definidos.
-     * Se ejecutarán ambas llamadas en paralelo y asignaremos los valores recibidos.
-     */
-    this.downgradeDataLoaderService
-      .loadStatusAndType(workflowStatusTypeId, techLowTypeTypeId)
-      .subscribe({
-        next: ({ stateID, downgradeTypeID }) => {
-          this.stateID = stateID; // Asigna el ID de WorkflowStatus
-          this.downgradeTypeID = downgradeTypeID; // Asigna el ID de TechLowType
-        },
-        error: (error) => {
-          console.error('Error cargando tipo y/o estado de baja:', error);
-        },
-      });
   }
 
   chargeData() {
@@ -436,11 +412,43 @@ export class UnsubscribeTecnComponent implements OnInit {
     this.personName2 = person.name;
   }
 
-  cancel(): void {
-    this.dialogRef.close(false);
-  }
+  async accept(): Promise<void> {
+    // Obtiene el ID de la persona jurídica que emite la solicitud
+    const incomingLegalPersonId: string = this.data.obj?.legalPerson.id;
 
-  accept(): void {
+    // Busca el organismo padre de la persona jurídica
+    const response = await this.transferDowngradeTypesService
+      .findLegalPersonParentById(incomingLegalPersonId)
+      .toPromise();
+
+    let idLegalPersonParent: string = '';
+    if (response && response?.id) {
+      idLegalPersonParent = response?.id;
+    } else {
+      throw new Error('Error al recuperar el organismo padre...');
+    }
+
+    // Verifica si el organismo padre es un hijo directo
+    const responseIsDirectChild = await this.transferDowngradeTypesService
+      .checkDirectChildNacionById(idLegalPersonParent)
+      .toPromise();
+
+    // Obtiene el estado del flujo de trabajo según la jerarquía del organismo
+    const responseWorkflowStatus = responseIsDirectChild
+      ? await this.transferDowngradeTypesService
+          .findOneWorkFlowByTypeId(10)
+          .toPromise()
+      : await this.transferDowngradeTypesService
+          .findOneWorkFlowByTypeId(9)
+          .toPromise();
+
+    // Obtiene el tipo de baja
+    //Baja técnica- 1
+    const downgradeTypeId = await this.transferDowngradeTypesService
+      .findOneTechLowTypeByTypeId(1)
+      .toPromise();
+
+    // Extrae valores del formulario\
     const repairsNumberValue: string = this.bajaForm.controls['repairsNumber']
       .value as string;
     const estimatedRepairCostValue: string = this.bajaForm.controls[
@@ -526,8 +534,8 @@ export class UnsubscribeTecnComponent implements OnInit {
         reparationEntityDirector:
           this.bajaForm.controls['reparationEntityDirector'].value,
         reparationEntityDirectorDate: formatedReparationEntityDirectorDate,
-        downgradeType: this.downgradeTypeID,
-        state: this.stateID,
+        downgradeType: downgradeTypeId?.id,
+        state: responseWorkflowStatus?.id,
         equipment: this.data.obj.id,
       })
       .subscribe({
@@ -554,5 +562,15 @@ export class UnsubscribeTecnComponent implements OnInit {
       });
 
     this.dialogRef.close(false);
+  }
+
+  cancel(): void {
+    this.dialog
+      .open(UnsubscribeComponent, {
+        disableClose: true,
+        width: '800px',
+      })
+      .afterClosed()
+      .subscribe();
   }
 }
