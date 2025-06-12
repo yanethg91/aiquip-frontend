@@ -43,7 +43,11 @@ import { ICreateFormUnsubscrbeForTransfer } from '@shared/interfaces/create-unsu
 import { InventaryEquipmentService } from '@feature/components/inventary-equipment/inventary-equipment.service';
 import { FormValidationErrorNameEnum } from '@shared/enums/form-validation-error-name.enum';
 import { AiDirectiveModule } from '@shared/directives/ai-directive.module';
+<<<<<<< Updated upstream
 import { UnsubscribeComponent } from '../unsubscribe.component';
+=======
+import { ILegalPersonParentOrganism } from '@feature/components/transfer-downgrade-types/interfaces/transfer-downgrade-types.interface';
+>>>>>>> Stashed changes
 
 @Component({
   selector: 'ai-inv-eq-dbaja-empresa-externa',
@@ -57,9 +61,6 @@ import { UnsubscribeComponent } from '../unsubscribe.component';
     RequestForDowngradeStatesService,
     TransferDowngradeTypesService,
     InventaryEquipmentService,
-    DowngradeDataLoaderService,
-    WorkflowStatusService,
-    TechLowTypeService,
   ],
   imports: [
     CommonModule,
@@ -142,6 +143,15 @@ export class UnsubscribeTranferExternalCompanyComponent implements OnInit {
   reason: string = '';
   provinceSelected: string = '';
 
+<<<<<<< Updated upstream
+=======
+  //RequestForDowngradeState
+  stateID: string = '';
+
+  //TypeOfTransfer
+  typeID: string = '';
+
+>>>>>>> Stashed changes
   //Msgs
   globalFormInputsMessage = GlobalFormInputsMessage;
   formValidationErrorNameEnum = FormValidationErrorNameEnum;
@@ -152,6 +162,10 @@ export class UnsubscribeTranferExternalCompanyComponent implements OnInit {
     private snackBarService: SnackBarService,
     private equipmenteService: InventaryEquipmentService,
     private transferDowngradeService: RequestsForTransfersDowngradesService,
+<<<<<<< Updated upstream
+=======
+    private requestForDowngradeStatesService: RequestForDowngradeStatesService,
+>>>>>>> Stashed changes
     private transferDowngradeTypesService: TransferDowngradeTypesService,
     public dialogRef: MatDialogRef<ICreateFormInvEq>,
     @Inject(MAT_DIALOG_DATA)
@@ -225,6 +239,11 @@ export class UnsubscribeTranferExternalCompanyComponent implements OnInit {
 
   ngOnInit(): void {
     this.chargeData();
+<<<<<<< Updated upstream
+=======
+    //this.loadState('Solicitada Empresa');
+    this.loadtype('Traslado a empresa externa');
+>>>>>>> Stashed changes
   }
 
   chargeData() {
@@ -282,6 +301,44 @@ export class UnsubscribeTranferExternalCompanyComponent implements OnInit {
     this.provinceSelected = province.id;
   }
 
+<<<<<<< Updated upstream
+=======
+  cancel(): void {
+    this.dialogRef.close(false);
+  }
+
+  loadState(name: string): void {
+    this.requestForDowngradeStatesService.findByName(name).subscribe({
+      next: (response) => {
+        if (response && response.id) {
+          this.stateID = response.id;
+        } else {
+          console.error('Response structure is not as expected:', response);
+        }
+      },
+      error: (error) => {
+        console.error('Estado no encontrado', error);
+      },
+    });
+  }
+
+  loadtype(name: string): void {
+    this.transferDowngradeTypesService.findByName(name).subscribe({
+      next: (response) => {
+        if (response && response.id) {
+          this.typeID = response.id;
+          this.stateID = response.id;
+        } else {
+          console.error('Response structure is not as expected:', response);
+        }
+      },
+      error: (error) => {
+        console.error('Tipo no encontrado', error);
+      },
+    });
+  }
+
+>>>>>>> Stashed changes
   async accept(): Promise<void> {
     // Obtiene el ID de la persona jurídica que emite la solicitud
     const incomingLegalPersonId: string = this.data.obj?.legalPerson.id;
@@ -345,7 +402,11 @@ export class UnsubscribeTranferExternalCompanyComponent implements OnInit {
         receivingLegalPerson: this.receivingLegalPersonId,
         province: this.provinceSelected,
         state: responseWorkflowStatus?.id,
+<<<<<<< Updated upstream
         downgradeType: downgradeTypeId?.id,
+=======
+        downgradeType: this.stateID,
+>>>>>>> Stashed changes
         equipment: this.data.obj.id,
       })
       .subscribe({

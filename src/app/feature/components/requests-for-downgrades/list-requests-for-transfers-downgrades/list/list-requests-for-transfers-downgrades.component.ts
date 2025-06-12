@@ -54,11 +54,8 @@ export class ListRequestsForTransfersDowngradesComponent {
             'Llamar al servicio para aprobar las solicitudes...',
             ids,
           );
-          const approveInterface: IRequestForTransferDowngradesApprove = {
-            ids: this.table.selection.selected,
-          };
           this.service
-            .approveRequestForTransferDowngrade(approveInterface)
+            .approveRequestForTransferDowngrade(ids)
             .pipe(
               catchError((error) => {
                 this.snackBarService?.openSnackBar(
