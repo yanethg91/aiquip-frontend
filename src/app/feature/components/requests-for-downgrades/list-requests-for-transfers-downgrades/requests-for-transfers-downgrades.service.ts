@@ -10,7 +10,7 @@ import {
   ICreateRequestsForTransfersDowngrades,
   IRequestsForTransfersDowngrades,
 } from '@feature/components/requests-for-downgrades/list-requests-for-transfers-downgrades/interfaces/request-for-transfers-downgrades.interface';
-import { Observable, map } from 'rxjs';
+import { map, Observable, take } from 'rxjs';
 import { Apollo } from 'apollo-angular';
 import {
   APPROVE_REQUEST_FOR_TRANSFER_DOWNGRADES,
@@ -18,13 +18,26 @@ import {
   DELETE_REQUEST_FOR_TRANSFER_DOWNGRADE,
   GET_ALL_REQUESTS_FOR_TRANSFERS_DOWNGRADES,
 } from '@feature/components/requests-for-downgrades/list-requests-for-transfers-downgrades/requests-for-transfers-downgrades.queries';
-import { IRequestForTransferDowngradesApprove } from '@feature/components/requests-for-downgrades/list-requests-for-transfers-downgrades/interfaces/request-for-transfer-downgrades-approve.interface';
+import {
+  IRawJsonData,
+  IRequestForTransferDowngradesApprove,
+  ISecurityUserData,
+} from '@feature/components/requests-for-downgrades/list-requests-for-transfers-downgrades/interfaces/request-for-transfer-downgrades-approve.interface';
+import { HttpClient } from '@angular/common/http';
 
 @Injectable()
 export class RequestsForTransfersDowngradesService
   implements IServeData<IRequestsForTransfersDowngrades>
 {
-  constructor(private apollo: Apollo) {}
+  // Variable para almacenar los datos del usuario logueado
+  private _userData: ISecurityUserData | null = null;
+
+  constructor(
+    private apollo: Apollo,
+    private httpClient: HttpClient,
+  ) {
+    this.loadUserDataFromJson();
+  }
 
   findAllPagination(
     skip?: number | undefined,
@@ -101,9 +114,64 @@ export class RequestsForTransfersDowngradesService
     });
   }
 
-  approveRequestForTransferDowngrade(
-    requestForTransfersDowngrades: IRequestForTransferDowngradesApprove,
-  ) {
+  loadStaticJson(): Observable<IRawJsonData> {
+    return this.httpClient.get<IRawJsonData>('assets/json/data-test.json');
+  }
+
+  loadUserDataFromJson() {
+    this.loadStaticJson()
+      .pipe(
+        map((rawData) => this.transformJsonDataToISecurityUserData(rawData)),
+        take(1),
+      )
+      .subscribe({
+        next: (userData) => (this._userData = userData),
+        error: (err) =>
+          console.log('Error cargando los datos del usuario... ', err),
+      });
+  }
+
+  transformJsonDataToISecurityUserData(
+    rawData: IRawJsonData,
+  ): ISecurityUserData {
+    return {
+      id: rawData.id,
+      fullName: rawData.fullName,
+      email: rawData.email,
+      firstName: rawData.firstName,
+      lastName: rawData.lastName,
+      password: rawData.password,
+      active: rawData.active,
+      userType: rawData.userType,
+      legalPersonDetails: {
+        id: rawData.legalPersonDetails.id,
+        name: rawData.legalPersonDetails.name,
+      },
+      roles: [
+        {
+          name: rawData.roles[0].name,
+        },
+      ],
+    };
+  }
+
+  approveRequestForTransferDowngrade(ids: string[]) {
+    if (!this._userData) {
+      console.log('Error al cargar los datos del usuario...');
+      throw new Error('Los datos del usuario no se cargaron correctamente...');
+    }
+
+    const requestForTransfersDowngrades: IRequestForTransferDowngradesApprove =
+      {
+        ids: ids,
+        securityUserData: this._userData,
+      };
+
+    console.log(
+      'Datos antes de enviar al backend: ',
+      requestForTransfersDowngrades,
+    );
+
     return this.apollo.mutate({
       mutation: APPROVE_REQUEST_FOR_TRANSFER_DOWNGRADES,
       variables: {

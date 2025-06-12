@@ -44,6 +44,7 @@ import { InventaryEquipmentService } from '@feature/components/inventary-equipme
 import { FormValidationErrorNameEnum } from '@shared/enums/form-validation-error-name.enum';
 import { AiDirectiveModule } from '@shared/directives/ai-directive.module';
 import { UnsubscribeComponent } from '../unsubscribe.component';
+import { ILegalPersonParentOrganism } from '@feature/components/transfer-downgrade-types/interfaces/transfer-downgrade-types.interface';
 
 @Component({
   selector: 'ai-inv-eq-dbaja-empresa-externa',
@@ -57,9 +58,6 @@ import { UnsubscribeComponent } from '../unsubscribe.component';
     RequestForDowngradeStatesService,
     TransferDowngradeTypesService,
     InventaryEquipmentService,
-    DowngradeDataLoaderService,
-    WorkflowStatusService,
-    TechLowTypeService,
   ],
   imports: [
     CommonModule,
@@ -142,6 +140,12 @@ export class UnsubscribeTranferExternalCompanyComponent implements OnInit {
   reason: string = '';
   provinceSelected: string = '';
 
+  //RequestForDowngradeState
+  stateID: string = '';
+
+  //TypeOfTransfer
+  typeID: string = '';
+
   //Msgs
   globalFormInputsMessage = GlobalFormInputsMessage;
   formValidationErrorNameEnum = FormValidationErrorNameEnum;
@@ -152,6 +156,7 @@ export class UnsubscribeTranferExternalCompanyComponent implements OnInit {
     private snackBarService: SnackBarService,
     private equipmenteService: InventaryEquipmentService,
     private transferDowngradeService: RequestsForTransfersDowngradesService,
+    private requestForDowngradeStatesService: RequestForDowngradeStatesService,
     private transferDowngradeTypesService: TransferDowngradeTypesService,
     public dialogRef: MatDialogRef<ICreateFormInvEq>,
     @Inject(MAT_DIALOG_DATA)
@@ -225,6 +230,8 @@ export class UnsubscribeTranferExternalCompanyComponent implements OnInit {
 
   ngOnInit(): void {
     this.chargeData();
+    //this.loadState('Solicitada Empresa');
+    this.loadtype('Traslado a empresa externa');
   }
 
   chargeData() {
@@ -280,6 +287,37 @@ export class UnsubscribeTranferExternalCompanyComponent implements OnInit {
 
   onProvinceSelected(province: IProvince) {
     this.provinceSelected = province.id;
+  }
+
+  loadState(name: string): void {
+    this.requestForDowngradeStatesService.findByName(name).subscribe({
+      next: (response) => {
+        if (response && response.id) {
+          this.stateID = response.id;
+        } else {
+          console.error('Response structure is not as expected:', response);
+        }
+      },
+      error: (error) => {
+        console.error('Estado no encontrado', error);
+      },
+    });
+  }
+
+  loadtype(name: string): void {
+    this.transferDowngradeTypesService.findByName(name).subscribe({
+      next: (response) => {
+        if (response && response.id) {
+          this.typeID = response.id;
+          this.stateID = response.id;
+        } else {
+          console.error('Response structure is not as expected:', response);
+        }
+      },
+      error: (error) => {
+        console.error('Tipo no encontrado', error);
+      },
+    });
   }
 
   async accept(): Promise<void> {
@@ -345,7 +383,7 @@ export class UnsubscribeTranferExternalCompanyComponent implements OnInit {
         receivingLegalPerson: this.receivingLegalPersonId,
         province: this.provinceSelected,
         state: responseWorkflowStatus?.id,
-        downgradeType: downgradeTypeId?.id,
+        downgradeType: this.stateID,
         equipment: this.data.obj.id,
       })
       .subscribe({

@@ -44,6 +44,9 @@ import { InventaryEquipmentService } from '@feature/components/inventary-equipme
 import { FormValidationErrorNameEnum } from '@shared/enums/form-validation-error-name.enum';
 import { AiDirectiveModule } from '@shared/directives/ai-directive.module';
 import { UnsubscribeComponent } from '../unsubscribe.component';
+import { DowngradeDataLoaderService } from '../downgrade-data-loader.service';
+import { WorkflowStatusService } from '@feature/components/workflow-status/workflow-status.service';
+import { TechLowTypeService } from '@feature/components/workflow-status-transition/tech-low-type.service';
 
 @Component({
   selector: 'ai-inv-eq-dbaja-mismo-osde',
