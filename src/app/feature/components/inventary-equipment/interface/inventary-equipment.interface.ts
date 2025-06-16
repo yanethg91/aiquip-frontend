@@ -40,4 +40,7 @@ export interface IInventaryEquipment {
   readonly equipmentEngine?: IEngineData[];
   readonly equipmentWheel?: IWheelData[];
   readonly isBlocked?: boolean;
+  readonly isDecommissioned: boolean; // Si es baja o no
+  readonly downgradeDate: string; // Fecha de aprobacion de la baja
+  readonly downgradeType: string; // Tipo de baja que se le dió
 }
