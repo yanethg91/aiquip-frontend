@@ -63,12 +63,5 @@ export class InventaryEquipmentUpdateDto {
       : undefined; // Entidad
     this.province = element?.province ? element?.province.id : undefined; // Province
     this.tankCapacity = element?.tankCapacity ? +element?.tankCapacity : 0; // Capacidad del tanque
-    this.technicalDowngradeRequest = element?.technicalDowngradeRequest
-      ? element?.technicalDowngradeRequest.id
-      : null;
-    // Solicitud de baja tecnica
-    this.technicalDowngradeRequest = element?.technicalDowngradeRequest
-      ? element?.technicalDowngradeRequest.id
-      : null; // Solicitud de baja por traslado
   }
 }
