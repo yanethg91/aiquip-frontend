@@ -88,3 +88,13 @@ export const DELETE_REQUEST_FOR_TRANSFER_DOWNGRADE = gql`
     removeRequestsForTransfersDowngrades(ids: $ids)
   }
 `;
+
+export const APPROVE_REQUEST_FOR_TRANSFER_DOWNGRADES = gql`
+  mutation approveRequestForTransfersDowngrades(
+    $requestForTransfersDowngrades: ApproveRequestForTransfersDowngradesInput!
+  ) {
+    approveRequestForTransfersDowngrades(
+      requestForTransfersDowngrades: $requestForTransfersDowngrades
+    )
+  }
+`;

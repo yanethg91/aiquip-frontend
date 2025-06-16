@@ -63,6 +63,9 @@ import { StructureService } from '@shared/services/structure.service';
     RequestForDowngradeStatesService,
     TransferDowngradeTypesService,
     InventaryEquipmentService,
+    DowngradeDataLoaderService,
+    WorkflowStatusService,
+    TechLowTypeService,
   ],
   imports: [
     CommonModule,

@@ -146,6 +146,12 @@ export class UnsubscribeTranferExternalCompanyComponent implements OnInit {
   reason: string = '';
   provinceSelected: string = '';
 
+  //RequestForDowngradeState
+  stateID: string = '';
+
+  //TypeOfTransfer
+  typeID: string = '';
+
   //Msgs
   globalFormInputsMessage = GlobalFormInputsMessage;
   formValidationErrorNameEnum = FormValidationErrorNameEnum;
@@ -162,6 +168,7 @@ export class UnsubscribeTranferExternalCompanyComponent implements OnInit {
     private legalPersonService: LegalPersonService,
     private snackBarService: SnackBarService,
     private transferDowngradeService: RequestsForTransfersDowngradesService,
+    private requestForDowngradeStatesService: RequestForDowngradeStatesService,
     private transferDowngradeTypesService: TransferDowngradeTypesService,
     private structureService: StructureService,
     public dialogRef: MatDialogRef<ICreateFormInvEq>,
@@ -325,6 +332,37 @@ export class UnsubscribeTranferExternalCompanyComponent implements OnInit {
       });
   }
 
+  loadState(name: string): void {
+    this.requestForDowngradeStatesService.findByName(name).subscribe({
+      next: (response) => {
+        if (response && response.id) {
+          this.stateID = response.id;
+        } else {
+          console.error('Response structure is not as expected:', response);
+        }
+      },
+      error: (error) => {
+        console.error('Estado no encontrado', error);
+      },
+    });
+  }
+
+  loadtype(name: string): void {
+    this.transferDowngradeTypesService.findByName(name).subscribe({
+      next: (response) => {
+        if (response && response.id) {
+          this.typeID = response.id;
+          this.stateID = response.id;
+        } else {
+          console.error('Response structure is not as expected:', response);
+        }
+      },
+      error: (error) => {
+        console.error('Tipo no encontrado', error);
+      },
+    });
+  }
+
   async accept(): Promise<void> {
     // Obtiene el ID de la persona jurídica que emite la solicitud
     const incomingLegalPersonId: string = this.data.obj?.legalPerson.id;
@@ -388,7 +426,7 @@ export class UnsubscribeTranferExternalCompanyComponent implements OnInit {
         receivingLegalPerson: this.receivingLegalPersonId,
         province: this.selectedLegalPersonProvinceId,
         state: responseWorkflowStatus?.id,
-        downgradeType: downgradeTypeId?.id,
+        downgradeType: this.stateID,
         equipment: this.data.obj.id,
       })
       .subscribe({
