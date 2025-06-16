@@ -1,4 +1,5 @@
 import { FormControl } from '@angular/forms';
+import { ILegalPerson } from './legalPerson.interface';
 
 export interface ICreateFormUnsubscrbeForTransfer {
   saleValue: FormControl<string | null>;
@@ -6,8 +7,7 @@ export interface ICreateFormUnsubscrbeForTransfer {
   capRepair: FormControl<string | null>;
   applicantDirectorRol: FormControl<string | null>;
   applicantContRol: FormControl<string | null>;
-  legalPerson: FormControl<string | null>;
-  province: FormControl<string | null>;
+  legalPerson: FormControl<ILegalPerson | undefined>;
   interestedDirectorRol: FormControl<string | null>;
   interestedContRol: FormControl<string | null>;
   reason: FormControl<string | null>;
