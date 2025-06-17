@@ -45,9 +45,14 @@ import { InventaryEquipmentService } from '@feature/components/inventary-equipme
 import { AiDirectiveModule } from '@shared/directives/ai-directive.module';
 import { FormValidationErrorNameEnum } from '@shared/enums/form-validation-error-name.enum';
 import { UnsubscribeComponent } from '../unsubscribe.component';
-import { DowngradeDataLoaderService } from '../downgrade-data-loader.service';
-import { WorkflowStatusService } from '@feature/components/workflow-status/workflow-status.service';
-import { TechLowTypeService } from '@feature/components/workflow-status-transition/tech-low-type.service';
+import { MatAutocompleteModule } from '@angular/material/autocomplete';
+import { AutoCompleteModule } from '@shared/auto-complete/auto-complete.module';
+import { IDatasourceAC } from '@shared/auto-complete/datasource-ac.interface';
+import {
+  IPaginateDTO,
+  IPaginateOutDTO,
+} from '@shared/components/data-grid/component/interface';
+import { StructureService } from '@shared/services/structure.service';
 
 @Component({
   selector: 'ai-inv-eq-dbaja-otro-osde',
@@ -83,6 +88,8 @@ import { TechLowTypeService } from '@feature/components/workflow-status-transiti
     MatSelectModule,
     MatNativeDateModule,
     AiDirectiveModule,
+    AutoCompleteModule,
+    MatAutocompleteModule,
   ],
 })
 export class UnsubscribeTranferAnotherOsdeComponent implements OnInit {
@@ -95,9 +102,6 @@ export class UnsubscribeTranferAnotherOsdeComponent implements OnInit {
   formatedCurrentDate: string;
   equipmentID: string = this.data.obj.id;
 
-  //Downgrade ID
-  createdTDID: string = '';
-
   //Form
   bajaForm!: FormGroup;
 
@@ -107,17 +111,16 @@ export class UnsubscribeTranferAnotherOsdeComponent implements OnInit {
   tsB: string = '';
 
   //LegalPeople
-  legalPeopleList: ILegalPerson[] = [];
   receivingLegalPersonId: string = '';
-  selectedLegalPerson: string = '';
+  selectedLegalPersonName: string = '';
   selectedLegalPersonCode: string = '';
-
-  //Provinces
-  provincesList: IProvince[] = [];
+  selectedLegalPersonProvinceId: string = '';
+  selectedLegalPersonProvinceName: string = '';
 
   //Issuer data
   legalPerson: string = '';
   legalPersonCode: string = '';
+  organizationIdByLegalPerson: string | null = '';
   organism: string = '';
   province: string = '';
 
@@ -150,14 +153,20 @@ export class UnsubscribeTranferAnotherOsdeComponent implements OnInit {
   globalFormInputsMessage = GlobalFormInputsMessage;
   formValidationErrorNameEnum = FormValidationErrorNameEnum;
 
+  //LegalPerson AutoComplete-DataSource
+  legalPersonDataSource:
+    | IDatasourceAC<IPaginateOutDTO<ILegalPerson>>
+    | undefined;
+
+  legalPersonFields = ['legalPerson.name'];
+  legalPersonCurrentValue = '';
+
   constructor(
     private legalPersonService: LegalPersonService,
-    private provincesService: ProvinceService,
     private snackBarService: SnackBarService,
-    private equipmenteService: InventaryEquipmentService,
-    private downgradeDataLoaderService: DowngradeDataLoaderService,
     private transferDowngradeService: RequestsForTransfersDowngradesService,
     private transferDowngradeTypesService: TransferDowngradeTypesService,
+    private structureService: StructureService,
     public dialogRef: MatDialogRef<ICreateFormInvEq>,
     @Inject(MAT_DIALOG_DATA)
     public data: CreateDialogData,
@@ -175,15 +184,9 @@ export class UnsubscribeTranferAnotherOsdeComponent implements OnInit {
 
     //Form
     this.bajaForm = new FormGroup<ICreateFormUnsubscrbeForTransfer>({
-      saleValue: new FormControl('', {
-        validators: [Validators.required],
-      }),
-      replacement: new FormControl('', {
-        validators: [Validators.required],
-      }),
-      capRepair: new FormControl('', {
-        validators: [Validators.required],
-      }),
+      saleValue: new FormControl('', { validators: [Validators.required] }),
+      replacement: new FormControl('', { validators: [Validators.required] }),
+      capRepair: new FormControl('', { validators: [Validators.required] }),
       applicantDirectorRol: new FormControl('', {
         validators: [
           Validators.required,
@@ -198,11 +201,13 @@ export class UnsubscribeTranferAnotherOsdeComponent implements OnInit {
           AiValidators.noInitialSpaceValidator,
         ],
       }),
-      legalPerson: new FormControl('', {
-        validators: [Validators.required],
-      }),
-      province: new FormControl('', {
-        validators: [Validators.required],
+      legalPerson: new FormControl<ILegalPerson | undefined>(undefined, {
+        nonNullable: true,
+        validators: [
+          Validators.required,
+          AiValidators.isObjectValidator,
+          AiValidators.isAutoCompleteRequired,
+        ],
       }),
       interestedDirectorRol: new FormControl('', {
         validators: [
@@ -228,8 +233,9 @@ export class UnsubscribeTranferAnotherOsdeComponent implements OnInit {
     });
   }
 
-  ngOnInit() {
+  ngOnInit(): void {
     this.chargeData();
+    this.loadLegalPerson();
   }
 
   chargeData() {
@@ -265,26 +271,61 @@ export class UnsubscribeTranferAnotherOsdeComponent implements OnInit {
         this.tsB = 'X';
         break;
     }
-
-    //LegalPeople Data
-    this.legalPersonService.findAllPagination().subscribe((paginateOutDTO) => {
-      this.legalPeopleList = paginateOutDTO.items;
-    });
-
-    //Provinces Data
-    this.provincesService.findAllPagination().subscribe((paginateOutDTO) => {
-      this.provincesList = paginateOutDTO.items;
-    });
   }
 
-  onLegalPersonSelected(legalPerson: ILegalPerson) {
-    this.receivingLegalPersonId = legalPerson.id;
-    this.selectedLegalPerson = legalPerson.name;
-    this.selectedLegalPersonCode = legalPerson.registryCode;
+  //Inicio del AutoComplete de las entidades
+  loadLegalPerson() {
+    this.legalPersonDataSource = {
+      load: (options: IPaginateDTO) => {
+        return this.legalPersonService.findAllPagination(
+          options.skip,
+          options.take,
+          options.sortField,
+          options.orSearchFields,
+        );
+      },
+    };
   }
 
-  onProvinceSelected(province: IProvince) {
-    this.provinceSelected = province.id;
+  legalPersonShowExpression(legalPerson: ILegalPerson): string {
+    if (!legalPerson) return '';
+    return `${legalPerson?.name}`;
+  }
+  //Fin del AutoComplete de las entidades
+
+  //Funcion onChange
+  onLegalPersonAutoSelected(selectedObj: any) {
+    this.receivingLegalPersonId = selectedObj.id; // ID de la persona jurídica seleccionada
+    this.selectedLegalPersonName = selectedObj.name; // Nombre de la persona jurídica seleccionada
+    this.selectedLegalPersonCode = selectedObj.registryCode; // Código REEUP de la persona jurídica seleccionada
+    this.selectedLegalPersonProvinceId = selectedObj.municipality.province.id; // ID de la Provincia de la persona jurídica seleccionada
+    this.selectedLegalPersonProvinceName =
+      selectedObj.municipality.province.name; // Nombre de la Provincia de la persona jurídica seleccionada
+
+    // Obtiene la organización asociada a la persona jurídica
+    this.structureService
+      .getOrganizationIdByLegalPersonId(this.receivingLegalPersonId)
+      .subscribe(({ organizationIdByLegalPerson }) => {
+        this.organizationIdByLegalPerson = organizationIdByLegalPerson;
+
+        if (organizationIdByLegalPerson) {
+          // Busca la persona jurídica por el ID obtenido
+          this.legalPersonService
+            .findOneById(organizationIdByLegalPerson)
+            .subscribe((legalPersonData) => {
+              // Verifica si legalPersonData es `null` antes de acceder a sus propiedades
+
+              if (!legalPersonData) {
+                this.organism = this.selectedLegalPersonName;
+              } else {
+                this.organism = legalPersonData.name;
+              }
+            });
+        } else {
+          // Si no hay organización asociada, usa el nombre de la persona seleccionada
+          this.organism = this.selectedLegalPersonName;
+        }
+      });
   }
 
   async accept(): Promise<void> {
@@ -348,7 +389,7 @@ export class UnsubscribeTranferAnotherOsdeComponent implements OnInit {
         reason: this.bajaForm.controls['reason'].value,
         issuingLegalPerson: this.data.obj.legalPerson.id,
         receivingLegalPerson: this.receivingLegalPersonId,
-        province: this.provinceSelected,
+        province: this.selectedLegalPersonProvinceId,
         state: responseWorkflowStatus?.id,
         downgradeType: downgradeTypeId?.id,
         equipment: this.data.obj.id,
