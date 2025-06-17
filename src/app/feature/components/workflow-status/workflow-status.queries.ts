@@ -32,7 +32,7 @@ export const DELETE_WORKFLOW_STATUS = gql`
 `;
 
 export const GET_WORKFLOW_STATUS_BY_TYPE_ID = gql`
-  query findOneByTypeid($typeId: Float!) {
+  query findOneByTypeid($typeId: Int!) {
     findOneWorkflowStatusByTypeId(typeId: $typeId) {
       id
       name

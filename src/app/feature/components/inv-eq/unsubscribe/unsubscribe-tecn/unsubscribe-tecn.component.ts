@@ -216,6 +216,9 @@ export class UnsubscribeTecnComponent implements OnInit {
   //RequestForDowngradeState
   stateID: string = '';
 
+  //RequestForDowngradeType
+  downgradeTypeID: string = '';
+
   //Msgs
   globalFormInputsMessage = GlobalFormInputsMessage;
   formValidationErrorNameEnum = FormValidationErrorNameEnum;
