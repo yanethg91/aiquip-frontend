@@ -1,93 +1,42 @@
+/* eslint-disable max-len */
 import { Component, Inject, OnInit } from '@angular/core';
 import { CreateDialogData } from '@shared/interfaces/create-dialog-data.interface';
 import { FormMaxLengthEnum } from '@shared/enums/form-max-length.enum';
 import { AiValidators } from '@shared/validators/ai-validators.class';
-import { CommonModule } from '@angular/common';
-import { MatIconModule } from '@angular/material/icon';
-import { FlexModule } from '@angular/flex-layout';
-import { MatCardModule } from '@angular/material/card';
-import { MatButtonModule } from '@angular/material/button';
-import { TitleComponent } from '@shared/components/title/title.component';
-import { DragDropModule } from '@angular/cdk/drag-drop';
-import { MatInputModule } from '@angular/material/input';
-import {
-  FormControl,
-  FormGroup,
-  FormsModule,
-  ReactiveFormsModule,
-  Validators,
-} from '@angular/forms';
+import { FormControl, FormGroup, Validators } from '@angular/forms';
 import {
   MAT_DIALOG_DATA,
   MatDialog,
-  MatDialogModule,
   MatDialogRef,
 } from '@angular/material/dialog';
 import { ICreateFormInvEq } from '@shared/interfaces/create-form- inv-eq';
-import { MatRadioModule } from '@angular/material/radio';
-import { MatCheckboxModule } from '@angular/material/checkbox';
-import { MatDatepickerModule } from '@angular/material/datepicker';
-import { MatNativeDateModule } from '@angular/material/core';
-// eslint-disable-next-line max-len
-import { RequestsForTransfersDowngradesService } from '@feature/components/requests-for-downgrades/list-requests-for-transfers-downgrades/requests-for-transfers-downgrades.service';
-import { LegalPersonService } from '@shared/services/legalPerson.service';
 import { ILegalPerson } from '@shared/interfaces/legalPerson.interface';
-import { MatSelectModule } from '@angular/material/select';
-import { ProvinceService } from '@shared/services/province.service';
-import { GlobalFormInputsMessage } from '@shared/enums/globals-form-messages.enum';
-// eslint-disable-next-line max-len
-import { RequestForDowngradeStatesService } from '@feature/components/requests-for-downgrades/request-for-downgrade-states/request-for-downgrade-states.service';
-// eslint-disable-next-line max-len
-import { TransferDowngradeTypesService } from '@feature/components/transfer-downgrade-types/transfer-downgrade-types.service';
-import { ICreateFormUnsubscrbeForTransfer } from '@shared/interfaces/create-unsubscrite-for-transfer';
-import { InventaryEquipmentService } from '@feature/components/inventary-equipment/inventary-equipment.service';
-import { FormValidationErrorNameEnum } from '@shared/enums/form-validation-error-name.enum';
-import { AiDirectiveModule } from '@shared/directives/ai-directive.module';
-import { UnsubscribeComponent } from '../unsubscribe.component';
 import { SnackBarService } from '@core/components/snack-bar/snack-bar.service';
-import { MatAutocompleteModule } from '@angular/material/autocomplete';
-import { StructureService } from '@shared/services/structure.service';
+import { GlobalFormInputsMessage } from '@shared/enums/globals-form-messages.enum';
+import { ICreateFormUnsubscrbeForTransfer } from '@shared/interfaces/create-unsubscrite-for-transfer';
+import { FormValidationErrorNameEnum } from '@shared/enums/form-validation-error-name.enum';
+import { UnsubscribeComponent } from '../unsubscribe.component';
 import { IDatasourceAC } from '@shared/auto-complete/datasource-ac.interface';
 import {
   IPaginateDTO,
   IPaginateOutDTO,
 } from '@shared/components/data-grid/component/interface';
-import { AutoCompleteModule } from '@shared/auto-complete/auto-complete.module';
+import { RequestsForTransfersDowngradesService } from '@feature/components/requests-for-downgrades/list-requests-for-transfers-downgrades/requests-for-transfers-downgrades.service';
+import { TransferDowngradeTypesService } from '@feature/components/transfer-downgrade-types/transfer-downgrade-types.service';
+import { LegalPersonService } from '@shared/services/legalPerson.service';
+import { StructureService } from '@shared/services/structure.service';
+import {
+  UNSUBSCRIBES_IMPORTS,
+  UNSUBSCRIBES_PROVIDERS,
+} from '../unsubscribes.dependencies';
 
 @Component({
   selector: 'ai-inv-eq-dbaja-empresa-externa',
   templateUrl: './unsubscribe-tranfer-external-company.component.html',
   styleUrls: ['./unsubscribe-tranfer-external-company.component.scss'],
   standalone: true,
-  providers: [
-    LegalPersonService,
-    ProvinceService,
-    RequestsForTransfersDowngradesService,
-    RequestForDowngradeStatesService,
-    TransferDowngradeTypesService,
-    InventaryEquipmentService,
-  ],
-  imports: [
-    CommonModule,
-    FormsModule,
-    ReactiveFormsModule,
-    MatIconModule,
-    FlexModule,
-    MatCardModule,
-    MatButtonModule,
-    MatInputModule,
-    MatDialogModule,
-    DragDropModule,
-    TitleComponent,
-    MatRadioModule,
-    MatCheckboxModule,
-    MatDatepickerModule,
-    MatSelectModule,
-    MatNativeDateModule,
-    AiDirectiveModule,
-    AutoCompleteModule,
-    MatAutocompleteModule,
-  ],
+  providers: [UNSUBSCRIBES_PROVIDERS],
+  imports: [UNSUBSCRIBES_IMPORTS],
 })
 export class UnsubscribeTranferExternalCompanyComponent implements OnInit {
   //Aprov
