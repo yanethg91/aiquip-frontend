@@ -3,90 +3,40 @@ import { Component, Inject, OnInit } from '@angular/core';
 import { CreateDialogData } from '@shared/interfaces/create-dialog-data.interface';
 import { FormMaxLengthEnum } from '@shared/enums/form-max-length.enum';
 import { AiValidators } from '@shared/validators/ai-validators.class';
-import { CommonModule } from '@angular/common';
-import { MatIconModule } from '@angular/material/icon';
-import { FlexModule } from '@angular/flex-layout';
-import { MatCardModule } from '@angular/material/card';
-import { MatButtonModule } from '@angular/material/button';
-import { TitleComponent } from '@shared/components/title/title.component';
-import { DragDropModule } from '@angular/cdk/drag-drop';
-import { MatInputModule } from '@angular/material/input';
-import {
-  FormControl,
-  FormGroup,
-  FormsModule,
-  ReactiveFormsModule,
-  Validators,
-} from '@angular/forms';
+import { FormControl, FormGroup, Validators } from '@angular/forms';
 import {
   MAT_DIALOG_DATA,
   MatDialog,
-  MatDialogModule,
   MatDialogRef,
 } from '@angular/material/dialog';
 import { ICreateFormInvEq } from '@shared/interfaces/create-form- inv-eq';
-import { MatRadioModule } from '@angular/material/radio';
-import { MatCheckboxModule } from '@angular/material/checkbox';
-import { MatDatepickerModule } from '@angular/material/datepicker';
-import { MatNativeDateModule } from '@angular/material/core';
-import { MatSelectModule } from '@angular/material/select';
 import { ILegalPerson } from '@shared/interfaces/legalPerson.interface';
 import { SnackBarService } from '@core/components/snack-bar/snack-bar.service';
 import { GlobalFormInputsMessage } from '@shared/enums/globals-form-messages.enum';
 import { ICreateFormUnsubscrbeForTransfer } from '@shared/interfaces/create-unsubscrite-for-transfer';
-import { InventaryEquipmentService } from '@feature/components/inventary-equipment/inventary-equipment.service';
 import { FormValidationErrorNameEnum } from '@shared/enums/form-validation-error-name.enum';
-import { AiDirectiveModule } from '@shared/directives/ai-directive.module';
 import { UnsubscribeComponent } from '../unsubscribe.component';
-import { MatAutocompleteModule } from '@angular/material/autocomplete';
-import { AutoCompleteModule } from '@shared/auto-complete/auto-complete.module';
 import { IDatasourceAC } from '@shared/auto-complete/datasource-ac.interface';
 import {
   IPaginateDTO,
   IPaginateOutDTO,
 } from '@shared/components/data-grid/component/interface';
-//Service imports
 import { RequestsForTransfersDowngradesService } from '@feature/components/requests-for-downgrades/list-requests-for-transfers-downgrades/requests-for-transfers-downgrades.service';
-import { RequestForDowngradeStatesService } from '@feature/components/requests-for-downgrades/request-for-downgrade-states/request-for-downgrade-states.service';
 import { TransferDowngradeTypesService } from '@feature/components/transfer-downgrade-types/transfer-downgrade-types.service';
-import { StructureService } from '@shared/services/structure.service';
 import { LegalPersonService } from '@shared/services/legalPerson.service';
-import { ProvinceService } from '@shared/services/province.service';
+import { StructureService } from '@shared/services/structure.service';
+import {
+  UNSUBSCRIBES_IMPORTS,
+  UNSUBSCRIBES_PROVIDERS,
+} from '../unsubscribes.dependencies';
 
 @Component({
   selector: 'ai-inv-eq-dbaja-otro-osde',
   templateUrl: './unsubscribe-tranfer-another-osde.component.html',
   styleUrls: ['./unsubscribe-tranfer-another-osde.component.scss'],
   standalone: true,
-  providers: [
-    LegalPersonService,
-    ProvinceService,
-    RequestsForTransfersDowngradesService,
-    RequestForDowngradeStatesService,
-    TransferDowngradeTypesService,
-    InventaryEquipmentService,
-  ],
-  imports: [
-    CommonModule,
-    FormsModule,
-    ReactiveFormsModule,
-    MatIconModule,
-    FlexModule,
-    MatCardModule,
-    MatButtonModule,
-    MatInputModule,
-    MatDialogModule,
-    DragDropModule,
-    TitleComponent,
-    MatRadioModule,
-    MatCheckboxModule,
-    MatDatepickerModule,
-    MatSelectModule,
-    MatNativeDateModule,
-    AiDirectiveModule,
-    AutoCompleteModule,
-    MatAutocompleteModule,
-  ],
+  providers: [UNSUBSCRIBES_PROVIDERS],
+  imports: [UNSUBSCRIBES_IMPORTS],
 })
 export class UnsubscribeTranferAnotherOsdeComponent implements OnInit {
   selectAprov?: string;
