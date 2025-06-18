@@ -68,6 +68,46 @@ export class ListRequestsForTechnicalDowngradesComponent {
       });
   }
 
+  approve() {
+    const ids = this.table.selection.selected;
+    console.log('Bajas: ', ids);
+    this.dialog
+      .open(DialogBasicComponent, {
+        data: {
+          value: 1,
+          message:
+            '¿Está seguro que desea aprobar la(s) solicitud(es) aprobada(s)?',
+        },
+      })
+      .afterClosed()
+      .subscribe((result: boolean) => {
+        if (result) {
+          console.log(
+            'Llamar al servicio para aprobar las solicitudes...',
+            ids,
+          );
+          this.service
+            .approveRequestForTechnicalDowngrade(ids)
+            .pipe(
+              catchError((error) => {
+                this.snackBarService?.openSnackBar(
+                  GlobalFormInputsMessage.CREATE_ERROR,
+                  'error',
+                );
+                return throwError(error);
+              }),
+            )
+            .subscribe(() => {
+              this.table.reloadData();
+              this.table.selection.clear();
+              this.snackBarService?.openSnackBar(
+                GlobalFormInputsMessage.CREATE_SUCCESSFUL,
+              );
+            });
+        }
+      });
+  }
+
   request(row: any): void {
     this.dialog
       .open(RequestComponent, {

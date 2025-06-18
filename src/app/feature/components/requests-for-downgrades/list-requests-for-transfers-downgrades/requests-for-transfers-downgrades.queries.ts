@@ -93,7 +93,7 @@ export const APPROVE_REQUEST_FOR_TRANSFER_DOWNGRADES = gql`
   mutation approveRequestForTransfersDowngrades(
     $requestForTransfersDowngrades: ApproveRequestForTransfersDowngradesInput!
   ) {
-    approveRequestForTransfersDowngrades(
+    approveTransfersRequestForTransfersDowngrades(
       requestForTransfersDowngrades: $requestForTransfersDowngrades
     )
   }

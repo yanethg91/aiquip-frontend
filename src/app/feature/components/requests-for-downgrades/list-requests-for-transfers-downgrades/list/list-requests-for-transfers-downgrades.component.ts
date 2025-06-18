@@ -59,7 +59,7 @@ export class ListRequestsForTransfersDowngradesComponent {
             .pipe(
               catchError((error) => {
                 this.snackBarService?.openSnackBar(
-                  GlobalFormInputsMessage.DELETE_ERROR,
+                  GlobalFormInputsMessage.CREATE_ERROR,
                   'error',
                 );
                 return throwError(error);
@@ -69,7 +69,7 @@ export class ListRequestsForTransfersDowngradesComponent {
               this.table.reloadData();
               this.table.selection.clear();
               this.snackBarService?.openSnackBar(
-                GlobalFormInputsMessage.DELETE_SUCCESSFUL,
+                GlobalFormInputsMessage.CREATE_SUCCESSFUL,
               );
             });
         }
