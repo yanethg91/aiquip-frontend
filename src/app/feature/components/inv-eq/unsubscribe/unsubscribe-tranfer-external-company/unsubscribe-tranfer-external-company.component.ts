@@ -29,6 +29,9 @@ import {
   UNSUBSCRIBES_IMPORTS,
   UNSUBSCRIBES_PROVIDERS,
 } from '../unsubscribes.dependencies';
+import {
+  RequestForDowngradeStatesService
+} from "@feature/components/requests-for-downgrades/request-for-downgrade-states/request-for-downgrade-states.service";
 
 @Component({
   selector: 'ai-inv-eq-dbaja-empresa-externa',

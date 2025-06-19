@@ -23,7 +23,7 @@ import {
   IRequestForTransferDowngradesApprove,
   ISecurityUserData,
 } from '@feature/components/requests-for-downgrades/list-requests-for-transfers-downgrades/interfaces/request-for-transfer-downgrades-approve.interface';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpHeaders } from '@angular/common/http';
 
 @Injectable()
 export class RequestsForTransfersDowngradesService
@@ -115,7 +115,12 @@ export class RequestsForTransfersDowngradesService
   }
 
   loadStaticJson(): Observable<IRawJsonData> {
-    return this.httpClient.get<IRawJsonData>('assets/json/data-test.json');
+    return this.httpClient.get<IRawJsonData>('assets/json/data-test.json', {
+      headers: new HttpHeaders({
+        'Cache-Control': 'no-cache',
+        Pragma: 'no-cache',
+      }),
+    });
   }
 
   loadUserDataFromJson() {

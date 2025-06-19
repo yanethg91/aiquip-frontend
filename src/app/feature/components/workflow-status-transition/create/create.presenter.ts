@@ -323,6 +323,7 @@ export class CreatePresenter extends FormGroup<ICreateFormWorkflowStatusTransiti
         this.dialogRef?.close(false);
       },
     });
+    this.dialogRef?.close(true);
   }
 
   private handleUpdate(dto: IWorkflowStatusTransitionCreateDto): void {
