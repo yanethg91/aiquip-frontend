@@ -1,4 +1,4 @@
-import { Component, Inject } from '@angular/core';
+import { Component, Inject, OnInit } from '@angular/core';
 import { CreateDialogData } from '@shared/interfaces/create-dialog-data.interface';
 import { FormMaxLengthEnum } from '@shared/enums/form-max-length.enum';
 import { AiValidators } from '@shared/validators/ai-validators.class';
@@ -41,7 +41,26 @@ import {
   MomentDateAdapter,
 } from '@angular/material-moment-adapter';
 import { IInvEq } from '../../interface/inv-eq.interface';
-import { IPaginateDTO } from '@shared/components/data-grid/component/interface';
+import {
+  IPaginateDTO,
+  IPaginateOutDTO,
+} from '@shared/components/data-grid/component/interface';
+import { ICreateFormUnsubscrbeForTransferUEB } from '@shared/interfaces/create-unsubscrite-for-transfer';
+import { ILegalPerson } from '@shared/interfaces/legalPerson.interface';
+import { InventaryEquipmentService } from '@feature/components/inventary-equipment/inventary-equipment.service';
+import { RequestsForTransfersDowngradesService } from '@feature/components/requests-for-downgrades/list-requests-for-transfers-downgrades/requests-for-transfers-downgrades.service';
+import { RequestForDowngradeStatesService } from '@feature/components/requests-for-downgrades/request-for-downgrade-states/request-for-downgrade-states.service';
+import { TransferDowngradeTypesService } from '@feature/components/transfer-downgrade-types/transfer-downgrade-types.service';
+import { LegalPersonService } from '@shared/services/legalPerson.service';
+import { MatAutocompleteModule } from '@angular/material/autocomplete';
+import { AutoCompleteModule } from '@shared/auto-complete/auto-complete.module';
+import { IDatasourceAC } from '@shared/auto-complete/datasource-ac.interface';
+import { SnackBarService } from '@core/components/snack-bar/snack-bar.service';
+import { FormValidationErrorNameEnum } from '@shared/enums/form-validation-error-name.enum';
+import { GlobalFormInputsMessage } from '@shared/enums/globals-form-messages.enum';
+import { AiDirectiveModule } from '@shared/directives/ai-directive.module';
+import { DepreciationService } from '../../depreciation/depreciation.service';
+import { catchError, of } from 'rxjs';
 
 @Component({
   selector: 'ai-inv-eq-dbaja-ueb',
@@ -49,19 +68,12 @@ import { IPaginateDTO } from '@shared/components/data-grid/component/interface';
   styleUrls: ['./unsubscribe-tranfer-ueb.component.scss'],
   standalone: true,
   providers: [
-    InvEqService,
-    // The locale would typically be provided on the root module of your application. We do it at
-    // the component level here, due to limitations of our example generation script.
-    { provide: MAT_DATE_LOCALE, useValue: 'en-GB' },
-    // `MomentDateAdapter` and `MAT_MOMENT_DATE_FORMATS` can be automatically provided by importing
-    // `MatMomentDateModule` in your applications root module. We provide it at the component level
-    // here, due to limitations of our example generation script.
-    {
-      provide: DateAdapter,
-      useClass: MomentDateAdapter,
-      deps: [MAT_DATE_LOCALE, MAT_MOMENT_DATE_ADAPTER_OPTIONS],
-    },
-    { provide: MAT_DATE_FORMATS, useValue: MAT_MOMENT_DATE_FORMATS },
+    LegalPersonService,
+    RequestsForTransfersDowngradesService,
+    RequestForDowngradeStatesService,
+    TransferDowngradeTypesService,
+    InventaryEquipmentService,
+    DepreciationService,
   ],
   imports: [
     CommonModule,
@@ -79,139 +91,148 @@ import { IPaginateDTO } from '@shared/components/data-grid/component/interface';
     MatCheckboxModule,
     MatDatepickerModule,
     MatNativeDateModule,
+    AiDirectiveModule,
+    AutoCompleteModule,
+    MatAutocompleteModule,
   ],
 })
-export class UnsubscribeUebComponent {
-  invData: IInvEq[] = [];
+export class UnsubscribeUebComponent implements OnInit {
+  //Form
+  bajaForm!: FormGroup;
 
-  page: IPaginateDTO = {
-    take: 1,
-  };
+  //ChargedData
+  eqlegalPersonName: string = ''; //Nombre de la OSDE a la que pertence la entidad del equipo
+  eqlegalPersonArea: string = ''; //Nombre de la entidad del equipo
+  eqlegalPersonCode: string = ''; //Código de la entidad del equipo
+  eqInventaryNumber: string = ''; //Número de inventario del equipo
+  eqValue: string = ''; //Valor contable del equipo
+  eqDepreciation: string = ''; //Depreciacion acumulada del equipo
 
-  bajaForm = new FormGroup<ICreateFormInvEq>({
-    id: new FormControl('', {
-      validators: [
-        Validators.required,
-        Validators.maxLength(FormMaxLengthEnum.MEDIUM_SIZE),
-        AiValidators.noInitialSpaceValidator,
-      ],
-    }),
-    registration: new FormControl('', {
-      validators: [
-        Validators.required,
-        Validators.maxLength(FormMaxLengthEnum.MEDIUM_SIZE),
-        AiValidators.noInitialSpaceValidator,
-      ],
-    }),
-    typeEq: new FormControl('', {
-      validators: [
-        Validators.required,
-        Validators.maxLength(FormMaxLengthEnum.MEDIUM_SIZE),
-        AiValidators.noInitialSpaceValidator,
-      ],
-    }),
-    trademark: new FormControl('', {
-      validators: [
-        Validators.required,
-        Validators.maxLength(FormMaxLengthEnum.MEDIUM_SIZE),
-        AiValidators.noInitialSpaceValidator,
-      ],
-    }),
-    model: new FormControl('', {
-      validators: [
-        Validators.required,
-        Validators.maxLength(FormMaxLengthEnum.MEDIUM_SIZE),
-        AiValidators.noInitialSpaceValidator,
-      ],
-    }),
-    serial: new FormControl('', {
-      validators: [
-        Validators.required,
-        Validators.maxLength(FormMaxLengthEnum.MEDIUM_SIZE),
-        AiValidators.noInitialSpaceValidator,
-      ],
-    }),
-    actualSit: new FormControl('', {
-      validators: [
-        Validators.required,
-        Validators.maxLength(FormMaxLengthEnum.MEDIUM_SIZE),
-        AiValidators.noInitialSpaceValidator,
-      ],
-    }),
-    state: new FormControl('', {
-      validators: [
-        Validators.required,
-        Validators.maxLength(FormMaxLengthEnum.MEDIUM_SIZE),
-        AiValidators.noInitialSpaceValidator,
-      ],
-    }),
-    entity: new FormControl('', {
-      validators: [
-        Validators.required,
-        Validators.maxLength(FormMaxLengthEnum.MEDIUM_SIZE),
-        AiValidators.noInitialSpaceValidator,
-      ],
-    }),
-  });
+  //LegalPerson AutoComplete-DataSource
+  legalPersonDataSource:
+    | IDatasourceAC<IPaginateOutDTO<ILegalPerson>>
+    | undefined;
+
+  legalPersonFields = ['legalPerson.name'];
+  legalPersonCurrentValue = '';
+
+  //LegalPerson Selection
+  legalPersonSelected!: ILegalPerson;
+  legalPersonSelectedId: string = '';
+  legalPersonSelectedName: string = '';
+
+  //Msgs
+  globalFormInputsMessage = GlobalFormInputsMessage;
+  formValidationErrorNameEnum = FormValidationErrorNameEnum;
 
   constructor(
-    private service: InvEqService,
+    private legalPersonService: LegalPersonService,
+    private depreciationService: DepreciationService,
+    private snackBarService: SnackBarService,
     public dialogRef: MatDialogRef<ICreateFormInvEq>,
     @Inject(MAT_DIALOG_DATA)
     public data: CreateDialogData,
     public dialog: MatDialog,
-  ) {}
-
-  get id() {
-    return this.bajaForm.value.id;
-  }
-
-  get registration() {
-    return this.bajaForm.value.registration;
-  }
-
-  get typeEq() {
-    return this.bajaForm.value.typeEq;
-  }
-
-  get trademark() {
-    return this.bajaForm.value.trademark;
-  }
-
-  get model() {
-    return this.bajaForm.value.model;
-  }
-
-  get serial() {
-    return this.bajaForm.value.serial;
-  }
-
-  get actualSit() {
-    return this.bajaForm.value.actualSit;
-  }
-
-  get state() {
-    return this.bajaForm.value.state;
-  }
-
-  get entity() {
-    return this.bajaForm.value.entity;
+  ) {
+    //Form
+    this.bajaForm = new FormGroup<ICreateFormUnsubscrbeForTransferUEB>({
+      description: new FormControl('', {
+        validators: [Validators.required],
+      }),
+      operationDate: new FormControl('', {
+        validators: [Validators.required],
+      }),
+      legalPerson: new FormControl<ILegalPerson | undefined>(undefined, {
+        nonNullable: true,
+        validators: [
+          Validators.required,
+          AiValidators.isObjectValidator,
+          AiValidators.isAutoCompleteRequired,
+        ],
+      }),
+      direction: new FormControl('', {
+        validators: [Validators.required],
+      }),
+      receiverName: new FormControl('', {
+        validators: [Validators.required],
+      }),
+      receptionDate: new FormControl('', {
+        validators: [Validators.required],
+      }),
+      operationFoundation: new FormControl('', {
+        validators: [Validators.required],
+      }),
+      certifiesTech: new FormControl('', {
+        validators: [Validators.required],
+      }),
+      preparedBy: new FormControl('', {
+        validators: [Validators.required],
+      }),
+      preparedByDate: new FormControl('', {
+        validators: [Validators.required],
+      }),
+      consecutiveNumber: new FormControl('', {
+        validators: [Validators.required],
+      }),
+    });
   }
 
   ngOnInit(): void {
-    this.chargeData();
+    this.eqlegalPersonArea = this.data.obj.legalPerson.name;
+    this.eqlegalPersonCode = this.data.obj.legalPerson.registryCode;
+    this.eqInventaryNumber = this.data.obj.noInventary;
+
+    this.depreciationService
+      .findOneByEquipmentId(this.data.obj.id)
+      .pipe(
+        catchError((error) => {
+          console.warn(
+            'No se encontró depreciación, usando valores en cero:',
+            error,
+          );
+          return of({
+            bookValue: 0,
+            accumulatedDepreciation: 0,
+          });
+        }),
+      )
+      .subscribe((response) => {
+        this.eqValue = response.bookValue;
+        this.eqDepreciation = response.accumulatedDepreciation;
+      });
+
+    this.loadLegalPerson();
   }
 
-  chargeData(): void {
-    this.bajaForm.disable();
-    this.service.findAllPagination().subscribe((data) => {
-      this.invData = data.items;
-      if (this.invData) {
-        this.bajaForm.patchValue(this.invData[0]);
-        this.bajaForm.enable();
-      }
-      console.log(this.invData);
-    });
+  //Inicio del AutoComplete de las entidades
+  loadLegalPerson() {
+    this.legalPersonDataSource = {
+      load: (options: IPaginateDTO) => {
+        return this.legalPersonService.findAllPagination(
+          options.skip,
+          options.take,
+          options.sortField,
+          options.orSearchFields,
+        );
+      },
+    };
+  }
+
+  legalPersonShowExpression(legalPerson: ILegalPerson): string {
+    if (!legalPerson) return '';
+    return `${legalPerson?.name}`;
+  }
+  //Fin del AutoComplete de las entidades
+
+  onLegalPersonAutoSelected(selectedObj: any) {
+    this.legalPersonSelectedName = selectedObj;
+    this.legalPersonSelectedId = selectedObj.id;
+    this.legalPersonSelectedName = selectedObj.name;
+  }
+
+  accept(): void {
+    //Todo: Hacer aquí la llamada a crear
+    this.dialogRef.close(false);
   }
 
   cancel(): void {
@@ -226,11 +247,4 @@ export class UnsubscribeUebComponent {
         console.log(result);
       });
   }
-
-  accept(): void {
-    //Todo: Hacer aquí la llamada a crear
-    this.dialogRef.close(false);
-  }
-
-  /* Hacer un metodo que valide que el nombre y las siglas solo contienen letras */
 }

@@ -1,0 +1,337 @@
+<ai-title
+  mat-dialog-title
+  cdkDrag
+  cdkDragHandle
+  cdkDragRootElement=".cdk-overlay-pane"
+  class="title-dialog--drag"
+>
+  Planilla traslado a ueb de la misma empresa
+</ai-title>
+
+<div mat-dialog-content>
+  <form
+    class="container form-container"
+    [formGroup]="bajaForm"
+    fxLayout="column"
+  >
+    <!-- Seeción#1 -->
+    <table>
+      <!-- Header -->
+      <tr>
+        <td colspan="5" style="text-align: right">Modelo SC-1-01</td>
+      </tr>
+      <tr style="height: 50px">
+        <th colspan="5" class="text-center">MOVIMIENTO DE ACTIVOS FIJOS</th>
+      </tr>
+
+      <!-- OSDE -->
+      <tr>
+        <td colspan="3" class="text-left">
+          NOMBRE DE LA ENTIDAD: {{ eqlegalPersonName }}
+        </td>
+
+        <!-- REGISTRY CODE -->
+        <td colspan="2" class="text-left">Código: {{ eqlegalPersonCode }}</td>
+      </tr>
+
+      <!-- ENTIDAD -->
+      <tr>
+        <td colspan="5" class="text-left">Área: {{ eqlegalPersonArea }}</td>
+      </tr>
+
+      <!-- DESCRIPCIÓN -->
+      <tr style="height: 50px">
+        <td colspan="5" class="text-left">
+          <mat-form-field style="width: 100%">
+            <mat-label class="required">Descripción:</mat-label>
+            <input
+              matInput
+              formControlName="description"
+              name="description"
+              [maxlength]="255"
+              [placeholder]="globalFormInputsMessage.INPUT_DESCRIPTION"
+            />
+            <mat-error
+              *ngIf="
+                this.bajaForm.controls['description'].hasError(
+                  formValidationErrorNameEnum.REQUIRED
+                )
+              "
+            >
+              {{ globalFormInputsMessage.INPUT_REQUIERED }}
+            </mat-error>
+          </mat-form-field>
+        </td>
+      </tr>
+
+      <!-- NÚMERO DE INVENTARIO -->
+      <tr>
+        <td colspan="2" class="text-left">
+          No. Inventario: {{ eqInventaryNumber }}
+        </td>
+
+        <!-- FECHA DE OPERACIÓN -->
+        <td colspan="2" class="text-left">
+          <mat-form-field style="width: 100%">
+            <input
+              matInput
+              class="text-center"
+              [matDatepicker]="picker1"
+              formControlName="operationDate"
+              name="operationDate"
+              readonly
+              [placeholder]="globalFormInputsMessage.INPUT_OP_DATE"
+            />
+            <mat-datepicker-toggle
+              matSuffix
+              [for]="picker1"
+            ></mat-datepicker-toggle>
+            <mat-datepicker #picker1></mat-datepicker>
+            <mat-error
+              *ngIf="
+                this.bajaForm.controls['operationDate'].hasError(
+                  formValidationErrorNameEnum.REQUIRED
+                )
+              "
+            >
+              {{ globalFormInputsMessage.INPUT_REQUIERED }}
+            </mat-error>
+          </mat-form-field>
+        </td>
+      </tr>
+
+      <!-- DOCUMENTO -->
+      <tr>
+        <td colspan="2" rowspan="2" class="text-left">Documento:</td>
+
+        <!-- VALOR CONTABLE -->
+        <td colspan="2" class="text-left">Valor: {{ eqValue }}</td>
+      </tr>
+
+      <!-- DEPRECIACIÓN ACUMULADA -->
+      <tr>
+        <td colspan="2" class="text-left">
+          Importe depreciación acumulada: {{ eqDepreciation }}
+        </td>
+      </tr>
+
+      <!-- RECEPTOR -->
+      <tr>
+        <td colspan="2" rowspan="2" class="text-left">Receptor:</td>
+        <!-- ENTIDAD -->
+        <td colspan="2" class="text-left">
+          <ai-auto-complete
+            appearance="fill"
+            formControlName="legalPerson"
+            [datasource]="legalPersonDataSource"
+            [showExpr]="legalPersonShowExpression"
+            [label]="'Nombre'"
+            [fields]="legalPersonFields"
+            [ngClass]="{
+              'error-full':
+                bajaForm.controls['legalPerson'] &&
+                bajaForm.controls['legalPerson'].invalid &&
+                (bajaForm.controls['legalPerson'].dirty ||
+                  bajaForm.controls['legalPerson'].touched),
+            }"
+            (valueChanged)="onLegalPersonAutoSelected($event)"
+          >
+          </ai-auto-complete>
+          <mat-error
+            *ngIf="
+              bajaForm.controls['legalPerson'].hasError(
+                formValidationErrorNameEnum.REQUIRED
+              ) &&
+              (bajaForm.controls['legalPerson'].dirty ||
+                bajaForm.controls['legalPerson'].touched)
+            "
+          >
+            {{ globalFormInputsMessage.INPUT_REQUIERED }}
+          </mat-error>
+        </td>
+      </tr>
+
+      <!-- DIRECCIÓN -->
+      <tr>
+        <td colspan="2" class="text-left">
+          <mat-form-field style="width: 100%">
+            <mat-label class="required">Dirección:</mat-label>
+            <input
+              matInput
+              formControlName="direction"
+              name="direction"
+              [maxlength]="255"
+              [placeholder]="globalFormInputsMessage.INPUT_DESCRIPTION"
+            />
+            <mat-error
+              *ngIf="
+                this.bajaForm.controls['direction'].hasError(
+                  formValidationErrorNameEnum.REQUIRED
+                )
+              "
+            >
+              {{ globalFormInputsMessage.INPUT_REQUIERED }}
+            </mat-error>
+          </mat-form-field>
+        </td>
+      </tr>
+
+      <!-- NOMBRE DEL RECEPTOR -->
+      <tr>
+        <td colspan="3" class="text-left">
+          <mat-form-field style="width: 100%">
+            <mat-label class="required">
+              Nombre apellido y firma del receptor:</mat-label
+            >
+            <input
+              matInput
+              formControlName="receiverName"
+              name="receiverName"
+              [maxlength]="100"
+              [placeholder]="globalFormInputsMessage.INPUT_LAE"
+              appInputNoEmoji
+              appInputOnlyLettersWithMidSpace
+            />
+            <mat-error
+              *ngIf="
+                this.bajaForm.controls['receiverName'].hasError(
+                  formValidationErrorNameEnum.REQUIRED
+                )
+              "
+            >
+              {{ globalFormInputsMessage.INPUT_REQUIERED }}
+            </mat-error>
+          </mat-form-field>
+        </td>
+
+        <!-- FECHA DE RECEPCIÓN -->
+        <td colspan="1" class="text-left">
+          <mat-form-field style="width: 100%">
+            <input
+              matInput
+              class="text-center"
+              [matDatepicker]="picker2"
+              formControlName="receptionDate"
+              name="receptionDate"
+              readonly
+              [placeholder]="globalFormInputsMessage.INPUT_REC_DATE"
+            />
+            <mat-datepicker-toggle
+              matSuffix
+              [for]="picker2"
+            ></mat-datepicker-toggle>
+            <mat-datepicker #picker2></mat-datepicker>
+            <mat-error
+              *ngIf="
+                this.bajaForm.controls['receptionDate'].hasError(
+                  formValidationErrorNameEnum.REQUIRED
+                )
+              "
+            >
+              {{ globalFormInputsMessage.INPUT_REQUIERED }}
+            </mat-error>
+          </mat-form-field>
+        </td>
+      </tr>
+    </table>
+
+    <!-- Seeción#2 -->
+    <table class="tabla3">
+      <tr style="height: 50px">
+        <td colspan="3" class="text-left">
+          <mat-form-field style="width: 100%">
+            <mat-label class="required"
+              >Técnico que certifica estado:</mat-label
+            >
+            <input
+              matInput
+              formControlName="certifiesTech"
+              name="certifiesTech"
+              [maxlength]="100"
+              appInputOnlyLettersWithSpace
+              appInputNoSpecialCharacters
+              [placeholder]="globalFormInputsMessage.INPUT_LAE"
+            />
+            <mat-error
+              *ngIf="
+                this.bajaForm.controls['certifiesTech'].hasError(
+                  formValidationErrorNameEnum.REQUIRED
+                )
+              "
+            >
+              {{ globalFormInputsMessage.INPUT_REQUIERED }}
+            </mat-error>
+          </mat-form-field>
+        </td>
+      </tr>
+      <tr>
+        <td colspan="2" class="text-left">
+          <mat-form-field style="width: 100%">
+            <mat-label class="required">Elaborado por:</mat-label>
+            <input
+              matInput
+              formControlName="preparedBy"
+              name="preparedBy"
+              [maxlength]="100"
+              appInputOnlyLettersWithSpace
+              appInputNoSpecialCharacters
+              [placeholder]="globalFormInputsMessage.INPUT_LAE"
+            />
+            <mat-error
+              *ngIf="
+                this.bajaForm.controls['preparedBy'].hasError(
+                  formValidationErrorNameEnum.REQUIRED
+                )
+              "
+            >
+              {{ globalFormInputsMessage.INPUT_REQUIERED }}
+            </mat-error>
+          </mat-form-field>
+        </td>
+        <td class="text-left">
+          <mat-form-field style="width: 100%">
+            <input
+              matInput
+              class="text-center"
+              [matDatepicker]="picker3"
+              formControlName="preparedByDate"
+              name="preparedByDate"
+              readonly
+              [placeholder]="globalFormInputsMessage.INPUT_PREP_DATE"
+            />
+            <mat-datepicker-toggle
+              matSuffix
+              [for]="picker3"
+            ></mat-datepicker-toggle>
+            <mat-datepicker #picker3></mat-datepicker>
+            <mat-error
+              *ngIf="
+                this.bajaForm.controls['preparedByDate'].hasError(
+                  formValidationErrorNameEnum.REQUIRED
+                )
+              "
+            >
+              {{ globalFormInputsMessage.INPUT_REQUIERED }}
+            </mat-error>
+          </mat-form-field>
+        </td>
+      </tr>
+    </table>
+  </form>
+</div>
+
+<div mat-dialog-actions align="end">
+  <button mat-raised-button type="button" class="btn-width" (click)="cancel()">
+    Cancelar
+  </button>
+  <button
+    (click)="accept()"
+    class="left-space btn-width"
+    mat-raised-button
+    type="submit"
+    color="primary"
+    [disabled]="!bajaForm.valid"
+  >
+    Aceptar
+  </button>
+</div>

@@ -19,6 +19,7 @@ import { InputEquipmentYearsDirective } from '@shared/directives/input-equipment
 import { InputEquipmentEngineBrandModelDirective } from '@shared/directives/input-equipment-engine-brandmodel.directive';
 import { InputEquipmentEnginePowerDirective } from '@shared/directives/input-equipment-engine-power.directive';
 import { InputTireSizeInputDirective } from './input-equipment-tire-measure.directive';
+import { InputNumberOnlyDirective } from './input-number-only.directive';
 
 export class DirectiveListDocumentation {
   static directives: { name: string; component: any; description: string }[] = [
@@ -27,6 +28,12 @@ export class DirectiveListDocumentation {
       name: 'appInputNumber',
       component: InputNumberDirective,
       description: 'Permite solo números, opcionalmente punto decimal.',
+    },
+    {
+      name: 'appInputNumberOnly',
+      component: InputNumberOnlyDirective,
+      description:
+        'Permite únicamente números enteros, sin punto decimal, con un máximo de 100 caracteres.',
     },
     {
       name: 'appOnlyIntegerNumber',

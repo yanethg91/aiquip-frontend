@@ -28,6 +28,7 @@ import { SnackBarService } from '@core/components/snack-bar/snack-bar.service';
 import { IEquipment } from '@feature/components/inv-eq/interface/equipment.interface';
 import { IDowngradeType } from './interfaces/related -with-downgrades-interface';
 import { TechLowTypeService } from '@feature/components/workflow-status-transition/tech-low-type.service';
+import { UnsubscribeTranferUebNoMiconsComponent } from './unsubscribe-tranfer-ueb-no-micons/unsubscribe-tranfer-ueb-no-micons.component';
 
 @Component({
   selector: 'ai-inv-eq-dbaja',
@@ -167,7 +168,7 @@ export class UnsubscribeComponent implements OnInit {
 
       if (selected?.typeId == 5) {
         this.dialog
-          .open(UnsubscribeUebComponent, {
+          .open(UnsubscribeTranferUebNoMiconsComponent, {
             disableClose: true,
             width: '1200px',
             data: this.data,
