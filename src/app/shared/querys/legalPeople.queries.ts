@@ -36,3 +36,17 @@ export const FIND_ONE_LEGAL_PERSON_BY_ID = gql`
     }
   }
 `;
+
+export const GET_DIRECT_CHILD_OF_NATION = gql`
+  query findDirectChildNacionFromBranch($id: String!) {
+    findDirectChildNacionFromBranch(id: $id) {
+      id
+      name
+      structure {
+        parent {
+          id
+        }
+      }
+    }
+  }
+`;
