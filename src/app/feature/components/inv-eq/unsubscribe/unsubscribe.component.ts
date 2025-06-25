@@ -70,15 +70,17 @@ export class UnsubscribeComponent implements OnInit {
   }
 
   getLowTypes(): void {
-    const page = { skip: 0, take: 100 }; // Ajusta la paginación según necesites
+    const page = { skip: 0, take: 100 };
 
     this.techLowTypeService.findTechLowTypesFullData(page).subscribe(
       (data) => {
-        this.tbajas = data.items.map((item: IDowngradeType) => ({
-          id: item.id,
-          name: item.name,
-          typeId: item.typeId,
-        }));
+        this.tbajas = data.items
+          .map((item: IDowngradeType) => ({
+            id: item.id,
+            name: item.name,
+            typeId: item.typeId,
+          }))
+          .sort((a, b) => a.typeId - b.typeId); // Orden ascendente por typeId
       },
       (error) => {
         console.error('Error al obtener bajas:', error);
