@@ -1,6 +1,6 @@
+/* eslint-disable max-len */
 import { Component, Inject, OnInit } from '@angular/core';
 import { CreateDialogData } from '@shared/interfaces/create-dialog-data.interface';
-import { FormMaxLengthEnum } from '@shared/enums/form-max-length.enum';
 import { AiValidators } from '@shared/validators/ai-validators.class';
 import { CommonModule } from '@angular/common';
 import { MatIconModule } from '@angular/material/icon';
@@ -24,23 +24,12 @@ import {
   MatDialogRef,
 } from '@angular/material/dialog';
 import { ICreateFormInvEq } from '@shared/interfaces/create-form- inv-eq';
-import { InvEqService } from '../../inv-eq.service';
 import { UnsubscribeComponent } from '../unsubscribe.component';
 import { MatRadioModule } from '@angular/material/radio';
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatDatepickerModule } from '@angular/material/datepicker';
-import {
-  DateAdapter,
-  MAT_DATE_FORMATS,
-  MAT_DATE_LOCALE,
-  MatNativeDateModule,
-} from '@angular/material/core';
-import {
-  MAT_MOMENT_DATE_ADAPTER_OPTIONS,
-  MAT_MOMENT_DATE_FORMATS,
-  MomentDateAdapter,
-} from '@angular/material-moment-adapter';
-import { IInvEq } from '../../interface/inv-eq.interface';
+import { MatNativeDateModule } from '@angular/material/core';
+
 import {
   IPaginateDTO,
   IPaginateOutDTO,
