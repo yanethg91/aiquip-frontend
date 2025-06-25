@@ -29,6 +29,9 @@ import { IEquipment } from '@feature/components/inv-eq/interface/equipment.inter
 import { IDowngradeType } from './interfaces/related -with-downgrades-interface';
 import { TechLowTypeService } from '@feature/components/workflow-status-transition/tech-low-type.service';
 import { UnsubscribeTranferUebNoMiconsComponent } from './unsubscribe-tranfer-ueb-no-micons/unsubscribe-tranfer-ueb-no-micons.component';
+import { UserDataService } from '@shared/services/user-data.service';
+import { LegalHierarchyService } from '@shared/services/legal-hierarchy.service';
+import { take } from 'rxjs';
 
 @Component({
   selector: 'ai-inv-eq-dbaja',
@@ -56,6 +59,12 @@ export class UnsubscribeComponent implements OnInit {
   equipmenteSelectedData!: IEquipment;
 
   tbajas: { name: string; typeId: number }[] = [];
+
+  legalPersonId!: string;
+
+  //Variable para saber si la entidad del usuario es derivada de micons
+  isMicons: boolean = false;
+
   constructor(
     public dialogRef: MatDialogRef<ICreateFormInvEq>,
     private snackBarService: SnackBarService,
@@ -63,10 +72,22 @@ export class UnsubscribeComponent implements OnInit {
     public data: CreateDialogData,
     public dialog: MatDialog,
     private techLowTypeService: TechLowTypeService,
-  ) {}
+    private userDataService: UserDataService,
+    private legalHierarchyService: LegalHierarchyService,
+  ) {
+    this.userDataService.loadUserData();
+  }
 
   ngOnInit(): void {
     this.getLowTypes();
+
+    //Datos del usuario
+    const userData = this.userDataService.userData;
+
+    if (userData?.legalPersonDetails) {
+      this.legalPersonId = userData.legalPersonDetails.id;
+    }
+    this.userIsMicons();
   }
 
   getLowTypes(): void {
@@ -105,8 +126,7 @@ export class UnsubscribeComponent implements OnInit {
     } else {
       this.dialogRef.close(false);
 
-      console.log(selected?.typeId);
-
+      //Baja técnica
       if (selected?.typeId == 1) {
         if (
           (this.data.obj.technicalState.name == 'Bueno' ||
@@ -131,6 +151,7 @@ export class UnsubscribeComponent implements OnInit {
         }
       }
 
+      //Traslado a Empresa Externa
       if (selected?.typeId == 2) {
         this.dialog
           .open(UnsubscribeTranferExternalCompanyComponent, {
@@ -144,6 +165,7 @@ export class UnsubscribeComponent implements OnInit {
           });
       }
 
+      //Traslado a otra OSDE
       if (selected?.typeId == 3) {
         this.dialog
           .open(UnsubscribeTranferAnotherOsdeComponent, {
@@ -157,6 +179,7 @@ export class UnsubscribeComponent implements OnInit {
           });
       }
 
+      //Traslado a Empresa de la misma OSDE
       if (selected?.typeId == 4) {
         this.dialog
           .open(UnsubscribeSameOsdeComponent, {
@@ -170,18 +193,42 @@ export class UnsubscribeComponent implements OnInit {
           });
       }
 
+      //Translado a UEB de la misma empresa
       if (selected?.typeId == 5) {
-        this.dialog
-          .open(UnsubscribeTranferUebNoMiconsComponent, {
-            disableClose: true,
-            width: '1200px',
-            data: this.data,
-          })
-          .afterClosed()
-          .subscribe((result: boolean) => {
-            console.log(result);
-          });
+        if (this.isMicons) {
+          //Abrir planilla MICONS
+          this.dialog
+            .open(UnsubscribeUebComponent, {
+              disableClose: true,
+              width: '1200px',
+              data: this.data,
+            })
+            .afterClosed()
+            .subscribe();
+        } else {
+          //Abrir planilla No MICONS
+          this.dialog
+            .open(UnsubscribeTranferUebNoMiconsComponent, {
+              disableClose: true,
+              width: '1200px',
+              data: this.data,
+            })
+            .afterClosed()
+            .subscribe();
+        }
       }
     }
+  }
+
+  //Verfica si la entidad del usuario es derivada del Micons
+  userIsMicons() {
+    this.legalHierarchyService
+      .getDirectChildOfNacionFrom(this.legalPersonId)
+      .pipe(take(1))
+      .subscribe((entidad) => {
+        if (entidad.name === 'Micons') {
+          this.isMicons = true;
+        }
+      });
   }
 }
