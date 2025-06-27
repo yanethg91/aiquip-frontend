@@ -16,7 +16,7 @@ export interface IInventaryEquipment {
   readonly vin: string;
   readonly tuition: string;
   readonly sNumber: string | undefined;
-  readonly fundamental?: number;
+  readonly fundamental: number;
   readonly uomPF: IUOM;
   readonly manofactureYear: number;
   readonly startUp: number;
