@@ -13,3 +13,14 @@ export interface IMunicipality {
   name: string;
   province: IProvince;
 }
+
+export interface ILegalPersonFullData {
+  id: string;
+  registryCode: string;
+  initials: string;
+  name: string;
+  municipality: IMunicipality;
+  parent: {
+    id: string;
+  };
+}

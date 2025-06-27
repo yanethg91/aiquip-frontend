@@ -1,10 +1,4 @@
-import {
-  AfterViewInit,
-  Component,
-  QueryList,
-  ViewChild,
-  ViewChildren,
-} from '@angular/core';
+import { Component, ViewChild } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { DialogBasicComponent } from '@core/components/dialog-basic/dialog-basic.component';
 import { SnackBarService } from '@core/components/snack-bar/snack-bar.service';
@@ -27,6 +21,7 @@ import { IEquipment } from '@feature/components/inv-eq/interface/equipment.inter
 import pdfMake from 'pdfmake/build/pdfmake';
 import pdfFonts from 'pdfmake/build/vfs_fonts';
 import { TDocumentDefinitions } from 'pdfmake/interfaces';
+import { UserDataService } from '@shared/services/user-data.service';
 pdfMake.vfs = pdfFonts.pdfMake.vfs;
 
 @Component({
@@ -44,8 +39,11 @@ export class ListComponent {
   constructor(
     public service: InventaryEquipmentService,
     private snackBarService: SnackBarService,
+    private userDataService: UserDataService,
     public dialog: MatDialog,
-  ) {}
+  ) {
+    this.userDataService.loadUserData();
+  }
 
   get dataSelectId(): string[] {
     return this.tabla?.selection.selected ?? [];

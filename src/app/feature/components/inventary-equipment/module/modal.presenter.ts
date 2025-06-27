@@ -289,7 +289,6 @@ export class ModalPresenter extends FormGroup<ICreateFormEquipment> {
   }
 
   fillData(data: IInventaryEquipment): void {
-    console.log('Esta es mi data cargada', data);
     this.controls['currentSituation'].setValue(data.currentSituation);
     this.controls['technicalState'].setValue(data.technicalState);
     this.controls['province'].setValue(data.province);

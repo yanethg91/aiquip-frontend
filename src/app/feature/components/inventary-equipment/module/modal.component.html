@@ -481,16 +481,6 @@
                     >
                       {{ globalFormInputsMessage.INPUT_REQUIERED }}
                     </mat-error>
-
-                    <mat-error
-                      *ngIf="
-                        this.formPresenter.controls['fundamental'].hasError(
-                          formValidationErrorNameEnum.FIELD_ALREADY_EXIST
-                        )
-                      "
-                    >
-                      {{ globalFormInputsMessage.INPUT_FIELD_ALREADY_EXIST }}
-                    </mat-error>
                   </mat-form-field>
                 </div>
 
