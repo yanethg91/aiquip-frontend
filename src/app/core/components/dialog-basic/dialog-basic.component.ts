@@ -16,7 +16,8 @@ export interface IDialogData {
 export class DialogBasicComponent implements OnInit {
   title = '';
   value = 1;
-  message = '¿Está seguro que desea eliminar el elemento seleccionado?';
+  message =
+    '¿Está seguro que desea eliminar el(los) elemento(s) seleccionado(s)?';
 
   icon = 'bolt_outline';
 
