@@ -5,7 +5,7 @@
   cdkDragRootElement=".cdk-overlay-pane"
   class="title-dialog--drag"
 >
-  {{ labelTitle }} estados técnicos
+  {{ labelTitle }} estado técnico
 </ai-title>
 
 <div mat-dialog-content>
@@ -16,24 +16,64 @@
   >
     <mat-form-field appearance="fill">
       <mat-label class="required">Nombre:</mat-label>
-      <input matInput formControlName="name" type="text" appInputNoEmoji [formControlDirective]="this.createForm.get('name')"
-      appInputOnlyLettersWithSpace [placeholder]="globalFormInputsMessage.INPUT_LAE" [maxlength]="100"/>
-      <mat-error *ngIf="this.createForm.controls['name'].hasError(formValidationErrorNameEnum.REQUIRED)">
-        {{globalFormInputsMessage.INPUT_REQUIERED}}
+      <input
+        matInput
+        formControlName="name"
+        type="text"
+        appInputNoEmoji
+        [formControlDirective]="this.createForm.get('name')"
+        appInputOnlyLettersWithSpace
+        [placeholder]="globalFormInputsMessage.INPUT_LAE"
+        [maxlength]="100"
+      />
+      <mat-error
+        *ngIf="
+          this.createForm.controls['name'].hasError(
+            formValidationErrorNameEnum.REQUIRED
+          )
+        "
+      >
+        {{ globalFormInputsMessage.INPUT_REQUIERED }}
       </mat-error>
-      <mat-error *ngIf="this.createForm.controls['name'].hasError(formValidationErrorNameEnum.FIELD_ALREADY_EXIST)">
-        {{globalFormInputsMessage.INPUT_FIELD_ALREADY_EXIST}}
+      <mat-error
+        *ngIf="
+          this.createForm.controls['name'].hasError(
+            formValidationErrorNameEnum.FIELD_ALREADY_EXIST
+          )
+        "
+      >
+        {{ globalFormInputsMessage.INPUT_FIELD_ALREADY_EXIST }}
       </mat-error>
     </mat-form-field>
     <mat-form-field appearance="fill">
       <mat-label class="required">Siglas:</mat-label>
-      <input matInput formControlName="initials" type="text" appInputNoEmoji
-      [formControlDirective]="this.createForm.get('initials')" appInputAcronym [placeholder]="globalFormInputsMessage.INPUT_INITIALS_MEDIUM" [maxlength]="50"/>
-      <mat-error *ngIf="this.createForm.controls['initials'].hasError(formValidationErrorNameEnum.REQUIRED)">
-        {{globalFormInputsMessage.INPUT_REQUIERED}}
+      <input
+        matInput
+        formControlName="initials"
+        type="text"
+        appInputNoEmoji
+        [formControlDirective]="this.createForm.get('initials')"
+        appInputAcronym
+        [placeholder]="globalFormInputsMessage.INPUT_INITIALS"
+        [maxlength]="10"
+      />
+      <mat-error
+        *ngIf="
+          this.createForm.controls['initials'].hasError(
+            formValidationErrorNameEnum.REQUIRED
+          )
+        "
+      >
+        {{ globalFormInputsMessage.INPUT_REQUIERED }}
       </mat-error>
-      <mat-error *ngIf="this.createForm.controls['initials'].hasError(formValidationErrorNameEnum.FIELD_ALREADY_EXIST)">
-        {{globalFormInputsMessage.INPUT_FIELD_ALREADY_EXIST}}
+      <mat-error
+        *ngIf="
+          this.createForm.controls['initials'].hasError(
+            formValidationErrorNameEnum.FIELD_ALREADY_EXIST
+          )
+        "
+      >
+        {{ globalFormInputsMessage.INPUT_FIELD_ALREADY_EXIST }}
       </mat-error>
     </mat-form-field>
   </form>

@@ -16,15 +16,33 @@
   >
     <mat-form-field appearance="fill">
       <mat-label class="required">Nombre:</mat-label>
-      <input matInput formControlName="name" type="text"
-             appInputNoEmoji appInputSpecialCharactersLimited
-             [formControlDirective]="this.createForm.get('name')" [maxlength]="100"[placeholder]="globalFormInputsMessage.INPUT_BRAND"
+      <input
+        matInput
+        formControlName="name"
+        type="text"
+        appInputNoEmoji
+        appInputSpecialCharactersLimited
+        [formControlDirective]="this.createForm.get('name')"
+        [maxlength]="100"
+        [placeholder]="globalFormInputsMessage.INPUT_LAE_AND_EXTRAS"
       />
-      <mat-error *ngIf="this.createForm.controls['name'].hasError(formValidationErrorNameEnum.REQUIRED)">
-        {{globalFormInputsMessage.INPUT_REQUIERED}}
+      <mat-error
+        *ngIf="
+          this.createForm.controls['name'].hasError(
+            formValidationErrorNameEnum.REQUIRED
+          )
+        "
+      >
+        {{ globalFormInputsMessage.INPUT_REQUIERED }}
       </mat-error>
-      <mat-error *ngIf="this.createForm.controls['name'].hasError(formValidationErrorNameEnum.FIELD_ALREADY_EXIST)">
-        {{globalFormInputsMessage.INPUT_FIELD_ALREADY_EXIST}}
+      <mat-error
+        *ngIf="
+          this.createForm.controls['name'].hasError(
+            formValidationErrorNameEnum.FIELD_ALREADY_EXIST
+          )
+        "
+      >
+        {{ globalFormInputsMessage.INPUT_FIELD_ALREADY_EXIST }}
       </mat-error>
     </mat-form-field>
   </form>
