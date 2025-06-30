@@ -98,3 +98,13 @@ export const APPROVE_REQUEST_FOR_TRANSFER_DOWNGRADES = gql`
     )
   }
 `;
+
+export const DENY_REQUEST_FOR_TRANSFER_DOWNGRADES = gql`
+  mutation denyRequestForTransferDowngrades(
+    $requestForTransfersDowngrades: DenyRequestForTransfersDowngradesInput!
+  ) {
+    denyRequestForTransferDowngrades(
+      requestForTransfersDowngrades: $requestForTransfersDowngrades
+    )
+  }
+`;

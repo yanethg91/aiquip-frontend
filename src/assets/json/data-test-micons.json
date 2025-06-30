@@ -1,0 +1,19 @@
+{
+  "id": "4bb3524b-d452-46c7-84a5-2b9a449e2c85",
+  "fullName": "Noslen Calzadilla Perez",
+  "email": "noslen@aicros.cu",
+  "firstName": "Noslen",
+  "lastName": "Calzadilla Perez",
+  "password": "NCPe860801***",
+  "active": true,
+  "userType": "Usuario",
+  "legalPersonDetails": {
+    "id": "4bb3524b-d452-46c7-84a5-2b9a449e2c85",
+    "name": "MINISTERIO DE LA CONSTRUCCION"
+  },
+  "roles": [
+    {
+      "name": "APROBADOR_MICONS"
+    }
+  ]
+}

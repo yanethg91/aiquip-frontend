@@ -1,0 +1,19 @@
+{
+  "id": "73a5597a-ded4-492b-b4c8-8e1779128aa5",
+  "fullName": "Noslen Calzadilla Perez",
+  "email": "noslen@aicros.cu",
+  "firstName": "Noslen",
+  "lastName": "Calzadilla Perez",
+  "password": "NCPe860801***",
+  "active": true,
+  "userType": "Usuario",
+  "legalPersonDetails": {
+    "id": "73a5597a-ded4-492b-b4c8-8e1779128aa5",
+    "name": "OSDE EMPRESA EXTRANJERA"
+  },
+  "roles": [
+    {
+      "name": "APROBADOR_GRUPO"
+    }
+  ]
+}

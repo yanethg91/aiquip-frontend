@@ -13,7 +13,7 @@
   },
   "roles": [
     {
-      "name": "APROBADOR"
+      "name": "APROBADOR_EMPRESA"
     }
   ]
 }
