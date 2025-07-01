@@ -11,12 +11,12 @@ export class EFundamentalControl extends FormControl {
         Validators.maxLength(10),
         AiValidators.initialZeroNoFloat,
       ],
-      // asyncValidators: [
-      //   AiValidators.uniqFieldNumberAsyncValidator(
-      //     'fundamental_parameter',
-      //     createFindOneResourceFnActSit(InventaryEquipmentService),
-      //   ),
-      // ],
+      asyncValidators: [
+        AiValidators.uniqFieldNumberAsyncValidator(
+          'fundamental_parameter',
+          createFindOneResourceFnActSit(InventaryEquipmentService),
+        ),
+      ],
     });
   }
 }

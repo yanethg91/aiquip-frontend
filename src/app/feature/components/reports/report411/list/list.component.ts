@@ -279,7 +279,7 @@ export class ListComponent implements OnInit {
           //       ? datum.legalPerson.name
           //       : 'Sin datos',
           //     depreciation: 'Sin datos',
-          //     entity: 'Sin datos',
+          //     entities: 'Sin datos',
           //     organism: 'Sin datos',
           //     fundamental: datum.fundamental,
           //     uomPF: datum.uomPF ? datum.uomPF.name : 'Sin datos',
@@ -314,7 +314,7 @@ export class ListComponent implements OnInit {
           //     manofactureYear: 'Sin datos',
           //     legalPerson: 'Sin datos',
           //     depreciation: 'Sin datos',
-          //     entity: 'Sin datos',
+          //     entities: 'Sin datos',
           //     organism: 'Sin datos',
           //   });
           // }

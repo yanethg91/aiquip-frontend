@@ -38,13 +38,15 @@ export class ListRequestsForTransfersDowngradesComponent {
   }
 
   approve() {
-    const ids = this.table.selection.selected;
+    const ids: string[] = this.table.selection.selected;
+    const items = this.table.selectionRaw.selected;
+
     this.dialog
       .open(DialogBasicComponent, {
         data: {
           value: 1,
           message:
-            '¿Está seguro que desea aprobar la(s) solicitud(es) aprobada(s)?',
+            '¿Está seguro que desea aprobar la(s) solicitud(es) seleccionada(s)?',
         },
       })
       .afterClosed()
@@ -55,13 +57,21 @@ export class ListRequestsForTransfersDowngradesComponent {
             ids,
           );
           this.service
-            .approveRequestForTransferDowngrade(ids)
+            .approveRequestForTransferDowngrade(ids, items)
             .pipe(
               catchError((error) => {
-                this.snackBarService?.openSnackBar(
-                  GlobalFormInputsMessage.CREATE_ERROR,
-                  'error',
-                );
+                if (error.message === 'Sin permisos para esta acción') {
+                  this.snackBarService?.openSnackBar(
+                    GlobalFormInputsMessage.TRANSFER_DOWNGRADE_APPROVE_ERROR_USER,
+                    'error',
+                  );
+                } else {
+                  this.snackBarService?.openSnackBar(
+                    GlobalFormInputsMessage.TRANSFER_DOWNGRADE_APPROVE_ERROR,
+                    'error',
+                  );
+                }
+
                 return throwError(error);
               }),
             )
@@ -69,7 +79,56 @@ export class ListRequestsForTransfersDowngradesComponent {
               this.table.reloadData();
               this.table.selection.clear();
               this.snackBarService?.openSnackBar(
-                GlobalFormInputsMessage.CREATE_SUCCESSFUL,
+                GlobalFormInputsMessage.TRANSFER_DOWNGRADE_APPROVE_SUCCESSFUL,
+              );
+            });
+        }
+      });
+  }
+
+  deny() {
+    const ids: string[] = this.table.selection.selected;
+    const items = this.table.selectionRaw.selected;
+
+    this.dialog
+      .open(DialogBasicComponent, {
+        data: {
+          value: 1,
+          message:
+            '¿Está seguro que desea denegar la(s) solicitud(es) seleccionada(s)?',
+        },
+      })
+      .afterClosed()
+      .subscribe((result: boolean) => {
+        if (result) {
+          console.log(
+            'Llamar al servicio para denegar las solicitudes...',
+            ids,
+          );
+          this.service
+            .denyRequestForTransferDowngrades(ids, items)
+            .pipe(
+              catchError((error) => {
+                if (error.message === 'Sin permisos para esta acción') {
+                  this.snackBarService?.openSnackBar(
+                    GlobalFormInputsMessage.TRANSFER_DOWNGRADE_DENY_ERROR_USER,
+                    'error',
+                  );
+                } else {
+                  this.snackBarService?.openSnackBar(
+                    GlobalFormInputsMessage.TRANSFER_DOWNGRADE_DENY_ERROR,
+                    'error',
+                  );
+                }
+
+                return throwError(error);
+              }),
+            )
+            .subscribe(() => {
+              this.table.reloadData();
+              this.table.selection.clear();
+              this.snackBarService?.openSnackBar(
+                GlobalFormInputsMessage.TRANSFER_DOWNGRADE_DENY_SUCCESSFUL,
               );
             });
         }
