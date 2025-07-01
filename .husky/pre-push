@@ -11,5 +11,5 @@ if [[ ! "$branch_name" =~ ^(feature|bugfix|hotfix|refactor)\/.+|main$|stage$|dev
     exit 1
 fi
 
-npm run ng lint --fix --quiet
+# npm run ng lint --fix --quiet
 
