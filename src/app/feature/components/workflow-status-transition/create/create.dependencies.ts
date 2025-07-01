@@ -27,16 +27,10 @@ import { CreatePresenter } from '@feature/components/workflow-status-transition/
 import { WorkflowStatusDataService } from '@feature/components/workflow-status-transition/extra-data/workflow-status-data.service';
 import { TechLowTypeService } from '@feature/components/workflow-status-transition/tech-low-type.service';
 import { MatProgressSpinner } from '@angular/material/progress-spinner';
-import { AllLegalPersonComponent } from '@feature/components/workflow-status-transition/complementary/all-legal-person/all-legal-person.component';
 import { AllLegalPersonService } from '@feature/components/workflow-status-transition/complementary/all-legal-person/all-legal-person.service';
 import { SelectedLegalPersonService } from '@feature/components/workflow-status-transition/complementary/selected-legal-person/selected-legal-person.service';
-import { SelectedLegalPersonComponent } from '@feature/components/workflow-status-transition/complementary/selected-legal-person/selected-legal-person.component';
-import {
-  AllLegalPersonModule
-} from "@feature/components/workflow-status-transition/complementary/all-legal-person/all-legal-person.module";
-import {
-  SelectedLegalPersonModule
-} from "@feature/components/workflow-status-transition/complementary/selected-legal-person/selected-legal-person.module";
+import { AllLegalPersonModule } from '@feature/components/workflow-status-transition/complementary/all-legal-person/all-legal-person.module';
+import { SelectedLegalPersonModule } from '@feature/components/workflow-status-transition/complementary/selected-legal-person/selected-legal-person.module';
 
 export const MODAL_DEPENDENCIES = {
   imports: [

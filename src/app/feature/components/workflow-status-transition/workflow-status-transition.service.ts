@@ -11,7 +11,8 @@ import { IWorkflowStatusTransition } from './interfaces/workflow-status-transiti
 import {
   CREATE_WORKFLOW_STATUS_TRANSITION,
   DELETE_WORKFLOW_STATUS_TRANSITIONS,
-  GET_ALL_WORKFLOW_STATUS_TRANSITIONS, UPDATE_WORKFLOW_STATUS_TRANSITION,
+  GET_ALL_WORKFLOW_STATUS_TRANSITIONS,
+  UPDATE_WORKFLOW_STATUS_TRANSITION,
 } from './workflow-status-transition.queries';
 import { map, Observable, take } from 'rxjs';
 import { IWorkflowStatusTransitionDatagrid } from '@feature/components/workflow-status-transition/interfaces/workflow-status-transition-datagrid.interface';

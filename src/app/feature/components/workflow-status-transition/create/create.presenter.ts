@@ -17,7 +17,7 @@ import { SelectedLegalPersonService } from '@feature/components/workflow-status-
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import {
   IWorkflowStatusTransitionCreateDto,
-  IWorkflowStatusTransitionUpdateDto
+  IWorkflowStatusTransitionUpdateDto,
 } from '@feature/components/workflow-status-transition/dto/workflow-status-transition.dto';
 import { WorkflowStatusTransitionService } from '@feature/components/workflow-status-transition/workflow-status-transition.service';
 import { MatDialogRef } from '@angular/material/dialog';

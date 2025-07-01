@@ -112,10 +112,10 @@ export class MenuItems {
             {
               displayName: 'Configurar Flujo de Trabajo',
               iconName: '',
-              route: 'nomenclators/workflow-status-transition'
-            }
-          ]
-        }
+              route: 'nomenclators/workflow-status-transition',
+            },
+          ],
+        },
       ],
     },
     {
