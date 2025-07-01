@@ -1,0 +1,136 @@
+<ai-title
+  mat-dialog-title
+  cdkDrag
+  cdkDragHandle
+  cdkDragRootElement=".cdk-overlay-pane"
+  class="title-dialog--drag"
+>
+  {{ labelTitle }} transición de flujo de trabajo
+</ai-title>
+
+<div mat-dialog-content>
+  <form class="container form-container" [formGroup]="formPresenter">
+    <div fxLayout="row" fxLayoutGap="50px">
+      <mat-form-field appareance="fill" class="w-full">
+        <mat-label>*Tipos de bajas</mat-label>
+        <mat-select
+          #techLowTypeSelect
+          multiple
+          formControlName="techLowTypes"
+          [compareWith]="formPresenter.compareTechLowTypeItems"
+          [disabled]="formPresenter.isLoading || formPresenter.loadError"
+        >
+          <!-- Debug de valores disponibles y seleccionados -->
+          <ng-container *ngIf="formPresenter.techLowTypeItems.length">
+            <mat-option *ngFor="let item of formPresenter.techLowTypeItems" [value]="item">
+              {{ item.name }}
+            </mat-option>
+          </ng-container>
+          <!-- Icono de error -->
+          <mat-icon matSuffix *ngIf="formPresenter.loadError" class="text-red-500">error</mat-icon>
+        </mat-select>
+
+        <mat-error *ngIf="formPresenter.get('techLowTypes')?.hasError('required')">
+          Este campo es obligatorio
+        </mat-error>
+
+        <mat-hint *ngIf="!(formPresenter.techLowTypeItemsLoaded | async)">
+          Cargando tipos de bajas...
+        </mat-hint>
+      </mat-form-field>
+
+<!--      <ai-auto-complete-->
+<!--        appearance="fill"-->
+<!--        formControlName="techLowType"-->
+<!--        [datasource]="formPresenter.techLowTypeDataSource"-->
+<!--        [showExpr]="formPresenter.techLowTypeShowExpression"-->
+<!--        [label]="'Tipo de baja:'"-->
+<!--        [fields]="formPresenter.techLowTypeFields"-->
+<!--      ></ai-auto-complete>-->
+    </div>
+    <div fxLayout="row" fxLayoutGap="30px">
+      <div fxFlex="50%">
+        <ai-auto-complete
+          appearance="fill"
+          formControlName="initialWorkflowStatus"
+          [datasource]="formPresenter.initialWorkflowStatusDataSource"
+          [showExpr]="formPresenter.initialWorkflowStatusShowExpression"
+          [label]="'Flujo inicial de estado de trabajo:'"
+          [fields]="formPresenter.initialWorkflowStatusFields"
+          [required]="true"
+        ></ai-auto-complete>
+        <!-- Mensaje de error personalizado fuera del auto-complete -->
+        <mat-error *ngIf="formPresenter.get('initialWorkflowStatus')?.invalid &&
+            (formPresenter.get('initialWorkflowStatus')?.dirty ||
+             formPresenter.get('initialWorkflowStatus')?.touched)">
+          Este campo es obligatorio
+        </mat-error>
+      </div>
+      <div fxFlex="50%">
+        <ai-auto-complete
+          appearance="fill"
+          formControlName="finalWorkflowStatus"
+          [datasource]="formPresenter.finalWorkflowStatusDataSource"
+          [showExpr]="formPresenter.finalWorkflowStatusShowExpression"
+          [label]="'Flujo final de estado de trabajo:'"
+          [fields]="formPresenter.finalWorkflowStatusFields"
+          [required]="true"
+        ></ai-auto-complete>
+        <!-- Mensaje de error personalizado fuera del auto-complete -->
+        <mat-error *ngIf="formPresenter.get('finalWorkflowStatus')?.invalid &&
+            (formPresenter.get('finalWorkflowStatus')?.dirty ||
+             formPresenter.get('finalWorkflowStatus')?.touched)">
+          Este campo es obligatorio
+        </mat-error>
+      </div>
+    </div>
+    <br>
+    <div fxLayout="row" fxLayoutGap="100px">
+      <div class="container form-container" style="padding-bottom: 2%; width: 100%">
+        <mat-card style="overflow: auto; min-width: 100%; padding-left: 5px">
+          <mat-card-content>
+            <form class="container form-container">
+              <div fxLayout="row" fxLayoutGap="15px" style="margin-bottom: 15px;">
+                <!-- Columna 1 - Listado de entidades -->
+                <div fxFlex="50%">
+                  <div class="title-with-padB">
+                    <h2 class="title underline" style="margin-bottom: 15px">
+                      Listado de entidades
+                    </h2>
+                  </div>
+                  <br>
+                  <ai-all-legal-person></ai-all-legal-person>
+                </div>
+
+                <!-- Columna 2 - Entidades seleccionadas -->
+                <div fxFlex="50%">
+                  <div class="title-with-padB">
+                    <h2 class="title underline" style="margin-bottom: 15px">
+                      Entidades seleccionadas
+                    </h2>
+                  </div>
+                  <br>
+                  <ai-selected-legal-person></ai-selected-legal-person>
+                </div>
+              </div>
+            </form>
+          </mat-card-content>
+        </mat-card>
+      </div>
+    </div>
+  </form>
+</div>
+
+<div mat-dialog-actions align="end">
+  <button mat-raised-button type="button" class="btn-width" (click)="cancel()">Cancelar</button>
+  <button
+    (click)="accept()"
+    class="left-space btn-width"
+    mat-raised-button
+    type="submit"
+    color="primary"
+    [disabled]="!formPresenter.valid"
+  >
+    Aceptar
+  </button>
+</div>

@@ -1,0 +1,21 @@
+.form-error {
+  position: relative;
+  top: -15px;
+  margin-bottom: -10px;
+  text-wrap: stable;
+  width: 180px;
+}
+
+.w-full {
+  width: 100%;
+}
+
+.error-message {
+  margin-top: 5px;  // Ajusta según tu diseño
+  margin-bottom: 5px;
+  font-size: 15px;
+}
+
+.text-danger {
+  color: #f44336;  // Rojo similar al de Angular Material
+}

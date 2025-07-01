@@ -16,16 +16,19 @@
   >
     <table>
       <tr>
-        <th colspan="3" rowspan="3" class="text-left">MINISTERIO DE LA CONSTRUCIÓN<br>
-          Dirección de Equipos<br>
+        <th colspan="3" rowspan="3" class="text-left">
+          MINISTERIO DE LA CONSTRUCIÓN<br />
+          Dirección de Equipos<br />
           Entidad: {{ equipmentLegalPerson }}
         </th>
-        <th colspan="3" rowspan="3" class="text-center">Catálogo de Maquinaria<br>
-          de la construcción<br>
+        <th colspan="3" rowspan="3" class="text-center">
+          Catálogo de Maquinaria<br />
+          de la construcción<br />
           Parámetros-Técnicos
         </th>
         <th colspan="1" class="text-center">FECHA</th>
-        <th colspan="1" rowspan="3" class="text-left">Página<br><br>
+        <th colspan="1" rowspan="3" class="text-left">
+          Página<br /><br />
           No. 1
         </th>
       </tr>
@@ -34,7 +37,7 @@
       </tr>
       <tr>
         <th colspan="1">
-         {{ formatedCurrentDate }}
+          {{ formatedCurrentDate }}
         </th>
       </tr>
       <tr>
@@ -43,11 +46,17 @@
       <tr>
         <td colspan="4" class="text-left">Código: {{ equipmentCode }}</td>
         <td colspan="2" class="text-left">Tipo: {{ equipmentType }}</td>
-        <td colspan="2" rowspan="3" class="text-left">Ubicación: {{ equipmentLocation }}</td>
+        <td colspan="2" rowspan="3" class="text-left">
+          Ubicación: {{ equipmentLocation }}
+        </td>
       </tr>
       <tr>
-        <td colspan="4" class="text-left">Inventario: {{ equipmentInventary }}</td>
-        <td colspan="2" class="text-left">P.Básico: {{ equipmentFundamental }}</td>
+        <td colspan="4" class="text-left">
+          Inventario: {{ equipmentInventary }}
+        </td>
+        <td colspan="2" class="text-left">
+          P.Básico: {{ equipmentFundamental }}
+        </td>
       </tr>
       <tr>
         <td colspan="4" class="text-left">País: {{ equipmentCountry }}</td>
@@ -55,64 +64,116 @@
       </tr>
       <tr>
         <td colspan="4" class="text-left">Marca: {{ equipmentBrand }}</td>
-        <td colspan="2" class="text-left">Año/Fabricación: {{ equipmentManofacturedYear }}</td>
+        <td colspan="2" class="text-left">
+          Año/Fabricación: {{ equipmentManofacturedYear }}
+        </td>
         <td colspan="2" class="text-left">P.Marcha: {{ equipmentStartUp }}</td>
       </tr>
       <tr>
         <td colspan="4" class="text-left">Modelo: {{ equipmentModel }}</td>
-        <td colspan="2" class="text-left">Valor inicial: {{ equipmentInitialValue }}</td>
-        <td colspan="2" class="text-left">Actual: {{ equipmentCurrentValue }}</td>
+        <td colspan="2" class="text-left">
+          Valor inicial: {{ equipmentInitialValue }}
+        </td>
+        <td colspan="2" class="text-left">
+          Actual: {{ equipmentCurrentValue }}
+        </td>
       </tr>
       <tr>
         <td colspan="4" class="text-left">Matrícula: {{ equipmentTuition }}</td>
-        <td colspan="4" class="text-left">Estado Técnico: {{ equipmentTechnicalState }}</td>
+        <td colspan="4" class="text-left">
+          Estado Técnico: {{ equipmentTechnicalState }}
+        </td>
       </tr>
       <tr>
-        <td colspan="2" class="text-left">Motor-Marca: {{ equipmentEngineBrand }}</td>
-        <td colspan="2" class="text-left">Potencia: {{ equipmentEnginePower }}</td>
-        <td colspan="2" class="text-left">Serie: {{ equipmentEngineSerial }}</td>
+        <td colspan="2" class="text-left">
+          Motor-Marca: {{ equipmentEngineBrand }}
+        </td>
+        <td colspan="2" class="text-left">
+          Potencia: {{ equipmentEnginePower }}
+        </td>
+        <td colspan="2" class="text-left">
+          Serie: {{ equipmentEngineSerial }}
+        </td>
         <td colspan="2" class="text-left">Combustible-Consumo</td>
       </tr>
       <tr>
         <td colspan="8">
-          <mat-form-field style="width: 100%;">
+          <mat-form-field style="width: 100%">
             <mat-label class="required">Inserte Descripción</mat-label>
-            <textarea matInput formControlName = "description" name="description"
-                      appTrimSpacesAllChars [maxlength]="255"
-                      [placeholder]="globalFormInputsMessage.INPUT_FULL"
+            <textarea
+              matInput
+              formControlName="description"
+              name="description"
+              appTrimSpacesAllChars
+              [maxlength]="255"
+              [placeholder]="globalFormInputsMessage.INPUT_FULL"
             ></textarea>
-            <mat-error *ngIf="this.bajaForm.controls['description'].hasError(formValidationErrorNameEnum.REQUIRED)">
-              {{globalFormInputsMessage.INPUT_REQUIERED}}
+            <mat-error
+              *ngIf="
+                this.bajaForm.controls['description'].hasError(
+                  formValidationErrorNameEnum.REQUIRED
+                )
+              "
+            >
+              {{ globalFormInputsMessage.INPUT_REQUIERED }}
             </mat-error>
           </mat-form-field>
         </td>
       </tr>
       <tr>
-        <td colspan="4" class="text-center">Parámetros-Técnicos-Equipo Base:</td>
+        <td colspan="4" class="text-center">
+          Parámetros-Técnicos-Equipo Base:
+        </td>
         <td colspan="4" class="text-center">Parámetros Básicos-Otros:</td>
       </tr>
       <tr>
         <td colspan="4" class="text-left">
-          <mat-form-field style="width: 100%;">
-            <mat-label class="required">Inserte Parámetros-Técnicos-Equipo Base</mat-label>
-            <input matInput type="text" formControlName = "techParams" name="techParams"
-                   appTrimSpacesAllChars [maxlength]="255"
-                   [placeholder]="globalFormInputsMessage.INPUT_FULL"
+          <mat-form-field style="width: 100%">
+            <mat-label class="required"
+              >Inserte Parámetros-Técnicos-Equipo Base</mat-label
+            >
+            <input
+              matInput
+              type="text"
+              formControlName="techParams"
+              name="techParams"
+              appTrimSpacesAllChars
+              [maxlength]="255"
+              [placeholder]="globalFormInputsMessage.INPUT_FULL"
             />
-            <mat-error *ngIf="this.bajaForm.controls['techParams'].hasError(formValidationErrorNameEnum.REQUIRED)">
-              {{globalFormInputsMessage.INPUT_REQUIERED}}
+            <mat-error
+              *ngIf="
+                this.bajaForm.controls['techParams'].hasError(
+                  formValidationErrorNameEnum.REQUIRED
+                )
+              "
+            >
+              {{ globalFormInputsMessage.INPUT_REQUIERED }}
             </mat-error>
           </mat-form-field>
         </td>
         <td colspan="4" class="text-left">
-          <mat-form-field style="width: 100%;">
-            <mat-label class="required">Inserte Parámetros Básicos-Otros</mat-label>
-            <input matInput type="text" formControlName = "otherBasicParams" name="otherBasicParams"
-                   appTrimSpacesAllChars [maxlength]="255"
-                   [placeholder]="globalFormInputsMessage.INPUT_FULL"
+          <mat-form-field style="width: 100%">
+            <mat-label class="required"
+              >Inserte Parámetros Básicos-Otros</mat-label
+            >
+            <input
+              matInput
+              type="text"
+              formControlName="otherBasicParams"
+              name="otherBasicParams"
+              appTrimSpacesAllChars
+              [maxlength]="255"
+              [placeholder]="globalFormInputsMessage.INPUT_FULL"
             />
-            <mat-error *ngIf="this.bajaForm.controls['otherBasicParams'].hasError(formValidationErrorNameEnum.REQUIRED)">
-              {{globalFormInputsMessage.INPUT_REQUIERED}}
+            <mat-error
+              *ngIf="
+                this.bajaForm.controls['otherBasicParams'].hasError(
+                  formValidationErrorNameEnum.REQUIRED
+                )
+              "
+            >
+              {{ globalFormInputsMessage.INPUT_REQUIERED }}
             </mat-error>
           </mat-form-field>
         </td>
@@ -123,20 +184,31 @@
       </tr>
       <tr>
         <td colspan="4" class="text-left">
-          <mat-form-field style="width: 100%;">
-            <mat-label class="required">Inserte Parámetros-Básicos-Aditamentos</mat-label>
-            <input matInput type="text" formControlName = "attBasicParams" name="attBasicParams"
-                   appTrimSpacesAllChars [maxlength]="255"
-                   [placeholder]="globalFormInputsMessage.INPUT_FULL"
+          <mat-form-field style="width: 100%">
+            <mat-label class="required"
+              >Inserte Parámetros-Básicos-Aditamentos</mat-label
+            >
+            <input
+              matInput
+              type="text"
+              formControlName="attBasicParams"
+              name="attBasicParams"
+              appTrimSpacesAllChars
+              [maxlength]="255"
+              [placeholder]="globalFormInputsMessage.INPUT_FULL"
             />
-            <mat-error *ngIf="this.bajaForm.controls['attBasicParams'].hasError(formValidationErrorNameEnum.REQUIRED)">
-              {{globalFormInputsMessage.INPUT_REQUIERED}}
+            <mat-error
+              *ngIf="
+                this.bajaForm.controls['attBasicParams'].hasError(
+                  formValidationErrorNameEnum.REQUIRED
+                )
+              "
+            >
+              {{ globalFormInputsMessage.INPUT_REQUIERED }}
             </mat-error>
           </mat-form-field>
         </td>
-        <td colspan="4" class="text-center">
-          No tiene Imagen
-        </td>
+        <td colspan="4" class="text-center">No tiene Imagen</td>
       </tr>
       <tr>
         <td colspan="3" class="text-center">Confeccionado:</td>
@@ -144,33 +216,53 @@
         <td colspan="2" class="text-center">Fecha Actualización:</td>
       </tr>
       <tr>
-
         <td colspan="3" rowspan="2" class="text-center">
-          <mat-form-field style="width: 100%;">
+          <mat-form-field style="width: 100%">
             <mat-label class="required">Nombre y Apellidos</mat-label>
-            <mat-select formControlName = "madeBy" name="madeBy"
-                        (selectionChange)="onPersonSelected1($event.value)" >
+            <mat-select
+              formControlName="madeBy"
+              name="madeBy"
+              (selectionChange)="onPersonSelected1($event.value)"
+            >
               <mat-option *ngFor="let madeBy of peopleList" [value]="madeBy">
                 {{ madeBy.name }}
               </mat-option>
             </mat-select>
-            <mat-error *ngIf="this.bajaForm.controls['madeBy'].hasError(formValidationErrorNameEnum.REQUIRED)">
-              {{globalFormInputsMessage.INPUT_REQUIERED}}
+            <mat-error
+              *ngIf="
+                this.bajaForm.controls['madeBy'].hasError(
+                  formValidationErrorNameEnum.REQUIRED
+                )
+              "
+            >
+              {{ globalFormInputsMessage.INPUT_REQUIERED }}
             </mat-error>
           </mat-form-field>
         </td>
 
         <td colspan="3" rowspan="2" class="text-center">
-          <mat-form-field style="width: 100%;">
+          <mat-form-field style="width: 100%">
             <mat-label class="required">Nombre y Apellidos</mat-label>
-            <mat-select formControlName = "approvedBy" name="approvedBy"
-                        (selectionChange)="onPersonSelected2($event.value)">
-              <mat-option *ngFor="let approvedBy of peopleList" [value]="approvedBy">
+            <mat-select
+              formControlName="approvedBy"
+              name="approvedBy"
+              (selectionChange)="onPersonSelected2($event.value)"
+            >
+              <mat-option
+                *ngFor="let approvedBy of peopleList"
+                [value]="approvedBy"
+              >
                 {{ approvedBy.name }}
               </mat-option>
             </mat-select>
-            <mat-error *ngIf="this.bajaForm.controls['approvedBy'].hasError(formValidationErrorNameEnum.REQUIRED)">
-              {{globalFormInputsMessage.INPUT_REQUIERED}}
+            <mat-error
+              *ngIf="
+                this.bajaForm.controls['approvedBy'].hasError(
+                  formValidationErrorNameEnum.REQUIRED
+                )
+              "
+            >
+              {{ globalFormInputsMessage.INPUT_REQUIERED }}
             </mat-error>
           </mat-form-field>
         </td>
@@ -179,15 +271,29 @@
       </tr>
       <tr>
         <th colspan="2">
-          <mat-form-field style="width: 100%;">
-            <input matInput class="text-center" [matDatepicker]="picker2"
-                   formControlName = "updatedDate" name="updatedDate" readonly
-                   [placeholder]="globalFormInputsMessage.INPUT_DATE"
-            >
-            <mat-datepicker-toggle matSuffix [for]="picker2"></mat-datepicker-toggle>
+          <mat-form-field style="width: 100%">
+            <input
+              matInput
+              class="text-center"
+              [matDatepicker]="picker2"
+              formControlName="updatedDate"
+              name="updatedDate"
+              readonly
+              [placeholder]="globalFormInputsMessage.INPUT_DATE"
+            />
+            <mat-datepicker-toggle
+              matSuffix
+              [for]="picker2"
+            ></mat-datepicker-toggle>
             <mat-datepicker #picker2></mat-datepicker>
-            <mat-error *ngIf="this.bajaForm.controls['updatedDate'].hasError(formValidationErrorNameEnum.REQUIRED)">
-              {{globalFormInputsMessage.INPUT_REQUIERED}}
+            <mat-error
+              *ngIf="
+                this.bajaForm.controls['updatedDate'].hasError(
+                  formValidationErrorNameEnum.REQUIRED
+                )
+              "
+            >
+              {{ globalFormInputsMessage.INPUT_REQUIERED }}
             </mat-error>
           </mat-form-field>
         </th>
@@ -197,17 +303,17 @@
         <td colspan="5" class="text-left">Cargo: {{ selectedPosition2 }}</td>
       </tr>
       <tr>
-        <td colspan="3" class="text-left">Firma y Cuño: </td>
-        <td colspan="5" class="text-left">Firma y Cuño: </td>
+        <td colspan="3" class="text-left">Firma y Cuño:</td>
+        <td colspan="5" class="text-left">Firma y Cuño:</td>
       </tr>
     </table>
 
     <table>
       <tr>
         <td colspan="4" class="notb">
-          <mat-form-field style="width: 100%;">
+          <mat-form-field style="width: 100%">
             <mat-label class="required">Resolución No.</mat-label>
-            <input matInput type="number"/>
+            <input matInput type="number" />
           </mat-form-field>
         </td>
       </tr>
@@ -217,9 +323,15 @@
         </td>
       </tr>
       <tr>
-        <td colspan="1" class="notb text-left">EMPRESA: {{ equipmentLegalPerson }}</td>
-        <td colspan="1" class="notb text-left">CÓDIGO: {{ equipmentLegalPersonCode }}</td>
-        <td colspan="2" class="notb text-left">PROVINCIA: {{ equipmentLocation }}</td>
+        <td colspan="1" class="notb text-left">
+          EMPRESA: {{ equipmentLegalPerson }}
+        </td>
+        <td colspan="1" class="notb text-left">
+          CÓDIGO: {{ equipmentLegalPersonCode }}
+        </td>
+        <td colspan="2" class="notb text-left">
+          PROVINCIA: {{ equipmentLocation }}
+        </td>
       </tr>
 
       <tr>
@@ -234,56 +346,110 @@
         <td colspan="1" class="notb text-left">MODELO: {{ equipmentModel }}</td>
       </tr>
       <tr>
-        <td colspan="1" class="notb text-left">SERIE: {{ equipmentSNumber }}</td>
-        <td colspan="1" class="notb text-left">AÑO DE FABRICACIÓN: {{ equipmentManofacturedYear }}</td>
-        <td colspan="2" class="notb text-left">CHAPA DE CIRCULACIÓN: {{ equipmentTuition }}</td>
+        <td colspan="1" class="notb text-left">
+          SERIE: {{ equipmentSNumber }}
+        </td>
+        <td colspan="1" class="notb text-left">
+          AÑO DE FABRICACIÓN: {{ equipmentManofacturedYear }}
+        </td>
+        <td colspan="2" class="notb text-left">
+          CHAPA DE CIRCULACIÓN: {{ equipmentTuition }}
+        </td>
       </tr>
       <tr>
         <td colspan="1" class="notb text-left">SIGLA ALFABÉTICA:</td>
-        <td colspan="3" class="notb text-left">No. INVENTARIO: {{ equipmentInventary }}</td>
+        <td colspan="3" class="notb text-left">
+          No. INVENTARIO: {{ equipmentInventary }}
+        </td>
       </tr>
       <tr>
-        <td colspan="1" class="notb text-left">PRECIO INICIAL: {{ equipmentInitialValue }}</td>
+        <td colspan="1" class="notb text-left">
+          PRECIO INICIAL: {{ equipmentInitialValue }}
+        </td>
         <td colspan="3" class="notb text-left">VALOR RESIDUAL:</td>
       </tr>
       <tr>
         <td colspan="4" class="notb text-left">
-          <mat-form-field style="width: 100%;">
-            <mat-label class="required">CANTIDAD REP. GRALES EFECTUADAS:</mat-label>
-            <input matInput type="text" formControlName="repairsNumber" name="repairsNumber"
-                   appOnlyIntegerNumber [maxlength]="10"
-                   [placeholder]="globalFormInputsMessage.INPUT_YEAR"/>
-            <mat-error *ngIf="this.bajaForm.controls['repairsNumber'].hasError(formValidationErrorNameEnum.REQUIRED)">
-              {{globalFormInputsMessage.INPUT_REQUIERED}}
+          <mat-form-field style="width: 100%">
+            <mat-label class="required"
+              >CANTIDAD REP. GRALES EFECTUADAS:</mat-label
+            >
+            <input
+              matInput
+              type="text"
+              formControlName="repairsNumber"
+              name="repairsNumber"
+              appOnlyIntegerNumber
+              [maxlength]="10"
+              [placeholder]="globalFormInputsMessage.INPUT_YEAR"
+            />
+            <mat-error
+              *ngIf="
+                this.bajaForm.controls['repairsNumber'].hasError(
+                  formValidationErrorNameEnum.REQUIRED
+                )
+              "
+            >
+              {{ globalFormInputsMessage.INPUT_REQUIERED }}
             </mat-error>
           </mat-form-field>
-
         </td>
       </tr>
       <tr>
-        <td colspan="4" class="notb text-left">
-          FECHA DE PARALIZACIÓN:
-          <mat-form-field style="width: 100%;">
-            <input matInput class="text-center" [matDatepicker]="picker3"
-                   formControlName = "stoppageDate" name="stoppageDate"  readonly
-                   [placeholder]="globalFormInputsMessage.INPUT_DATE">
-            <mat-datepicker-toggle matSuffix [for]="picker3"></mat-datepicker-toggle>
+        <td colspan="4" class="notb text-left" >
+          <mat-form-field  style="width: 100%">
+            <mat-label class="required"
+              > FECHA DE PARALIZACIÓN:</mat-label
+            >
+            <input
+              matInput
+              class="text-center"
+              [matDatepicker]="picker3"
+              formControlName="stoppageDate"
+              name="stoppageDate"
+              readonly
+              [placeholder]="globalFormInputsMessage.INPUT_DATE"
+            />
+            <mat-datepicker-toggle
+              matSuffix
+              [for]="picker3"
+            ></mat-datepicker-toggle>
             <mat-datepicker #picker3></mat-datepicker>
-            <mat-error *ngIf="this.bajaForm.controls['stoppageDate'].hasError(formValidationErrorNameEnum.REQUIRED)">
-              {{globalFormInputsMessage.INPUT_REQUIERED}}
+            <mat-error
+              *ngIf="
+                this.bajaForm.controls['stoppageDate'].hasError(
+                  formValidationErrorNameEnum.REQUIRED
+                )
+              "
+            >
+              {{ globalFormInputsMessage.INPUT_REQUIERED }}
             </mat-error>
           </mat-form-field>
         </td>
       </tr>
       <tr>
         <td colspan="4" class="notb text-left">
-          <mat-form-field style="width: 100%;">
-            <mat-label class="required">COSTO ESTIMADO DE LA REPARACIÓN</mat-label>
-            <input matInput type="text" formControlName = "estimatedRepairCost" name="estimatedRepairCost"
-                   appOnlyDecimalNumber [maxlength]="10"
-                   [placeholder]="globalFormInputsMessage.INPUT_YEAR"/>
-            <mat-error *ngIf="this.bajaForm.controls['estimatedRepairCost'].hasError(formValidationErrorNameEnum.REQUIRED)">
-              {{globalFormInputsMessage.INPUT_REQUIERED}}
+          <mat-form-field style="width: 100%">
+            <mat-label class="required"
+              >COSTO ESTIMADO DE LA REPARACIÓN</mat-label
+            >
+            <input
+              matInput
+              type="text"
+              formControlName="estimatedRepairCost"
+              name="estimatedRepairCost"
+              appOnlyDecimalNumber
+              [maxlength]="10"
+              [placeholder]="globalFormInputsMessage.INPUT_YEAR"
+            />
+            <mat-error
+              *ngIf="
+                this.bajaForm.controls['estimatedRepairCost'].hasError(
+                  formValidationErrorNameEnum.REQUIRED
+                )
+              "
+            >
+              {{ globalFormInputsMessage.INPUT_REQUIERED }}
             </mat-error>
           </mat-form-field>
         </td>
@@ -291,13 +457,25 @@
       <tr>
         <td colspan="4" class="notb text-left">
           EVALUACIÓN TÉCNICA:
-          <mat-form-field style="width: 100%;">
+          <mat-form-field style="width: 100%">
             <mat-label class="required">Descripción</mat-label>
-            <input matInput type="text" formControlName = "techEvaluation" name="techEvaluation"
-                   appTrimSpacesAllChars [maxlength]="255"
-                   [placeholder]="globalFormInputsMessage.INPUT_FULL"/>
-            <mat-error *ngIf="this.bajaForm.controls['techEvaluation'].hasError(formValidationErrorNameEnum.REQUIRED)">
-              {{globalFormInputsMessage.INPUT_REQUIERED}}
+            <input
+              matInput
+              type="text"
+              formControlName="techEvaluation"
+              name="techEvaluation"
+              appTrimSpacesAllChars
+              [maxlength]="255"
+              [placeholder]="globalFormInputsMessage.INPUT_FULL"
+            />
+            <mat-error
+              *ngIf="
+                this.bajaForm.controls['techEvaluation'].hasError(
+                  formValidationErrorNameEnum.REQUIRED
+                )
+              "
+            >
+              {{ globalFormInputsMessage.INPUT_REQUIERED }}
             </mat-error>
           </mat-form-field>
         </td>
@@ -305,13 +483,25 @@
       <tr>
         <td colspan="4" class="notb text-left">
           EVALUACIÓN ECONÓMICA:
-          <mat-form-field style="width: 100%;">
+          <mat-form-field style="width: 100%">
             <mat-label class="required">Descripción</mat-label>
-            <input matInput type="text" formControlName = "economicEvaluation" name="economicEvaluation"
-                   appTrimSpacesAllChars [maxlength]="255"
-                   [placeholder]="globalFormInputsMessage.INPUT_FULL"/>
-            <mat-error *ngIf="this.bajaForm.controls['economicEvaluation'].hasError(formValidationErrorNameEnum.REQUIRED)">
-              {{globalFormInputsMessage.INPUT_REQUIERED}}
+            <input
+              matInput
+              type="text"
+              formControlName="economicEvaluation"
+              name="economicEvaluation"
+              appTrimSpacesAllChars
+              [maxlength]="255"
+              [placeholder]="globalFormInputsMessage.INPUT_FULL"
+            />
+            <mat-error
+              *ngIf="
+                this.bajaForm.controls['economicEvaluation'].hasError(
+                  formValidationErrorNameEnum.REQUIRED
+                )
+              "
+            >
+              {{ globalFormInputsMessage.INPUT_REQUIERED }}
             </mat-error>
           </mat-form-field>
         </td>
@@ -319,13 +509,25 @@
       <tr>
         <td colspan="4" class="notb text-left">
           <u>CONCLUSIONES DE LA COMISIÓN:</u>
-          <mat-form-field style="width: 100%;">
+          <mat-form-field style="width: 100%">
             <mat-label class="required">Descripción</mat-label>
-            <input matInput type="text" formControlName = "commissionConclusions" name="commissionConclusions"
-                   appTrimSpacesAllChars [maxlength]="255"
-                   [placeholder]="globalFormInputsMessage.INPUT_FULL"/>
-            <mat-error *ngIf="this.bajaForm.controls['commissionConclusions'].hasError(formValidationErrorNameEnum.REQUIRED)">
-              {{globalFormInputsMessage.INPUT_REQUIERED}}
+            <input
+              matInput
+              type="text"
+              formControlName="commissionConclusions"
+              name="commissionConclusions"
+              appTrimSpacesAllChars
+              [maxlength]="255"
+              [placeholder]="globalFormInputsMessage.INPUT_FULL"
+            />
+            <mat-error
+              *ngIf="
+                this.bajaForm.controls['commissionConclusions'].hasError(
+                  formValidationErrorNameEnum.REQUIRED
+                )
+              "
+            >
+              {{ globalFormInputsMessage.INPUT_REQUIERED }}
             </mat-error>
           </mat-form-field>
         </td>
@@ -333,13 +535,25 @@
       <tr>
         <td colspan="4" class="notb text-left">
           DESTINO:
-          <mat-form-field style="width: 100%;">
+          <mat-form-field style="width: 100%">
             <mat-label class="required">Destino</mat-label>
-            <input matInput type="text" formControlName = "destination" name="destination"
-                   appTrimSpacesAllChars [maxlength]="255"
-                   [placeholder]="globalFormInputsMessage.INPUT_FULL"/>
-            <mat-error *ngIf="this.bajaForm.controls['destination'].hasError(formValidationErrorNameEnum.REQUIRED)">
-              {{globalFormInputsMessage.INPUT_REQUIERED}}
+            <input
+              matInput
+              type="text"
+              formControlName="destination"
+              name="destination"
+              appTrimSpacesAllChars
+              [maxlength]="255"
+              [placeholder]="globalFormInputsMessage.INPUT_FULL"
+            />
+            <mat-error
+              *ngIf="
+                this.bajaForm.controls['destination'].hasError(
+                  formValidationErrorNameEnum.REQUIRED
+                )
+              "
+            >
+              {{ globalFormInputsMessage.INPUT_REQUIERED }}
             </mat-error>
           </mat-form-field>
         </td>
@@ -348,30 +562,59 @@
         <td colspan="4" class="notb text-left">NIVEL DE APROBACIÓN:</td>
       </tr>
       <tr>
-        <td colspan="4" class="notb text-left">PRESIDENTE COMISIÓN EMPRESARIAL:</td>
+        <td colspan="4" class="notb text-left">
+          PRESIDENTE COMISIÓN EMPRESARIAL:
+        </td>
       </tr>
       <tr>
         <td colspan="2" class="notb text-left">
-          <mat-form-field style="width: 100%;">
+          <mat-form-field style="width: 100%">
             <mat-label class="required">Nombre</mat-label>
-            <input matInput type="text" formControlName = "commissionPresident" name = "commissionPresident"
-                   appInputOnlyLettersWithMidSpace [maxlength]="100"
-                   [placeholder]="globalFormInputsMessage.INPUT_LAE" />
-            <mat-error *ngIf="this.bajaForm.controls['commissionPresident'].hasError(formValidationErrorNameEnum.REQUIRED)">
-              {{globalFormInputsMessage.INPUT_REQUIERED}}
+            <input
+              matInput
+              type="text"
+              formControlName="commissionPresident"
+              name="commissionPresident"
+              appInputOnlyLettersWithMidSpace
+              [maxlength]="100"
+              [placeholder]="globalFormInputsMessage.INPUT_LAE"
+            />
+            <mat-error
+              *ngIf="
+                this.bajaForm.controls['commissionPresident'].hasError(
+                  formValidationErrorNameEnum.REQUIRED
+                )
+              "
+            >
+              {{ globalFormInputsMessage.INPUT_REQUIERED }}
             </mat-error>
           </mat-form-field>
         </td>
         <td colspan="2" class="notb text-left">
-          <mat-form-field style="width: 100%;">
+          <mat-form-field style="width: 100%">
             <mat-label>Fecha</mat-label>
-            <input matInput class="text-center" [matDatepicker]="picker4"
-                   formControlName = "commissionPresidentDate" name="commissionPresidentDate"  readonly
-                   [placeholder]="globalFormInputsMessage.INPUT_DATE">
-            <mat-datepicker-toggle matSuffix [for]="picker4"></mat-datepicker-toggle>
+            <input
+              matInput
+              class="text-center"
+              [matDatepicker]="picker4"
+              formControlName="commissionPresidentDate"
+              name="commissionPresidentDate"
+              readonly
+              [placeholder]="globalFormInputsMessage.INPUT_DATE"
+            />
+            <mat-datepicker-toggle
+              matSuffix
+              [for]="picker4"
+            ></mat-datepicker-toggle>
             <mat-datepicker #picker4></mat-datepicker>
-            <mat-error *ngIf="this.bajaForm.controls['commissionPresidentDate'].hasError(formValidationErrorNameEnum.REQUIRED)">
-              {{globalFormInputsMessage.INPUT_REQUIERED}}
+            <mat-error
+              *ngIf="
+                this.bajaForm.controls['commissionPresidentDate'].hasError(
+                  formValidationErrorNameEnum.REQUIRED
+                )
+              "
+            >
+              {{ globalFormInputsMessage.INPUT_REQUIERED }}
             </mat-error>
           </mat-form-field>
         </td>
@@ -381,26 +624,53 @@
       </tr>
       <tr>
         <td colspan="2" class="notb text-left">
-          <mat-form-field style="width: 100%;">
+          <mat-form-field style="width: 100%">
             <mat-label class="required">Nombre</mat-label>
-            <input matInput type="text" formControlName = "generalDirector" name="generalDirector"
-                   appInputOnlyLettersWithMidSpace [maxlength]="100"
-                   [placeholder]="globalFormInputsMessage.INPUT_LAE" />
-            <mat-error *ngIf="this.bajaForm.controls['generalDirector'].hasError(formValidationErrorNameEnum.REQUIRED)">
-              {{globalFormInputsMessage.INPUT_REQUIERED}}
+            <input
+              matInput
+              type="text"
+              formControlName="generalDirector"
+              name="generalDirector"
+              appInputOnlyLettersWithMidSpace
+              [maxlength]="100"
+              [placeholder]="globalFormInputsMessage.INPUT_LAE"
+            />
+            <mat-error
+              *ngIf="
+                this.bajaForm.controls['generalDirector'].hasError(
+                  formValidationErrorNameEnum.REQUIRED
+                )
+              "
+            >
+              {{ globalFormInputsMessage.INPUT_REQUIERED }}
             </mat-error>
           </mat-form-field>
         </td>
         <td colspan="2" class="notb text-left">
-          <mat-form-field style="width: 100%;">
+          <mat-form-field style="width: 100%">
             <mat-label>Fecha</mat-label>
-            <input matInput class="text-center" [matDatepicker]="picker5"
-                   formControlName = "generalDirectorDate" name="generalDirectorDate" readonly
-                   [placeholder]="globalFormInputsMessage.INPUT_DATE">
-            <mat-datepicker-toggle matSuffix [for]="picker5"></mat-datepicker-toggle>
+            <input
+              matInput
+              class="text-center"
+              [matDatepicker]="picker5"
+              formControlName="generalDirectorDate"
+              name="generalDirectorDate"
+              readonly
+              [placeholder]="globalFormInputsMessage.INPUT_DATE"
+            />
+            <mat-datepicker-toggle
+              matSuffix
+              [for]="picker5"
+            ></mat-datepicker-toggle>
             <mat-datepicker #picker5></mat-datepicker>
-            <mat-error *ngIf="this.bajaForm.controls['generalDirectorDate'].hasError(formValidationErrorNameEnum.REQUIRED)">
-              {{globalFormInputsMessage.INPUT_REQUIERED}}
+            <mat-error
+              *ngIf="
+                this.bajaForm.controls['generalDirectorDate'].hasError(
+                  formValidationErrorNameEnum.REQUIRED
+                )
+              "
+            >
+              {{ globalFormInputsMessage.INPUT_REQUIERED }}
             </mat-error>
           </mat-form-field>
         </td>
@@ -410,26 +680,53 @@
       </tr>
       <tr>
         <td colspan="2" class="notb text-left">
-          <mat-form-field style="width: 100%;">
+          <mat-form-field style="width: 100%">
             <mat-label class="required">Nombre</mat-label>
-            <input matInput type="text" formControlName = "economicDirector" name="economicDirector"
-                   appInputOnlyLettersWithMidSpace [maxlength]="100"
-                   [placeholder]="globalFormInputsMessage.INPUT_LAE" />
-            <mat-error *ngIf="this.bajaForm.controls['economicDirector'].hasError(formValidationErrorNameEnum.REQUIRED)">
-              {{globalFormInputsMessage.INPUT_REQUIERED}}
+            <input
+              matInput
+              type="text"
+              formControlName="economicDirector"
+              name="economicDirector"
+              appInputOnlyLettersWithMidSpace
+              [maxlength]="100"
+              [placeholder]="globalFormInputsMessage.INPUT_LAE"
+            />
+            <mat-error
+              *ngIf="
+                this.bajaForm.controls['economicDirector'].hasError(
+                  formValidationErrorNameEnum.REQUIRED
+                )
+              "
+            >
+              {{ globalFormInputsMessage.INPUT_REQUIERED }}
             </mat-error>
           </mat-form-field>
         </td>
         <td colspan="2" class="notb text-left">
-          <mat-form-field style="width: 100%;">
+          <mat-form-field style="width: 100%">
             <mat-label>Fecha</mat-label>
-            <input matInput class="text-center" [matDatepicker]="picker6"
-                   formControlName = "economicDirectorDate" name="economicDirectorDate" readonly
-                   [placeholder]="globalFormInputsMessage.INPUT_DATE">
-            <mat-datepicker-toggle matSuffix [for]="picker6"></mat-datepicker-toggle>
+            <input
+              matInput
+              class="text-center"
+              [matDatepicker]="picker6"
+              formControlName="economicDirectorDate"
+              name="economicDirectorDate"
+              readonly
+              [placeholder]="globalFormInputsMessage.INPUT_DATE"
+            />
+            <mat-datepicker-toggle
+              matSuffix
+              [for]="picker6"
+            ></mat-datepicker-toggle>
             <mat-datepicker #picker6></mat-datepicker>
-            <mat-error *ngIf="this.bajaForm.controls['economicDirectorDate'].hasError(formValidationErrorNameEnum.REQUIRED)">
-              {{globalFormInputsMessage.INPUT_REQUIERED}}
+            <mat-error
+              *ngIf="
+                this.bajaForm.controls['economicDirectorDate'].hasError(
+                  formValidationErrorNameEnum.REQUIRED
+                )
+              "
+            >
+              {{ globalFormInputsMessage.INPUT_REQUIERED }}
             </mat-error>
           </mat-form-field>
         </td>
@@ -439,26 +736,53 @@
       </tr>
       <tr>
         <td colspan="2" class="notb text-left">
-          <mat-form-field style="width: 100%;">
+          <mat-form-field style="width: 100%">
             <mat-label class="required">Nombre</mat-label>
-            <input matInput type="text" formControlName = "equipmentDirector" name="equipmentDirector"
-                   appInputOnlyLettersWithMidSpace [maxlength]="100"
-                   [placeholder]="globalFormInputsMessage.INPUT_LAE" />
-            <mat-error *ngIf="this.bajaForm.controls['equipmentDirector'].hasError(formValidationErrorNameEnum.REQUIRED)">
-              {{globalFormInputsMessage.INPUT_REQUIERED}}
+            <input
+              matInput
+              type="text"
+              formControlName="equipmentDirector"
+              name="equipmentDirector"
+              appInputOnlyLettersWithMidSpace
+              [maxlength]="100"
+              [placeholder]="globalFormInputsMessage.INPUT_LAE"
+            />
+            <mat-error
+              *ngIf="
+                this.bajaForm.controls['equipmentDirector'].hasError(
+                  formValidationErrorNameEnum.REQUIRED
+                )
+              "
+            >
+              {{ globalFormInputsMessage.INPUT_REQUIERED }}
             </mat-error>
           </mat-form-field>
         </td>
         <td colspan="2" class="notb text-left">
-          <mat-form-field style="width: 100%;">
+          <mat-form-field style="width: 100%">
             <mat-label>Fecha</mat-label>
-            <input matInput class="text-center" [matDatepicker]="picker7"
-                   formControlName = "equipmentDirectorDate" name="equipmentDirectorDate" readonly
-                   [placeholder]="globalFormInputsMessage.INPUT_DATE">
-            <mat-datepicker-toggle matSuffix [for]="picker7"></mat-datepicker-toggle>
+            <input
+              matInput
+              class="text-center"
+              [matDatepicker]="picker7"
+              formControlName="equipmentDirectorDate"
+              name="equipmentDirectorDate"
+              readonly
+              [placeholder]="globalFormInputsMessage.INPUT_DATE"
+            />
+            <mat-datepicker-toggle
+              matSuffix
+              [for]="picker7"
+            ></mat-datepicker-toggle>
             <mat-datepicker #picker7></mat-datepicker>
-            <mat-error *ngIf="this.bajaForm.controls['equipmentDirectorDate'].hasError(formValidationErrorNameEnum.REQUIRED)">
-              {{globalFormInputsMessage.INPUT_REQUIERED}}
+            <mat-error
+              *ngIf="
+                this.bajaForm.controls['equipmentDirectorDate'].hasError(
+                  formValidationErrorNameEnum.REQUIRED
+                )
+              "
+            >
+              {{ globalFormInputsMessage.INPUT_REQUIERED }}
             </mat-error>
           </mat-form-field>
         </td>
@@ -468,26 +792,53 @@
       </tr>
       <tr>
         <td colspan="2" class="notb text-left">
-          <mat-form-field style="width: 100%;">
+          <mat-form-field style="width: 100%">
             <mat-label class="required">Nombre</mat-label>
-            <input matInput type="text" formControlName = "reparationEntityDirector" name="reparationEntityDirector"
-                   appInputOnlyLettersWithMidSpace [maxlength]="100"
-                   [placeholder]="globalFormInputsMessage.INPUT_LAE" />
-            <mat-error *ngIf="this.bajaForm.controls['reparationEntityDirector'].hasError(formValidationErrorNameEnum.REQUIRED)">
-              {{globalFormInputsMessage.INPUT_REQUIERED}}
+            <input
+              matInput
+              type="text"
+              formControlName="reparationEntityDirector"
+              name="reparationEntityDirector"
+              appInputOnlyLettersWithMidSpace
+              [maxlength]="100"
+              [placeholder]="globalFormInputsMessage.INPUT_LAE"
+            />
+            <mat-error
+              *ngIf="
+                this.bajaForm.controls['reparationEntityDirector'].hasError(
+                  formValidationErrorNameEnum.REQUIRED
+                )
+              "
+            >
+              {{ globalFormInputsMessage.INPUT_REQUIERED }}
             </mat-error>
           </mat-form-field>
         </td>
         <td colspan="2" class="notb text-left">
-          <mat-form-field style="width: 100%;">
+          <mat-form-field style="width: 100%">
             <mat-label>Fecha</mat-label>
-            <input matInput class="text-center" [matDatepicker]="picker8"
-                   formControlName = "reparationEntityDirectorDate" name="reparationEntityDirectorDate" readonly
-                   [placeholder]="globalFormInputsMessage.INPUT_DATE">
-            <mat-datepicker-toggle matSuffix [for]="picker8"></mat-datepicker-toggle>
+            <input
+              matInput
+              class="text-center"
+              [matDatepicker]="picker8"
+              formControlName="reparationEntityDirectorDate"
+              name="reparationEntityDirectorDate"
+              readonly
+              [placeholder]="globalFormInputsMessage.INPUT_DATE"
+            />
+            <mat-datepicker-toggle
+              matSuffix
+              [for]="picker8"
+            ></mat-datepicker-toggle>
             <mat-datepicker #picker8></mat-datepicker>
-            <mat-error *ngIf="this.bajaForm.controls['reparationEntityDirectorDate'].hasError(formValidationErrorNameEnum.REQUIRED)">
-              {{globalFormInputsMessage.INPUT_REQUIERED}}
+            <mat-error
+              *ngIf="
+                this.bajaForm.controls['reparationEntityDirectorDate'].hasError(
+                  formValidationErrorNameEnum.REQUIRED
+                )
+              "
+            >
+              {{ globalFormInputsMessage.INPUT_REQUIERED }}
             </mat-error>
           </mat-form-field>
         </td>
@@ -496,7 +847,9 @@
 
     <table>
       <tr>
-        <td colspan="12" class="notb text-left"><u>ESTADO TÉCNICO DEL EQUIPO:</u></td>
+        <td colspan="12" class="notb text-left">
+          <u>ESTADO TÉCNICO DEL EQUIPO:</u>
+        </td>
       </tr>
       <tr>
         <td colspan="3" class="notb text-left">COMPONENTE</td>
@@ -511,19 +864,16 @@
       <tr>
         <td colspan="3" class="notb text-left">CABINA O CASETA</td>
         <td colspan="6" class="notb">
-          <mat-radio-group >
+          <mat-radio-group>
             <mat-radio-button value="1" class="radioSpace1"></mat-radio-button>
 
             <mat-radio-button value="2" class="radioSpace2"></mat-radio-button>
-
 
             <mat-radio-button value="3" class="radioSpace1"></mat-radio-button>
 
             <mat-radio-button value="4" class="radioSpace3"></mat-radio-button>
 
-
             <mat-radio-button value="5" class="radioSpace4"></mat-radio-button>
-
 
             <mat-radio-button value="6"></mat-radio-button>
           </mat-radio-group>
@@ -538,14 +888,11 @@
 
             <mat-radio-button value="2" class="radioSpace2"></mat-radio-button>
 
-
             <mat-radio-button value="3" class="radioSpace1"></mat-radio-button>
 
             <mat-radio-button value="4" class="radioSpace3"></mat-radio-button>
 
-
             <mat-radio-button value="5" class="radioSpace4"></mat-radio-button>
-
 
             <mat-radio-button value="6"></mat-radio-button>
           </mat-radio-group>
@@ -560,14 +907,11 @@
 
             <mat-radio-button value="2" class="radioSpace2"></mat-radio-button>
 
-
             <mat-radio-button value="3" class="radioSpace1"></mat-radio-button>
 
             <mat-radio-button value="4" class="radioSpace3"></mat-radio-button>
 
-
             <mat-radio-button value="5" class="radioSpace4"></mat-radio-button>
-
 
             <mat-radio-button value="6"></mat-radio-button>
           </mat-radio-group>
@@ -582,14 +926,11 @@
 
             <mat-radio-button value="2" class="radioSpace2"></mat-radio-button>
 
-
             <mat-radio-button value="3" class="radioSpace1"></mat-radio-button>
 
             <mat-radio-button value="4" class="radioSpace3"></mat-radio-button>
 
-
             <mat-radio-button value="5" class="radioSpace4"></mat-radio-button>
-
 
             <mat-radio-button value="6"></mat-radio-button>
           </mat-radio-group>
@@ -604,14 +945,11 @@
 
             <mat-radio-button value="2" class="radioSpace2"></mat-radio-button>
 
-
             <mat-radio-button value="3" class="radioSpace1"></mat-radio-button>
 
             <mat-radio-button value="4" class="radioSpace3"></mat-radio-button>
 
-
             <mat-radio-button value="5" class="radioSpace4"></mat-radio-button>
-
 
             <mat-radio-button value="6"></mat-radio-button>
           </mat-radio-group>
@@ -626,14 +964,11 @@
 
             <mat-radio-button value="2" class="radioSpace2"></mat-radio-button>
 
-
             <mat-radio-button value="3" class="radioSpace1"></mat-radio-button>
 
             <mat-radio-button value="4" class="radioSpace3"></mat-radio-button>
 
-
             <mat-radio-button value="5" class="radioSpace4"></mat-radio-button>
-
 
             <mat-radio-button value="6"></mat-radio-button>
           </mat-radio-group>
@@ -648,14 +983,11 @@
 
             <mat-radio-button value="2" class="radioSpace2"></mat-radio-button>
 
-
             <mat-radio-button value="3" class="radioSpace1"></mat-radio-button>
 
             <mat-radio-button value="4" class="radioSpace3"></mat-radio-button>
 
-
             <mat-radio-button value="5" class="radioSpace4"></mat-radio-button>
-
 
             <mat-radio-button value="6"></mat-radio-button>
           </mat-radio-group>
@@ -670,14 +1002,11 @@
 
             <mat-radio-button value="2" class="radioSpace2"></mat-radio-button>
 
-
             <mat-radio-button value="3" class="radioSpace1"></mat-radio-button>
 
             <mat-radio-button value="4" class="radioSpace3"></mat-radio-button>
 
-
             <mat-radio-button value="5" class="radioSpace4"></mat-radio-button>
-
 
             <mat-radio-button value="6"></mat-radio-button>
           </mat-radio-group>
@@ -692,14 +1021,11 @@
 
             <mat-radio-button value="2" class="radioSpace2"></mat-radio-button>
 
-
             <mat-radio-button value="3" class="radioSpace1"></mat-radio-button>
 
             <mat-radio-button value="4" class="radioSpace3"></mat-radio-button>
 
-
             <mat-radio-button value="5" class="radioSpace4"></mat-radio-button>
-
 
             <mat-radio-button value="6"></mat-radio-button>
           </mat-radio-group>
@@ -714,14 +1040,11 @@
 
             <mat-radio-button value="2" class="radioSpace2"></mat-radio-button>
 
-
             <mat-radio-button value="3" class="radioSpace1"></mat-radio-button>
 
             <mat-radio-button value="4" class="radioSpace3"></mat-radio-button>
 
-
             <mat-radio-button value="5" class="radioSpace4"></mat-radio-button>
-
 
             <mat-radio-button value="6"></mat-radio-button>
           </mat-radio-group>
@@ -736,14 +1059,11 @@
 
             <mat-radio-button value="2" class="radioSpace2"></mat-radio-button>
 
-
             <mat-radio-button value="3" class="radioSpace1"></mat-radio-button>
 
             <mat-radio-button value="4" class="radioSpace3"></mat-radio-button>
 
-
             <mat-radio-button value="5" class="radioSpace4"></mat-radio-button>
-
 
             <mat-radio-button value="6"></mat-radio-button>
           </mat-radio-group>
@@ -758,14 +1078,11 @@
 
             <mat-radio-button value="2" class="radioSpace2"></mat-radio-button>
 
-
             <mat-radio-button value="3" class="radioSpace1"></mat-radio-button>
 
             <mat-radio-button value="4" class="radioSpace3"></mat-radio-button>
 
-
             <mat-radio-button value="5" class="radioSpace4"></mat-radio-button>
-
 
             <mat-radio-button value="6"></mat-radio-button>
           </mat-radio-group>
@@ -780,14 +1097,11 @@
 
             <mat-radio-button value="2" class="radioSpace2"></mat-radio-button>
 
-
             <mat-radio-button value="3" class="radioSpace1"></mat-radio-button>
 
             <mat-radio-button value="4" class="radioSpace3"></mat-radio-button>
 
-
             <mat-radio-button value="5" class="radioSpace4"></mat-radio-button>
-
 
             <mat-radio-button value="6"></mat-radio-button>
           </mat-radio-group>
@@ -802,14 +1116,11 @@
 
             <mat-radio-button value="2" class="radioSpace2"></mat-radio-button>
 
-
             <mat-radio-button value="3" class="radioSpace1"></mat-radio-button>
 
             <mat-radio-button value="4" class="radioSpace3"></mat-radio-button>
 
-
             <mat-radio-button value="5" class="radioSpace4"></mat-radio-button>
-
 
             <mat-radio-button value="6"></mat-radio-button>
           </mat-radio-group>
@@ -824,14 +1135,11 @@
 
             <mat-radio-button value="2" class="radioSpace2"></mat-radio-button>
 
-
             <mat-radio-button value="3" class="radioSpace1"></mat-radio-button>
 
             <mat-radio-button value="4" class="radioSpace3"></mat-radio-button>
 
-
             <mat-radio-button value="5" class="radioSpace4"></mat-radio-button>
-
 
             <mat-radio-button value="6"></mat-radio-button>
           </mat-radio-group>
@@ -846,14 +1154,11 @@
 
             <mat-radio-button value="2" class="radioSpace2"></mat-radio-button>
 
-
             <mat-radio-button value="3" class="radioSpace1"></mat-radio-button>
 
             <mat-radio-button value="4" class="radioSpace3"></mat-radio-button>
 
-
             <mat-radio-button value="5" class="radioSpace4"></mat-radio-button>
-
 
             <mat-radio-button value="6"></mat-radio-button>
           </mat-radio-group>
@@ -868,14 +1173,11 @@
 
             <mat-radio-button value="2" class="radioSpace2"></mat-radio-button>
 
-
             <mat-radio-button value="3" class="radioSpace1"></mat-radio-button>
 
             <mat-radio-button value="4" class="radioSpace3"></mat-radio-button>
 
-
             <mat-radio-button value="5" class="radioSpace4"></mat-radio-button>
-
 
             <mat-radio-button value="6"></mat-radio-button>
           </mat-radio-group>
@@ -890,14 +1192,11 @@
 
             <mat-radio-button value="2" class="radioSpace2"></mat-radio-button>
 
-
             <mat-radio-button value="3" class="radioSpace1"></mat-radio-button>
 
             <mat-radio-button value="4" class="radioSpace3"></mat-radio-button>
 
-
             <mat-radio-button value="5" class="radioSpace4"></mat-radio-button>
-
 
             <mat-radio-button value="6"></mat-radio-button>
           </mat-radio-group>
@@ -912,14 +1211,11 @@
 
             <mat-radio-button value="2" class="radioSpace2"></mat-radio-button>
 
-
             <mat-radio-button value="3" class="radioSpace1"></mat-radio-button>
 
             <mat-radio-button value="4" class="radioSpace3"></mat-radio-button>
 
-
             <mat-radio-button value="5" class="radioSpace4"></mat-radio-button>
-
 
             <mat-radio-button value="6"></mat-radio-button>
           </mat-radio-group>
@@ -934,14 +1230,11 @@
 
             <mat-radio-button value="2" class="radioSpace2"></mat-radio-button>
 
-
             <mat-radio-button value="3" class="radioSpace1"></mat-radio-button>
 
             <mat-radio-button value="4" class="radioSpace3"></mat-radio-button>
 
-
             <mat-radio-button value="5" class="radioSpace4"></mat-radio-button>
-
 
             <mat-radio-button value="6"></mat-radio-button>
           </mat-radio-group>
@@ -956,14 +1249,11 @@
 
             <mat-radio-button value="2" class="radioSpace2"></mat-radio-button>
 
-
             <mat-radio-button value="3" class="radioSpace1"></mat-radio-button>
 
             <mat-radio-button value="4" class="radioSpace3"></mat-radio-button>
 
-
             <mat-radio-button value="5" class="radioSpace4"></mat-radio-button>
-
 
             <mat-radio-button value="6"></mat-radio-button>
           </mat-radio-group>
@@ -978,14 +1268,11 @@
 
             <mat-radio-button value="2" class="radioSpace2"></mat-radio-button>
 
-
             <mat-radio-button value="3" class="radioSpace1"></mat-radio-button>
 
             <mat-radio-button value="4" class="radioSpace3"></mat-radio-button>
 
-
             <mat-radio-button value="5" class="radioSpace4"></mat-radio-button>
-
 
             <mat-radio-button value="6"></mat-radio-button>
           </mat-radio-group>
@@ -1000,14 +1287,11 @@
 
             <mat-radio-button value="2" class="radioSpace2"></mat-radio-button>
 
-
             <mat-radio-button value="3" class="radioSpace1"></mat-radio-button>
 
             <mat-radio-button value="4" class="radioSpace3"></mat-radio-button>
 
-
             <mat-radio-button value="5" class="radioSpace4"></mat-radio-button>
-
 
             <mat-radio-button value="6"></mat-radio-button>
           </mat-radio-group>
@@ -1022,14 +1306,11 @@
 
             <mat-radio-button value="2" class="radioSpace2"></mat-radio-button>
 
-
             <mat-radio-button value="3" class="radioSpace1"></mat-radio-button>
 
             <mat-radio-button value="4" class="radioSpace3"></mat-radio-button>
 
-
             <mat-radio-button value="5" class="radioSpace4"></mat-radio-button>
-
 
             <mat-radio-button value="6"></mat-radio-button>
           </mat-radio-group>
@@ -1044,14 +1325,11 @@
 
             <mat-radio-button value="2" class="radioSpace2"></mat-radio-button>
 
-
             <mat-radio-button value="3" class="radioSpace1"></mat-radio-button>
 
             <mat-radio-button value="4" class="radioSpace3"></mat-radio-button>
 
-
             <mat-radio-button value="5" class="radioSpace4"></mat-radio-button>
-
 
             <mat-radio-button value="6"></mat-radio-button>
           </mat-radio-group>
@@ -1066,14 +1344,11 @@
 
             <mat-radio-button value="2" class="radioSpace2"></mat-radio-button>
 
-
             <mat-radio-button value="3" class="radioSpace1"></mat-radio-button>
 
             <mat-radio-button value="4" class="radioSpace3"></mat-radio-button>
 
-
             <mat-radio-button value="5" class="radioSpace4"></mat-radio-button>
-
 
             <mat-radio-button value="6"></mat-radio-button>
           </mat-radio-group>
@@ -1088,14 +1363,11 @@
 
             <mat-radio-button value="2" class="radioSpace2"></mat-radio-button>
 
-
             <mat-radio-button value="3" class="radioSpace1"></mat-radio-button>
 
             <mat-radio-button value="4" class="radioSpace3"></mat-radio-button>
 
-
             <mat-radio-button value="5" class="radioSpace4"></mat-radio-button>
-
 
             <mat-radio-button value="6"></mat-radio-button>
           </mat-radio-group>
@@ -1110,14 +1382,11 @@
 
             <mat-radio-button value="2" class="radioSpace2"></mat-radio-button>
 
-
             <mat-radio-button value="3" class="radioSpace1"></mat-radio-button>
 
             <mat-radio-button value="4" class="radioSpace3"></mat-radio-button>
 
-
             <mat-radio-button value="5" class="radioSpace4"></mat-radio-button>
-
 
             <mat-radio-button value="6"></mat-radio-button>
           </mat-radio-group>
@@ -1132,14 +1401,11 @@
 
             <mat-radio-button value="2" class="radioSpace2"></mat-radio-button>
 
-
             <mat-radio-button value="3" class="radioSpace1"></mat-radio-button>
 
             <mat-radio-button value="4" class="radioSpace3"></mat-radio-button>
 
-
             <mat-radio-button value="5" class="radioSpace4"></mat-radio-button>
-
 
             <mat-radio-button value="6"></mat-radio-button>
           </mat-radio-group>
@@ -1154,14 +1420,11 @@
 
             <mat-radio-button value="2" class="radioSpace2"></mat-radio-button>
 
-
             <mat-radio-button value="3" class="radioSpace1"></mat-radio-button>
 
             <mat-radio-button value="4" class="radioSpace3"></mat-radio-button>
 
-
             <mat-radio-button value="5" class="radioSpace4"></mat-radio-button>
-
 
             <mat-radio-button value="6"></mat-radio-button>
           </mat-radio-group>
@@ -1176,14 +1439,11 @@
 
             <mat-radio-button value="2" class="radioSpace2"></mat-radio-button>
 
-
             <mat-radio-button value="3" class="radioSpace1"></mat-radio-button>
 
             <mat-radio-button value="4" class="radioSpace3"></mat-radio-button>
 
-
             <mat-radio-button value="5" class="radioSpace4"></mat-radio-button>
-
 
             <mat-radio-button value="6"></mat-radio-button>
           </mat-radio-group>
@@ -1198,14 +1458,11 @@
 
             <mat-radio-button value="2" class="radioSpace2"></mat-radio-button>
 
-
             <mat-radio-button value="3" class="radioSpace1"></mat-radio-button>
 
             <mat-radio-button value="4" class="radioSpace3"></mat-radio-button>
 
-
             <mat-radio-button value="5" class="radioSpace4"></mat-radio-button>
-
 
             <mat-radio-button value="6"></mat-radio-button>
           </mat-radio-group>
@@ -1220,14 +1477,11 @@
 
             <mat-radio-button value="2" class="radioSpace2"></mat-radio-button>
 
-
             <mat-radio-button value="3" class="radioSpace1"></mat-radio-button>
 
             <mat-radio-button value="4" class="radioSpace3"></mat-radio-button>
 
-
             <mat-radio-button value="5" class="radioSpace4"></mat-radio-button>
-
 
             <mat-radio-button value="6"></mat-radio-button>
           </mat-radio-group>
@@ -1242,14 +1496,11 @@
 
             <mat-radio-button value="2" class="radioSpace2"></mat-radio-button>
 
-
             <mat-radio-button value="3" class="radioSpace1"></mat-radio-button>
 
             <mat-radio-button value="4" class="radioSpace3"></mat-radio-button>
 
-
             <mat-radio-button value="5" class="radioSpace4"></mat-radio-button>
-
 
             <mat-radio-button value="6"></mat-radio-button>
           </mat-radio-group>
@@ -1264,14 +1515,11 @@
 
             <mat-radio-button value="2" class="radioSpace2"></mat-radio-button>
 
-
             <mat-radio-button value="3" class="radioSpace1"></mat-radio-button>
 
             <mat-radio-button value="4" class="radioSpace3"></mat-radio-button>
 
-
             <mat-radio-button value="5" class="radioSpace4"></mat-radio-button>
-
 
             <mat-radio-button value="6"></mat-radio-button>
           </mat-radio-group>
@@ -1286,14 +1534,11 @@
 
             <mat-radio-button value="2" class="radioSpace2"></mat-radio-button>
 
-
             <mat-radio-button value="3" class="radioSpace1"></mat-radio-button>
 
             <mat-radio-button value="4" class="radioSpace3"></mat-radio-button>
 
-
             <mat-radio-button value="5" class="radioSpace4"></mat-radio-button>
-
 
             <mat-radio-button value="6"></mat-radio-button>
           </mat-radio-group>
@@ -1308,14 +1553,11 @@
 
             <mat-radio-button value="2" class="radioSpace2"></mat-radio-button>
 
-
             <mat-radio-button value="3" class="radioSpace1"></mat-radio-button>
 
             <mat-radio-button value="4" class="radioSpace3"></mat-radio-button>
 
-
             <mat-radio-button value="5" class="radioSpace4"></mat-radio-button>
-
 
             <mat-radio-button value="6"></mat-radio-button>
           </mat-radio-group>
@@ -1330,14 +1572,11 @@
 
             <mat-radio-button value="2" class="radioSpace2"></mat-radio-button>
 
-
             <mat-radio-button value="3" class="radioSpace1"></mat-radio-button>
 
             <mat-radio-button value="4" class="radioSpace3"></mat-radio-button>
 
-
             <mat-radio-button value="5" class="radioSpace4"></mat-radio-button>
-
 
             <mat-radio-button value="6"></mat-radio-button>
           </mat-radio-group>
@@ -1352,14 +1591,11 @@
 
             <mat-radio-button value="2" class="radioSpace2"></mat-radio-button>
 
-
             <mat-radio-button value="3" class="radioSpace1"></mat-radio-button>
 
             <mat-radio-button value="4" class="radioSpace3"></mat-radio-button>
 
-
             <mat-radio-button value="5" class="radioSpace4"></mat-radio-button>
-
 
             <mat-radio-button value="6"></mat-radio-button>
           </mat-radio-group>
@@ -1374,14 +1610,11 @@
 
             <mat-radio-button value="2" class="radioSpace2"></mat-radio-button>
 
-
             <mat-radio-button value="3" class="radioSpace1"></mat-radio-button>
 
             <mat-radio-button value="4" class="radioSpace3"></mat-radio-button>
 
-
             <mat-radio-button value="5" class="radioSpace4"></mat-radio-button>
-
 
             <mat-radio-button value="6"></mat-radio-button>
           </mat-radio-group>
@@ -1396,14 +1629,11 @@
 
             <mat-radio-button value="2" class="radioSpace2"></mat-radio-button>
 
-
             <mat-radio-button value="3" class="radioSpace1"></mat-radio-button>
 
             <mat-radio-button value="4" class="radioSpace3"></mat-radio-button>
 
-
             <mat-radio-button value="5" class="radioSpace4"></mat-radio-button>
-
 
             <mat-radio-button value="6"></mat-radio-button>
           </mat-radio-group>
@@ -1418,14 +1648,11 @@
 
             <mat-radio-button value="2" class="radioSpace2"></mat-radio-button>
 
-
             <mat-radio-button value="3" class="radioSpace1"></mat-radio-button>
 
             <mat-radio-button value="4" class="radioSpace3"></mat-radio-button>
 
-
             <mat-radio-button value="5" class="radioSpace4"></mat-radio-button>
-
 
             <mat-radio-button value="6"></mat-radio-button>
           </mat-radio-group>
@@ -1440,14 +1667,11 @@
 
             <mat-radio-button value="2" class="radioSpace2"></mat-radio-button>
 
-
             <mat-radio-button value="3" class="radioSpace1"></mat-radio-button>
 
             <mat-radio-button value="4" class="radioSpace3"></mat-radio-button>
 
-
             <mat-radio-button value="5" class="radioSpace4"></mat-radio-button>
-
 
             <mat-radio-button value="6"></mat-radio-button>
           </mat-radio-group>
@@ -1462,20 +1686,16 @@
 
             <mat-radio-button value="2" class="radioSpace2"></mat-radio-button>
 
-
             <mat-radio-button value="3" class="radioSpace1"></mat-radio-button>
 
             <mat-radio-button value="4" class="radioSpace3"></mat-radio-button>
 
-
             <mat-radio-button value="5" class="radioSpace4"></mat-radio-button>
-
 
             <mat-radio-button value="6"></mat-radio-button>
           </mat-radio-group>
         </td>
       </tr>
-
     </table>
   </form>
 </div>

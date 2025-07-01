@@ -14,7 +14,7 @@ export interface IRequestsForTransfersDowngrades {
   readonly receivingLegalPerson: string;
   readonly province: string;
   readonly state: string;
-  readonly typeOfTransfer: string;
+  readonly downgradeType: string;
   readonly equipment: string;
 }
 
@@ -32,8 +32,8 @@ export interface ICreateRequestsForTransfersDowngrades {
   issuingLegalPerson: string;
   receivingLegalPerson: string;
   province: string;
-  state: string;
-  typeOfTransfer: string;
+  state: string | undefined;
+  downgradeType: string | undefined;
   equipment: string;
 }
 
@@ -54,7 +54,7 @@ export interface IResponseRequestsForTransfersDowngrades {
     receivingLegalPerson: string;
     province: string;
     state: string;
-    typeOfTransfer: string;
+    downgradeType: string;
     equipment: string;
   };
   loading: boolean;

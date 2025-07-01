@@ -21,6 +21,8 @@ import { InputEquipmentYearsDirective } from '@shared/directives/input-equipment
 import { InputEquipmentEngineBrandModelDirective } from '@shared/directives/input-equipment-engine-brandmodel.directive';
 import { InputEquipmentEnginePowerDirective } from '@shared/directives/input-equipment-engine-power.directive';
 import { InputEquipmentWheelMeasureDirective } from '@shared/directives/input-equipment-wheel-measure.directive';
+import { InputTireSizeInputDirective } from './input-equipment-tire-measure.directive';
+import { InputNumberOnlyDirective } from './input-number-only.directive';
 
 const directives = [
   InputNumberDirective,
@@ -45,6 +47,8 @@ const directives = [
   InputEquipmentEngineBrandModelDirective,
   InputEquipmentEnginePowerDirective,
   InputEquipmentWheelMeasureDirective,
+  InputTireSizeInputDirective,
+  InputNumberOnlyDirective,
 ];
 
 @NgModule({

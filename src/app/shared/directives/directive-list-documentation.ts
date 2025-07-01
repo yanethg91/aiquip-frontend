@@ -18,7 +18,8 @@ import { InputEquipmentFundamentalParameterDirective } from '@shared/directives/
 import { InputEquipmentYearsDirective } from '@shared/directives/input-equipment-years.directive';
 import { InputEquipmentEngineBrandModelDirective } from '@shared/directives/input-equipment-engine-brandmodel.directive';
 import { InputEquipmentEnginePowerDirective } from '@shared/directives/input-equipment-engine-power.directive';
-import { InputEquipmentWheelMeasureDirective } from '@shared/directives/input-equipment-wheel-measure.directive';
+import { InputTireSizeInputDirective } from './input-equipment-tire-measure.directive';
+import { InputNumberOnlyDirective } from './input-number-only.directive';
 
 export class DirectiveListDocumentation {
   static directives: { name: string; component: any; description: string }[] = [
@@ -27,6 +28,12 @@ export class DirectiveListDocumentation {
       name: 'appInputNumber',
       component: InputNumberDirective,
       description: 'Permite solo números, opcionalmente punto decimal.',
+    },
+    {
+      name: 'appInputNumberOnly',
+      component: InputNumberOnlyDirective,
+      description:
+        'Permite únicamente números enteros, sin punto decimal, con un máximo de 100 caracteres.',
     },
     {
       name: 'appOnlyIntegerNumber',
@@ -73,11 +80,11 @@ export class DirectiveListDocumentation {
     },
 
     {
-      //Fue creado específicamente para el parámetro fundamental de equipos
+      // Fue creado específicamente para el parámetro fundamental de equipos
       name: 'appEquipmentFundamentalParameter',
       component: InputEquipmentFundamentalParameterDirective,
       description:
-        'Permite solo números enteros de hasta 10 dígitos, eliminando ceros a la izquierda si hay más dígitos detrás.',
+        'Permite números decimales de hasta 10 dígitos, asegurando solo un punto decimal detrás de un dígito. Elimina ceros innecesarios al inicio. Si el último carácter es un punto, se elimina automáticamente después de 2 segundos si no hay caracteres detrás, o al salir del campo de texto.',
     },
 
     {
@@ -101,12 +108,12 @@ export class DirectiveListDocumentation {
       description:
         'Permite solo números enteros o decimales de hasta 4 caracteres, eliminando ceros a la izquierda si hay más dígitos detrás y eliminando el punto si no tiene dígitos después.',
     },
-    //Fue creado específicamente para la medida de las ruedas de equipos
     {
-      name: 'appEquipmentWheelMeasureInput',
-      component: InputEquipmentWheelMeasureDirective,
+      // Fue creada específicamente para la medida de los neumáticos de los equipos
+      name: 'appTireSizeInput',
+      component: InputTireSizeInputDirective,
       description:
-        'Valida las medidas de una llanta permitiendo solo números, un punto decimal, y una "x" como separador. Quita ceros a la izquierda en las partes numéricas y elimina caracteres inválidos, con un máximo de 20 caracteres.',
+        'Permite solo una "x" correctamente posicionada entre dos partes numéricas. Admite valores enteros o decimales con hasta 3 dígitos en la primera parte y hasta 3 dígitos en la segunda, asegurando que los puntos decimales estén correctamente ubicados y eliminando caracteres inválidos.',
     },
 
     {

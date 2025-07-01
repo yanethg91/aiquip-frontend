@@ -21,6 +21,7 @@ import { IEquipment } from '@feature/components/inv-eq/interface/equipment.inter
 import pdfMake from 'pdfmake/build/pdfmake';
 import pdfFonts from 'pdfmake/build/vfs_fonts';
 import { TDocumentDefinitions } from 'pdfmake/interfaces';
+import { UserDataService } from '@shared/services/user-data.service';
 pdfMake.vfs = pdfFonts.pdfMake.vfs;
 
 @Component({
@@ -33,12 +34,16 @@ export class ListComponent {
   tabla!: DataGridComponent<IInventaryEquipment>;
 
   data: IInventaryEquipment[] = [];
+  public hasBlockedRows: boolean = false;
 
   constructor(
     public service: InventaryEquipmentService,
     private snackBarService: SnackBarService,
+    private userDataService: UserDataService,
     public dialog: MatDialog,
-  ) {}
+  ) {
+    this.userDataService.loadUserData();
+  }
 
   get dataSelectId(): string[] {
     return this.tabla?.selection.selected ?? [];
@@ -138,6 +143,7 @@ export class ListComponent {
   }
 
   depreciation(row: any): void {
+    console.log('Abrir modal depreciación...');
     this.dialog
       .open(DepreciationComponent, {
         disableClose: true,
@@ -151,6 +157,14 @@ export class ListComponent {
       .subscribe((result: boolean) => {
         console.log(result);
       });
+  }
+
+  isRowBlocked(row: IInventaryEquipment): boolean {
+    if (row.isBlocked === true) {
+      this.hasBlockedRows = true;
+      return true;
+    }
+    return false;
   }
 
   print() {
@@ -185,7 +199,7 @@ export class ListComponent {
               ],
             },
             {
-              text: 'Inventario de Equipos',
+              text: 'Listado de Inventario de Equipos',
               style: 'header',
               alignment: 'center',
             },

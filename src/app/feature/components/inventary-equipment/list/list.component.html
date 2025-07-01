@@ -8,7 +8,7 @@
   <button
     class="btn-width"
     mat-raised-button
-    color="primary"
+    
     (click)="$event.stopPropagation(); print()"
   >
     Imprimir
@@ -23,6 +23,12 @@
     Eliminar
   </button>
 </div>
+
+<div class="legend-message">
+  <mat-icon style="color: #d32f2f !important; vertical-align: middle;">warning</mat-icon>
+  <span><b>Las filas marcadas en rojo indican que el equipo está bloqueado porque el valor residual de su depreciación es 0. Debe actualizar el valor residual para que el equipo se pueda utilizar y siga depreciando.</b></span>
+</div>
+
 <mat-card>
   <mat-card-content>
     <ai-mat-data-table
@@ -44,7 +50,7 @@
         [sort]="true"
         minWidth="50px"
       >
-        <td mat-cell *matCellDef="let row" class="text-left">
+        <td mat-cell *matCellDef="let row" class="text-left" [class.blocked-row]="isRowBlocked(row) === true">
           {{ row.noInventary }}
         </td>
       </ai-mat-column-table>
@@ -56,7 +62,7 @@
         [sort]="true"
         minWidth="50px"
       >
-        <td mat-cell *matCellDef="let row" class="text-left">
+        <td mat-cell *matCellDef="let row" class="text-left" [class.blocked-row]="isRowBlocked(row) === true">
           {{ row.tuition ?? '-' }}
         </td>
       </ai-mat-column-table>
@@ -68,7 +74,7 @@
         [sort]="true"
         minWidth="50px"
       >
-        <td mat-cell *matCellDef="let row" class="text-left">
+        <td mat-cell *matCellDef="let row" class="text-left" [class.blocked-row]="isRowBlocked(row) === true">
           {{ row.classifier.code }}
         </td>
       </ai-mat-column-table>
@@ -80,7 +86,7 @@
         [sort]="true"
         minWidth="50px"
       >
-        <td mat-cell *matCellDef="let row" class="text-left">
+        <td mat-cell *matCellDef="let row" class="text-left" [class.blocked-row]="isRowBlocked(row) === true">
           {{ row.classifier.equipmentType.name }}
         </td>
       </ai-mat-column-table>
@@ -92,7 +98,7 @@
         [sort]="true"
         minWidth="50px"
       >
-        <td mat-cell *matCellDef="let row" class="text-left">
+        <td mat-cell *matCellDef="let row" class="text-left" [class.blocked-row]="isRowBlocked(row) === true">
           {{ row.classifier.brand.name }}
         </td>
       </ai-mat-column-table>
@@ -104,7 +110,7 @@
         [sort]="true"
         minWidth="50px"
       >
-        <td mat-cell *matCellDef="let row" class="text-left">
+        <td mat-cell *matCellDef="let row" class="text-left" [class.blocked-row]="isRowBlocked(row) === true">
           {{ row.classifier.model.name }}
         </td>
       </ai-mat-column-table>
@@ -116,7 +122,7 @@
         [sort]="true"
         minWidth="50px"
       >
-        <td mat-cell *matCellDef="let row" class="text-left">
+        <td mat-cell *matCellDef="let row" class="text-left" [class.blocked-row]="isRowBlocked(row) === true">
           {{ row.sNumber }}
         </td>
       </ai-mat-column-table>
@@ -128,7 +134,7 @@
         [sort]="true"
         minWidth="50px"
       >
-        <td mat-cell *matCellDef="let row" class="text-left">
+        <td mat-cell *matCellDef="let row" class="text-left" [class.blocked-row]="isRowBlocked(row) === true">
           {{ row.currentSituation.name }}
         </td>
       </ai-mat-column-table>
@@ -140,8 +146,20 @@
         [sort]="true"
         minWidth="50px"
       >
-        <td mat-cell *matCellDef="let row" class="text-left">
+        <td mat-cell *matCellDef="let row" class="text-left" [class.blocked-row]="isRowBlocked(row) === true">
           {{ row.technicalState.name }}
+        </td>
+      </ai-mat-column-table>
+
+      <ai-mat-column-table
+        title="Bloqueado"
+        matColumnDef="equipment.isBlocked"
+        type="string"
+        [sort]="true"
+        minWidth="50px"
+      >
+        <td mat-cell *matCellDef="let row" class="text-left" [class.blocked-row]="isRowBlocked(row) === true">
+          {{ row.isBlocked === true ? 'Sí' : (row.isBlocked === false ? 'No' : '-') }}
         </td>
       </ai-mat-column-table>
 
@@ -152,13 +170,13 @@
         [sort]="true"
         minWidth="50px"
       >
-        <td mat-cell *matCellDef="let row" class="text-left">
+        <td mat-cell *matCellDef="let row" class="text-left" [class.blocked-row]="isRowBlocked(row) === true">
           {{ row.legalPerson.name }}
         </td>
       </ai-mat-column-table>
 
       <ai-mat-option-table title="Opciones" matColumnDef="option">
-        <td mat-cell *matCellDef="let row" style="padding-right: 0">
+        <td mat-cell *matCellDef="let row" style="padding-right: 0" [class.blocked-row]="isRowBlocked(row) === true">
           <div style="text-align: center">
             <div style="display: inline-flex">
               <button

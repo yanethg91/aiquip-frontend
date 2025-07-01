@@ -49,6 +49,7 @@ import { IInventaryEquipment } from '../interface/inventary-equipment.interface'
 import { ILegalPerson } from '@shared/interfaces/legalPerson.interface';
 import { LegalPersonService } from '@shared/services/legalPerson.service';
 import { AllowedOperation } from '@shared/components/data-grid/component/enum/paginate-operator.enum';
+import { ETankCapacityControl } from '@shared/controls/e-tank-capacity.control';
 
 @Injectable()
 export class ModalPresenter extends FormGroup<ICreateFormEquipment> {
@@ -253,6 +254,9 @@ export class ModalPresenter extends FormGroup<ICreateFormEquipment> {
         //Observaciones
         observation: new EObservationControl(),
 
+        //Capacidad del tanquie
+        tankCapacity: new ETankCapacityControl(),
+
         //Entidad
         legalPerson: new FormControl<ILegalPerson | undefined>(undefined, {
           nonNullable: true,
@@ -285,7 +289,6 @@ export class ModalPresenter extends FormGroup<ICreateFormEquipment> {
   }
 
   fillData(data: IInventaryEquipment): void {
-    console.log('Esta es mi data cargada', data);
     this.controls['currentSituation'].setValue(data.currentSituation);
     this.controls['technicalState'].setValue(data.technicalState);
     this.controls['province'].setValue(data.province);

@@ -1,0 +1,19 @@
+{
+  "id": "00044039-8380-4be6-8f25-3c3ba0457205",
+  "fullName": "Noslen Calzadilla Perez",
+  "email": "noslen@aicros.cu",
+  "firstName": "Noslen",
+  "lastName": "Calzadilla Perez",
+  "password": "NCPe860801***",
+  "active": true,
+  "userType": "Usuario",
+  "legalPersonDetails": {
+    "id": "00044039-8380-4be6-8f25-3c3ba0457205",
+    "name": "COOPERATIVA LA CASONA DE 17"
+  },
+  "roles": [
+    {
+      "name": "APROBADOR"
+    }
+  ]
+}

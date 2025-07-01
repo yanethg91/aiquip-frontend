@@ -1,6 +1,7 @@
 import { DepreciationType } from '@feature/components/inv-eq/depreciation/class/depreciation.type';
 
 export class DepreciationCreateDto {
+  public id: string | null;
   public initialValue: number | null;
   public bookValue: number | null;
   public rateDepreciation: number | null;
@@ -10,6 +11,7 @@ export class DepreciationCreateDto {
   public equipmentId: string | null;
 
   constructor(element?: Partial<DepreciationType>) {
+    this.id = element?.id ?? null;
     this.initialValue = element?.initialValue ?? null;
     this.bookValue = element?.bookValue ?? null;
     this.rateDepreciation = element?.rateDepreciation ?? null;

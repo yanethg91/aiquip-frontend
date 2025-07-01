@@ -7,8 +7,6 @@ import { IBatteryData } from './battery-data.interface';
 import { IEngineData } from './engine-data.interface';
 import { IWheelData } from './wheel-data.interface';
 import { ILegalPerson } from '@shared/interfaces/legalPerson.interface';
-import { IRequestsTechnicalDowngrades } from '@feature/components/requests-for-downgrades/list-requests-for-technical-downgrades/interfaces/requests-for-technical-downgrades.interface';
-import { IRequestsForTransfersDowngrades } from '@feature/components/requests-for-downgrades/list-requests-for-transfers-downgrades/interfaces/request-for-transfers-downgrades.interface';
 
 export interface IInventaryEquipment {
   readonly id: string;
@@ -18,7 +16,7 @@ export interface IInventaryEquipment {
   readonly vin: string;
   readonly tuition: string;
   readonly sNumber: string | undefined;
-  readonly fundamental?: number;
+  readonly fundamental: number;
   readonly uomPF: IUOM;
   readonly manofactureYear: number;
   readonly startUp: number;
@@ -37,9 +35,12 @@ export interface IInventaryEquipment {
   readonly technicalState: ITechStates;
   readonly legalPerson?: ILegalPerson;
   readonly province?: IProvince;
+  readonly tankCapacity: number;
   readonly equipmentBattery?: IBatteryData[];
   readonly equipmentEngine?: IEngineData[];
   readonly equipmentWheel?: IWheelData[];
-  readonly technicalDowngradeRequest?: IRequestsTechnicalDowngrades;
-  readonly transferDowngradeRequest?: IRequestsForTransfersDowngrades;
+  readonly isBlocked?: boolean;
+  readonly isDecommissioned?: boolean; // Si es baja o no
+  readonly downgradeDate?: string; // Fecha de aprobacion de la baja
+  readonly downgradeType?: string; // Tipo de baja que se le dió
 }

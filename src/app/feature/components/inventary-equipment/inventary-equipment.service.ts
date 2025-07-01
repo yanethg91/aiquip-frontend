@@ -25,8 +25,6 @@ import {
   FIND_EQUIPMENT_BY_ID,
   REMOVE_EQUIPMENT,
   UPDATE_EQUIPMENT,
-  UPDATE_REQUEST_FOR_TRANSFER_IN_EQUIPMENT,
-  UPDATE_REQUEST_TECHNICAL_IN_EQUIPMENT,
 } from './inventary-equipment.queries';
 
 @Injectable()
@@ -69,26 +67,6 @@ export class InventaryEquipmentService
         { key: 'equipment.equipmentWheel', alias: 'equipmentWheel' },
         { key: 'equipment.legalPerson', alias: 'legalPerson' },
         { key: 'equipment.depreciation', alias: 'depreciation' },
-        {
-          key: 'equipment.technicalDowngradeRequest',
-          alias: 'technicalDowngradeRequest',
-        },
-        {
-          key: 'technicalDowngradeRequest.state',
-          alias: 'technicalDowngradeRequestState',
-        },
-        {
-          key: 'equipment.transferDowngradeRequest',
-          alias: 'transferDowngradeRequest',
-        },
-        {
-          key: 'transferDowngradeRequest.typeOfTransfer',
-          alias: 'typeOfTransfer',
-        },
-        {
-          key: 'transferDowngradeRequest.state',
-          alias: 'transferDowngradeRequestState',
-        },
       ],
       searchFields,
       orSearchFields,
@@ -103,6 +81,8 @@ export class InventaryEquipmentService
       .valueChanges.pipe(
         take(1),
         map((data) => {
+          console.log('Equipos: ', data);
+
           return (
             data.data as {
               getEquipment: IPaginateOutDTO<IInventaryEquipment>;
@@ -290,31 +270,5 @@ export class InventaryEquipmentService
           );
         }),
       );
-  }
-
-  updateRequestForTransferDowngrade(
-    equipmentID: string,
-    downgradeRequestId: string,
-  ) {
-    return this.apollo.mutate({
-      mutation: UPDATE_REQUEST_FOR_TRANSFER_IN_EQUIPMENT,
-      variables: {
-        equipmentID: equipmentID,
-        downgradeRequestId: downgradeRequestId,
-      },
-    });
-  }
-
-  updateRequestTechnicalDowngrade(
-    equipmentID: string,
-    downgradeRequestId: string,
-  ) {
-    return this.apollo.mutate({
-      mutation: UPDATE_REQUEST_TECHNICAL_IN_EQUIPMENT,
-      variables: {
-        equipmentID: equipmentID,
-        downgradeRequestId: downgradeRequestId,
-      },
-    });
   }
 }

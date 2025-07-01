@@ -30,7 +30,7 @@ export const GET_ALL_REQUESTS_FOR_TRANSFERS_DOWNGRADES = gql`
           id
           name
         }
-        typeOfTransfer {
+        downgradeType {
           id
           name
         }
@@ -86,5 +86,15 @@ export const CREATE_REQUEST_FOR_TRANSFER_DOWNGRADE = gql`
 export const DELETE_REQUEST_FOR_TRANSFER_DOWNGRADE = gql`
   mutation removeRequestsForTransfersDowngrades($ids: [String!]!) {
     removeRequestsForTransfersDowngrades(ids: $ids)
+  }
+`;
+
+export const APPROVE_REQUEST_FOR_TRANSFER_DOWNGRADES = gql`
+  mutation approveRequestForTransfersDowngrades(
+    $requestForTransfersDowngrades: ApproveRequestForTransfersDowngradesInput!
+  ) {
+    approveTransfersRequestForTransfersDowngrades(
+      requestForTransfersDowngrades: $requestForTransfersDowngrades
+    )
   }
 `;

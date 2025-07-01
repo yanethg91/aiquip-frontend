@@ -24,6 +24,7 @@ export class InventaryEquipmentCreateDto {
   public technicalState?: string; // OBJECT ID
   public legalPerson?: string; // OBJECT ID
   public province?: string; // OBJECT ID
+  public tankCapacity: number;
 
   constructor(element?: Partial<IInventaryEquipment>) {
     this.classifier = element?.classifier ? element?.classifier.id : undefined; // Clasificador
@@ -57,5 +58,6 @@ export class InventaryEquipmentCreateDto {
       ? element?.legalPerson.id
       : undefined; // Entidad
     this.province = element?.province ? element?.province.id : undefined; // Provincia
+    this.tankCapacity = element?.tankCapacity ? +element?.tankCapacity : 0; // Capacidad del tanque
   }
 }

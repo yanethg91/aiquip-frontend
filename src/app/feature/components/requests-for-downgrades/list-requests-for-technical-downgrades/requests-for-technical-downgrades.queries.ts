@@ -117,3 +117,13 @@ export const DELETE_REQUEST_FOR_TECHNICAL_DOWNGRADE = gql`
     removeRequestsForTechnicalDowngrades(ids: $ids)
   }
 `;
+
+export const APPROVE_REQUEST_FOR_TECHNICAL_DOWNGRADES = gql`
+  mutation approveRequestForTechnicalDowngrades(
+    $requestForTechnicalDowngrades: ApproveRequestForTechnicalDowngradesInput!
+  ) {
+    approveRequestForTechnicalDowngrades(
+      requestForTechnicalDowngrades: $requestForTechnicalDowngrades
+    )
+  }
+`;

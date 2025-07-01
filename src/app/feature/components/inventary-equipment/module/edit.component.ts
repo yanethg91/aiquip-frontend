@@ -116,6 +116,7 @@ export class EditComponent
               technicalState: equipmentData.technicalState,
               legalPerson: equipmentData.legalPerson,
               province: equipmentData.province,
+              tankCapacity: equipmentData.tankCapacity,
               equipmentBattery: equipmentData.equipmentBattery,
               equipmentEngine: equipmentData.equipmentEngine,
               equipmentWheel: equipmentData.equipmentWheel,

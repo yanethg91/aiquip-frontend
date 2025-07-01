@@ -7,9 +7,12 @@ import {
   ISorting,
 } from '@shared/components/data-grid/component/interface';
 import { Apollo } from 'apollo-angular';
-import { Observable, map, take } from 'rxjs';
+import { Observable, map, take, tap } from 'rxjs';
 import { ILegalPerson } from '@shared/interfaces/legalPerson.interface';
-import { FIND_ALL_PAGINATION_LEGAL_PEOPLE } from '@shared/querys/legalPeople.queries';
+import {
+  FIND_ALL_PAGINATION_LEGAL_PEOPLE,
+  FIND_ONE_LEGAL_PERSON_BY_ID,
+} from '@shared/querys/legalPeople.queries';
 
 @Injectable()
 export class LegalPersonService implements IServeData<ILegalPerson> {
@@ -26,9 +29,17 @@ export class LegalPersonService implements IServeData<ILegalPerson> {
   ): Observable<IPaginateOutDTO<ILegalPerson>> {
     const page: IPaginateDTO = {
       skip,
-      take: takeData,
+      take: 200,
       sortField,
-      select: [],
+      select: [
+        {
+          key: 'legalPerson.legalPersonRegistry',
+          alias: 'legalPersonRegistry',
+        },
+        { key: 'legalPerson.legalPersonType', alias: 'legalPersonType' },
+        { key: 'legalPerson.municipality', alias: 'municipality' },
+        { key: 'municipality.province', alias: 'province' },
+      ],
       searchFields,
       orSearchFields,
     };
@@ -48,6 +59,21 @@ export class LegalPersonService implements IServeData<ILegalPerson> {
             }
           ).findAllPaginationLegalPerson;
         }),
+      );
+  }
+
+  findOneById(id: string): Observable<ILegalPerson | null> {
+    return this.apollo
+      .query<{ findOneLegalPersonById: ILegalPerson | null }>({
+        query: FIND_ONE_LEGAL_PERSON_BY_ID,
+        variables: { id },
+        fetchPolicy: 'no-cache', // Asegura que no se use caché
+      })
+      .pipe(
+        tap(({ data }) =>
+          console.log('Respuesta sin modificar de Apollo:', data),
+        ), // Verifica si Apollo devuelve datos completos
+        map(({ data }) => data.findOneLegalPersonById ?? null),
       );
   }
 }

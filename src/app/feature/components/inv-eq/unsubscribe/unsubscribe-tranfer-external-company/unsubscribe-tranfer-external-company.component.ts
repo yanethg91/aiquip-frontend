@@ -1,79 +1,45 @@
+/* eslint-disable max-len */
 import { Component, Inject, OnInit } from '@angular/core';
 import { CreateDialogData } from '@shared/interfaces/create-dialog-data.interface';
 import { FormMaxLengthEnum } from '@shared/enums/form-max-length.enum';
 import { AiValidators } from '@shared/validators/ai-validators.class';
-import { CommonModule } from '@angular/common';
-import { MatIconModule } from '@angular/material/icon';
-import { FlexModule } from '@angular/flex-layout';
-import { MatCardModule } from '@angular/material/card';
-import { MatButtonModule } from '@angular/material/button';
-import { TitleComponent } from '@shared/components/title/title.component';
-import { DragDropModule } from '@angular/cdk/drag-drop';
-import { MatInputModule } from '@angular/material/input';
-import {
-  FormControl,
-  FormGroup,
-  FormsModule,
-  ReactiveFormsModule,
-  Validators,
-} from '@angular/forms';
+import { FormControl, FormGroup, Validators } from '@angular/forms';
 import {
   MAT_DIALOG_DATA,
   MatDialog,
-  MatDialogModule,
   MatDialogRef,
 } from '@angular/material/dialog';
 import { ICreateFormInvEq } from '@shared/interfaces/create-form- inv-eq';
-import { MatRadioModule } from '@angular/material/radio';
-import { MatCheckboxModule } from '@angular/material/checkbox';
-import { MatDatepickerModule } from '@angular/material/datepicker';
-import { MatNativeDateModule } from '@angular/material/core';
-import { RequestsForTransfersDowngradesService } from '@feature/components/requests-for-downgrades/list-requests-for-transfers-downgrades/requests-for-transfers-downgrades.service';
-import { SnackBarService } from '@core/components/snack-bar/snack-bar.service';
-import { LegalPersonService } from '@shared/services/legalPerson.service';
 import { ILegalPerson } from '@shared/interfaces/legalPerson.interface';
-import { MatSelectModule } from '@angular/material/select';
-import { IProvince } from '@shared/interfaces/province.interface';
-import { ProvinceService } from '@shared/services/province.service';
+import { SnackBarService } from '@core/components/snack-bar/snack-bar.service';
 import { GlobalFormInputsMessage } from '@shared/enums/globals-form-messages.enum';
-import { IResponseRequestsForTransfersDowngrades } from '@feature/components/requests-for-downgrades/list-requests-for-transfers-downgrades/interfaces/request-for-transfers-downgrades.interface';
-import { RequestForDowngradeStatesService } from '@feature/components/requests-for-downgrades/request-for-downgrade-states/request-for-downgrade-states.service';
-import { TransferDowngradeTypesService } from '@feature/components/transfer-downgrade-types/transfer-downgrade-types.service';
 import { ICreateFormUnsubscrbeForTransfer } from '@shared/interfaces/create-unsubscrite-for-transfer';
-import { InventaryEquipmentService } from '@feature/components/inventary-equipment/inventary-equipment.service';
 import { FormValidationErrorNameEnum } from '@shared/enums/form-validation-error-name.enum';
+import { UnsubscribeComponent } from '../unsubscribe.component';
+import { IDatasourceAC } from '@shared/auto-complete/datasource-ac.interface';
+import {
+  IPaginateDTO,
+  IPaginateOutDTO,
+} from '@shared/components/data-grid/component/interface';
+import { RequestsForTransfersDowngradesService } from '@feature/components/requests-for-downgrades/list-requests-for-transfers-downgrades/requests-for-transfers-downgrades.service';
+import { TransferDowngradeTypesService } from '@feature/components/transfer-downgrade-types/transfer-downgrade-types.service';
+import { LegalPersonService } from '@shared/services/legalPerson.service';
+import { StructureService } from '@shared/services/structure.service';
+import {
+  UNSUBSCRIBES_IMPORTS,
+  UNSUBSCRIBES_PROVIDERS,
+} from '../unsubscribes.dependencies';
+import {
+  RequestForDowngradeStatesService
+} from "@feature/components/requests-for-downgrades/request-for-downgrade-states/request-for-downgrade-states.service";
 
 @Component({
   selector: 'ai-inv-eq-dbaja-empresa-externa',
   templateUrl: './unsubscribe-tranfer-external-company.component.html',
   styleUrls: ['./unsubscribe-tranfer-external-company.component.scss'],
   standalone: true,
-  providers: [
-    LegalPersonService,
-    ProvinceService,
-    RequestsForTransfersDowngradesService,
-    RequestForDowngradeStatesService,
-    TransferDowngradeTypesService,
-    InventaryEquipmentService,
-  ],
-  imports: [
-    CommonModule,
-    FormsModule,
-    ReactiveFormsModule,
-    MatIconModule,
-    FlexModule,
-    MatCardModule,
-    MatButtonModule,
-    MatInputModule,
-    MatDialogModule,
-    DragDropModule,
-    TitleComponent,
-    MatRadioModule,
-    MatCheckboxModule,
-    MatDatepickerModule,
-    MatSelectModule,
-    MatNativeDateModule,
-  ],
+  providers: [UNSUBSCRIBES_PROVIDERS],
+  imports: [UNSUBSCRIBES_IMPORTS],
 })
 export class UnsubscribeTranferExternalCompanyComponent implements OnInit {
   //Aprov
@@ -85,9 +51,6 @@ export class UnsubscribeTranferExternalCompanyComponent implements OnInit {
   formatedCurrentDate: string;
   equipmentID: string = this.data.obj.id;
 
-  //Downgrade ID
-  createdTDID: string = '';
-
   //Form
   bajaForm!: FormGroup;
 
@@ -97,17 +60,16 @@ export class UnsubscribeTranferExternalCompanyComponent implements OnInit {
   tsB: string = '';
 
   //LegalPeople
-  legalPeopleList: ILegalPerson[] = [];
   receivingLegalPersonId: string = '';
-  selectedLegalPerson: string = '';
+  selectedLegalPersonName: string = '';
   selectedLegalPersonCode: string = '';
-
-  //Provinces
-  provincesList: IProvince[] = [];
+  selectedLegalPersonProvinceId: string = '';
+  selectedLegalPersonProvinceName: string = '';
 
   //Issuer data
   legalPerson: string = '';
   legalPersonCode: string = '';
+  organizationIdByLegalPerson: string | null = '';
   organism: string = '';
   province: string = '';
 
@@ -146,14 +108,21 @@ export class UnsubscribeTranferExternalCompanyComponent implements OnInit {
   globalFormInputsMessage = GlobalFormInputsMessage;
   formValidationErrorNameEnum = FormValidationErrorNameEnum;
 
+  //LegalPerson AutoComplete-DataSource
+  legalPersonDataSource:
+    | IDatasourceAC<IPaginateOutDTO<ILegalPerson>>
+    | undefined;
+
+  legalPersonFields = ['legalPerson.name'];
+  legalPersonCurrentValue = '';
+
   constructor(
     private legalPersonService: LegalPersonService,
-    private provincesService: ProvinceService,
     private snackBarService: SnackBarService,
-    private equipmenteService: InventaryEquipmentService,
     private transferDowngradeService: RequestsForTransfersDowngradesService,
     private requestForDowngradeStatesService: RequestForDowngradeStatesService,
     private transferDowngradeTypesService: TransferDowngradeTypesService,
+    private structureService: StructureService,
     public dialogRef: MatDialogRef<ICreateFormInvEq>,
     @Inject(MAT_DIALOG_DATA)
     public data: CreateDialogData,
@@ -171,15 +140,9 @@ export class UnsubscribeTranferExternalCompanyComponent implements OnInit {
 
     //Form
     this.bajaForm = new FormGroup<ICreateFormUnsubscrbeForTransfer>({
-      saleValue: new FormControl('', {
-        validators: [Validators.required],
-      }),
-      replacement: new FormControl('', {
-        validators: [Validators.required],
-      }),
-      capRepair: new FormControl('', {
-        validators: [Validators.required],
-      }),
+      saleValue: new FormControl('', { validators: [Validators.required] }),
+      replacement: new FormControl('', { validators: [Validators.required] }),
+      capRepair: new FormControl('', { validators: [Validators.required] }),
       applicantDirectorRol: new FormControl('', {
         validators: [
           Validators.required,
@@ -194,11 +157,13 @@ export class UnsubscribeTranferExternalCompanyComponent implements OnInit {
           AiValidators.noInitialSpaceValidator,
         ],
       }),
-      legalPerson: new FormControl('', {
-        validators: [Validators.required],
-      }),
-      province: new FormControl('', {
-        validators: [Validators.required],
+      legalPerson: new FormControl<ILegalPerson | undefined>(undefined, {
+        nonNullable: true,
+        validators: [
+          Validators.required,
+          AiValidators.isObjectValidator,
+          AiValidators.isAutoCompleteRequired,
+        ],
       }),
       interestedDirectorRol: new FormControl('', {
         validators: [
@@ -226,8 +191,7 @@ export class UnsubscribeTranferExternalCompanyComponent implements OnInit {
 
   ngOnInit(): void {
     this.chargeData();
-    this.loadState('Solicitada Empresa');
-    this.loadtype('Traslado a empresa externa');
+    this.loadLegalPerson();
   }
 
   chargeData() {
@@ -263,30 +227,61 @@ export class UnsubscribeTranferExternalCompanyComponent implements OnInit {
         this.tsB = 'X';
         break;
     }
-
-    //LegalPeople Data
-    this.legalPersonService.findAllPagination().subscribe((paginateOutDTO) => {
-      this.legalPeopleList = paginateOutDTO.items;
-    });
-
-    //Provinces Data
-    this.provincesService.findAllPagination().subscribe((paginateOutDTO) => {
-      this.provincesList = paginateOutDTO.items;
-    });
   }
 
-  onLegalPersonSelected(legalPerson: ILegalPerson) {
-    this.receivingLegalPersonId = legalPerson.id;
-    this.selectedLegalPerson = legalPerson.name;
-    this.selectedLegalPersonCode = legalPerson.registryCode;
+  //Inicio del AutoComplete de las entidades
+  loadLegalPerson() {
+    this.legalPersonDataSource = {
+      load: (options: IPaginateDTO) => {
+        return this.legalPersonService.findAllPagination(
+          options.skip,
+          options.take,
+          options.sortField,
+          options.orSearchFields,
+        );
+      },
+    };
   }
 
-  onProvinceSelected(province: IProvince) {
-    this.provinceSelected = province.id;
+  legalPersonShowExpression(legalPerson: ILegalPerson): string {
+    if (!legalPerson) return '';
+    return `${legalPerson?.name}`;
   }
+  //Fin del AutoComplete de las entidades
 
-  cancel(): void {
-    this.dialogRef.close(false);
+  //Funcion onChange
+  onLegalPersonAutoSelected(selectedObj: any) {
+    this.receivingLegalPersonId = selectedObj.id; // ID de la persona jurídica seleccionada
+    this.selectedLegalPersonName = selectedObj.name; // Nombre de la persona jurídica seleccionada
+    this.selectedLegalPersonCode = selectedObj.registryCode; // Código REEUP de la persona jurídica seleccionada
+    this.selectedLegalPersonProvinceId = selectedObj.municipality.province.id; // ID de la Provincia de la persona jurídica seleccionada
+    this.selectedLegalPersonProvinceName =
+      selectedObj.municipality.province.name; // Nombre de la Provincia de la persona jurídica seleccionada
+
+    // Obtiene la organización asociada a la persona jurídica
+    this.structureService
+      .getOrganizationIdByLegalPersonId(this.receivingLegalPersonId)
+      .subscribe(({ organizationIdByLegalPerson }) => {
+        this.organizationIdByLegalPerson = organizationIdByLegalPerson;
+
+        if (organizationIdByLegalPerson) {
+          // Busca la persona jurídica por el ID obtenido
+          this.legalPersonService
+            .findOneById(organizationIdByLegalPerson)
+            .subscribe((legalPersonData) => {
+              // Verifica si legalPersonData es `null` antes de acceder a sus propiedades
+
+              if (!legalPersonData) {
+                this.organism = this.selectedLegalPersonName;
+              } else {
+                this.organism = legalPersonData.name;
+              }
+            });
+        } else {
+          // Si no hay organización asociada, usa el nombre de la persona seleccionada
+          this.organism = this.selectedLegalPersonName;
+        }
+      });
   }
 
   loadState(name: string): void {
@@ -309,6 +304,7 @@ export class UnsubscribeTranferExternalCompanyComponent implements OnInit {
       next: (response) => {
         if (response && response.id) {
           this.typeID = response.id;
+          this.stateID = response.id;
         } else {
           console.error('Response structure is not as expected:', response);
         }
@@ -319,13 +315,51 @@ export class UnsubscribeTranferExternalCompanyComponent implements OnInit {
     });
   }
 
-  accept(): void {
+  async accept(): Promise<void> {
+    // Obtiene el ID de la persona jurídica que emite la solicitud
+    const incomingLegalPersonId: string = this.data.obj?.legalPerson.id;
+
+    // Busca el organismo padre de la persona jurídica
+    const response = await this.transferDowngradeTypesService
+      .findLegalPersonParentById(incomingLegalPersonId)
+      .toPromise();
+
+    let idLegalPersonParent: string = '';
+    if (response && response?.id) {
+      idLegalPersonParent = response?.id;
+    } else {
+      throw new Error('Error al recuperar el organismo padre...');
+    }
+
+    // Verifica si el organismo padre es un hijo directo
+    const responseIsDirectChild = await this.transferDowngradeTypesService
+      .checkDirectChildNacionById(idLegalPersonParent)
+      .toPromise();
+
+    // Obtiene el estado del flujo de trabajo según la jerarquía del organismo
+    const responseWorkflowStatus = responseIsDirectChild
+      ? await this.transferDowngradeTypesService
+          .findOneWorkFlowByTypeId(10)
+          .toPromise()
+      : await this.transferDowngradeTypesService
+          .findOneWorkFlowByTypeId(9)
+          .toPromise();
+
+    // Obtiene el tipo de baja
+    //Translado a empresa externa- 2
+    const downgradeTypeId = await this.transferDowngradeTypesService
+      .findOneTechLowTypeByTypeId(2)
+      .toPromise();
+
+    // Extrae valores del formulario y los convierte a número
     const saleValueValue: string = this.bajaForm.controls['saleValue']
       .value as string;
     const replacementValue: string = this.bajaForm.controls['replacement']
       .value as string;
     const capRepairValue: string = this.bajaForm.controls['capRepair']
       .value as string;
+
+    // Crea la solicitud de transferencia de baja con los datos recopilados
     this.transferDowngradeService
       .createRequestForTransferDowngrade({
         requestNumber: this.requestNumber,
@@ -342,21 +376,14 @@ export class UnsubscribeTranferExternalCompanyComponent implements OnInit {
         reason: this.bajaForm.controls['reason'].value,
         issuingLegalPerson: this.data.obj.legalPerson.id,
         receivingLegalPerson: this.receivingLegalPersonId,
-        province: this.provinceSelected,
-        state: this.stateID,
-        typeOfTransfer: this.typeID,
+        province: this.selectedLegalPersonProvinceId,
+        state: responseWorkflowStatus?.id,
+        downgradeType: this.stateID,
         equipment: this.data.obj.id,
       })
       .subscribe({
-        next: (res) => {
-          const response = res.data as IResponseRequestsForTransfersDowngrades;
-          this.createdTDID = response.createRequestForTransferDowngrade.id;
-          this.equipmenteService
-            .updateRequestForTransferDowngrade(
-              this.equipmentID,
-              this.createdTDID,
-            )
-            .subscribe();
+        //Manejo de errores
+        next: () => {
           this.snackBarService.openSnackBar(
             GlobalFormInputsMessage.TRANSFER_DOWNGRADE_SUCCESSFUL,
           );
@@ -369,6 +396,20 @@ export class UnsubscribeTranferExternalCompanyComponent implements OnInit {
           );
         },
       });
+
+    // Cierra el diálogo independientemente del resultado
     this.dialogRef.close(false);
+  }
+
+  cancel(): void {
+    this.dialogRef.close(false);
+
+    this.dialog
+      .open(UnsubscribeComponent, {
+        disableClose: true,
+        width: '800px',
+      })
+      .afterClosed()
+      .subscribe();
   }
 }
