@@ -46,9 +46,15 @@
   grid-row-start: 2;
 }
 
+.curent-date {
+  grid-column: span 2 / span 2;
+  grid-column-start: 5;
+  grid-row-start: 2;
+}
+
 .annex {
   grid-column: span 2 / span 2;
-  grid-column-start: 4;
+  grid-column-start: 3;
   grid-row-start: 3;
 }
 
@@ -112,92 +118,206 @@
 }
 
 //Equipment Table
+//Titles Row
 .equipmentTable {
   display: grid;
-  grid-template-columns: repeat(13, 1fr);
+  grid-template-columns: repeat(22, 1fr);
   grid-template-rows: repeat(2, 1fr);
+  border: 2px solid #000;
+  border-collapse: collapse;
   gap: 0px;
   width: 100%;
 }
 
 .equipmentTable > div {
-  border: 1px solid #444;
+  border: 1px solid gray;
   padding: 4px;
   text-align: center;
 }
 
 .equipmentType {
-  grid-column: span 2 / span 2;
+  grid-column: span 4 / span 4;
 }
 
 .initials {
-  grid-column-start: 4;
+  grid-column: span 2 / span 2;
+  grid-column-start: 6;
 }
 
 .brand {
   grid-column: span 2 / span 2;
-  grid-column-start: 5;
+  grid-column-start: 8;
 }
 
 .model {
-  grid-column-start: 7;
+  grid-column: span 2 / span 2;
+  grid-column-start: 10;
 }
 
 .tuition {
   grid-column: span 2 / span 2;
-  grid-column-start: 8;
+  grid-column-start: 12;
 }
 
 .manofacturedYear {
-  grid-column: span 2 / span 2;
-  grid-column-start: 10;
+  grid-column: span 4 / span 4;
+  grid-column-start: 14;
 }
 
 .invNo {
-  grid-column-start: 12;
+  grid-column: span 3 / span 3;
+  grid-column-start: 18;
 }
+
 .serial {
-  grid-column-start: 13;
-}
-
-.a {
-  grid-row-start: 2;
-}
-
-.div10 {
   grid-column: span 2 / span 2;
+  grid-column-start: 21;
+}
+
+//Values Row
+
+.no-value {
   grid-row-start: 2;
 }
 
-.div11 {
-  grid-column-start: 4;
+.equipmentType-value {
+  grid-column: span 4 / span 4;
+  grid-column-start: 2;
   grid-row-start: 2;
 }
 
-.div12 {
+.initials-value {
   grid-column: span 2 / span 2;
-  grid-column-start: 5;
+  grid-column-start: 6;
   grid-row-start: 2;
 }
 
-.div13 {
-  grid-column-start: 7;
-  grid-row-start: 2;
-}
-
-.div14 {
+.brand-value {
   grid-column: span 2 / span 2;
   grid-column-start: 8;
   grid-row-start: 2;
 }
 
-.div15 {
+.model-value {
   grid-column: span 2 / span 2;
   grid-column-start: 10;
   grid-row-start: 2;
 }
 
-.div16 {
+.tuition-value {
+  grid-column: span 2 / span 2;
   grid-column-start: 12;
   grid-row-start: 2;
+}
+
+.manofacturedYear-value {
+  grid-column: span 4 / span 4;
+  grid-column-start: 14;
+  grid-row-start: 2;
+}
+
+.invNo-value {
+  grid-column: span 3 / span 3;
+  grid-column-start: 18;
+  grid-row-start: 2;
+}
+
+.serial-value {
+  grid-column: span 2 / span 2;
+  grid-column-start: 21;
+  grid-row-start: 2;
+}
+
+//People and signatures Table
+.peopleAndSignaturesTable {
+  padding-top: 8%;
+  display: grid;
+  grid-template-columns: repeat(11, 1fr);
+  grid-template-rows: repeat(4, 1fr);
+  gap: 0px;
+}
+
+.signature-line1 {
+  height: 2px;
+  background-color: #6e6969;
+  padding: 0;
+
+  grid-column: span 3 / span 3;
+}
+
+.signature-line2 {
+  height: 2px;
+  background-color: #6e6969;
+  padding: 0;
+
+  grid-column: span 3 / span 3;
+  grid-column-start: 5;
+}
+
+.signature-line3 {
+  height: 2px;
+  background-color: #6e6969;
+  padding: 0;
+
+  grid-column: span 3 / span 3;
+  grid-column-start: 9;
+}
+
+.reviewedBy {
+  grid-column-start: 2;
+  grid-row-start: 2;
+  text-align: center;
+}
+
+.backedBy {
+  grid-column-start: 6;
+  grid-row-start: 2;
+  text-align: center;
+}
+
+.approvedBy {
+  grid-column-start: 10;
+  grid-row-start: 2;
+  text-align: center;
+}
+
+.reviewedBy-autocomplete {
+  grid-column: span 3 / span 3;
+  grid-row: span 2 / span 2;
+  grid-row-start: 3;
+}
+
+.backedBy-autocomplete {
+  grid-column: span 3 / span 3;
+  grid-row: span 2 / span 2;
+  grid-column-start: 5;
+  grid-row-start: 3;
+}
+
+.approvedBy-autocomplete {
+  grid-column: span 3 / span 3;
+  grid-row: span 2 / span 2;
+  grid-column-start: 9;
+  grid-row-start: 3;
+}
+
+.reviewedBy-form-field {
+  grid-column: span 3 / span 3;
+  grid-row-start: 5;
+}
+
+.backedBy-form-field {
+  grid-column: span 3 / span 3;
+  grid-column-start: 5;
+  grid-row-start: 5;
+}
+
+.approvedBy-form-field {
+  grid-column: span 3 / span 3;
+  grid-column-start: 9;
+  grid-row-start: 5;
+}
+
+.form-witdh {
+  width: 100%;
 }

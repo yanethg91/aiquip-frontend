@@ -61,11 +61,25 @@ export class ApprovalOfTechnicalDowngradeComponent implements OnInit {
   requestDate!: string; //Fecha de registro de la solicitud
   equipmentDirector!: string; //Nombre del director de equipos
   equipmentType!: string; //Tipo de equipo
-  equipmentTechState!: string; //Estado técnico del equipo
-  bookValue!: string; //Seg Libro
-  accumulatedDepreciation!: string; //Depreciacion
-  repair!: string; //Reparacion
-  residualValue!: string; //Residual
+  equipmentTypeInitials!: string; //Iniciales del Tipo de equipo
+  equipmentBrand!: string; //Marca del equipo
+  equipmentModel!: string; //Modelo del equipo
+  equipmentTuition!: string; //Chapa del equipo
+  equipmentManofactureY!: string; //Año de fabricación del equipo
+  equipmentInvNo!: string; //No. Inventario del equipo
+  equipmentSerial!: string; //No. de Serie del equipo
+
+  //Input data
+  reviewedByName: string = '';
+  reviewedByPosition: string = '';
+  backedByName: string = '';
+  backedByPosition: string = '';
+  approvedByName: string = '';
+  approvedByPosition: string = '';
+
+  //System-Date
+  currentDate!: Date;
+  formatedCurrentDate!: string;
 
   //Constructor
   constructor(
@@ -76,6 +90,15 @@ export class ApprovalOfTechnicalDowngradeComponent implements OnInit {
     private personPositionService: PeopleService,
     private snackBarService: SnackBarService,
   ) {
+    //Date and format
+    this.currentDate = new Date();
+    const day = this.currentDate.getDate().toString().padStart(2, '0');
+    const month = (this.currentDate.getMonth() + 1).toString().padStart(2, '0'); // Los meses van de 0 a 11
+    const year = this.currentDate.getFullYear();
+
+    this.formatedCurrentDate = `${day}-${month}-${year}`;
+
+    //Form
     this.approvalOfTechDownGForm =
       new FormGroup<ICreateFormApprovalOfTechnicalDowngrade>({
         reviewedBy: new FormControl('', {
@@ -91,13 +114,20 @@ export class ApprovalOfTechnicalDowngradeComponent implements OnInit {
   }
 
   ngOnInit() {
-    console.log(this.data);
-
     this.legalPersonName = this.legalPerson.name;
     this.legalPersonCode = this.legalPerson.registryCode;
     this.equipmentProvince = this.province.name;
     this.equipmentDirector = this.request.equipmentDirector;
     this.requestDate = this.request.requestDate;
+    this.equipmentType = this.equipment.classifier.equipmentType.name;
+    this.equipmentTypeInitials =
+      this.equipment.classifier.equipmentType.initials;
+    this.equipmentBrand = this.equipment.classifier.brand.name;
+    this.equipmentModel = this.equipment.classifier.model.name;
+    this.equipmentTuition = this.equipment.tuition || 'No tiene';
+    this.equipmentManofactureY = this.equipment.manofactureYear.toString();
+    this.equipmentInvNo = this.equipment.noInventary.toString();
+    this.equipmentSerial = this.equipment.sNumber || 'No tiene';
 
     this.loadPersonPosition();
   }
@@ -123,19 +153,20 @@ export class ApprovalOfTechnicalDowngradeComponent implements OnInit {
   //Fin del AutoComplete de las personas y cargos
 
   //Funciones onChange
-  // onPersonPositionAutoSelected1(selectedObj: any) {
-  //   this.deliverPersonName = selectedObj.name;
-  //   this.deliverPersonPosition = selectedObj.position;
-  // }
+  onPersonPositionAutoSelected1(selectedObj: any) {
+    this.reviewedByName = selectedObj.name;
+    this.reviewedByPosition = selectedObj.position;
+  }
 
-  // onPersonPositionAutoSelected2(selectedObj: any) {
-  //   this.receivePersonName = selectedObj.name;
-  //   this.receivePersonPosition = selectedObj.position;
-  // }
+  onPersonPositionAutoSelected2(selectedObj: any) {
+    this.backedByName = selectedObj.name;
+    this.backedByPosition = selectedObj.position;
+  }
 
-  // onPersonPositionAutoSelected3(selectedObj: any) {
-  //   this.backedByName = selectedObj.name;
-  // }
+  onPersonPositionAutoSelected3(selectedObj: any) {
+    this.approvedByName = selectedObj.name;
+    this.approvedByPosition = selectedObj.position;
+  }
 
   //Cancel
   cancel(): void {

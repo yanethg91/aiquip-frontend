@@ -77,6 +77,7 @@ export const GET_ALL_REQUESTS_FOR_TECHNICAL_DOWNGRADES = gql`
             equipmentType {
               id
               name
+              initials
             }
           }
           technicalState {
