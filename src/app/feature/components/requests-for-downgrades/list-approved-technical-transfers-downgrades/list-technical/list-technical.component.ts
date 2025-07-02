@@ -1,4 +1,4 @@
-import { Component, ViewChild } from '@angular/core';
+import { AfterViewInit, Component, ViewChild } from '@angular/core';
 import { DataGridComponent } from '@shared/components/data-grid/component/data-grid.component';
 import { IApprovedRequestsForTechnicalTransfersDowngrades } from '@feature/components/requests-for-downgrades/list-approved-technical-transfers-downgrades/interfaces/approved-requests-for-technical-transfers-downgrades.interface';
 import { ListTechnicalDowngradesService } from '@feature/components/requests-for-downgrades/list-approved-technical-transfers-downgrades/list-technical/list-technical-downgrades.service';
@@ -11,7 +11,7 @@ import { Router } from '@angular/router';
   templateUrl: './list-technical.component.html',
   styleUrl: './list-technical.component.scss',
 })
-export class ListTechnicalComponent {
+export class ListTechnicalComponent implements AfterViewInit {
   @ViewChild('table')
   table!: DataGridComponent<IApprovedRequestsForTechnicalTransfersDowngrades>;
 
@@ -23,6 +23,11 @@ export class ListTechnicalComponent {
     public dialog: MatDialog,
     private router: Router,
   ) {}
+
+  ngAfterViewInit(): void {
+      console.log("ESTOY AQUI")
+      console.log(this.table.dataSource.data)
+  }
 
   get dataSelectId(): string[] {
     return this.table?.selection.selected ?? [];

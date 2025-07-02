@@ -147,7 +147,7 @@ export class ListTechnicalDowngradesService
       })
       .valueChanges.pipe(
         map((res) => {
-          console.log('Resultado: ', res.data);
+ 
           return (
             res.data as {
               findAllPaginateLPBranchRequestsTransferTechnicalDowngrades: IPaginateOutDTO<IApprovedRequestsForTechnicalTransfersDowngrades>;

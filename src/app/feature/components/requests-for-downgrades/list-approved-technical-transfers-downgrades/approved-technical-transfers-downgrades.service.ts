@@ -132,7 +132,7 @@ export class ApprovedTechnicalTransfersDowngradesService
   ): Observable<
     IPaginateOutDTO<IApprovedRequestsForTechnicalTransfersDowngrades>
   > {
-    return this.apollo
+    return this.apollo 
       .watchQuery<{
         findAllPaginateLPBranchRequestsTransferTechnicalDowngrades: IPaginateOutDTO<IApprovedRequestsForTechnicalTransfersDowngrades>;
       }>({
