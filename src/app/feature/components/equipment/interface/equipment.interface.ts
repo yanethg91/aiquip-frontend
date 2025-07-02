@@ -4,6 +4,7 @@ import { ITechStates } from '@feature/components/tech-states/interfaces/tech-sta
 import { IProvince } from '@shared/interfaces/province.interface';
 import { ILegalPerson } from './legal-person.interface';
 import { IUom } from './uom.interface';
+import { IDepreciationValues } from './depreciation-values.interface';
 
 export interface IEquipment {
   readonly id: string;
@@ -39,4 +40,5 @@ export interface IEquipment {
   readonly technicalState: ITechStates;
   readonly legalPerson?: ILegalPerson;
   readonly province?: IProvince;
+  readonly depreciation: IDepreciationValues;
 }

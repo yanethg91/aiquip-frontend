@@ -58,6 +58,7 @@ export class RequestsForTransfersDowngradesService
         { key: 'classifier.model', alias: 'model' },
         { key: 'equipment.technicalState', alias: 'technicalState' },
         { key: 'equipment.province', alias: 'eqProvince' },
+        { key: 'equipment.depreciation', alias: 'depreciation' },
         { key: 'requestsForTransfersDowngrades.state', alias: 'state' },
         {
           key: 'requestsForTransfersDowngrades.downgradeType',

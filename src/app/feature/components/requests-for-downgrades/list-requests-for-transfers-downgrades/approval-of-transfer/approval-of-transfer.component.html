@@ -1,0 +1,235 @@
+<!-- Titulo -->
+<ai-title
+  mat-dialog-title
+  cdkDrag
+  cdkDragHandle
+  cdkDragRootElement=".cdk-overlay-pane"
+  class="title-dialog--drag"
+>
+  Anexo Aprobación de traslado
+
+  <span
+    role="button"
+    tabindex="0"
+    class="title-action-button"
+    aria-label="Descargar"
+    matTooltip="Descargar e imprimir"
+    (click)="print()"
+  >
+    <mat-icon>print</mat-icon>
+  </span>
+</ai-title>
+
+<!-- Div principal -->
+<div mat-dialog-content>
+  <!-- Form -->
+  <form
+    class="container form-container form"
+    [formGroup]="approvalOfTransferForm"
+    fxLayout="column"
+  >
+    <!-- Línea superior gris -->
+    <div class="top-border-line"></div>
+
+    <!-- Texto inicial -->
+    <div class="header-table">
+      <div class="div1">MICONS</div>
+      <div class="resolution">Resolución:</div>
+      <div class="eq-direction">DIRECCIÓN DE EQUIPOS</div>
+      <div class="annex">ANEXO APROBACIÓN DE TRASLADO</div>
+      <div class="applicantLegalPersonName">
+        ENTIDAD SOLICITANTE: {{ applicantLegalPersonName }}
+      </div>
+      <div class="applicantLegalPersonCode">
+        Código: {{ applicantLegalPersonCode }}
+      </div>
+    </div>
+
+    <!-- Tabla de datos del equipo -->
+    <div class="equipmentTable">
+      <div class="noInventary table-title">No. Inventario</div>
+      <div class="description table-title">Descripción detallada</div>
+      <div class="price table-title">Valor</div>
+      <div class="techState table-title">Estado técnico</div>
+      <div class="noInventaryValue">{{ equipmentInvNo }}</div>
+      <div class="descriptionField1">MEDIO BÁSICO</div>
+      <div class="equipmentType">{{ equipmentType }}</div>
+      <div class="bookvalue">SEG. LIBRO</div>
+      <div class="depreciation">DEPRECIACIÓN</div>
+      <div class="repair">REPARAC.</div>
+      <div class="residual">RESIDUAL</div>
+      <div class="bookvalue-value">{{ bookValue }}</div>
+      <div class="depreciation-value">{{ accumulatedDepreciation }}</div>
+      <div class="repair-value">{{ repair }}</div>
+      <div class="residual-value">{{ residualValue }}</div>
+      <div class="techState-value">{{ equipmentTechState }}</div>
+    </div>
+
+    <!-- Entradas de texto -->
+    <div class="section-3">
+      <table class="custom-table">
+        <!-- Nombres -->
+        <tr>
+          <td colspan="2">Entidad que entrega:</td>
+          <td colspan="2">Entidad que recibe:</td>
+          <td colspan="2">Avalado por:</td>
+        </tr>
+
+        <!-- AutoCompletes -->
+        <tr>
+          <!-- Nombre del responsable de la Entidad que entrega -->
+          <td colspan="2" class="space">
+            <ai-auto-complete
+              appearance="fill"
+              formControlName="deliverAttendantName"
+              [datasource]="personPositionDataSource"
+              [showExpr]="personPositionShowExpression"
+              [label]="'Nombre y apellidos del responsable'"
+              [fields]="personPositionFields"
+              [ngClass]="{
+                'error-full':
+                  approvalOfTransferForm.controls['deliverAttendantName'] &&
+                  approvalOfTransferForm.controls['deliverAttendantName']
+                    .invalid &&
+                  (approvalOfTransferForm.controls['deliverAttendantName']
+                    .dirty ||
+                    approvalOfTransferForm.controls['deliverAttendantName']
+                      .touched),
+              }"
+              (valueChanged)="onPersonPositionAutoSelected1($event)"
+            >
+            </ai-auto-complete>
+            <mat-error
+              *ngIf="
+                approvalOfTransferForm.controls[
+                  'deliverAttendantName'
+                ].hasError(formValidationErrorNameEnum.REQUIRED) &&
+                (approvalOfTransferForm.controls['deliverAttendantName']
+                  .dirty ||
+                  approvalOfTransferForm.controls['deliverAttendantName']
+                    .touched)
+              "
+            >
+              {{ globalFormInputsMessage.INPUT_REQUIERED }}
+            </mat-error>
+          </td>
+
+          <!-- Nombre del responsable de la Entidad que recibe -->
+          <td colspan="2" class="space">
+            <ai-auto-complete
+              appearance="fill"
+              formControlName="receiveAttendantName"
+              [datasource]="personPositionDataSource"
+              [showExpr]="personPositionShowExpression"
+              [label]="'Nombre y apellidos del responsable'"
+              [fields]="personPositionFields"
+              [ngClass]="{
+                'error-full':
+                  approvalOfTransferForm.controls['receiveAttendantName'] &&
+                  approvalOfTransferForm.controls['receiveAttendantName']
+                    .invalid &&
+                  (approvalOfTransferForm.controls['receiveAttendantName']
+                    .dirty ||
+                    approvalOfTransferForm.controls['receiveAttendantName']
+                      .touched),
+              }"
+              (valueChanged)="onPersonPositionAutoSelected2($event)"
+            >
+            </ai-auto-complete>
+            <mat-error
+              *ngIf="
+                approvalOfTransferForm.controls[
+                  'receiveAttendantName'
+                ].hasError(formValidationErrorNameEnum.REQUIRED) &&
+                (approvalOfTransferForm.controls['receiveAttendantName']
+                  .dirty ||
+                  approvalOfTransferForm.controls['receiveAttendantName']
+                    .touched)
+              "
+            >
+              {{ globalFormInputsMessage.INPUT_REQUIERED }}
+            </mat-error>
+          </td>
+
+          <!-- Nombre de la persona que lo avala -->
+          <td colspan="2" class="space">
+            <ai-auto-complete
+              appearance="fill"
+              formControlName="backedBy"
+              [datasource]="personPositionDataSource"
+              [showExpr]="personPositionShowExpression"
+              [label]="'Nombre y apellidos del responsable'"
+              [fields]="personPositionFields"
+              [ngClass]="{
+                'error-full':
+                  approvalOfTransferForm.controls['backedBy'] &&
+                  approvalOfTransferForm.controls['backedBy'].invalid &&
+                  (approvalOfTransferForm.controls['backedBy'].dirty ||
+                    approvalOfTransferForm.controls['backedBy'].touched),
+              }"
+              (valueChanged)="onPersonPositionAutoSelected3($event)"
+            >
+            </ai-auto-complete>
+            <mat-error
+              *ngIf="
+                approvalOfTransferForm.controls['backedBy'].hasError(
+                  formValidationErrorNameEnum.REQUIRED
+                ) &&
+                (approvalOfTransferForm.controls['backedBy'].dirty ||
+                  approvalOfTransferForm.controls['backedBy'].touched)
+              "
+            >
+              {{ globalFormInputsMessage.INPUT_REQUIERED }}
+            </mat-error>
+          </td>
+        </tr>
+
+        <!-- Cargos -->
+        <tr>
+          <td colspan="2" class="space">Cargo:</td>
+          <td colspan="2" class="space">Cargo:</td>
+        </tr>
+
+        <!-- Cargos- TEXT FIELDS -->
+        <tr>
+          <!-- Cargo del responsable de la Entidad que entrega -->
+          <td colspan="2" class="space">
+            <mat-form-field style="width: 100%">
+              <mat-label>Cargo del que entrega</mat-label>
+              <input matInput [value]="deliverPersonPosition" readonly />
+            </mat-form-field>
+          </td>
+
+          <!-- Cargo del responsable de la Entidad que recibe -->
+          <td colspan="2" class="space">
+            <mat-form-field style="width: 100%">
+              <mat-label>Cargo del que recibe</mat-label>
+              <input matInput [value]="receivePersonPosition" readonly />
+            </mat-form-field>
+          </td>
+        </tr>
+
+        <!-- Firma -->
+        <tr>
+          <td colspan="2" class="space">Firma:</td>
+          <td colspan="2" class="space">Firma:</td>
+          <td colspan="2" class="space">Firma:</td>
+        </tr>
+
+        <!-- Cuño -->
+        <tr>
+          <td colspan="2">Cuño:</td>
+          <td colspan="2">Cuño:</td>
+          <td colspan="2">Cuño:</td>
+        </tr>
+      </table>
+    </div>
+  </form>
+</div>
+
+<!-- Botones -->
+<div mat-dialog-actions align="end">
+  <button mat-raised-button type="button" class="btn-width" (click)="cancel()">
+    Cancelar
+  </button>
+</div>

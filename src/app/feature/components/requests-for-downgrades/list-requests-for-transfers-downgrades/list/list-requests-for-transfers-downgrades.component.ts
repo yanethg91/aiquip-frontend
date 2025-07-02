@@ -1,3 +1,4 @@
+/* eslint-disable max-len */
 import { Component, ViewChild } from '@angular/core';
 import { DataGridComponent } from '@shared/components/data-grid/component/data-grid.component';
 import { IRequestsForTransfersDowngrades } from '@feature/components/requests-for-downgrades/list-requests-for-transfers-downgrades/interfaces/request-for-transfers-downgrades.interface';
@@ -8,7 +9,7 @@ import { DialogBasicComponent } from '@core/components/dialog-basic/dialog-basic
 import { catchError, throwError } from 'rxjs';
 import { GlobalFormInputsMessage } from '@shared/enums/globals-form-messages.enum';
 import { Cg20Component } from '@feature/components/requests-for-downgrades/list-requests-for-transfers-downgrades/cg20/cg20.component';
-import { IRequestForTransferDowngradesApprove } from '@feature/components/requests-for-downgrades/list-requests-for-transfers-downgrades/interfaces/request-for-transfer-downgrades-approve.interface';
+import { ApprovalOfTransferComponent } from '../approval-of-transfer/approval-of-transfer.component';
 
 @Component({
   selector: 'ai-list-requests-for-transfers-downgrades',
@@ -118,5 +119,16 @@ export class ListRequestsForTransfersDowngradesComponent {
       })
       .afterClosed()
       .subscribe(() => {});
+  }
+
+  viewApprovalSheet() {
+    this.dialog
+      .open(ApprovalOfTransferComponent, {
+        disableClose: true,
+        width: '1200px',
+        data: this.table.selectionRaw.selected, //Toma el objeto completo de la row seleccionada
+      })
+      .afterClosed()
+      .subscribe();
   }
 }

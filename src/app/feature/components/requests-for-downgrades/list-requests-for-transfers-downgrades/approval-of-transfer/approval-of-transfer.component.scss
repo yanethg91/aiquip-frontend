@@ -1,0 +1,221 @@
+//Print Button
+.title-action-button {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background: transparent;
+  padding: 4px;
+  line-height: 1;
+  cursor: pointer;
+  border: none;
+  outline: none;
+}
+
+.title-action-button:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+
+//Form margin
+.form {
+  margin: 2%;
+}
+
+//Top line separator
+.top-border-line {
+  height: 2px;
+  background-color: #6e6969;
+  padding: 0;
+}
+
+//Section 1
+.header-table {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  grid-template-rows: repeat(6, 1fr);
+  gap: 8px;
+  padding-top: 3%;
+}
+
+.resolution {
+  grid-column-start: 6;
+}
+
+.eq-direction {
+  grid-column: span 2 / span 2;
+  grid-row-start: 2;
+}
+
+.annex {
+  grid-column: span 2 / span 2;
+  grid-column-start: 4;
+  grid-row-start: 3;
+}
+
+.applicantLegalPersonName {
+  grid-column: span 3 / span 3;
+  grid-row-start: 5;
+}
+
+.applicantLegalPersonCode {
+  grid-column-start: 5;
+  grid-row-start: 5;
+}
+
+//Section 2
+.table-bordered {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+.table-bordered td,
+.table-bordered th {
+  border: 1px solid #000;
+}
+
+.table-title {
+  font-weight: bold;
+  text-align: center;
+}
+
+//Table
+.equipmentTable {
+  display: grid;
+  grid-template-columns: repeat(17, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  gap: 0px;
+}
+.equipmentTable > div {
+  border: 1px solid gray;
+  box-sizing: border-box;
+
+  /* Centramos contenido con Flexbox */
+  display: flex;
+  justify-content: center; /* horizontal */
+  align-items: center; /* vertical */
+  text-align: center; /* opcional, por si hay varios renglones */
+}
+
+.noInventary {
+  //No. Inventario
+  grid-column: span 2 / span 2;
+  grid-row: span 2 / span 2;
+}
+
+.description {
+  //Descripción detallada
+  grid-column: span 4 / span 4;
+  grid-column-start: 3;
+}
+
+.price {
+  //Valor
+  grid-column: span 8 / span 8;
+  grid-column-start: 7;
+}
+
+.techState {
+  //Estado técnico
+  grid-column: span 3 / span 3;
+  grid-row: span 2 / span 2;
+  grid-column-start: 15;
+}
+
+.noInventaryValue {
+  ///No. Inventario- value
+  grid-column: span 2 / span 2;
+  grid-column-start: 1;
+  grid-row-start: 3;
+}
+
+.descriptionField1 {
+  //MEDIO BÁSICO
+  grid-column: span 3 / span 4;
+  grid-column-start: 3;
+  grid-row-start: 2;
+}
+
+.equipmentType {
+  //Tipo de equipo - value
+  grid-column: span 3 / span 4;
+  grid-column-start: 3;
+  grid-row-start: 3;
+}
+
+.bookvalue {
+  //Seg. Libro
+  grid-column: span 2 / span 2;
+  grid-column-start: 7;
+  grid-row-start: 2;
+}
+
+.depreciation {
+  //DEPRECIACIÓN
+  grid-column: span 2 / span 2;
+  grid-column-start: 9;
+  grid-row-start: 2;
+}
+
+.repair {
+  //REPARAC.
+  grid-column: span 2 / span 2;
+  grid-column-start: 11;
+  grid-row-start: 2;
+}
+
+.residual {
+  //RESIDUAL
+  grid-column: span 2 / span 2;
+  grid-column-start: 13;
+  grid-row-start: 2;
+}
+
+.bookvalue-value {
+  //Seg. Libro - value
+  grid-column: span 2 / span 2;
+  grid-column-start: 7;
+  grid-row-start: 3;
+}
+
+.depreciation-value {
+  //DEPRECIACIÓN- value
+  grid-column: span 2 / span 2;
+  grid-column-start: 9;
+  grid-row-start: 3;
+}
+
+.repair-value {
+  //REPARAC.- value
+  grid-column: span 2 / span 2;
+  grid-column-start: 11;
+  grid-row-start: 3;
+}
+
+.residual-value {
+  //RESIDUAL- value
+  grid-column: span 2 / span 2;
+  grid-column-start: 13;
+  grid-row-start: 3;
+}
+
+.techState-value {
+  //Estado técnico - value
+  grid-column: span 3 / span 3;
+  grid-column-start: 15;
+  grid-row-start: 3;
+}
+
+//Seccion 3
+.section-3 {
+  padding-top: 2%;
+}
+
+.custom-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.space {
+  padding-top: 2%;
+}
