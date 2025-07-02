@@ -26,6 +26,7 @@ import { SnackBarService } from '@core/components/snack-bar/snack-bar.service';
 import { GlobalFormInputsMessage } from '@shared/enums/globals-form-messages.enum';
 import { CrudDialogTypeEnum } from '@shared/enums/dialog.enum';
 import { BehaviorSubject, Subject } from 'rxjs';
+import { ICreateWfsTransition } from '@feature/components/workflow-status-transition/dto/create-wfs-transition.interface';
 
 @Injectable()
 export class CreatePresenter extends FormGroup<ICreateFormWorkflowStatusTransition> {
@@ -308,22 +309,41 @@ export class CreatePresenter extends FormGroup<ICreateFormWorkflowStatusTransiti
   }
 
   private handleCreate(dto: IWorkflowStatusTransitionCreateDto): void {
-    this.workflowStatusTransitionService.create(dto).subscribe({
-      next: () => {
-        this.snackBarService?.openSnackBar(
-          GlobalFormInputsMessage.CREATE_SUCCESSFUL,
-        );
-        this.dialogRef?.close(true);
+    this.workflowStatusTransitionService.createWFSTransition(dto).subscribe({
+      next: ({ data }) => {
+        const result = data?.createWFSTransition;
+
+        if (!result) {
+          this.snackBarService?.openSnackBar(
+            'No se recibió respuesta del servidor.',
+            'error',
+          );
+          return;
+        }
+
+        if (result.success) {
+          this.handleSuccess(result);
+        } else {
+          this.handlePartialSuccess(result);
+        }
       },
-      error: () => {
-        this.snackBarService?.openSnackBar(
-          GlobalFormInputsMessage.CREATE_ERROR,
-          'error',
-        );
-        this.dialogRef?.close(false);
-      },
+      error: (err) => this.handleError(err),
     });
-    this.dialogRef?.close(true);
+
+    // this.workflowStatusTransitionService.create(dto).subscribe({
+    //   next: () => {
+    //     this.snackBarService?.openSnackBar(
+    //       GlobalFormInputsMessage.CREATE_SUCCESSFUL,
+    //     );
+    //     this.dialogRef?.close(true);
+    //   },
+    //   error: () => {
+    //     this.snackBarService?.openSnackBar(
+    //       GlobalFormInputsMessage.CREATE_ERROR,
+    //       'error',
+    //     );
+    //   },
+    // });
   }
 
   private handleUpdate(dto: IWorkflowStatusTransitionCreateDto): void {
@@ -343,5 +363,57 @@ export class CreatePresenter extends FormGroup<ICreateFormWorkflowStatusTransiti
         );
       },
     });
+  }
+
+  private handleSuccess(result: ICreateWfsTransition): void {
+    let message = result.message || 'Transición creada exitosamente';
+
+    if (result.skippedCount > 0) {
+      message = this.buildPartialSuccessMessage(result);
+    }
+
+    this.snackBarService.openSnackBar(
+      message,
+      result.skippedCount > 0 ? 'warning' : 'success',
+    );
+
+    this.dialogRef?.close(true);
+  }
+
+  private handlePartialSuccess(result: ICreateWfsTransition): void {
+    const message =
+      result.message ||
+      `No se crearon transiciones. ${result.skippedCount} ya existían.`;
+
+    this.snackBarService.openSnackBar(message, 'warning');
+  }
+
+  private handleError(error: any): void {
+    console.error('Error:', error);
+    const message = error.message || 'Error al crear la transición';
+    this.snackBarService.openSnackBar(message, 'error');
+  }
+
+  private buildPartialSuccessMessage(result: ICreateWfsTransition): string {
+    const parts = [];
+
+    if (result.createdCount > 0) {
+      parts.push(`Se crearon ${result.createdCount} transiciones`);
+    }
+
+    if (result.skippedCount > 0) {
+      parts.push(`${result.skippedCount} ya existían`);
+
+      if (
+        !result.existingTechLowTypeIds ||
+        result.existingTechLowTypeIds.length > 0
+      ) {
+        parts.push(
+          `(IDs existentes: ${result.existingTechLowTypeIds?.join(', ')})`,
+        );
+      }
+    }
+
+    return parts.join('. ');
   }
 }

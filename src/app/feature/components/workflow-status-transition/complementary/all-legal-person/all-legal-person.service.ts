@@ -11,6 +11,7 @@ import { Apollo } from 'apollo-angular';
 import { BehaviorSubject, map, Observable, take } from 'rxjs';
 import {
   FIND_ONE_LEGAL_PERSON_BY_ID,
+  GET_ALL_LEGAL_PERSON_EXCEPT_NATION,
   GET_ALL_LEGAL_PERSONS,
 } from '@feature/components/workflow-status-transition/legal-person.queries';
 import { Injectable } from '@angular/core';
@@ -79,9 +80,9 @@ export class AllLegalPersonService
   ): Observable<IPaginateOutDTO<ILegalPersonInterface>> {
     return this.apollo
       .watchQuery<{
-        findAllPaginationLegalPerson: IPaginateOutDTO<ILegalPersonInterface>;
+        findAllExceptNation: IPaginateOutDTO<ILegalPersonInterface>;
       }>({
-        query: GET_ALL_LEGAL_PERSONS,
+        query: GET_ALL_LEGAL_PERSON_EXCEPT_NATION,
         variables: {
           page,
         },
@@ -89,7 +90,9 @@ export class AllLegalPersonService
       .valueChanges.pipe(
         take(1),
         map((data) => {
-          return data.data.findAllPaginationLegalPerson;
+          // Se utiliza para eliminar el nodo NACION del listado de entidades.
+          data.data.findAllExceptNation.items.splice(0, 1);
+          return data.data.findAllExceptNation;
         }),
       );
   }
@@ -119,7 +122,7 @@ export class AllLegalPersonService
   ): Observable<ILegalPersonInterface | undefined> {
     return this.apollo
       .watchQuery({
-        query: GET_ALL_LEGAL_PERSONS,
+        query: GET_ALL_LEGAL_PERSON_EXCEPT_NATION,
         variables: {
           page,
         },
@@ -129,9 +132,9 @@ export class AllLegalPersonService
         map((data) => {
           return (
             data.data as {
-              findAllPaginationLegalPerson: IPaginateOutDTO<ILegalPersonInterface>;
+              findAllExceptNation: IPaginateOutDTO<ILegalPersonInterface>;
             }
-          ).findAllPaginationLegalPerson.items[0];
+          ).findAllExceptNation.items[0];
         }),
       );
   }

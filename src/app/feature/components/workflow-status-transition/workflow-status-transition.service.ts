@@ -9,6 +9,7 @@ import {
 import { Apollo } from 'apollo-angular';
 import { IWorkflowStatusTransition } from './interfaces/workflow-status-transition.interface';
 import {
+  CREATE_WFS_TRANSITION,
   CREATE_WORKFLOW_STATUS_TRANSITION,
   DELETE_WORKFLOW_STATUS_TRANSITIONS,
   GET_ALL_WORKFLOW_STATUS_TRANSITIONS,
@@ -17,6 +18,7 @@ import {
 import { map, Observable, take } from 'rxjs';
 import { IWorkflowStatusTransitionDatagrid } from '@feature/components/workflow-status-transition/interfaces/workflow-status-transition-datagrid.interface';
 import { IWorkflowStatusTransitionCreateDto } from '@feature/components/workflow-status-transition/dto/workflow-status-transition.dto';
+import {ICreateWfsTransition} from "@feature/components/workflow-status-transition/dto/create-wfs-transition.interface";
 
 @Injectable({
   providedIn: 'root',
@@ -107,6 +109,17 @@ export class WorkflowStatusTransitionService {
   create(workflowStatusTransition: IWorkflowStatusTransitionCreateDto) {
     return this.apollo.mutate({
       mutation: CREATE_WORKFLOW_STATUS_TRANSITION,
+      variables: {
+        input: workflowStatusTransition,
+      },
+    });
+  }
+
+  createWFSTransition(
+    workflowStatusTransition: IWorkflowStatusTransitionCreateDto,
+  ) {
+    return this.apollo.mutate<{ createWFSTransition: ICreateWfsTransition }>({
+      mutation: CREATE_WFS_TRANSITION,
       variables: {
         input: workflowStatusTransition,
       },

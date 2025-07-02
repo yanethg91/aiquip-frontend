@@ -5,7 +5,7 @@ import {
 } from '@feature/components/requests-for-downgrades/list-requests-for-transfers-downgrades/interfaces/request-for-transfer-downgrades-approve.interface';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Apollo } from 'apollo-angular';
-import {map, Observable, take, throwError} from 'rxjs';
+import { map, Observable, take, throwError } from 'rxjs';
 import {
   IPaginateDTO,
   IPaginateOutDTO,
@@ -15,7 +15,7 @@ import {
 } from '@shared/components/data-grid/component/interface';
 import { IApprovedRequestsForTechnicalTransfersDowngrades } from '@feature/components/requests-for-downgrades/list-approved-technical-transfers-downgrades/interfaces/approved-requests-for-technical-transfers-downgrades.interface';
 import * as console from 'console';
-import { FIND_ALL_TRANSFER_TECHNICAL_REQUESTS_BY_LEGAL_PERSON_ID } from '@feature/components/requests-for-downgrades/list-approved-technical-transfers-downgrades/approved-technical-transfers-downgrades.queries';
+import { FIND_ALL_TECHNICAL_REQUESTS_BY_LEGAL_PERSON_ID } from '@feature/components/requests-for-downgrades/list-approved-technical-transfers-downgrades/approved-technical-transfers-downgrades.queries';
 import { catchError } from 'rxjs/operators';
 
 @Injectable({
@@ -138,7 +138,7 @@ export class ListTechnicalDowngradesService
       .watchQuery<{
         findAllPaginateLPBranchRequestsTransferTechnicalDowngrades: IPaginateOutDTO<IApprovedRequestsForTechnicalTransfersDowngrades>;
       }>({
-        query: FIND_ALL_TRANSFER_TECHNICAL_REQUESTS_BY_LEGAL_PERSON_ID,
+        query: FIND_ALL_TECHNICAL_REQUESTS_BY_LEGAL_PERSON_ID,
         variables: {
           id: '3e6baedd-90b6-4236-b385-208bc98a572b',
           requestType: 'bajas',
@@ -147,7 +147,7 @@ export class ListTechnicalDowngradesService
       })
       .valueChanges.pipe(
         map((res) => {
- 
+          console.log('Resultado: ', res.data);
           return (
             res.data as {
               findAllPaginateLPBranchRequestsTransferTechnicalDowngrades: IPaginateOutDTO<IApprovedRequestsForTechnicalTransfersDowngrades>;

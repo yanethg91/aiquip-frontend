@@ -65,6 +65,12 @@ export const GET_ALL_REQUESTS_FOR_TRANSFERS_DOWNGRADES = gql`
             id
             name
           }
+          depreciation {
+            bookValue
+            rateDepreciation
+            accumulatedDepreciation
+            residualValue
+          }
         }
       }
     }
