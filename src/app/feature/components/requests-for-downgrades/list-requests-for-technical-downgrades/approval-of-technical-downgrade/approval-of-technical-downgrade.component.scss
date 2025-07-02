@@ -1,0 +1,29 @@
+//Print Button
+.title-action-button {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background: transparent;
+  padding: 4px;
+  line-height: 1;
+  cursor: pointer;
+  border: none;
+  outline: none;
+}
+
+.title-action-button:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+
+//Form margin
+.form {
+  margin: 2%;
+}
+
+//Top line separator
+.top-border-line {
+  height: 2px;
+  background-color: #6e6969;
+  padding: 0;
+}

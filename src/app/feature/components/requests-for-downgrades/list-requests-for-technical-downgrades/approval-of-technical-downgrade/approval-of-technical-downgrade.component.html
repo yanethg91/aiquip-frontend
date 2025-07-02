@@ -1,0 +1,49 @@
+<!-- Titulo -->
+<ai-title
+  mat-dialog-title
+  cdkDrag
+  cdkDragHandle
+  cdkDragRootElement=".cdk-overlay-pane"
+  class="title-dialog--drag"
+>
+  Anexo Aprobación de bajas técnicas
+
+  <span
+    role="button"
+    tabindex="0"
+    class="title-action-button"
+    aria-label="Descargar"
+    matTooltip="Descargar e imprimir"
+  >
+    <mat-icon>print</mat-icon>
+  </span>
+</ai-title>
+
+<!-- Div principal -->
+<div mat-dialog-content>
+  <!-- Form -->
+  <form
+    class="container form-container form"
+    [formGroup]="approvalOfTechDownGForm"
+    fxLayout="column"
+  >
+    <!-- Línea superior gris -->
+    <div class="top-border-line"></div>
+
+    <!-- Texto inicial -->
+    <div class="header-table">
+      <div class="div1">MICONS</div>
+      <div class="resolution">Resolución:</div>
+      <div class="eq-direction">DIRECCIÓN DE EQUIPOS</div>
+      <div class="annex">ANEXO APROBACIÓN DE BAJA TÉCNICA</div>
+      <div class="applicantLegalPersonName">Código</div>
+    </div>
+  </form>
+</div>
+
+<!-- Botones -->
+<div mat-dialog-actions align="end">
+  <button mat-raised-button type="button" class="btn-width" (click)="cancel()">
+    Cancelar
+  </button>
+</div>

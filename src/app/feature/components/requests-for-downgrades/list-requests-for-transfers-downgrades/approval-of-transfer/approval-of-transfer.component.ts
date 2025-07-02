@@ -57,7 +57,7 @@ export class ApprovalOfTransferComponent implements OnInit {
   repair!: string; //Reparacion
   residualValue!: string; //Residual
 
-  //LegalPerson AutoComplete-DataSource
+  //PersonPosition AutoComplete-DataSource
   personPositionDataSource: IDatasourceAC<IPaginateOutDTO<IPeople>> | undefined;
 
   personPositionFields = ['personPosition.name'];
@@ -97,9 +97,6 @@ export class ApprovalOfTransferComponent implements OnInit {
   }
 
   ngOnInit() {
-    console.log(this.request.equipment);
-    console.log('depreciationObj', this.depreciationObj);
-
     this.loadPersonPosition();
     this.applicantLegalPersonName = this.request.issuingLegalPerson.name;
     this.applicantLegalPersonCode =
@@ -157,88 +154,6 @@ export class ApprovalOfTransferComponent implements OnInit {
   }
 
   //Imprimir y descargar
-  // print() {
-  //   const docDefinition = {
-  //     pageSize: 'A3' as PageSize,
-
-  //     content: [
-  //       // 🟦 Sección: Título + Línea
-  //       {
-  //         text: 'Anexo de aprobación de traslado',
-  //         style: 'header',
-  //         margin: [0, 0, 0, 5],
-  //       },
-  //       {
-  //         canvas: [
-  //           {
-  //             type: 'line',
-  //             x1: 0,
-  //             y1: 0,
-  //             x2: 800,
-  //             y2: 0,
-  //             lineWidth: 1,
-  //             lineColor: 'black',
-  //           },
-  //         ],
-  //         margin: [0, 0, 0, 10],
-  //       },
-  //       {
-  //         table: {
-  //           headerRows: 1,
-  //           widths: ['*', '*', '*', '*', '*', '*', '*', '*'],
-  //           body: [
-  //             //GENERAL
-  //             [
-  //               {
-  //                 text: 'MINISTERIO DE LA CONSTRUCCIÓN',
-  //                 colSpan: 3,
-  //                 alignment: 'center',
-  //                 margin: [0, 10, 0, 10],
-  //                 bold: true,
-  //               },
-  //               {},
-  //               {},
-  //               {
-  //                 text: 'INVENTARIO DE EQUIPOS',
-  //                 colSpan: 3,
-  //                 alignment: 'center',
-  //                 margin: [0, 10, 0, 10],
-  //                 bold: true,
-  //               },
-  //               {},
-  //               {},
-  //               {
-  //                 text: 'FECHA',
-  //                 colSpan: 2,
-  //                 alignment: 'center',
-  //                 margin: [0, 10, 0, 10],
-  //                 bold: true,
-  //               },
-  //               {},
-  //             ],
-  //           ],
-  //         },
-  //         layout: {
-  //           hLineWidth: function (i: number, node: any) {
-  //             return 1;
-  //           },
-  //           vLineWidth: function (i: number, node: any) {
-  //             return 1;
-  //           },
-  //         },
-  //       },
-  //     ],
-  //     styles: {
-  //       header: {
-  //         fontSize: 18,
-  //         bold: true,
-  //       },
-  //     },
-  //   };
-  //   pdfMake.vfs = pdfFonts.pdfMake.vfs;
-  //   pdfMake.createPdf(docDefinition).open();
-  // }
-
   print() {
     // Validar formulario completado para impresión
     if (this.approvalOfTransferForm.valid) {
