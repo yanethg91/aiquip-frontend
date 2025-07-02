@@ -22,6 +22,9 @@ import {
 import { FormValidationErrorNameEnum } from '@shared/enums/form-validation-error-name.enum';
 import { GlobalFormInputsMessage } from '@shared/enums/globals-form-messages.enum';
 import { ITechRequestResumen } from './interfaces/approval-of-technical-downgrade.interface';
+import { ILegalPerson } from '@shared/interfaces/legalPerson.interface';
+import { IEquipment } from '@feature/components/equipment/interface/equipment.interface';
+import { IProvince } from '@shared/interfaces/province.interface';
 
 @Component({
   selector: 'ai-approval-of-technical-downgrade',
@@ -37,6 +40,9 @@ export class ApprovalOfTechnicalDowngradeComponent implements OnInit {
 
   //Obj
   request: ITechRequestResumen = this.data[0];
+  equipment: IEquipment = this.data[0].equipment;
+  legalPerson: ILegalPerson = this.data[0].equipment.legalPerson;
+  province: IProvince = this.data[0].equipment.province;
 
   //PersonPosition AutoComplete-DataSource
   personPositionDataSource: IDatasourceAC<IPaginateOutDTO<IPeople>> | undefined;
@@ -49,9 +55,11 @@ export class ApprovalOfTechnicalDowngradeComponent implements OnInit {
   formValidationErrorNameEnum = FormValidationErrorNameEnum;
 
   //ChargaData
-  issuingLegalPersonPersonName!: string; //Nombre de la Entidad Solicitante
-  issuingLegalPersonCode!: string; //Código de la Entidad Solicitante
-  equipmentInvNo!: number; //Número de inventario del equipo
+  legalPersonName!: string; //Nombre de la Entidad Solicitante
+  legalPersonCode!: string; //Código de la Entidad Solicitante
+  equipmentProvince!: string; //Provincia del equipo
+  requestDate!: string; //Fecha de registro de la solicitud
+  equipmentDirector!: string; //Nombre del director de equipos
   equipmentType!: string; //Tipo de equipo
   equipmentTechState!: string; //Estado técnico del equipo
   bookValue!: string; //Seg Libro
@@ -84,6 +92,12 @@ export class ApprovalOfTechnicalDowngradeComponent implements OnInit {
 
   ngOnInit() {
     console.log(this.data);
+
+    this.legalPersonName = this.legalPerson.name;
+    this.legalPersonCode = this.legalPerson.registryCode;
+    this.equipmentProvince = this.province.name;
+    this.equipmentDirector = this.request.equipmentDirector;
+    this.requestDate = this.request.requestDate;
 
     this.loadPersonPosition();
   }

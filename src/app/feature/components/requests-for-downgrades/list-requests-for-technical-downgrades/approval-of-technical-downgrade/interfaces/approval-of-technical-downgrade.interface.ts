@@ -10,6 +10,7 @@ export interface ITechRequestResumen {
   id: string;
   issuingLegalPerson: ILegalPerson;
   requestDate: string;
+  equipmentDirector: string;
   madeBy: IPeople;
   state: IRequestForDowngradeStates;
   downgradeType: ITechLowType;
