@@ -142,7 +142,8 @@ export class MenuItems {
             },
             {
               displayName: 'Solicitudes de bajas aprobadas',
-              route: 'requests-for-downgrades/',
+              route:
+                'requests-for-downgrades/approved-requests-tech-trans-downgrades',
             },
           ],
         },

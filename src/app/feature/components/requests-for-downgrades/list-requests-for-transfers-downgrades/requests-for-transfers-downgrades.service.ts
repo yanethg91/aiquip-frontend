@@ -10,12 +10,13 @@ import {
   ICreateRequestsForTransfersDowngrades,
   IRequestsForTransfersDowngrades,
 } from '@feature/components/requests-for-downgrades/list-requests-for-transfers-downgrades/interfaces/request-for-transfers-downgrades.interface';
-import { map, Observable, take } from 'rxjs';
+import { map, Observable, take, throwError } from 'rxjs';
 import { Apollo } from 'apollo-angular';
 import {
   APPROVE_REQUEST_FOR_TRANSFER_DOWNGRADES,
   CREATE_REQUEST_FOR_TRANSFER_DOWNGRADE,
   DELETE_REQUEST_FOR_TRANSFER_DOWNGRADE,
+  DENY_REQUEST_FOR_TRANSFER_DOWNGRADES,
   GET_ALL_REQUESTS_FOR_TRANSFERS_DOWNGRADES,
 } from '@feature/components/requests-for-downgrades/list-requests-for-transfers-downgrades/requests-for-transfers-downgrades.queries';
 import {
@@ -24,6 +25,9 @@ import {
   ISecurityUserData,
 } from '@feature/components/requests-for-downgrades/list-requests-for-transfers-downgrades/interfaces/request-for-transfer-downgrades-approve.interface';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
+import { FIND_ORGANISM_PARENT_BY_LEGAL_PERSON_ID } from '@shared/querys/legalPeople.queries';
+import { ILegalPerson } from '@shared/interfaces/legalPerson.interface';
+import { switchMap } from 'rxjs/operators';
 
 @Injectable()
 export class RequestsForTransfersDowngradesService
@@ -161,29 +165,89 @@ export class RequestsForTransfersDowngradesService
     };
   }
 
-  approveRequestForTransferDowngrade(ids: string[]) {
+  getParentOrganismByLegalPersonId(id: string): Observable<ILegalPerson> {
+    return this.apollo
+      .watchQuery({
+        query: FIND_ORGANISM_PARENT_BY_LEGAL_PERSON_ID,
+        variables: {
+          id: id,
+        },
+      })
+      .valueChanges.pipe(
+        map((res) => {
+          return (
+            res.data as {
+              findLegalPersonOrganismParent: ILegalPerson;
+            }
+          ).findLegalPersonOrganismParent;
+        }),
+      );
+  }
+
+  approveRequestForTransferDowngrade(
+    ids: string[],
+    items: any[],
+  ): Observable<any> {
     if (!this._userData) {
       console.log('Error al cargar los datos del usuario...');
       throw new Error('Los datos del usuario no se cargaron correctamente...');
     }
 
-    const requestForTransfersDowngrades: IRequestForTransferDowngradesApprove =
-      {
-        ids: ids,
-        securityUserData: this._userData,
-      };
+    // const requestForTransfersDowngrades: IRequestForTransferDowngradesApprove =
+    //   {
+    //     ids: ids,
+    //     securityUserData: this._userData,
+    //   };
+    //
+    // console.log(
+    //   'Datos antes de enviar al backend: ',
+    //   requestForTransfersDowngrades,
+    // );
+    //
+    // return this.apollo.mutate({
+    //   mutation: APPROVE_REQUEST_FOR_TRANSFER_DOWNGRADES,
+    //   variables: {
+    //     requestForTransfersDowngrades: requestForTransfersDowngrades,
+    //   },
+    // });
 
-    console.log(
-      'Datos antes de enviar al backend: ',
-      requestForTransfersDowngrades,
+    return this.getParentOrganismByLegalPersonId(
+      this._userData.legalPersonDetails.id,
+    ).pipe(
+      switchMap((parentOrganism: ILegalPerson) => {
+        const validIds = this.filterValidRequests(items, parentOrganism);
+
+        if (validIds.length === 0) {
+          return throwError(() => new Error('Sin permisos para esta acción'));
+        }
+
+        return this.executeApproveMutation(validIds);
+      }),
     );
+  }
 
-    return this.apollo.mutate({
-      mutation: APPROVE_REQUEST_FOR_TRANSFER_DOWNGRADES,
-      variables: {
-        requestForTransfersDowngrades: requestForTransfersDowngrades,
-      },
-    });
+  denyRequestForTransferDowngrades(
+    ids: string[],
+    items: any[],
+  ): Observable<any> {
+    if (!this._userData) {
+      console.error('Error: Datos de usuario no disponibles');
+      throw new Error('Datos de usuario no cargados');
+    }
+
+    return this.getParentOrganismByLegalPersonId(
+      this._userData.legalPersonDetails.id,
+    ).pipe(
+      switchMap((parentOrganism: ILegalPerson) => {
+        const validIds = this.filterValidRequests(items, parentOrganism);
+
+        if (validIds.length === 0) {
+          return throwError(() => new Error('Sin permisos para esta acción'));
+        }
+
+        return this.executeDenyMutation(validIds);
+      }),
+    );
   }
 
   deleteRequestsForTransfersDowngrades(ids: string[]) {
@@ -192,6 +256,92 @@ export class RequestsForTransfersDowngradesService
       variables: {
         ids: ids,
       },
+    });
+  }
+
+  private filterValidRequests(
+    items: any[],
+    parentOrganism: ILegalPerson,
+  ): string[] {
+    const validIds: string[] = [];
+
+    for (const item of items) {
+      const statusName: string = item.state.name;
+
+      if (parentOrganism.name === 'NACION') {
+        if (this.isMiconsApprover()) {
+          // Lógica para aprobador MICONS
+          if (
+            !this.isExcludedStatus(statusName, [
+              'Solicitada empresa',
+              'Aprobada Empresa (Baja Técnica, Traslado a empresa externa, Traslado a otro OSDE y Traslado a empresa del mismo OSDE)',
+              'Solicitada grupo',
+              'Aprobada Grupo (Traslado a empresa externa y Traslado a otro OSDE)',
+            ])
+          ) {
+            validIds.push(item.id as string);
+          }
+        } else {
+          // Lógica para otros aprobadores de grupos, osdes, etc
+          if (
+            !this.isExcludedStatus(statusName, [
+              'Solicitada empresa',
+              'Aprobada Empresa (Baja Técnica, Traslado a empresa externa, Traslado a otro OSDE y Traslado a empresa del mismo OSDE)',
+              'Solicitada grupo',
+            ])
+          ) {
+            validIds.push(item.id as string);
+          }
+        }
+      } else {
+        // Lógica para aprobador empresa
+        if (!this.isExcludedStatus(statusName, ['Solicitada empresa'])) {
+          validIds.push(item.id as string);
+        }
+      }
+    }
+
+    return validIds;
+  }
+
+  private isMiconsApprover(): boolean {
+    return (
+      this._userData?.legalPersonDetails.name ===
+        'MINISTERIO DE LA CONSTRUCCION' &&
+      this._userData?.roles[0]?.name === 'APROBADOR_MICONS'
+    );
+  }
+
+  private isExcludedStatus(
+    statusName: string,
+    excludedStatuses: string[],
+  ): boolean {
+    return excludedStatuses.includes(statusName);
+  }
+
+  private executeApproveMutation(validIds: string[]) {
+    const requestData: IRequestForTransferDowngradesApprove = {
+      ids: validIds,
+      securityUserData: this._userData,
+    };
+
+    return this.apollo.mutate({
+      mutation: APPROVE_REQUEST_FOR_TRANSFER_DOWNGRADES,
+      variables: {
+        requestForTransfersDowngrades: requestData,
+      },
+    });
+  }
+
+  private executeDenyMutation(validIds: string[]): Observable<any> {
+    const requestData: IRequestForTransferDowngradesApprove = {
+      ids: validIds,
+      securityUserData: this._userData,
+    };
+
+    return this.apollo.mutate({
+      mutation: DENY_REQUEST_FOR_TRANSFER_DOWNGRADES,
+      variables: { requestForTransfersDowngrades: requestData },
     });
   }
 }

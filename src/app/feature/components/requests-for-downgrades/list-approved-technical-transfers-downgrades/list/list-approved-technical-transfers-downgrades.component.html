@@ -1,0 +1,131 @@
+<ai-title>Listado de traslados aprobados</ai-title>
+
+<div class="buttons-row">
+  <button
+    class="btn-width"
+    mat-raised-button
+    color="primary"
+    [disabled]="!hasDataSelected"
+    (click)="$event.stopPropagation(); request()"
+  >
+    Planilla
+  </button>
+
+  <button
+    class="btn-width"
+    mat-raised-button
+    color="primary"
+    [disabled]="!hasDataSelected"
+    (click)="$event.stopPropagation(); request()"
+  >
+    Solicitud de baja
+  </button>
+
+  <button
+    class="btn-width"
+    mat-raised-button
+    color="primary"
+    [disabled]="!hasDataSelected"
+    (click)="$event.stopPropagation(); approve()"
+  >
+    Aprobación
+  </button>
+</div>
+
+<mat-card>
+  <mat-card-content>
+
+    <div class="example-button-row">
+      <button mat-raised-button color="warn" (click)="navigateToApprovedTechnicalDowngrades()">Bajas técnicas</button>
+    </div>
+    <br>
+
+    <ai-mat-data-table [selectAvailable]="true" #table [serviceData]="service" [verticalLine]="true">
+      <ai-mat-select-footer-cell matColumnDef="select">
+        <td mat-footer-cell *matFooterCellDef></td>
+      </ai-mat-select-footer-cell>
+
+      <ai-mat-column-table
+        title="No. inventario"
+        matColumnDef="equipment.noInventary"
+        type="number"
+        [sort]="true"
+        minWidth="50px"
+      >
+        <td mat-cell *matCellDef="let row" class="text-center">
+          {{ row.equipment.noInventary }}
+        </td>
+      </ai-mat-column-table>
+
+      <ai-mat-column-table
+        title="Código empresa"
+        matColumnDef="issuingLegalPerson.registryCode"
+        type="string"
+        [sort]="true"
+        minWidth="50px"
+      >
+        <td mat-cell *matCellDef="let row" class="text-center">
+          {{ row.issuingLegalPerson.registryCode }}
+        </td>
+      </ai-mat-column-table>
+
+      <ai-mat-column-table
+        title="Nombre de Empresa"
+        matColumnDef="issuingLegalPerson.name"
+        type="string"
+        [sort]="true"
+        minWidth="50px"
+      >
+        <td mat-cell *matCellDef="let row" class="text-center">
+          {{ row.issuingLegalPerson.name }}
+        </td>
+      </ai-mat-column-table>
+
+      <ai-mat-column-table
+        title="Provincia"
+        matColumnDef="equipment.province.name"
+        type="string"
+        [sort]="true"
+        minWidth="50px"
+      >
+        <td mat-cell *matCellDef="let row" class="text-center">
+          {{ row.equipment.province.name }}
+        </td>
+      </ai-mat-column-table>
+
+      <ai-mat-column-table
+        title="Fecha de Solicitud"
+        matColumnDef="requestDate"
+        type="string"
+        [sort]="true"
+        minWidth="50px"
+      >
+        <td mat-cell *matCellDef="let row" class="text-center">
+          {{ row.requestDate }}
+        </td>
+      </ai-mat-column-table>
+
+      <ai-mat-column-table
+        title="Estado"
+        matColumnDef="state"
+        type="string"
+        [sort]="true"
+        minWidth="50px"
+      >
+        <td mat-cell *matCellDef="let row" class="text-center">
+          {{ row.state.name }}
+        </td>
+      </ai-mat-column-table>
+
+      <ai-mat-paginator-data-table> </ai-mat-paginator-data-table>
+
+      <ai-mat-error-data-table>
+        Existen problemas al cargar los datos.
+        <br />
+        <button mat-raised-button color="warn" (click)="table.reloadData()">
+          Recargar
+        </button>
+      </ai-mat-error-data-table>
+    </ai-mat-data-table>
+  </mat-card-content>
+</mat-card>

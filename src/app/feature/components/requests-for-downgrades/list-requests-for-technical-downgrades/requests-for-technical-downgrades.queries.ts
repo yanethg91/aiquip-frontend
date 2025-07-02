@@ -127,3 +127,13 @@ export const APPROVE_REQUEST_FOR_TECHNICAL_DOWNGRADES = gql`
     )
   }
 `;
+
+export const DENY_REQUEST_FOR_TECHNICAL_DOWNGRADES = gql`
+  mutation denyRequestForTechnicalDowngrades(
+    $requestForTechnicalDowngrades: DenyRequestForTechnicalDowngradesInput!
+  ) {
+    denyRequestForTechnicalDowngrades(
+      requestForTechnicalDowngrades: $requestForTechnicalDowngrades
+    )
+  }
+`;

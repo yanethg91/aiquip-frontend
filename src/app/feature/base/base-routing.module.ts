@@ -1,6 +1,7 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import { BaseComponent } from './base.component';
+import * as path from 'path';
 
 const routes: Routes = [
   {
@@ -285,6 +286,20 @@ const routes: Routes = [
               import(
                 '../components/requests-for-downgrades/list-requests-for-transfers-downgrades/list-requests-for-transfers-downgrades.module'
               ).then((m) => m.ListRequestsForTransfersDowngradesModule),
+          },
+          {
+            path: 'approved-requests-tech-trans-downgrades',
+            loadChildren: () =>
+              import(
+                '../components/requests-for-downgrades/list-approved-technical-transfers-downgrades/approved-technical-transfers-downgrades.module'
+              ).then((m) => m.ApprovedTechnicalTransfersDowngradesModule),
+          },
+          {
+            path: 'approved-technical-downgrades',
+            loadChildren: () =>
+              import(
+                '../components/requests-for-downgrades/list-approved-technical-transfers-downgrades/list-technical/list-technical.module'
+              ).then((m) => m.ListTechnicalModule),
           },
         ],
       },
