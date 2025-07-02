@@ -11,7 +11,10 @@ import { IFindOneResourceService } from '@shared/interfaces/find-one-resource-se
 import { Apollo } from 'apollo-angular';
 import { SnackBarService } from '@core/components/snack-bar/snack-bar.service';
 import { BehaviorSubject, map, Observable, take } from 'rxjs';
-import { GET_ALL_LEGAL_PERSONS } from '@feature/components/workflow-status-transition/legal-person.queries';
+import {
+  GET_ALL_LEGAL_PERSON_EXCEPT_NATION,
+  GET_ALL_LEGAL_PERSONS
+} from '@feature/components/workflow-status-transition/legal-person.queries';
 import { ICreateLegalPersonInterface } from '@feature/components/workflow-status-transition/interfaces/create-legal-person.interface';
 import { AllowedOperation } from '@shared/components/data-grid/component/enum/paginate-operator.enum';
 
@@ -138,9 +141,9 @@ export class SelectedLegalPersonService
   ): Observable<IPaginateOutDTO<ILegalPersonInterface>> {
     return this.apollo
       .watchQuery<{
-        findAllPaginationLegalPerson: IPaginateOutDTO<ILegalPersonInterface>;
+        findAllExceptNation: IPaginateOutDTO<ILegalPersonInterface>;
       }>({
-        query: GET_ALL_LEGAL_PERSONS,
+        query: GET_ALL_LEGAL_PERSON_EXCEPT_NATION,
         variables: {
           page,
         },
@@ -148,7 +151,7 @@ export class SelectedLegalPersonService
       .valueChanges.pipe(
         take(1),
         map((data) => {
-          return data.data.findAllPaginationLegalPerson;
+          return data.data.findAllExceptNation;
         }),
       );
   }
@@ -158,7 +161,7 @@ export class SelectedLegalPersonService
   ): Observable<ILegalPersonInterface | undefined> {
     return this.apollo
       .watchQuery({
-        query: GET_ALL_LEGAL_PERSONS,
+        query: GET_ALL_LEGAL_PERSON_EXCEPT_NATION,
         variables: {
           page,
         },
@@ -168,9 +171,9 @@ export class SelectedLegalPersonService
         map((data) => {
           return (
             data.data as {
-              findAllPaginationLegalPerson: IPaginateOutDTO<ILegalPersonInterface>;
+              findAllExceptNation: IPaginateOutDTO<ILegalPersonInterface>;
             }
-          ).findAllPaginationLegalPerson.items[0];
+          ).findAllExceptNation.items[0];
         }),
       );
   }

@@ -31,7 +31,7 @@
         </mat-select>
 
         <mat-error *ngIf="formPresenter.get('techLowTypes')?.hasError('required')">
-          Este campo es obligatorio
+          Campo requerido
         </mat-error>
 
         <mat-hint *ngIf="!(formPresenter.techLowTypeItemsLoaded | async)">
@@ -63,7 +63,7 @@
         <mat-error *ngIf="formPresenter.get('initialWorkflowStatus')?.invalid &&
             (formPresenter.get('initialWorkflowStatus')?.dirty ||
              formPresenter.get('initialWorkflowStatus')?.touched)">
-          Este campo es obligatorio
+          Campo requerido
         </mat-error>
       </div>
       <div fxFlex="50%">
@@ -80,7 +80,7 @@
         <mat-error *ngIf="formPresenter.get('finalWorkflowStatus')?.invalid &&
             (formPresenter.get('finalWorkflowStatus')?.dirty ||
              formPresenter.get('finalWorkflowStatus')?.touched)">
-          Este campo es obligatorio
+          Campo requerido
         </mat-error>
       </div>
     </div>

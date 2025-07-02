@@ -36,6 +36,18 @@ export const CREATE_WORKFLOW_STATUS_TRANSITION = gql`
   }
 `;
 
+export const CREATE_WFS_TRANSITION = gql`
+  mutation createWFSTransition($input: CreateWorkflowStatusTransitionInput!) {
+    createWFSTransition(createWorkflowStatusTransitionInput: $input) {
+      success
+      createdCount
+      skippedCount
+      existingTechLowTypeIds
+      message
+    }
+  }
+`;
+
 export const UPDATE_WORKFLOW_STATUS_TRANSITION = gql`
   mutation updateWorkflowStatusTransition(
     $input: UpdateWorkflowStatusTransitionInput!
