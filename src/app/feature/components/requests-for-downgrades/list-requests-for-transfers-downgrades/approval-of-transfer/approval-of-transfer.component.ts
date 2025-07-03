@@ -22,12 +22,12 @@ import { PeopleService } from '@feature/components/people/people.service';
 import { FormValidationErrorNameEnum } from '@shared/enums/form-validation-error-name.enum';
 import { GlobalFormInputsMessage } from '@shared/enums/globals-form-messages.enum';
 import { IDepreciationValues } from '@feature/components/equipment/interface/depreciation-values.interface';
+import { SnackBarService } from '@core/components/snack-bar/snack-bar.service';
 
 //PDFMake
 import pdfMake from 'pdfmake/build/pdfmake';
 import pdfFonts from 'pdfmake/build/vfs_fonts';
 import { Content, TDocumentDefinitions } from 'pdfmake/interfaces';
-import { SnackBarService } from '@core/components/snack-bar/snack-bar.service';
 
 @Component({
   selector: 'ai-approval-of-transfer',
