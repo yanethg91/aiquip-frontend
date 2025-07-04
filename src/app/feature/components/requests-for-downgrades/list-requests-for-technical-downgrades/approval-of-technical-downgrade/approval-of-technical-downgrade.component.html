@@ -1,0 +1,207 @@
+<!-- Titulo -->
+<ai-title
+  mat-dialog-title
+  cdkDrag
+  cdkDragHandle
+  cdkDragRootElement=".cdk-overlay-pane"
+  class="title-dialog--drag"
+>
+  Anexo Aprobación de bajas técnicas
+
+  <span
+    role="button"
+    tabindex="0"
+    class="title-action-button"
+    aria-label="Descargar"
+    matTooltip="Descargar e imprimir"
+    (click)="print()"
+  >
+    <mat-icon>print</mat-icon>
+  </span>
+</ai-title>
+
+<!-- Div principal -->
+<div mat-dialog-content>
+  <!-- Form -->
+  <form
+    class="container form-container form"
+    [formGroup]="approvalOfTechDownGForm"
+    fxLayout="column"
+  >
+    <!-- Línea superior gris -->
+    <div class="top-border-line"></div>
+
+    <!-- Texto inicial -->
+    <div class="header-table">
+      <div class="div1">MICONS</div>
+      <div class="resolution">Resolución:</div>
+      <div class="eq-direction">DIRECCIÓN DE EQUIPOS</div>
+      <div class="curent-date">
+        Fecha de Confección/Impresión: {{ formatedCurrentDate }}
+      </div>
+      <div class="annex">ANEXO APROBACIÓN DE BAJA TÉCNICA</div>
+      <div class="issuingLegalPersonCode">Código: {{ legalPersonCode }}</div>
+    </div>
+
+    <!-- Tabla de la Entidad -->
+    <div class="legalPersonTable">
+      <div class="legalPersonName">EMPRESA: {{ legalPersonName }}</div>
+      <div class="equipmentProvince">PROVINCIA: {{ equipmentProvince }}</div>
+      <div class="equipmentDirector">DIRECTOR: {{ equipmentDirector }}</div>
+      <div class="requestDate">Registrada en: {{ requestDate }}</div>
+    </div>
+
+    <!-- Comunicado -->
+    <div class="section2">
+      <div class="comunicado">
+        Por este medio se le comunica y a continuación se relacionan los equipos
+        comprendidos en la "APROBACIÓN DE BAJA"
+      </div>
+      <div class="comunicado-border-line"></div>
+    </div>
+
+    <!-- Tabla de equipo -->
+    <div class="equipmentTable">
+      <div class="div1">No.</div>
+      <div class="equipmentType">TIPO DE EQUIPO</div>
+      <div class="initials">SIGLAS</div>
+      <div class="brand">MARCA</div>
+      <div class="model">MODELO</div>
+      <div class="tuition">CHAPA</div>
+      <div class="manofacturedYear">AÑO DE FABRICACIÓN</div>
+      <div class="invNo">NO. INVENTARIO</div>
+      <div class="serial">SERIE</div>
+      <div class="no-value">1</div>
+      <div class="equipmentType-value">{{ equipmentType }}</div>
+      <div class="initials-value">{{ equipmentTypeInitials }}</div>
+      <div class="brand-value">{{ equipmentBrand }}</div>
+      <div class="model-value">{{ equipmentModel }}</div>
+      <div class="tuition-value">{{ equipmentTuition }}</div>
+      <div class="manofacturedYear-value">{{ equipmentManofactureY }}</div>
+      <div class="invNo-value">{{ equipmentInvNo }}</div>
+      <div class="serial-value">{{ equipmentSerial }}</div>
+    </div>
+
+    <!-- Tabla de Nombres y firmas -->
+    <div class="peopleAndSignaturesTable">
+      <div class="signature-line1"></div>
+      <div class="signature-line2"></div>
+      <div class="signature-line3"></div>
+      <div class="reviewedBy">REVISIÓN</div>
+      <div class="backedBy">AVAL</div>
+      <div class="approvedBy">APROBACIÓN</div>
+      <div class="reviewedBy-autocomplete">
+        <ai-auto-complete
+          appearance="fill"
+          formControlName="reviewedBy"
+          [datasource]="personPositionDataSource"
+          [showExpr]="personPositionShowExpression"
+          [label]="'Nombre y apellidos'"
+          [fields]="personPositionFields"
+          [ngClass]="{
+            'error-full':
+              approvalOfTechDownGForm.controls['reviewedBy'] &&
+              approvalOfTechDownGForm.controls['reviewedBy'].invalid &&
+              (approvalOfTechDownGForm.controls['reviewedBy'].dirty ||
+                approvalOfTechDownGForm.controls['reviewedBy'].touched),
+          }"
+          (valueChanged)="onPersonPositionAutoSelected1($event)"
+        >
+        </ai-auto-complete>
+        <mat-error
+          *ngIf="
+            approvalOfTechDownGForm.controls['reviewedBy'].hasError(
+              formValidationErrorNameEnum.REQUIRED
+            ) &&
+            (approvalOfTechDownGForm.controls['reviewedBy'].dirty ||
+              approvalOfTechDownGForm.controls['reviewedBy'].touched)
+          "
+        >
+          {{ globalFormInputsMessage.INPUT_REQUIERED }}
+        </mat-error>
+      </div>
+      <div class="backedBy-autocomplete">
+        <ai-auto-complete
+          appearance="fill"
+          formControlName="backedBy"
+          [datasource]="personPositionDataSource"
+          [showExpr]="personPositionShowExpression"
+          [label]="'Nombre y apellidos'"
+          [fields]="personPositionFields"
+          [ngClass]="{
+            'error-full':
+              approvalOfTechDownGForm.controls['backedBy'] &&
+              approvalOfTechDownGForm.controls['backedBy'].invalid &&
+              (approvalOfTechDownGForm.controls['backedBy'].dirty ||
+                approvalOfTechDownGForm.controls['backedBy'].touched),
+          }"
+          (valueChanged)="onPersonPositionAutoSelected2($event)"
+        >
+        </ai-auto-complete>
+        <mat-error
+          *ngIf="
+            approvalOfTechDownGForm.controls['backedBy'].hasError(
+              formValidationErrorNameEnum.REQUIRED
+            ) &&
+            (approvalOfTechDownGForm.controls['backedBy'].dirty ||
+              approvalOfTechDownGForm.controls['backedBy'].touched)
+          "
+        >
+          {{ globalFormInputsMessage.INPUT_REQUIERED }}
+        </mat-error>
+      </div>
+      <div class="approvedBy-autocomplete">
+        <ai-auto-complete
+          appearance="fill"
+          formControlName="approvedBy"
+          [datasource]="personPositionDataSource"
+          [showExpr]="personPositionShowExpression"
+          [label]="'Nombre y apellidos'"
+          [fields]="personPositionFields"
+          [ngClass]="{
+            'error-full':
+              approvalOfTechDownGForm.controls['approvedBy'] &&
+              approvalOfTechDownGForm.controls['approvedBy'].invalid &&
+              (approvalOfTechDownGForm.controls['approvedBy'].dirty ||
+                approvalOfTechDownGForm.controls['approvedBy'].touched),
+          }"
+          (valueChanged)="onPersonPositionAutoSelected3($event)"
+        >
+        </ai-auto-complete>
+        <mat-error
+          *ngIf="
+            approvalOfTechDownGForm.controls['approvedBy'].hasError(
+              formValidationErrorNameEnum.REQUIRED
+            ) &&
+            (approvalOfTechDownGForm.controls['approvedBy'].dirty ||
+              approvalOfTechDownGForm.controls['approvedBy'].touched)
+          "
+        >
+          {{ globalFormInputsMessage.INPUT_REQUIERED }}
+        </mat-error>
+      </div>
+      <div class="reviewedBy-form-field">
+        <mat-form-field class="form-witdh">
+          <input matInput [value]="reviewedByPosition" readonly />
+        </mat-form-field>
+      </div>
+      <div class="backedBy-form-field">
+        <mat-form-field class="form-witdh">
+          <input matInput [value]="backedByPosition" readonly />
+        </mat-form-field>
+      </div>
+      <div class="approvedBy-form-field">
+        <mat-form-field class="form-witdh">
+          <input matInput [value]="approvedByPosition" readonly />
+        </mat-form-field>
+      </div>
+    </div>
+  </form>
+</div>
+
+<!-- Botones -->
+<div mat-dialog-actions align="end">
+  <button mat-raised-button type="button" class="btn-width" (click)="cancel()">
+    Cancelar
+  </button>
+</div>

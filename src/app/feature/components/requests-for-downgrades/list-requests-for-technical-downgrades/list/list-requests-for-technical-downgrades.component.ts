@@ -8,6 +8,7 @@ import { catchError, throwError } from 'rxjs';
 import { GlobalFormInputsMessage } from '@shared/enums/globals-form-messages.enum';
 import { IRequestsTechnicalDowngrades } from '@feature/components/requests-for-downgrades/list-requests-for-technical-downgrades/interfaces/requests-for-technical-downgrades.interface';
 import { RequestComponent } from '@feature/components/requests-for-downgrades/list-requests-for-technical-downgrades/request/request.component';
+import { ApprovalOfTechnicalDowngradeComponent } from '../approval-of-technical-downgrade/approval-of-technical-downgrade.component';
 
 @Component({
   selector: 'ai-list-requests-for-technical-downgrades',
@@ -174,5 +175,16 @@ export class ListRequestsForTechnicalDowngradesComponent {
       })
       .afterClosed()
       .subscribe(() => {});
+  }
+
+  viewApprovalSheet() {
+    this.dialog
+      .open(ApprovalOfTechnicalDowngradeComponent, {
+        disableClose: true,
+        width: '1200px',
+        data: this.table.selectionRaw.selected, //Toma el objeto completo de la row seleccionada
+      })
+      .afterClosed()
+      .subscribe();
   }
 }
