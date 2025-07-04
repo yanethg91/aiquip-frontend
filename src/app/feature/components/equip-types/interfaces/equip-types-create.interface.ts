@@ -3,4 +3,5 @@ export interface IEquipTypeCreate {
   name: string;
   initials: string;
   equipmentGroup: string;
+  selectedToBalance: boolean;
 }

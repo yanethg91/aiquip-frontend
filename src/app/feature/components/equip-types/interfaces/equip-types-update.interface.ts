@@ -4,4 +4,5 @@ export interface IEquipTypesUpdate {
   name: string;
   initials: string;
   equipmentGroup: string;
+  selectedToBalance: boolean;
 }

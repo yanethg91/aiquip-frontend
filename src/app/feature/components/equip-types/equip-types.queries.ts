@@ -9,6 +9,7 @@ export const GET_ALL_EQUIPMENT_TYPE = gql`
         name
         initials
         code
+        selectedToBalance
         equipmentGroup {
           id
           code
@@ -29,6 +30,7 @@ export const GET_ALL_EQUIPMENT_TYPE_WITHOUT_EQUIP_GROUP = gql`
         name
         initials
         code
+        selectedToBalance
       }
     }
   }
@@ -40,6 +42,7 @@ export const CREATE_EQUIP_TYPES = gql`
       code
       initials
       name
+      selectedToBalance
     }
   }
 `;
@@ -51,6 +54,7 @@ export const UPDATE_EQUIP_TYPES = gql`
       name
       code
       initials
+      selectedToBalance
     }
   }
 `;
