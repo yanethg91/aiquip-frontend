@@ -5,4 +5,5 @@ export interface ICreateFormEquipTypes {
   code: FormControl<string | null>;
   initials: FormControl<string | null>;
   equipmentGroup: FormControl<string | null>;
+  selectedToBalance: FormControl<boolean | null>;
 }

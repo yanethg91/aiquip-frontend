@@ -26,7 +26,6 @@ import { ApolloQueryResult } from '@apollo/client';
 
 @Injectable()
 export class EquipTypesService implements IServeData<IEquipTypes> {
-  equipsGroup = ['Marítimo', 'Construcción', 'Transporte'];
   constructor(
     private apollo: Apollo,
     private readonly snackBarService: SnackBarService,
@@ -89,7 +88,6 @@ export class EquipTypesService implements IServeData<IEquipTypes> {
   }
 
   createEquipType(equipType: IEquipTypeCreate): Observable<unknown> {
-    console.log('Este es el objeto', equipType);
     return this.apollo.mutate({
       mutation: CREATE_EQUIP_TYPES,
       variables: {
@@ -99,7 +97,6 @@ export class EquipTypesService implements IServeData<IEquipTypes> {
   }
 
   updateEquipType(equipType: IEquipTypesUpdate): Observable<unknown> {
-    console.log('Este es el objeto a actualizar', equipType);
     return this.apollo.mutate({
       mutation: UPDATE_EQUIP_TYPES,
       variables: {
@@ -109,7 +106,6 @@ export class EquipTypesService implements IServeData<IEquipTypes> {
   }
 
   deleteEquipType(equipTypesIds: string[]) {
-    console.log('Estos son los ids a eliminar', equipTypesIds);
     return this.apollo.mutate({
       mutation: REMOVE_EQUIP_TYPES,
       variables: {

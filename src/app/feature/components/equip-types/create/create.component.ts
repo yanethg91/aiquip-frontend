@@ -40,6 +40,7 @@ import {
   createFindOneResourceFnEquipTypes,
 } from '@shared/functions';
 import { EqGroupsService } from '@feature/components/eq-groups/eq-groups.service';
+import { MatCheckboxModule } from '@angular/material/checkbox';
 
 @Component({
   selector: 'ai-technical-committees-modal',
@@ -61,6 +62,7 @@ import { EqGroupsService } from '@feature/components/eq-groups/eq-groups.service
     TitleComponent,
     MatSelectModule,
     AiDirectiveModule,
+    MatCheckboxModule,
   ],
 })
 export class CreateComponent {
@@ -103,6 +105,8 @@ export class CreateComponent {
     equipmentGroup: new FormControl('', {
       validators: [Validators.required],
     }),
+
+    selectedToBalance: new FormControl(false),
   });
 
   // Mensajes para los inputs
@@ -115,6 +119,7 @@ export class CreateComponent {
     validators: [Validators.required],
   });
 
+  selectedToBalance: boolean = false;
   constructor(
     private service: EquipTypesService,
     public dialogRef: MatDialogRef<CreateComponent>,
@@ -136,6 +141,7 @@ export class CreateComponent {
         equipmentGroup: this.data.obj.equipmentGroup.id,
         code: this.data.obj.code,
         initials: this.data.obj.initials,
+        selectedToBalance: this.data.obj.selectedToBalance,
       });
       this.selectData.setValue(idEquipGroup);
     }
@@ -179,6 +185,8 @@ export class CreateComponent {
           equipmentGroup: this.selectData.value ?? '',
           code: this.createForm.controls['code'].value!,
           initials: this.createForm.controls['initials'].value!.toUpperCase(),
+          selectedToBalance:
+            this.createForm.controls['selectedToBalance'].value!,
         })
         .subscribe({
           next: () => {
@@ -203,6 +211,8 @@ export class CreateComponent {
           equipmentGroup: this.selectData.value ?? '',
           code: this.createForm.controls['code'].value!,
           initials: this.createForm.controls['initials'].value!.toUpperCase(),
+          selectedToBalance:
+            this.createForm.controls['selectedToBalance'].value!,
         })
         .subscribe({
           next: () => {
@@ -212,7 +222,6 @@ export class CreateComponent {
             this.dialogRef.close(false);
           },
           error: () => {
-            console.log('Entro aqui???');
             this.snackBarService?.openSnackBar(
               GlobalFormInputsMessage.UPDATE_ERROR,
               'error',
