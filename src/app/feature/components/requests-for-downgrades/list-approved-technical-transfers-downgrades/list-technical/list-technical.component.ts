@@ -25,8 +25,8 @@ export class ListTechnicalComponent implements AfterViewInit {
   ) {}
 
   ngAfterViewInit(): void {
-      console.log("ESTOY AQUI")
-      console.log(this.table.dataSource.data)
+    console.log('ESTOY AQUI');
+    console.log(this.table.dataSource.data);
   }
 
   get dataSelectId(): string[] {

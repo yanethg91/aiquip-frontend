@@ -372,6 +372,17 @@ export class ListComponent implements OnInit {
             },
           });
           break;
+        case '13':
+          dataTransferInterface.entityOrganismModel = this.entityOrganismList;
+          this.router.navigate(
+            ['reports/report-overdue-requests-discharge-transfer'],
+            {
+              queryParams: {
+                state: JSON.stringify(dataTransferInterface),
+              },
+            },
+          );
+          break;
       }
     }
   }
