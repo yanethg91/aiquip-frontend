@@ -267,6 +267,13 @@ const routes: Routes = [
                 '../components/reports/report-filtered-fields/report-filtered-fields.module'
               ).then((m) => m.ReportFilteredFieldsModule),
           },
+          {
+            path: 'report-overdue-requests-discharge-transfer',
+            loadChildren: () =>
+              import(
+                '../components/reports/report-overdue-requests-discharge-transfer/report-overdue-requests-discharge-transfer.module'
+              ).then((m) => m.ReportOverdueRequestsDischargeTransferModule),
+          },
         ],
       },
 

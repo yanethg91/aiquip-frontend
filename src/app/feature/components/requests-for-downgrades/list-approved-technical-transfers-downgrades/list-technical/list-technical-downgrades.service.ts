@@ -14,7 +14,6 @@ import {
   ISorting,
 } from '@shared/components/data-grid/component/interface';
 import { IApprovedRequestsForTechnicalTransfersDowngrades } from '@feature/components/requests-for-downgrades/list-approved-technical-transfers-downgrades/interfaces/approved-requests-for-technical-transfers-downgrades.interface';
-import * as console from 'console';
 import { FIND_ALL_TECHNICAL_REQUESTS_BY_LEGAL_PERSON_ID } from '@feature/components/requests-for-downgrades/list-approved-technical-transfers-downgrades/approved-technical-transfers-downgrades.queries';
 import { catchError } from 'rxjs/operators';
 
