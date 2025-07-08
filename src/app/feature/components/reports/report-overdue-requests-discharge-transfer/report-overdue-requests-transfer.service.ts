@@ -5,14 +5,14 @@ import {
   IPaginateDTO,
   IPaginateOutDTO,
 } from '@shared/components/data-grid/component/interface';
-import { GET_ALL_TRANSFER_DISCHARGE_REQUESTS_BY_LEGAL_PERSON_IDS } from '@feature/components/reports/report-overdue-requests-discharge-transfer/report-overdue-requests-discharge-transfer.queries';
+import { GET_ALL_TRANSFER_REQUESTS_BY_LEGAL_PERSON_IDS } from '@feature/components/reports/report-overdue-requests-discharge-transfer/report-overdue-requests-discharge-transfer.queries';
 import { map } from 'rxjs';
-import { IReportOverdueRequests } from '@feature/components/reports/report-overdue-requests-discharge-transfer/auxiliar/report-overdue-requests.interface';
+import { IReportOverdueRequestsData } from '@feature/components/reports/report-overdue-requests-discharge-transfer/auxiliar/report-overdue-requests.interface';
 
 @Injectable({
   providedIn: 'root',
 })
-export class ReportOverdueRequestsDischargeTransferService {
+export class ReportOverdueRequestsTransferService {
   constructor(
     private apollo: Apollo,
     private readonly snackBarService: SnackBarService,
@@ -25,11 +25,12 @@ export class ReportOverdueRequestsDischargeTransferService {
   ) {
     return this.apollo
       .watchQuery<{
-        findAllTransferDischargeRequests: IPaginateOutDTO<IReportOverdueRequests>;
+        findAllTransferDischargeRequests: IPaginateOutDTO<IReportOverdueRequestsData>;
       }>({
-        query: GET_ALL_TRANSFER_DISCHARGE_REQUESTS_BY_LEGAL_PERSON_IDS,
+        query: GET_ALL_TRANSFER_REQUESTS_BY_LEGAL_PERSON_IDS,
         variables: {
           page,
+          requestType: 'traslados',
           legalPersonIds: legalPersonIds || [],
           includeChildren: includeChilds || false,
         },
