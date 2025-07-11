@@ -15,11 +15,15 @@ import {
   ITableDataInterface,
   ITablePartialCalc,
 } from '@shared/components/normal-grid/interfaces/table-data.interface';
-import { IReportOverdueRequests } from '@feature/components/reports/report-overdue-requests-discharge-transfer/auxiliar/report-overdue-requests.interface';
-import { ReportOverdueRequestsDischargeTransferService } from '@feature/components/reports/report-overdue-requests-discharge-transfer/report-overdue-requests-discharge-transfer.service';
+import {
+  IReportOverdueRequests,
+  IReportOverdueRequestsData,
+} from '@feature/components/reports/report-overdue-requests-discharge-transfer/auxiliar/report-overdue-requests.interface';
+import { ReportOverdueRequestsTransferService } from '@feature/components/reports/report-overdue-requests-discharge-transfer/report-overdue-requests-transfer.service';
 import { ActivatedRoute } from '@angular/router';
 import { IDataTransferInterface } from '@feature/components/reports/reports-filtering/interface/i-data-transfer.interface';
 import { IPaginateDTO } from '@shared/components/data-grid/component/interface';
+import { ReportOverdueRequestsDischargeService } from '@feature/components/reports/report-overdue-requests-discharge-transfer/report-overdue-requests-discharge.service';
 
 @Component({
   selector: 'ai-report-overdue-requests-discharge-transfer',
@@ -36,21 +40,35 @@ export class ListComponent implements OnInit {
   currentDate: Date;
   formattedCurrentDate: string;
 
-  data: ITableDataInterface = {
+  dataTransfers: ITableDataInterface = {
+    data: [],
+  };
+
+  dataDischarge: ITableDataInterface = {
     data: [],
   };
 
   partial: ITablePartialCalc = {
     totalPartial: REPORT_OVERDUE_REQUESTS_PARTIAL_ROW_CALC(
-      this.data.data as IReportOverdueRequests[],
+      this.dataTransfers.data as IReportOverdueRequestsData[],
     ),
     tableTotal: REPORT_OVERDUE_REQUESTS_TOTAL_ROW_CALC(
-      this.data.data as IReportOverdueRequests[],
+      this.dataTransfers.data as IReportOverdueRequestsData[],
+    ),
+  };
+
+  partialDischarge: ITablePartialCalc = {
+    totalPartial: REPORT_OVERDUE_REQUESTS_PARTIAL_ROW_CALC(
+      this.dataDischarge.data as IReportOverdueRequestsData[],
+    ),
+    tableTotal: REPORT_OVERDUE_REQUESTS_TOTAL_ROW_CALC(
+      this.dataDischarge.data as IReportOverdueRequestsData[],
     ),
   };
 
   constructor(
-    private readonly service: ReportOverdueRequestsDischargeTransferService,
+    private readonly serviceTransfers: ReportOverdueRequestsTransferService,
+    private readonly serviceDischarges: ReportOverdueRequestsDischargeService,
     private readonly activatedRoute: ActivatedRoute,
   ) {
     this.currentDate = new Date();
@@ -63,7 +81,11 @@ export class ListComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    console.log('Do something...');
+    this.fillTabDischargeRequests();
+    this.fillTabTransferRequests();
+  }
+
+  fillTabTransferRequests() {
     this.activatedRoute.queryParams.subscribe((data) => {
       // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
       const dataTransfered: IDataTransferInterface = JSON.parse(data['state']);
@@ -72,42 +94,87 @@ export class ListComponent implements OnInit {
         take: -1,
       };
 
-      return this.service
+      return this.serviceTransfers
         .findAllPagination(
           page,
           dataTransfered.legalPersonIds,
           dataTransfered.includeChilds,
         )
         .subscribe((data) => {
-          console.log('Resultado del backend: ', data);
           for (const item of data.items) {
-            this.data.data.push({
+            this.dataTransfers.data.push({
               id: item.id,
-              name: item.name,
               requestDate: item.requestDate,
-              inventaryNUmber: item.inventaryNumber,
-              requestType: item.requestType,
-              state: item.state,
+              issuingLegalPerson: item.issuingLegalPerson.name,
+              technicalState: item.equipment.technicalState.initials,
+              noInventory: item.equipment.noInventary,
             });
           }
 
-          if (this.data.data.length === 0) {
-            this.data.data.push({
+          if (this.dataTransfers.data.length === 0) {
+            this.dataTransfers.data.push({
               id: 'Sin datos',
-              name: 'Sin datos',
               requestDate: 'Sin datos',
-              inventaryNUmber: 'Sin datos',
-              requestType: 'Sin datos',
-              state: 'Sin datos',
+              issuingLegalPerson: 'Sin datos',
+              technicalState: 'Sin datos',
+              noInventory: 'Sin datos',
             });
           }
 
           this.partial = {
-            totalPartial: REPORT_OVERDUE_REQUESTS_PARTIAL_ROW_CALC(
-              this.data.data as IReportOverdueRequests[],
+            totalPartial: REPORT_OVERDUE_REQUESTS_TOTAL_ROW_CALC(
+              this.dataTransfers.data as IReportOverdueRequestsData[],
             ),
             tableTotal: REPORT_OVERDUE_REQUESTS_TOTAL_ROW_CALC(
-              this.data.data as IReportOverdueRequests[],
+              this.dataTransfers.data as IReportOverdueRequestsData[],
+            ),
+          };
+        });
+    });
+  }
+
+  fillTabDischargeRequests() {
+    this.activatedRoute.queryParams.subscribe((data) => {
+      // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
+      const dataTransfered: IDataTransferInterface = JSON.parse(data['state']);
+      const page: IPaginateDTO = {
+        skip: 0,
+        take: -1,
+      };
+
+      return this.serviceDischarges
+        .findAllPagination(
+          page,
+          dataTransfered.legalPersonIds,
+          dataTransfered.includeChilds,
+        )
+        .subscribe((data) => {
+          for (const item of data.items) {
+            this.dataDischarge.data.push({
+              id: item.id,
+              requestDate: item.requestDate,
+              issuingLegalPerson: item.issuingLegalPerson.name,
+              technicalState: item.equipment.technicalState.initials,
+              noInventory: item.equipment.noInventary,
+            });
+          }
+
+          if (this.dataDischarge.data.length === 0) {
+            this.dataDischarge.data.push({
+              id: 'Sin datos',
+              requestDate: 'Sin datos',
+              issuingLegalPerson: 'Sin datos',
+              technicalState: 'Sin datos',
+              noInventory: 'Sin datos',
+            });
+          }
+
+          this.partialDischarge = {
+            totalPartial: REPORT_OVERDUE_REQUESTS_TOTAL_ROW_CALC(
+              this.dataDischarge.data as IReportOverdueRequestsData[],
+            ),
+            tableTotal: REPORT_OVERDUE_REQUESTS_TOTAL_ROW_CALC(
+              this.dataDischarge.data as IReportOverdueRequestsData[],
             ),
           };
         });
@@ -133,11 +200,11 @@ export class ListComponent implements OnInit {
   }
 
   customTotal = (index: number, data: any) => {
-    if (this.data.data[index + 1] == undefined) {
+    if (this.dataTransfers.data[index + 1] == undefined) {
       return true;
     }
     if (
-      this.data.data[index + 1][
+      this.dataTransfers.data[index + 1][
         REPORT_OVERDUE_REQUESTS_TABLE_CONFIG.groupByField!
       ] == data[REPORT_OVERDUE_REQUESTS_TABLE_CONFIG.groupByField!]
     ) {

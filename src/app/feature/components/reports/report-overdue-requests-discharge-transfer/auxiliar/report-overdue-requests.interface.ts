@@ -1,10 +1,36 @@
 export interface IReportOverdueRequests {
   id: string;
-  name: string;
+  equipment: IReportRequestEquipment;
   requestDate: string;
-  inventaryNumber: string;
-  technicalRequestId?: string | null;
-  transferRequestId?: string | null;
-  requestType: string;
-  state: string;
+  issuingLegalPerson: IReportRequestLegalPerson;
+}
+
+export interface IReportOverdueRequestsData {
+  id: string;
+  state: {
+    name: string;
+  };
+  requestDate: string;
+  equipment: {
+    noInventary: string;
+    technicalState: {
+      initials: string;
+    };
+  };
+  issuingLegalPerson: {
+    name: string;
+  };
+}
+
+export interface IReportRequestEquipment {
+  readonly noInventary: number;
+  readonly technicalState: IReportRequestTechStatus;
+}
+
+export interface IReportRequestTechStatus {
+  readonly initials: string;
+}
+
+export interface IReportRequestLegalPerson {
+  readonly name: string;
 }

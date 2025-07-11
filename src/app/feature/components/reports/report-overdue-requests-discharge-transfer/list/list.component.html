@@ -14,8 +14,7 @@
         <mat-card class="cardOF">
           <mat-card-title class="tittleOF">MICONS</mat-card-title>
           <mat-card-title class="tittleOF">Dirección de Equipos</mat-card-title>
-          <mat-card-title class="tittleOF2">Solicitudes de bajas atrasadas</mat-card-title>
-          <mat-card-title class="tittleOF2">Solicitudes de traslados atrasados</mat-card-title>
+          <mat-card-title class="tittleOF2">Solicitudes de bajas y traslados atrasados</mat-card-title>
         </mat-card>
 
         <mat-card>
@@ -24,15 +23,27 @@
           <mat-card-title class="subttileOF">Incluye entidades subordinadas:</mat-card-title>
         </mat-card>
 
-        <mat-tab label="Solicitudes de bajas atrasadas">
-          <ng-container *ngIf="data.data.length > 0">
-
+        <mat-tab label="Solicitudes de traslados atrasados">
+          <ng-container *ngIf="dataTransfers.data.length > 0">
+            <ai-normal-grid
+              [data]="dataTransfers"
+              [tableFields]="tableFields"
+              [tableTotal]="tableTotal"
+              [tableSettings]="tableConfig"
+              [partial]="partial"
+            ></ai-normal-grid>
           </ng-container>
         </mat-tab>
 
-        <mat-tab label="Solicitudes de traslados atrasados">
-          <ng-container *ngIf="data.data.length > 0">
-
+        <mat-tab label="Solicitudes de bajas atrasadas">
+          <ng-container *ngIf="dataDischarge.data.length > 0">
+            <ai-normal-grid
+              [data]="dataDischarge"
+              [tableFields]="tableFields"
+              [tableTotal]="tableTotal"
+              [tableSettings]="tableConfig"
+              [partial]="partialDischarge"
+            ></ai-normal-grid>
           </ng-container>
         </mat-tab>
       </mat-tab>

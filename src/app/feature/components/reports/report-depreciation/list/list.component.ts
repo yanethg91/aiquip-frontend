@@ -76,7 +76,6 @@ export class ListComponent implements OnInit {
           dataTransfered.includeChilds,
         )
         .subscribe((data) => {
-          console.log('Depreciaciones: ', data);
           for (const dataum of data.items) {
             this.data.data.push({
               noInventory: dataum.equipment.noInventary,
