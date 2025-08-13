@@ -18,7 +18,7 @@ import {
 import { map, Observable, take } from 'rxjs';
 import { IWorkflowStatusTransitionDatagrid } from '@feature/components/workflow-status-transition/interfaces/workflow-status-transition-datagrid.interface';
 import { IWorkflowStatusTransitionCreateDto } from '@feature/components/workflow-status-transition/dto/workflow-status-transition.dto';
-import {ICreateWfsTransition} from "@feature/components/workflow-status-transition/dto/create-wfs-transition.interface";
+import { ICreateWfsTransition } from '@feature/components/workflow-status-transition/dto/create-wfs-transition.interface';
 
 @Injectable({
   providedIn: 'root',

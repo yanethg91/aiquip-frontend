@@ -8,10 +8,9 @@ describe('ApprovalOfTransferComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [ApprovalOfTransferComponent]
-    })
-    .compileComponents();
-    
+      imports: [ApprovalOfTransferComponent],
+    }).compileComponents();
+
     fixture = TestBed.createComponent(ApprovalOfTransferComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
