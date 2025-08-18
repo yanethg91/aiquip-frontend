@@ -183,6 +183,14 @@ export class DepreciationComponent implements OnInit {
         this.updateAccumulatedDepreciation();
       });
 
+    this.createForm
+      .get('bookValue')
+      ?.valueChanges.pipe(debounceTime(300))
+      .subscribe(() => {
+        console.log('Cambio de valor contable...');
+        this.updateAccumulatedDepreciation();
+      });
+
     // this.createForm.get('rateToDepreciate')?.valueChanges.subscribe(() => {
     //   this.updateAccumulatedDepreciation();
     // });

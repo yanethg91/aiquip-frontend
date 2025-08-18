@@ -7,7 +7,10 @@ import {
   ISorting,
 } from '@shared/components/data-grid/component/interface';
 import { Apollo } from 'apollo-angular';
-import { IWorkflowStatusTransition } from './interfaces/workflow-status-transition.interface';
+import {
+  IFinalWorkflowStatus,
+  IWorkflowStatusTransition,
+} from './interfaces/workflow-status-transition.interface';
 import {
   CREATE_WFS_TRANSITION,
   CREATE_WORKFLOW_STATUS_TRANSITION,
@@ -18,7 +21,7 @@ import {
 import { map, Observable, take } from 'rxjs';
 import { IWorkflowStatusTransitionDatagrid } from '@feature/components/workflow-status-transition/interfaces/workflow-status-transition-datagrid.interface';
 import { IWorkflowStatusTransitionCreateDto } from '@feature/components/workflow-status-transition/dto/workflow-status-transition.dto';
-import {ICreateWfsTransition} from "@feature/components/workflow-status-transition/dto/create-wfs-transition.interface";
+import { ICreateWfsTransition } from '@feature/components/workflow-status-transition/dto/create-wfs-transition.interface';
 
 @Injectable({
   providedIn: 'root',
@@ -83,13 +86,22 @@ export class WorkflowStatusTransitionService {
         take(1),
         map((data) => {
           const transformedData: IWorkflowStatusTransitionDatagrid[] = [];
+
+          console.log(
+            'Datos del back: ',
+            data.data.findAllPaginatedWorkflowStatusTransitions.items,
+          );
+
           for (const datum of data.data
             .findAllPaginatedWorkflowStatusTransitions.items) {
             for (const datumElement of datum.techLowTypes) {
               transformedData.push({
                 id: datum.id,
                 initialWorkflowStatus: datum.initialWorkflowStatus,
-                finalWorkflowStatus: datum.finalWorkflowStatus,
+                finalWorkflowStatus: datum.finalWorkflowStatus || {
+                  id: '',
+                  name: 'N/A',
+                },
                 techLowType: datumElement,
                 legalPersons: datum.legalPersons,
               });
@@ -100,7 +112,7 @@ export class WorkflowStatusTransitionService {
               count: transformedData.length,
               items: transformedData,
             };
-          // console.log('Datos transformados: ', dataResult);
+          console.log('Datos transformados: ', dataResult);
           return dataResult;
         }),
       );

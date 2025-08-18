@@ -156,6 +156,8 @@ export class ListComponent {
       .afterClosed()
       .subscribe((result: boolean) => {
         console.log(result);
+        console.log('Recargar datos de la tabla...');
+        this.tabla.reloadData();
       });
   }
 

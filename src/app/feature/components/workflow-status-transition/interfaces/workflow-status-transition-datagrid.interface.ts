@@ -8,7 +8,7 @@ import { ILegalPersonInterface } from '@feature/components/workflow-status-trans
 export interface IWorkflowStatusTransitionDatagrid {
   readonly id: string;
   readonly initialWorkflowStatus: IInitialWorkflowStatus;
-  readonly finalWorkflowStatus: IFinalWorkflowStatus;
+  readonly finalWorkflowStatus?: IFinalWorkflowStatus | null;
   readonly techLowType: ITechLowType;
   readonly legalPersons: ILegalPersonInterface[];
 }
