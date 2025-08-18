@@ -13,7 +13,7 @@ import { SnackBarService } from '@core/components/snack-bar/snack-bar.service';
 import { BehaviorSubject, map, Observable, take } from 'rxjs';
 import {
   GET_ALL_LEGAL_PERSON_EXCEPT_NATION,
-  GET_ALL_LEGAL_PERSONS
+  GET_ALL_LEGAL_PERSONS,
 } from '@feature/components/workflow-status-transition/legal-person.queries';
 import { ICreateLegalPersonInterface } from '@feature/components/workflow-status-transition/interfaces/create-legal-person.interface';
 import { AllowedOperation } from '@shared/components/data-grid/component/enum/paginate-operator.enum';

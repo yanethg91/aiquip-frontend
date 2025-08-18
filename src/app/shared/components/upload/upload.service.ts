@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { Apollo } from 'apollo-angular';
 import { BehaviorSubject, map, take } from 'rxjs';
-import { DOWNLOAD_FILE, UPLOAD_FILE } from './upload.query';
+import { DOWNLOAD_FILE, UPLOAD_FILE, UPLOAD_MULTIPLE_FILE } from './upload.query';
 
 @Injectable()
 export class UploadService {
@@ -28,13 +28,14 @@ export class UploadService {
     return this._fileSub.value;
   }
 
-  uploadFile(file: any) {
+  uploadFile(file: File) {
     return this.apollo
       .use('storage')
       .mutate({
         mutation: UPLOAD_FILE,
         variables: {
           file: file,
+          bucket: 'aiquip'
         },
         context: {
           useMultipart: true,
@@ -52,6 +53,33 @@ export class UploadService {
         }),
       );
   }
+
+    uploadMultipleFile(file: File[]) {
+    return this.apollo
+      .use('storage')
+      .mutate({
+        mutation: UPLOAD_MULTIPLE_FILE,
+        variables: {
+          files: file,
+          bucket: 'aiquip'
+        },
+        context: {
+          useMultipart: true,
+        },
+      })
+      .pipe(
+        take(1),
+        map((data) => {
+          this.setNextClean(true);
+          return (
+            data.data as {
+              uploadMultipleFile: any;
+            }
+          ).uploadMultipleFile;
+        }),
+      );
+  }
+
 
   downloadFile(id: string) {
     return this.apollo

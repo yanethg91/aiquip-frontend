@@ -21,6 +21,8 @@ import { ToggleThemeComponent } from '@shared/components/toggle-theme/toggle-the
 import { ProfileComponent } from '@shared/components/profile/profile.component';
 import { SidebarModule } from '@shared/components/sidebar/sidebar.module';
 import { MenuItems } from '@shared/components/menu-items/menu-items';
+import { UploadComponent } from '@shared/components/upload/upload.component';
+import { UploadModule } from '@shared/components/upload/upload.module';
 
 @NgModule({
   declarations: [
@@ -43,6 +45,7 @@ import { MenuItems } from '@shared/components/menu-items/menu-items';
     MatMenuModule,
     SidebarModule,
     NgOptimizedImage,
+    UploadModule
   ],
   exports: [BaseComponent],
   providers: [MenuItems],

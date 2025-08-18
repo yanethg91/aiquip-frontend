@@ -8,10 +8,9 @@ describe('ApprovalOfTechnicalDowngradeComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [ApprovalOfTechnicalDowngradeComponent]
-    })
-    .compileComponents();
-    
+      imports: [ApprovalOfTechnicalDowngradeComponent],
+    }).compileComponents();
+
     fixture = TestBed.createComponent(ApprovalOfTechnicalDowngradeComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();

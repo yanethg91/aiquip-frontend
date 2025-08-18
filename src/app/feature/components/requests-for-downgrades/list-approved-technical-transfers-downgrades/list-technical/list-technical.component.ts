@@ -24,18 +24,20 @@ export class ListTechnicalComponent implements AfterViewInit {
     private router: Router,
   ) {}
 
-  ngAfterViewInit(): void {
-    console.log('ESTOY AQUI');
-    console.log(this.table.dataSource.data);
-  }
-
-  get dataSelectId(): string[] {
+    get dataSelectId(): string[] {
     return this.table?.selection.selected ?? [];
   }
 
   get hasDataSelected(): boolean {
     return this.table?.selection.hasValue() ?? false;
   }
+
+  ngAfterViewInit(): void {
+    console.log('ESTOY AQUI');
+    console.log(this.table.dataSource.data);
+  }
+
+
 
   navigateToApprovedTransferDowngrades() {
     this.router.navigate([
