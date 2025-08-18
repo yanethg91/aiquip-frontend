@@ -6,5 +6,5 @@ export const environment = {
   uom: 'http://127.0.0.1:3003/graphql',
   geolocation: 'http://127.0.0.1:3003/graphql',
   structure: 'http://127.0.0.1:3003/graphql',
-  MINIO_API: 'http://localhost:9911/graphql',
+  MINIO_API: 'https://aistorage.netcons.com.cu/graphql',
 };

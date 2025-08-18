@@ -17,7 +17,6 @@ import { DataGridModule } from 'src/app/shared/components/data-grid/data-grid.mo
 import { TitleComponent } from '@shared/components/title/title.component';
 
 import { MatFormFieldModule } from '@angular/material/form-field';
-import { UploadModule } from '@shared/components/upload/upload.module';
 
 @NgModule({
   declarations: [ListComponent],
@@ -36,7 +35,6 @@ import { UploadModule } from '@shared/components/upload/upload.module';
     TitleComponent,
     ReactiveFormsModule,
     MatFormFieldModule,
-    UploadModule
   ],
   exports: [ListComponent],
 })

@@ -42,20 +42,7 @@ export class ListComponent {
     return this.tabla?.selection.hasValue() ?? false;
   }
 
-  click() {
-    this.uploadService.uploadMultipleFile(this.uploadService.getFileSub()).pipe(
-      take(1),
-    ).subscribe({
-      next: (data) => {
-        console.log(data)
-        // Handle here id
-      },
-      error: (error) => {
-        console.error(error)
-        // handle error here
-      }
-    });
-  }
+  
 
   add(): void {
     this.dialog
