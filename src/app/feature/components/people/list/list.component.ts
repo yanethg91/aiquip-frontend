@@ -78,12 +78,19 @@ export class ListComponent {
       .subscribe((result: boolean) => {
         if (result) {
           if (result) {
-            this.service.deletePeople(ids).subscribe(() => {
-              this.tabla.reloadData();
-              this.tabla.selection.clear();
-              this.snackBarService?.openSnackBar(
-                GlobalFormInputsMessage.DELETE_SUCCESSFUL,
-              );
+            this.service.deletePeople(ids).subscribe({
+              next: () => {
+                this.tabla.reloadData();
+                this.tabla.selection.clear();
+                this.snackBarService?.openSnackBar(
+                  GlobalFormInputsMessage.DELETE_SUCCESSFUL,
+                );
+              },
+              error: (err: any) => {
+                const message = err.message || err.error || JSON.stringify(err);
+                // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
+                this.snackBarService?.openSnackBar(message, 'error');
+              },
             });
           }
         }

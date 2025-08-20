@@ -36,7 +36,7 @@ export const UPDATE_PEOPLE = gql`
 `;
 
 export const REMOVE_PEOPLE = gql`
-  mutation removePersonPosition($ids: [String!]!) {
-    removePersonPosition(ids: $ids)
+  mutation removePersonPosition($ids: [String!]!, $legalPersonId: String!) {
+    removePersonPosition(ids: $ids, legalPersonId: $legalPersonId)
   }
 `;
