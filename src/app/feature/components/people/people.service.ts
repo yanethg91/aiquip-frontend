@@ -166,11 +166,17 @@ export class PeopleService implements IServeData<IPeople> {
   }
 
   deletePeople(peoplesIds: string[]) {
+    if (!this._legalPersonId) {
+      console.log('Error al cargar el id de la entidad...');
+      throw new Error('El id de la entidad no se cargó correctamente...');
+    }
+
     console.log('Estos son los ids a eliminar', peoplesIds);
     return this.apollo.mutate({
       mutation: REMOVE_PEOPLE,
       variables: {
         ids: peoplesIds,
+        legalPersonId: this._legalPersonId,
       },
     });
   }
