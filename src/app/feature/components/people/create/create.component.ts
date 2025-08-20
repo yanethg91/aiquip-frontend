@@ -39,6 +39,7 @@ import {
   IPaginateDTO,
   IPaginateOutDTO,
 } from '@shared/components/data-grid/component/interface';
+import { HttpErrorResponse } from '@angular/common/http';
 
 @Component({
   selector: 'ai-technical-committees-modal',
@@ -161,11 +162,8 @@ export class CreateComponent implements OnInit {
           );
           this.dialogRef.close(false);
         },
-        error: () => {
-          this.snackBarService?.openSnackBar(
-            GlobalFormInputsMessage.CREATE_ERROR,
-            'error',
-          );
+        error: (err: any) => {
+          this.handleBackendError(err, 'create');
         },
       });
     } else {
@@ -182,11 +180,8 @@ export class CreateComponent implements OnInit {
             );
             this.dialogRef.close(false);
           },
-          error: () => {
-            this.snackBarService?.openSnackBar(
-              GlobalFormInputsMessage.UPDATE_ERROR,
-              'error',
-            );
+          error: (err: any) => {
+            this.handleBackendError(err, 'update');
           },
         });
     }
@@ -205,5 +200,47 @@ export class CreateComponent implements OnInit {
     return (
       name !== this.originalData.name || position !== this.originalData.position
     );
+  }
+
+  // Nuevo método para manejar errores del backend
+  private handleBackendError(error: any, operation: string): void {
+    console.log('Tipo de error:', typeof error); // Probablemente "string"
+    console.log('Contenido del error:', error);
+
+    // Como el error es directamente el string del mensaje
+    if (
+      typeof error === 'string' &&
+      error.includes('ya se encuentra en la entidad')
+    ) {
+      this.snackBarService?.openSnackBar(error, 'error');
+    }
+    // Si viene como objeto con propiedad message
+    else if (error?.message && typeof error.message === 'string') {
+      // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
+      this.snackBarService?.openSnackBar(error.message, 'error');
+    }
+    // Si viene como objeto con propiedad error (string)
+    else if (error?.error && typeof error.error === 'string') {
+      // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
+      this.snackBarService?.openSnackBar(error.error, 'error');
+    }
+    // Para otros formatos inesperados
+    else if (typeof error === 'object' && error !== null) {
+      // Intentamos extraer el mensaje de diferentes propiedades
+      const message = error.message || error.error || JSON.stringify(error);
+      // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
+      this.snackBarService?.openSnackBar(message, 'error');
+    }
+    // Error genérico como último recurso
+    else {
+      const genericMessage =
+        operation === 'create'
+          ? GlobalFormInputsMessage.CREATE_ERROR
+          : GlobalFormInputsMessage.UPDATE_ERROR;
+
+      this.snackBarService?.openSnackBar(genericMessage, 'error');
+    }
+
+    console.log('Backend error: ', error);
   }
 }

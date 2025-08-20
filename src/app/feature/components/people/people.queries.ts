@@ -8,6 +8,10 @@ export const GET_ALL_PEOPLE = gql`
         id
         name
         position
+        legalPerson {
+          id
+          name
+        }
       }
     }
   }

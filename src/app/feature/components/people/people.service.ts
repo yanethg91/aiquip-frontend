@@ -21,13 +21,46 @@ import {
   REMOVE_PEOPLE,
   UPDATE_PEOPLE,
 } from './people.queries';
+import { HttpClient, HttpHeaders } from '@angular/common/http';
+import { IRawJsonData } from '@feature/components/requests-for-downgrades/list-requests-for-transfers-downgrades/interfaces/request-for-transfer-downgrades-approve.interface';
 
 @Injectable()
 export class PeopleService implements IServeData<IPeople> {
+  private _legalPersonId: string | null = null;
+
   constructor(
     private apollo: Apollo,
     private readonly snackBarService: SnackBarService,
-  ) {}
+    private httpClient: HttpClient,
+  ) {
+    this.loadLegalPersonIdFromJson();
+  }
+
+  loadStaticJson(): Observable<IRawJsonData> {
+    return this.httpClient.get<IRawJsonData>('assets/json/data-test.json', {
+      headers: new HttpHeaders({
+        'Cache-Control': 'no-cache',
+        Pragma: 'no-cache',
+      }),
+    });
+  }
+
+  transformJsonDataToStringId(rawData: IRawJsonData): string {
+    return rawData.legalPersonDetails.id;
+  }
+
+  loadLegalPersonIdFromJson() {
+    this.loadStaticJson()
+      .pipe(
+        map((rawData) => this.transformJsonDataToStringId(rawData)),
+        take(1),
+      )
+      .subscribe({
+        next: (legalPersonId) => (this._legalPersonId = legalPersonId),
+        error: (err) =>
+          console.log('Error cargando el id de la entidad... ', err),
+      });
+  }
 
   findAllPagination(
     skip?: number,
@@ -77,12 +110,37 @@ export class PeopleService implements IServeData<IPeople> {
       .valueChanges.pipe(
         take(1),
         map((data) => {
-          return data.data.getPersonPosition;
+          const transformedData: IPeople[] = [];
+          for (const datum of data.data.getPersonPosition.items) {
+            transformedData.push({
+              id: datum.id,
+              name: datum.name,
+              position: datum.position,
+              legalPerson: datum.legalPerson || {
+                id: '',
+                name: 'Sin establecer',
+              },
+            });
+          }
+
+          const result: IPaginateOutDTO<IPeople> = {
+            count: transformedData.length,
+            items: transformedData,
+          };
+
+          console.log('Resultado: ', result);
+          return result;
+          //return data.data.getPersonPosition;
         }),
       );
   }
 
   createPeople(people: IPeopleCreate): Observable<unknown> {
+    if (!this._legalPersonId) {
+      console.log('Error al cargar el id de la entidad...');
+      throw new Error('El id de la entidad no se cargó correctamente...');
+    }
+    people.legalPersonId = this._legalPersonId;
     console.log('Este es el objeto', people);
     return this.apollo.mutate({
       mutation: CREATE_PEOPLE,
@@ -93,6 +151,11 @@ export class PeopleService implements IServeData<IPeople> {
   }
 
   updatePeople(people: IPeopleUpdate): Observable<unknown> {
+    if (!this._legalPersonId) {
+      console.log('Error al cargar el id de la entidad...');
+      throw new Error('El id de la entidad no se cargó correctamente...');
+    }
+    people.legalPersonId = this._legalPersonId;
     console.log('Este es el objeto a actualizar', people);
     return this.apollo.mutate({
       mutation: UPDATE_PEOPLE,
