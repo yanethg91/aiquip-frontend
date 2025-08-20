@@ -1,4 +1,4 @@
-import { Component, inject, ViewChild } from '@angular/core';
+import { Component, ViewChild } from '@angular/core';
 import { Router } from '@angular/router';
 
 import { MatDialog } from '@angular/material/dialog';
@@ -11,8 +11,6 @@ import { IPeople } from '../interfaces/people.interface';
 import { PeopleService } from '../people.service';
 import { CreateComponent } from '../create/create.component';
 import { GlobalFormInputsMessage } from '@shared/enums/globals-form-messages.enum';
-import { UploadService } from '@shared/components/upload/upload.service';
-import { catchError, take } from 'rxjs';
 
 @Component({
   selector: 'ai-list-equipment',
@@ -24,8 +22,6 @@ export class ListComponent {
   tabla!: DataGridComponent<IPeople>;
 
   data: IPeople[] = [];
-
-  uploadService: UploadService = inject(UploadService);
 
   constructor(
     public service: PeopleService,
@@ -41,8 +37,6 @@ export class ListComponent {
   get hasDataSelected(): boolean {
     return this.tabla?.selection.hasValue() ?? false;
   }
-
-  
 
   add(): void {
     this.dialog
