@@ -17,6 +17,29 @@ export const GET_ALL_PEOPLE = gql`
   }
 `;
 
+export const GET_ALL_PEOPLE_WITH_DESCENDANTS = gql`
+  query findAllPersonPositionPaginationWithDescendants(
+    $page: PaginateDTO!
+    $legalPersonId: String!
+  ) {
+    findAllPersonPositionPaginationWithDescendants(
+      paginationDto: $page
+      legalPersonId: $legalPersonId
+    ) {
+      count
+      items {
+        id
+        name
+        position
+        legalPerson {
+          id
+          name
+        }
+      }
+    }
+  }
+`;
+
 export const CREATE_PEOPLE = gql`
   mutation createPersonPosition($input: CreatePersonPositionInput!) {
     createPersonPosition(createPersonPosition: $input) {

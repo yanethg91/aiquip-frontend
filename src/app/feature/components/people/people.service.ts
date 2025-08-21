@@ -8,7 +8,7 @@ import {
   ISorting,
 } from '@shared/components/data-grid/component/interface';
 
-import { map, take } from 'rxjs';
+import { BehaviorSubject, filter, map, take } from 'rxjs';
 
 import { Apollo } from 'apollo-angular';
 import { SnackBarService } from '@core/components/snack-bar/snack-bar.service';
@@ -18,6 +18,7 @@ import { IPeopleUpdate } from './interfaces/people-update.interface';
 import {
   CREATE_PEOPLE,
   GET_ALL_PEOPLE,
+  GET_ALL_PEOPLE_WITH_DESCENDANTS,
   REMOVE_PEOPLE,
   UPDATE_PEOPLE,
 } from './people.queries';
@@ -26,7 +27,7 @@ import { IRawJsonData } from '@feature/components/requests-for-downgrades/list-r
 
 @Injectable()
 export class PeopleService implements IServeData<IPeople> {
-  private _legalPersonId: string | null = null;
+  private _legalPersonId: string | undefined = undefined;
 
   constructor(
     private apollo: Apollo,
@@ -57,8 +58,27 @@ export class PeopleService implements IServeData<IPeople> {
       )
       .subscribe({
         next: (legalPersonId) => (this._legalPersonId = legalPersonId),
-        error: (err) =>
-          console.log('Error cargando el id de la entidad... ', err),
+        error: (err) => {
+          console.log('Error cargando el id de la entidad... ', err);
+        },
+      });
+  }
+
+  waitUntilReady() {
+    if (this._legalPersonId) return;
+
+    this.loadStaticJson()
+      .pipe(
+        map((rawData) => this.transformJsonDataToStringId(rawData)),
+        take(1),
+      )
+      .toPromise()
+      .then((id) => {
+        this._legalPersonId = id;
+      })
+      .catch((err) => {
+        console.error('Error cargando el ID de la entidad', err);
+        throw err;
       });
   }
 
@@ -76,7 +96,8 @@ export class PeopleService implements IServeData<IPeople> {
       searchFields,
       orSearchFields,
     };
-    return this.getPeople(page);
+    //return this.getPeople(page);
+    return this.getAllWithDescendants(page);
   }
 
   findOneResource(page: IPaginateDTO): Observable<IPeople | undefined> {
@@ -95,6 +116,47 @@ export class PeopleService implements IServeData<IPeople> {
               getPersonPosition: IPaginateOutDTO<IPeople>;
             }
           ).getPersonPosition.items[0];
+        }),
+      );
+  }
+
+  getAllWithDescendants(
+    page: IPaginateDTO,
+  ): Observable<IPaginateOutDTO<IPeople>> {
+    return this.apollo
+      .watchQuery<{
+        findAllPersonPositionPaginationWithDescendants: IPaginateOutDTO<IPeople>;
+      }>({
+        query: GET_ALL_PEOPLE_WITH_DESCENDANTS,
+        variables: {
+          page,
+          legalPersonId: '00044039-8380-4be6-8f25-3c3ba0457205',
+        },
+      })
+      .valueChanges.pipe(
+        take(1),
+        map((data) => {
+          const transformedData: IPeople[] = [];
+          for (const datum of data.data
+            .findAllPersonPositionPaginationWithDescendants.items) {
+            transformedData.push({
+              id: datum.id,
+              name: datum.name,
+              position: datum.position,
+              legalPerson: datum.legalPerson || {
+                id: '',
+                name: 'Sin establecer',
+              },
+            });
+          }
+
+          const result: IPaginateOutDTO<IPeople> = {
+            count: transformedData.length,
+            items: transformedData,
+          };
+
+          console.log('Resultado: ', result);
+          return result;
         }),
       );
   }
