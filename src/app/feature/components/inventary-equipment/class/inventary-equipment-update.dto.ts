@@ -28,6 +28,9 @@ export class InventaryEquipmentUpdateDto {
   public tankCapacity: number;
   public technicalDowngradeRequest?: string | null; // OBJECT ID
   public transferDowngradeRequest?: string | null; // OBJECT ID
+  public isDecommissioned: boolean; // Si es baja o no
+  public downgradeDate: string | null; // Fecha en que fue dado de baja
+  public downgradeType: string | null; // Tipo de baja en que fue dado
 
   constructor(element?: Partial<IInventaryEquipment>) {
     this.id = element!.id!;
@@ -63,5 +66,8 @@ export class InventaryEquipmentUpdateDto {
       : undefined; // Entidad
     this.province = element?.province ? element?.province.id : undefined; // Province
     this.tankCapacity = element?.tankCapacity ? +element?.tankCapacity : 0; // Capacidad del tanque
+    this.isDecommissioned = element?.isDecommissioned ?? false; // Si es baja o no
+    this.downgradeDate = element?.downgradeDate ?? null; // Fecha de la baja
+    this.downgradeType = element?.downgradeType ?? null; // Tipo de baja
   }
 }

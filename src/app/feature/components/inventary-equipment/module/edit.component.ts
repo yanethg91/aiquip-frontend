@@ -30,6 +30,9 @@ export class EditComponent
   @ViewChild('tablaEngine') tablaEngine!: DataGridComponent<IEngineData>;
   @ViewChild('wheelTable') wheelTable!: DataGridComponent<IWheelData>;
   @ViewChild('batteryTable') batteryTable!: DataGridComponent<IBatteryData>;
+  @ViewChild('classifierTable')
+  classifierTable!: DataGridComponent<IBatteryData>;
+
   // Mensajes para los inputs
   globalFormInputsMessage = GlobalFormInputsMessage;
   formValidationErrorNameEnum = FormValidationErrorNameEnum;
