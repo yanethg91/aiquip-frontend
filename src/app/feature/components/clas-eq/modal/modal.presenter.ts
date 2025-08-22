@@ -120,7 +120,7 @@ export class ModalPresenter extends FormGroup<ICreateFormClasEq> {
       load: (options: IPaginateDTO) => {
         return this.brandService.findAllPagination(
           options.skip,
-          options.take,
+          100,
           options.sortField,
           options.orSearchFields,
         );
@@ -133,7 +133,7 @@ export class ModalPresenter extends FormGroup<ICreateFormClasEq> {
       load: (options: IPaginateDTO) => {
         return this.modelService.findAllPagination(
           options.skip,
-          options.take,
+          100,
           options.sortField,
           options.orSearchFields,
         );
