@@ -64,24 +64,6 @@ export class PeopleService implements IServeData<IPeople> {
       });
   }
 
-  waitUntilReady() {
-    if (this._legalPersonId) return;
-
-    this.loadStaticJson()
-      .pipe(
-        map((rawData) => this.transformJsonDataToStringId(rawData)),
-        take(1),
-      )
-      .toPromise()
-      .then((id) => {
-        this._legalPersonId = id;
-      })
-      .catch((err) => {
-        console.error('Error cargando el ID de la entidad', err);
-        throw err;
-      });
-  }
-
   findAllPagination(
     skip?: number,
     take?: number | undefined,

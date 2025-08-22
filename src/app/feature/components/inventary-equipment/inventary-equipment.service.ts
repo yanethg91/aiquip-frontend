@@ -26,15 +26,49 @@ import {
   REMOVE_EQUIPMENT,
   UPDATE_EQUIPMENT,
 } from './inventary-equipment.queries';
+import { IRawJsonData } from '@feature/components/requests-for-downgrades/list-requests-for-transfers-downgrades/interfaces/request-for-transfer-downgrades-approve.interface';
+import { HttpClient, HttpHeaders } from '@angular/common/http';
 
 @Injectable()
 export class InventaryEquipmentService
   implements IServeData<IInventaryEquipment>, IFindOneResourceService
 {
+  private _legalPersonId: string | undefined = undefined;
+
   constructor(
     private apollo: Apollo,
     private readonly snackBarService: SnackBarService,
-  ) {}
+    private httpClient: HttpClient,
+  ) {
+    this.loadLegalPersonIdFromJson();
+  }
+
+  loadStaticJson(): Observable<IRawJsonData> {
+    return this.httpClient.get<IRawJsonData>('assets/json/data-test.json', {
+      headers: new HttpHeaders({
+        'Cache-Control': 'no-cache',
+        Pragma: 'no-cache',
+      }),
+    });
+  }
+
+  transformJsonDataToStringId(rawData: IRawJsonData): string {
+    return rawData.legalPersonDetails.id;
+  }
+
+  loadLegalPersonIdFromJson() {
+    this.loadStaticJson()
+      .pipe(
+        map((rawData) => this.transformJsonDataToStringId(rawData)),
+        take(1),
+      )
+      .subscribe({
+        next: (legalPersonId) => (this._legalPersonId = legalPersonId),
+        error: (err) => {
+          console.log('Error cargando el id de la entidad... ', err);
+        },
+      });
+  }
 
   findAllPagination(
     skip?: number,
@@ -76,6 +110,7 @@ export class InventaryEquipmentService
         query: FIND_ALL_PAGINATION_EQUIPMENT,
         variables: {
           page,
+          legalPersonId: '00044039-8380-4be6-8f25-3c3ba0457205',
         },
       })
       .valueChanges.pipe(
