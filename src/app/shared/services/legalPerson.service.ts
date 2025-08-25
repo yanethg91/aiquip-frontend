@@ -64,16 +64,24 @@ export class LegalPersonService implements IServeData<ILegalPerson> {
 
   findOneById(id: string): Observable<ILegalPerson | null> {
     return this.apollo
-      .query<{ findOneLegalPersonById: ILegalPerson | null }>({
+      .watchQuery<{ findOneLegalPersonById: ILegalPerson | null }>({
         query: FIND_ONE_LEGAL_PERSON_BY_ID,
         variables: { id },
         fetchPolicy: 'no-cache', // Asegura que no se use caché
       })
-      .pipe(
-        tap(({ data }) =>
-          console.log('Respuesta sin modificar de Apollo:', data),
-        ), // Verifica si Apollo devuelve datos completos
-        map(({ data }) => data.findOneLegalPersonById ?? null),
+      .valueChanges.pipe(
+        take(1),
+        map((data) => {
+          console.log(
+            'Datos del server: ',
+            data.data.findOneLegalPersonById ?? null,
+          );
+          return (
+            data.data as {
+              findOneLegalPersonById: ILegalPerson;
+            }
+          ).findOneLegalPersonById;
+        }),
       );
   }
 }

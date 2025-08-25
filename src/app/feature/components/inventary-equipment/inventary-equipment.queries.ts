@@ -1,7 +1,7 @@
 import { gql } from 'apollo-angular';
 
 export const FIND_ALL_PAGINATION_EQUIPMENT = gql`
-  query getEquipment($page: PaginateDTO!, $legalPersonId: String!) {
+  query getEquipment($page: PaginateDTO!, $legalPersonId: String = null) {
     getEquipment(paginationDto: $page, legalPersonId: $legalPersonId) {
       count
       items {
