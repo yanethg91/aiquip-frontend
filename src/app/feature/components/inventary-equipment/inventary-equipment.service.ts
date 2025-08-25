@@ -110,7 +110,7 @@ export class InventaryEquipmentService
         query: FIND_ALL_PAGINATION_EQUIPMENT,
         variables: {
           page,
-          legalPersonId: '00044039-8380-4be6-8f25-3c3ba0457205',
+          legalPersonId: null,
         },
       })
       .valueChanges.pipe(

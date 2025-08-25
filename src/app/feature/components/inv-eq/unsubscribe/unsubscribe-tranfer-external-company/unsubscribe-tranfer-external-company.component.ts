@@ -378,7 +378,7 @@ export class UnsubscribeTranferExternalCompanyComponent implements OnInit {
         receivingLegalPerson: this.receivingLegalPersonId,
         province: this.selectedLegalPersonProvinceId,
         state: responseWorkflowStatus?.id,
-        downgradeType: this.stateID,
+        downgradeType: downgradeTypeId?.id,
         equipment: this.data.obj.id,
       })
       .subscribe({
