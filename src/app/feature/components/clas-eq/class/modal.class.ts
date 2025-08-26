@@ -1,4 +1,4 @@
-import { inject } from '@angular/core';
+import { inject, OnInit } from '@angular/core';
 import { ModalPresenter } from '../modal/modal.presenter';
 import { getLabelCreateDialog } from '@shared/constants/create-dialog.constant';
 import { CrudDialogTypeEnum } from '@shared/enums/dialog.enum';
@@ -7,6 +7,7 @@ import { SnackBarService } from '@core/components/snack-bar/snack-bar.service';
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 import { CreateDialogData } from '@shared/interfaces';
 import { Subject, takeUntil } from 'rxjs';
+import { debounceTime } from 'rxjs/operators';
 
 export abstract class ModalComponent<T> {
   codC = '';
@@ -24,6 +25,7 @@ export abstract class ModalComponent<T> {
     inject<CreateDialogData>(MAT_DIALOG_DATA);
 
   abstract readonly type: CrudDialogTypeEnum;
+
   get labelTitle(): string {
     return getLabelCreateDialog(this.type);
   }

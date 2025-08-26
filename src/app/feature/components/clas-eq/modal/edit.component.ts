@@ -8,6 +8,7 @@ import { SnackBarMessageEnum } from '@shared/enums/snack-bar-message.enum copy';
 import { ModalComponent } from '../class/modal.class';
 import { IClasEq } from '../interface/clas-eq.interface';
 import { MODAL_DEPENDENCIES } from './modal.dependencis';
+import { debounceTime } from 'rxjs/operators';
 
 @Component({
   selector: 'ai-classifier-modal',
@@ -49,6 +50,18 @@ export class EditComponent
   ngOnInit(): void {
     this.chargeData();
     this.subscribeToCodeChangers();
+
+    this.formPresenter.controls['brand']?.valueChanges
+      .pipe(debounceTime(300))
+      .subscribe(() => {
+        console.log(
+          'Marca seleccionada: ',
+          this.formPresenter.controls['brand'].value.id,
+        );
+        if (this.formPresenter.controls['brand'].value.id !== undefined) {
+          this.formPresenter.loadModelsByBrand();
+        }
+      });
   }
 
   ngOnDestroy(): void {
