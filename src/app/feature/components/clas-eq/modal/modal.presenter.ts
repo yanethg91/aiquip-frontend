@@ -141,6 +141,17 @@ export class ModalPresenter extends FormGroup<ICreateFormClasEq> {
     };
   }
 
+  public loadModelsByBrand() {
+    this.modelDataSource = {
+      load: (options: IPaginateDTO) => {
+        return this.modelService.findAllByBrandId(
+          options,
+          this.controls['brand'].value.id,
+        );
+      },
+    };
+  }
+
   loadMachineyType() {
     this.machineryTypeDataSource = {
       load: (options: IPaginateDTO) => {

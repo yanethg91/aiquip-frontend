@@ -15,6 +15,7 @@ import { map, take } from 'rxjs';
 import {
   CREATE_MODEL,
   GET_ALL_MODELS,
+  GET_ALL_MODELS_BY_BRAND_ID,
   GET_ALL_MODELS_WITHOUT_BRAND,
   GET_MODEL_CODE_BY_NAME,
   REMOVE_MODEL,
@@ -47,7 +48,14 @@ export class GestModelsService implements IServeData<IGestModels> {
       orSearchFields,
       select: [{ key: 'model.brand', alias: 'brand' }],
     };
-    return this.getModesls(page);
+    return this.getModels(page);
+  }
+
+  findAllByBrandId(
+    page: IPaginateDTO,
+    brandId: string,
+  ): Observable<IPaginateOutDTO<IGestModels>> {
+    return this.getModelsByBrandId(page, brandId);
   }
 
   findOneResource(page: IPaginateDTO): Observable<IGestModels | undefined> {
@@ -70,7 +78,7 @@ export class GestModelsService implements IServeData<IGestModels> {
       );
   }
 
-  getModesls(page: IPaginateDTO): Observable<IPaginateOutDTO<IGestModels>> {
+  getModels(page: IPaginateDTO): Observable<IPaginateOutDTO<IGestModels>> {
     return this.apollo
       .watchQuery<{ getModel: IPaginateOutDTO<IGestModels> }>({
         query: GET_ALL_MODELS,
@@ -82,6 +90,27 @@ export class GestModelsService implements IServeData<IGestModels> {
         take(1),
         map((data) => {
           return data.data.getModel;
+        }),
+      );
+  }
+
+  getModelsByBrandId(
+    page: IPaginateDTO,
+    brandId: string,
+  ): Observable<IPaginateOutDTO<IGestModels>> {
+    return this.apollo
+      .watchQuery<{ findAllByBrandId: IPaginateOutDTO<IGestModels> }>({
+        query: GET_ALL_MODELS_BY_BRAND_ID,
+        variables: {
+          page,
+          brandId,
+        },
+        fetchPolicy: 'network-only',
+      })
+      .valueChanges.pipe(
+        take(1),
+        map((data) => {
+          return data.data.findAllByBrandId;
         }),
       );
   }
