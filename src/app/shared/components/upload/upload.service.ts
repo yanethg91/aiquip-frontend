@@ -88,6 +88,7 @@ export class UploadService {
         query: DOWNLOAD_FILE,
         variables: {
           id,
+          bucket: 'aiquip'
         },
       })
       .valueChanges.pipe(
