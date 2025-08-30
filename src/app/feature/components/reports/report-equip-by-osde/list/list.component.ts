@@ -19,6 +19,7 @@ import { IReportEquipByOsde } from '@feature/components/reports/report-equip-by-
 import { ReportEquipByOsdeService } from '@feature/components/reports/report-equip-by-osde/report-equip-by-osde.service';
 import { ActivatedRoute } from '@angular/router';
 import { IDataTransferInterface } from '@feature/components/reports/reports-filtering/interface/i-data-transfer.interface';
+import { ReportsExportService } from '@shared/services/reports-export.service';
 
 @Component({
   selector: 'ai-list',
@@ -41,6 +42,8 @@ export class ListComponent implements OnInit {
     data: [],
   };
 
+  private transferData: IDataTransferInterface | null = null;
+
   partial: ITablePartialCalc = {
     totalPartial: EQUIPMENT_PARTIAL_ROW_CALC(
       this.data.data as IReportEquipByOsde[],
@@ -53,6 +56,7 @@ export class ListComponent implements OnInit {
   constructor(
     private readonly reportService: ReportEquipByOsdeService,
     private readonly activatedRoute: ActivatedRoute,
+    private reportsExportService: ReportsExportService,
   ) {
     this.fechaActual = new Date();
     this.fechaFormateada = this.fechaActual.toLocaleDateString('es-ES', {
@@ -68,6 +72,9 @@ export class ListComponent implements OnInit {
       // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
       const dataTranfered: IDataTransferInterface = JSON.parse(data['state']);
       console.log('Datos transferidos desde el filtro: ', dataTranfered);
+      
+      // Guardar los datos de transferencia para usar en la exportación
+      this.transferData = dataTranfered;
 
       const entitiesFullList: string[] = [];
       if (dataTranfered.organismIds && dataTranfered.organismIds.length > 0) {
@@ -143,4 +150,27 @@ export class ListComponent implements OnInit {
       return true;
     }
   };
+
+  /**
+   * Exporta el reporte actual a Excel
+   */
+  exportToExcel(): void {
+    if (!this.transferData) {
+      alert('No hay datos para exportar');
+      return;
+    }
+
+    const reportData = {
+      fileName: 'aiquip/reporte-equipo-por-osde.jasper',
+      data: {
+        organismIds: this.transferData.organismIds,
+        legalPersonIds: this.transferData.legalPersonIds,
+        includeChilds: this.transferData.includeChilds,
+        fechaGeneracion: this.fechaFormateada,
+      }
+    };
+
+    const filename = `reporte-equipo-por-osde-${new Date().toISOString().split('T')[0]}`;
+    this.reportsExportService.exportToExcel(reportData, filename);
+  }
 }

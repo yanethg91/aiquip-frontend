@@ -22,6 +22,7 @@ import { MatCheckboxChange } from '@angular/material/checkbox';
 import { DialogBasicComponent } from '@core/components/dialog-basic/dialog-basic.component';
 import { take } from 'rxjs';
 import { DataGridGroupComponent } from '@shared/components/data-grid-group/component/data-grid-group.component';
+import { ReportsExportService } from '@shared/services/reports-export.service';
 
 @Component({
   selector: 'ai-list',
@@ -382,6 +383,10 @@ export class ListComponent implements AfterViewInit, OnInit {
     },
   };
 
+  currentDate: Date;
+  formattedCurrentDate: string;
+  private transferData: any = {};
+
   fab = [];
   groupData: IGroupByInterface[] = [];
 
@@ -391,7 +396,16 @@ export class ListComponent implements AfterViewInit, OnInit {
     public dialog: MatDialog,
     private favService: ReportFilteredFieldsFavoriteService,
     private readonly cookieService: LocalProjectStorageService,
-  ) {}
+    private reportsExportService: ReportsExportService,
+  ) {
+    this.currentDate = new Date();
+    this.formattedCurrentDate = this.currentDate.toLocaleDateString('es-ES', {
+      weekday: 'long', //día de la semana
+      day: 'numeric', // día del mes
+      month: 'long', // mes
+      year: 'numeric', // año
+    });
+  }
 
   ngOnInit(): void {
     this.findAllManageFilteredReport();
@@ -730,5 +744,21 @@ export class ListComponent implements AfterViewInit, OnInit {
         ));
     }
     this.activeCleaner.groupBy = this.table.groupByColumns.length > 0;
+  }
+
+  /**
+   * Exporta el reporte actual a Excel
+   */
+  exportToExcel(): void {
+    const reportData = {
+      fileName: 'aiquip/reporte-campos-filtrados.jasper',
+      data: {
+        fechaGeneracion: this.formattedCurrentDate,
+        // Este reporte obtiene todos los datos sin filtros específicos
+      }
+    };
+
+    const filename = `reporte-campos-filtrados-${new Date().toISOString().split('T')[0]}`;
+    this.reportsExportService.exportToExcel(reportData, filename);
   }
 }

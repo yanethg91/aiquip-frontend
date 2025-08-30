@@ -20,6 +20,7 @@ import { ReportDepreciationService } from '@feature/components/reports/report-de
 import { ActivatedRoute } from '@angular/router';
 import { IDataTransferInterface } from '@feature/components/reports/reports-filtering/interface/i-data-transfer.interface';
 import { IPaginateDTO } from '@shared/components/data-grid/component/interface';
+import { ReportsExportService } from '@shared/services/reports-export.service';
 
 @Component({
   selector: 'ai-list-depreciation',
@@ -39,6 +40,8 @@ export class ListComponent implements OnInit {
     data: [],
   };
 
+  private transferData: IDataTransferInterface | null = null;
+
   partial: ITablePartialCalc = {
     totalPartial: DEPRECIATION_PARTIAL_ROW_CALC(
       this.data.data as IDepreciationInterface[],
@@ -51,6 +54,7 @@ export class ListComponent implements OnInit {
   constructor(
     private readonly reportService: ReportDepreciationService,
     private readonly activatedRoute: ActivatedRoute,
+    private reportsExportService: ReportsExportService,
   ) {
     this.currentDate = new Date();
     this.formattedCurrentDate = this.currentDate.toLocaleDateString('es-ES', {
@@ -65,6 +69,10 @@ export class ListComponent implements OnInit {
     this.activatedRoute.queryParams.subscribe((data) => {
       // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
       const dataTransfered: IDataTransferInterface = JSON.parse(data['state']);
+      
+      // Guardar los datos de transferencia para usar en la exportación
+      this.transferData = dataTransfered;
+      
       const page: IPaginateDTO = {
         skip: 0,
         take: -1,
@@ -147,4 +155,26 @@ export class ListComponent implements OnInit {
       return true;
     }
   };
+
+  /**
+   * Exporta el reporte actual a Excel
+   */
+  exportToExcel(): void {
+    if (!this.transferData) {
+      alert('No hay datos para exportar');
+      return;
+    }
+
+    const reportData = {
+      fileName: 'aiquip/depreciacion.jasper',
+      data: {
+        legalPersonIds: this.transferData.legalPersonIds,
+        includeChilds: this.transferData.includeChilds,
+        fechaGeneracion: this.formattedCurrentDate,
+      }
+    };
+
+    const filename = `reporte-depreciacion-${new Date().toISOString().split('T')[0]}`;
+    this.reportsExportService.exportToExcel(reportData, filename);
+  }
 }

@@ -5,8 +5,10 @@
       mat-icon-button
       type="submit"
       color="primary"
+      (click)="exportToExcel()"
+      title="Exportar a Excel"
     >
-      <mat-icon>print</mat-icon>
+      <mat-icon>file_download</mat-icon>
     </button>
 
     <mat-tab-group mat-stretch-tabs="false" mat-align-tabs="start" animationDuration="0ms">

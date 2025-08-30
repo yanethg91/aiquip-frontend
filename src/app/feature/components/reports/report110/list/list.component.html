@@ -1,7 +1,13 @@
 <mat-card>
   <mat-card-content>
-    <button class="btn-width btn-right" mat-icon-button type="submit" color="primary">
-      <mat-icon>print</mat-icon>
+    <button 
+      class="btn-width btn-right" 
+      mat-icon-button 
+      type="submit" 
+      color="primary"
+      (click)="exportToExcel()"
+      title="Exportar a Excel">
+      <mat-icon>file_download</mat-icon>
     </button>
 
     <mat-tab-group animationDuration="0ms">

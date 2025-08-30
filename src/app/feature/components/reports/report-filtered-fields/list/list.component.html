@@ -2,7 +2,11 @@
 
 <div class="buttons-row list-container">
   <div>
-    <button class="btn-width" mat-raised-button>
+    <button 
+      class="btn-width" 
+      mat-raised-button
+      (click)="exportToExcel()"
+      title="Exportar a Excel">
       Exportar a Excel
     </button>
   </div>
