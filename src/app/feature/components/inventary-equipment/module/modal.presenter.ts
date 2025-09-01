@@ -497,11 +497,11 @@ export class ModalPresenter extends FormGroup<ICreateFormEquipment> {
   }
 
   async test(): Promise<void> {
-    console.log(this.uploadService.getFileSub());
+    console.log('Esto se llama cuando?...', this.uploadService.getFileSub());
     const data = await firstValueFrom(
       this.uploadService.uploadFile(this.uploadService.getFileSub()[0]),
     );
 
-    console.log(data);
+    console.log('Esto es llamado cuando?...', data);
   }
 }

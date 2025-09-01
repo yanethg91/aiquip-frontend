@@ -13,6 +13,10 @@ import { IEngineData } from '../interface/engine-data.interface';
 import { IInventaryEquipment } from '../interface/inventary-equipment.interface';
 import { IWheelData } from '../interface/wheel-data.interface';
 import { MODAL_DEPENDENCIES } from './modal.dependencis';
+import { DownloadFileService } from '@feature/components/inventary-equipment/download-file/download-file.service';
+import { IFileInfo } from '@feature/components/inventary-equipment/download-file/file-info.interface';
+import { InventaryEquipmentUpdateDto } from '@feature/components/inventary-equipment/class/inventary-equipment-update.dto';
+import { lastValueFrom, take } from 'rxjs';
 
 @Component({
   selector: 'ai-inventary-equipment-modal',
@@ -33,6 +37,8 @@ export class EditComponent
   @ViewChild('classifierTable')
   classifierTable!: DataGridComponent<IBatteryData>;
 
+  documentFiles: IFileInfo[] = [];
+
   // Mensajes para los inputs
   globalFormInputsMessage = GlobalFormInputsMessage;
   formValidationErrorNameEnum = FormValidationErrorNameEnum;
@@ -52,6 +58,10 @@ export class EditComponent
       },
     ],
   };
+
+  constructor(private downloadFileService: DownloadFileService) {
+    super();
+  }
 
   get id(): string {
     return this.data.id ?? '';
@@ -90,6 +100,10 @@ export class EditComponent
           const equipmentData = data.items[0];
           if (equipmentData) {
             console.log('Serial number', equipmentData.sNumber);
+            console.log('Datos del equipo: ', equipmentData);
+
+            this.loadDocumentFiles(equipmentData.documentIds || []);
+
             const newData: IInventaryEquipment = {
               id: equipmentData.id,
               noInventary: equipmentData.noInventary,
@@ -123,6 +137,7 @@ export class EditComponent
               equipmentBattery: equipmentData.equipmentBattery,
               equipmentEngine: equipmentData.equipmentEngine,
               equipmentWheel: equipmentData.equipmentWheel,
+              documentIds: equipmentData.documentIds,
             };
 
             console.log('Data a editar: ', equipmentData);
@@ -143,16 +158,80 @@ export class EditComponent
     });
   }
 
-  protected submit(): void {
+  onDownloadFile(file: IFileInfo): void {
+    this.downloadFileService.downloadFile(file.id);
+  }
+
+  getFileIcon(fileName: string): string {
+    const extension = fileName.split('.').pop()?.toLowerCase() || '';
+
+    const iconMap: { [key: string]: string } = {
+      pdf: 'description',
+      doc: 'description',
+      docx: 'description',
+      txt: 'article',
+      jpg: 'image',
+      jpeg: 'image',
+      png: 'image',
+      gif: 'image',
+    };
+
+    return iconMap[extension] || 'insert_drive_file';
+  }
+
+  truncateFileName(fileName: string): string {
+    const maxLength = 15;
+    if (fileName.length <= maxLength) return fileName;
+
+    const extension = fileName.split('.').pop();
+    const nameWithoutExtension = fileName.slice(0, fileName.lastIndexOf('.'));
+    const truncatedName =
+      nameWithoutExtension.slice(0, maxLength - extension!.length - 3) + '...';
+
+    return truncatedName + '.' + extension;
+  }
+
+  protected async submit(): Promise<void> {
+    const update: InventaryEquipmentUpdateDto = {
+      id: this.id,
+      ...this.formPresenter.equipmentDataForm,
+      classifier: (this.formPresenter.controls['classifier'] as any).value[
+        'id'
+      ],
+    };
+
+    const documents: string[] = [];
+    if (this.formPresenter.uploadService.getFileSub().length > 0) {
+      try {
+        const data = await lastValueFrom(
+          this.formPresenter.uploadService
+            .uploadMultipleFile(this.formPresenter.uploadService.getFileSub())
+            .pipe(take(1)),
+        );
+
+        for (const datum of data) {
+          // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
+          documents.push(datum.id);
+        }
+      } catch (e) {
+        console.log('Error subiendo ficheros...', e);
+      }
+    }
+
+    if (
+      update.documentIds &&
+      update.documentIds.length > 0 &&
+      documents.length > 0
+    ) {
+      update.documentIds = [];
+      update.documentIds = documents;
+    } else {
+      update.documentIds = documents;
+    }
+
     this.service
       .edit(
-        {
-          id: this.id,
-          ...this.formPresenter.equipmentDataForm,
-          classifier: (this.formPresenter.controls['classifier'] as any).value[
-            'id'
-          ],
-        },
+        update,
         this.wheelService.getAllData(),
         this.engineService.getAllData(),
         this.batteryService.getAllData(),
@@ -172,5 +251,13 @@ export class EditComponent
           );
         },
       });
+  }
+
+  private loadDocumentFiles(documentIds: string[]): void {
+    this.documentFiles = documentIds.map((id) => ({
+      id: id,
+      name: `Documento_${id.substring(0, 8)}`, // Nombre genérico para el archivo
+      type: 'application/octet-stream', // Tipo genérico
+    }));
   }
 }
