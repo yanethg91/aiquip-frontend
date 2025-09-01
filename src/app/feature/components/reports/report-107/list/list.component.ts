@@ -17,6 +17,7 @@ import {
   ITablePartial,
   ITableSettings,
 } from '@shared/components/normal-grid/interfaces/table-options.interface';
+import { ReportsExportService } from '@shared/services/reports-export.service';
 
 @Component({
   selector: 'ai-list-equipment',
@@ -36,6 +37,8 @@ export class ListComponent {
     data: [],
   };
 
+  private transferData: any = {};
+
   partial: ITablePartialCalc = {
     totalPartial: EQUIPMENT_PARTIAL_ROW_CALC(
       this.data.data as IEquipmentReportData[],
@@ -47,6 +50,7 @@ export class ListComponent {
 
   constructor(
     private readonly reportService: ReportEquipWithoutSerialNumberService,
+    private reportsExportService: ReportsExportService,
   ) {
     this.reportService.findAllPagination(0, -1).subscribe((data) => {
       for (const datum of data.items) {
@@ -122,4 +126,20 @@ export class ListComponent {
       return true;
     }
   };
+
+  /**
+   * Exporta el reporte actual a Excel
+   */
+  exportToExcel(): void {
+    const reportData = {
+      fileName: 'aiquip/reporte-107.jasper',
+      data: {
+        fechaGeneracion: new Date().toLocaleDateString(),
+        // Agregar otros parámetros específicos del reporte si los necesita
+      }
+    };
+
+    const filename = `reporte-107-${new Date().toISOString().split('T')[0]}`;
+    this.reportsExportService.exportToExcel(reportData, filename);
+  }
 }

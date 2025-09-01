@@ -19,6 +19,7 @@ import { Report406Service } from '../report406.service';
 import { IReport406FieldsInterface } from '@feature/components/reports/report406/auxiliar/report406-interface';
 import { IDataTransferInterface } from '@feature/components/reports/reports-filtering/interface/i-data-transfer.interface';
 import { ActivatedRoute } from '@angular/router';
+import { ReportsExportService } from '@shared/services/reports-export.service';
 
 @Component({
   selector: 'ai-list-equipment',
@@ -46,6 +47,8 @@ export class ListComponent implements OnInit {
     data: [],
   };
 
+  private transferData: IDataTransferInterface | null = null;
+
   //Calculations
   partial: ITablePartialCalc = {
     totalPartial: EQUIPMENT_BY_EQUIPMENT_TYPE_PARTIAL_ROW_CALC(
@@ -60,6 +63,7 @@ export class ListComponent implements OnInit {
   constructor(
     private readonly reportService: Report406Service,
     private activatedRoute: ActivatedRoute,
+    private reportsExportService: ReportsExportService,
   ) {
     //Date and format
     this.currentDate = new Date();
@@ -76,6 +80,9 @@ export class ListComponent implements OnInit {
     this.activatedRoute.queryParams.subscribe((data) => {
       // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
       const dataTransfered: IDataTransferInterface = JSON.parse(data['state']);
+      
+      // Guardar los datos de transferencia para usar en la exportación
+      this.transferData = dataTransfered;
 
       this.getLegalPeopleSelected(dataTransfered);
 
@@ -201,4 +208,26 @@ export class ListComponent implements OnInit {
       return true;
     }
   };
+
+  /**
+   * Exporta el reporte actual a Excel
+   */
+  exportToExcel(): void {
+    if (!this.transferData) {
+      alert('No hay datos para exportar');
+      return;
+    }
+
+    const reportData = {
+      fileName: 'aiquip/reporte-406.jasper',
+      data: {
+        legalPersonIds: this.transferData.legalPersonIds,
+        includeChilds: this.transferData.includeChilds,
+        fechaGeneracion: this.currentDateFormated,
+      }
+    };
+
+    const filename = `reporte-406-${new Date().toISOString().split('T')[0]}`;
+    this.reportsExportService.exportToExcel(reportData, filename);
+  }
 }

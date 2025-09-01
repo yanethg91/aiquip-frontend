@@ -24,6 +24,7 @@ import { ActivatedRoute } from '@angular/router';
 import { IDataTransferInterface } from '@feature/components/reports/reports-filtering/interface/i-data-transfer.interface';
 import { IPaginateDTO } from '@shared/components/data-grid/component/interface';
 import { ReportOverdueRequestsDischargeService } from '@feature/components/reports/report-overdue-requests-discharge-transfer/report-overdue-requests-discharge.service';
+import { ReportsExportService } from '@shared/services/reports-export.service';
 
 @Component({
   selector: 'ai-report-overdue-requests-discharge-transfer',
@@ -48,6 +49,8 @@ export class ListComponent implements OnInit {
     data: [],
   };
 
+  private transferData: IDataTransferInterface | null = null;
+
   partial: ITablePartialCalc = {
     totalPartial: REPORT_OVERDUE_REQUESTS_PARTIAL_ROW_CALC(
       this.dataTransfers.data as IReportOverdueRequestsData[],
@@ -70,6 +73,7 @@ export class ListComponent implements OnInit {
     private readonly serviceTransfers: ReportOverdueRequestsTransferService,
     private readonly serviceDischarges: ReportOverdueRequestsDischargeService,
     private readonly activatedRoute: ActivatedRoute,
+    private reportsExportService: ReportsExportService,
   ) {
     this.currentDate = new Date();
     this.formattedCurrentDate = this.currentDate.toLocaleDateString('es-ES', {
@@ -89,6 +93,10 @@ export class ListComponent implements OnInit {
     this.activatedRoute.queryParams.subscribe((data) => {
       // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
       const dataTransfered: IDataTransferInterface = JSON.parse(data['state']);
+      
+      // Guardar los datos de transferencia para usar en la exportación
+      this.transferData = dataTransfered;
+      
       const page: IPaginateDTO = {
         skip: 0,
         take: -1,
@@ -213,4 +221,26 @@ export class ListComponent implements OnInit {
       return true;
     }
   };
+
+  /**
+   * Exporta el reporte actual a Excel
+   */
+  exportToExcel(): void {
+    if (!this.transferData) {
+      alert('No hay datos para exportar');
+      return;
+    }
+
+    const reportData = {
+      fileName: 'aiquip/solicitudes-vencidas-descargo-traslado.jasper',
+      data: {
+        legalPersonIds: this.transferData.legalPersonIds,
+        includeChilds: this.transferData.includeChilds,
+        fechaGeneracion: this.formattedCurrentDate,
+      }
+    };
+
+    const filename = `solicitudes-vencidas-descargo-traslado-${new Date().toISOString().split('T')[0]}`;
+    this.reportsExportService.exportToExcel(reportData, filename);
+  }
 }

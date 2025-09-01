@@ -21,6 +21,7 @@ import { ActivatedRoute } from '@angular/router';
 import { IDataTransferInterface } from '@feature/components/reports/reports-filtering/interface/i-data-transfer.interface';
 import { IPaginateDTO } from '@shared/components/data-grid/component/interface';
 import { IReport411TransformInterface } from '@feature/components/reports/report411/interface/report411-transform.interface';
+import { ReportsExportService } from '@shared/services/reports-export.service';
 
 @Component({
   selector: 'ai-list-equipment',
@@ -42,6 +43,8 @@ export class ListComponent implements OnInit {
     data: [],
   };
 
+  private transferData: IDataTransferInterface | null = null;
+
   partial: ITablePartialCalc = {
     totalPartial: EQUIPMENT_BY_EQUIPMENT_TYPE_PARTIAL_ROW_CALC(
       this.data.data as IReport411FieldsInterface[],
@@ -55,6 +58,7 @@ export class ListComponent implements OnInit {
   constructor(
     private readonly reportService: Report411Service,
     private readonly activatedRoute: ActivatedRoute,
+    private reportsExportService: ReportsExportService,
   ) {
     //Date and format
     this.fechaActual = new Date();
@@ -70,6 +74,10 @@ export class ListComponent implements OnInit {
     this.activatedRoute.queryParams.subscribe((data) => {
       // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
       const dataTransfered: IDataTransferInterface = JSON.parse(data['state']);
+      
+      // Guardar los datos de transferencia para usar en la exportación
+      this.transferData = dataTransfered;
+      
       const page: IPaginateDTO = {
         skip: 0,
         take: -1,
@@ -394,5 +402,27 @@ export class ListComponent implements OnInit {
 
     // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
     return Object.values(result);
+  }
+
+  /**
+   * Exporta el reporte actual a Excel
+   */
+  exportToExcel(): void {
+    if (!this.transferData) {
+      alert('No hay datos para exportar');
+      return;
+    }
+
+    const reportData = {
+      fileName: 'aiquip/reporte-411.jasper',
+      data: {
+        legalPersonIds: this.transferData.legalPersonIds,
+        includeChilds: this.transferData.includeChilds,
+        fechaGeneracion: this.fechaFormateada,
+      }
+    };
+
+    const filename = `reporte-411-${new Date().toISOString().split('T')[0]}`;
+    this.reportsExportService.exportToExcel(reportData, filename);
   }
 }

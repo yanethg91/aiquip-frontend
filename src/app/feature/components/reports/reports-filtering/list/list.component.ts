@@ -20,6 +20,7 @@ import { IDataTransferInterface } from '@feature/components/reports/reports-filt
 import { MatDialog } from '@angular/material/dialog';
 import { SnackBarService } from '@core/components/snack-bar/snack-bar.service';
 import { EntityOrganismModel } from '@feature/components/reports/reports-filtering/model/entity-organism.model';
+import { ReportsExportService } from '@shared/services/reports-export.service';
 
 @Component({
   selector: 'ai-list-equipment',
@@ -58,13 +59,26 @@ export class ListComponent implements OnInit {
 
   entityOrganismList: EntityOrganismModel[] = [];
 
+  currentDate: Date;
+  formattedCurrentDate: string;
+  private transferData: any = {};
+
   constructor(
     private service: ReportFilteringService,
     private router: Router,
     private fb: FormBuilder,
     private dialog: MatDialog,
     private snackBarDialog: SnackBarService,
+    private reportsExportService: ReportsExportService,
   ) {
+    this.currentDate = new Date();
+    this.formattedCurrentDate = this.currentDate.toLocaleDateString('es-ES', {
+      weekday: 'long', //día de la semana
+      day: 'numeric', // día del mes
+      month: 'long', // mes
+      year: 'numeric', // año
+    });
+    
     this.service
       .findAllInmediateChildrens('d8f05d50-f31d-401e-abc4-b8c4e572845e')
       .subscribe((data) => {

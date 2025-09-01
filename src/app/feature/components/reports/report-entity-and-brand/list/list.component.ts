@@ -21,6 +21,7 @@ import { ReportEntityAndBrandService } from '@feature/components/reports/report-
 import { IPaginateDTO } from '@shared/components/data-grid/component/interface';
 import { ActivatedRoute } from '@angular/router';
 import { IDataTransferInterface } from '@feature/components/reports/reports-filtering/interface/i-data-transfer.interface';
+import { ReportsExportService } from '@shared/services/reports-export.service';
 
 @Component({
   selector: 'ai-list',
@@ -43,6 +44,8 @@ export class ListComponent implements OnInit {
     data: [],
   };
 
+  private transferData: IDataTransferInterface | null = null;
+
   partial: ITablePartialCalc = {
     totalPartial: EQUIPMENT_PARTIAL_ROW_CALC(
       this.data.data as IEquipmentByEntityAndBrandInterface[],
@@ -55,6 +58,7 @@ export class ListComponent implements OnInit {
   constructor(
     private readonly reportService: ReportEntityAndBrandService,
     private activatedRoute: ActivatedRoute,
+    private reportsExportService: ReportsExportService,
   ) {
     this.currentDate = new Date();
     this.formattedCurrentDate = this.currentDate.toLocaleDateString('es-ES', {
@@ -71,7 +75,10 @@ export class ListComponent implements OnInit {
       console.log('data prueba: ', JSON.parse(data['state']));
       // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
       const dataTransfered: IDataTransferInterface = JSON.parse(data['state']);
-
+      
+      // Guardar los datos de transferencia para usar en la exportación
+      this.transferData = dataTransfered;
+      
       const page: IPaginateDTO = {
         skip: 0,
         take: -1,
@@ -202,5 +209,27 @@ export class ListComponent implements OnInit {
     }
     console.log('Total: ', total);
     return total.toString();
+  }
+
+  /**
+   * Exporta el reporte actual a Excel
+   */
+  exportToExcel(): void {
+    if (!this.transferData) {
+      alert('No hay datos para exportar');
+      return;
+    }
+
+    const reportData = {
+      fileName: 'aiquip/equipos-por-entidad-y-marca.jasper',
+      data: {
+        legalPersonIds: this.transferData.legalPersonIds,
+        includeChilds: this.transferData.includeChilds,
+        fechaGeneracion: this.formattedCurrentDate,
+      }
+    };
+
+    const filename = `equipos-por-entidad-y-marca-${new Date().toISOString().split('T')[0]}`;
+    this.reportsExportService.exportToExcel(reportData, filename);
   }
 }

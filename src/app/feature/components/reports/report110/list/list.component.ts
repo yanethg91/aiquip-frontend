@@ -17,6 +17,7 @@ import {
 } from '@feature/components/reports/report110/list/auxiliar/equipment-with-same-registration.auxiliar';
 import { EQUIPMENT_TABLE_CONFIG } from '@feature/components/reports/report110/list/auxiliar/equipment-with-same-registration.config';
 import { IEquipmentsWithSameRegistration } from '@feature/components/reports/report110/list/auxiliar/equipment-with-same-registration.interface';
+import { ReportsExportService } from '@shared/services/reports-export.service';
 
 @Component({
   selector: 'ai-list-equipment',
@@ -35,6 +36,10 @@ export class ListComponent {
   frequency: { [key: string]: number } = {};
   allData: IEquipmentsWithSameRegistration[] = [];
 
+  currentDate: Date;
+  formattedCurrentDate: string;
+  private transferData: any = {};
+
   partial: ITablePartialCalc = {
     totalPartial: EQUIPMENT_PARTIAL_ROW_CALC(
       this.data.data as IEquipmentsWithSameRegistration[],
@@ -47,7 +52,16 @@ export class ListComponent {
 
   constructor(
     private readonly reportService: ReportEquipmentsWithSameRegistrationService,
+    private reportsExportService: ReportsExportService,
   ) {
+    this.currentDate = new Date();
+    this.formattedCurrentDate = this.currentDate.toLocaleDateString('es-ES', {
+      weekday: 'long', //día de la semana
+      day: 'numeric', // día del mes
+      month: 'long', // mes
+      year: 'numeric', // año
+    });
+    
     this.reportService.findAllPagination(0, -1).subscribe((data) => {
       // data.items = EXAMPLE_DATA1;
       for (const datum of data.items) {
@@ -124,4 +138,20 @@ export class ListComponent {
       return true;
     }
   };
+
+  /**
+   * Exporta el reporte actual a Excel
+   */
+  exportToExcel(): void {
+    const reportData = {
+      fileName: 'aiquip/reporte-110.jasper',
+      data: {
+        fechaGeneracion: this.formattedCurrentDate,
+        // Este reporte obtiene todos los datos sin parámetros específicos
+      }
+    };
+
+    const filename = `reporte-110-${new Date().toISOString().split('T')[0]}`;
+    this.reportsExportService.exportToExcel(reportData, filename);
+  }
 }

@@ -17,6 +17,7 @@ import {
 } from '@shared/components/normal-grid/interfaces/table-data.interface';
 import { IReportUnsuscribeRequest } from '@feature/components/reports/report-unsuscribe-request/auxiliar/report-unsuscribe-request.interface';
 import { ReportUnsuscribeRequestService } from '@feature/components/reports/report-unsuscribe-request/report-unsuscribe-request.service';
+import { ReportsExportService } from '@shared/services/reports-export.service';
 
 @Component({
   selector: 'ai-list',
@@ -39,6 +40,8 @@ export class ListComponent {
     data: [],
   };
 
+  private transferData: any = {};
+
   partial: ITablePartialCalc = {
     totalPartial: EQUIPMENT_PARTIAL_ROW_CALC(
       this.data.data as IReportUnsuscribeRequest[],
@@ -48,7 +51,10 @@ export class ListComponent {
     ),
   };
 
-  constructor(private readonly reportService: ReportUnsuscribeRequestService) {
+  constructor(
+    private readonly reportService: ReportUnsuscribeRequestService,
+    private reportsExportService: ReportsExportService,
+  ) {
     this.fechaActual = new Date();
     this.fechaFormateada = this.fechaActual.toLocaleDateString('es-ES', {
       weekday: 'long', //día de la semana
@@ -120,4 +126,20 @@ export class ListComponent {
       return true;
     }
   };
+
+  /**
+   * Exporta el reporte actual a Excel
+   */
+  exportToExcel(): void {
+    const reportData = {
+      fileName: 'aiquip/solicitudes-baja.jasper',
+      data: {
+        fechaGeneracion: this.fechaFormateada,
+        // Este reporte obtiene todos los datos sin parámetros específicos
+      }
+    };
+
+    const filename = `solicitudes-baja-${new Date().toISOString().split('T')[0]}`;
+    this.reportsExportService.exportToExcel(reportData, filename);
+  }
 }

@@ -20,6 +20,7 @@ import { ReportEquipmentWithEngineWithoutSerialNumberService } from '@feature/co
 import { IEquipementsWithEngineWithoutSerialNumber } from '@feature/components/reports/report-equipment-with-engine-without-serial-number/auxiliar/report-equipment-with-engine-without-serial-number.interface';
 import { ActivatedRoute } from '@angular/router';
 import { IDataTransferInterface } from '@feature/components/reports/reports-filtering/interface/i-data-transfer.interface';
+import { ReportsExportService } from '@shared/services/reports-export.service';
 
 @Component({
   selector: 'ai-list',
@@ -40,6 +41,8 @@ export class ListComponent implements OnInit {
     data: [],
   };
 
+  private transferData: IDataTransferInterface | null = null;
+
   partial: ITablePartialCalc = {
     totalPartial: EQUIPMENTS_ENGINE_WITHOUT_SNUMBER_PARTIAL_ROW_CALC(
       this.data.data as IEquipementsWithEngineWithoutSerialNumber[],
@@ -55,6 +58,7 @@ export class ListComponent implements OnInit {
   constructor(
     private readonly reportService: ReportEquipmentWithEngineWithoutSerialNumberService,
     private activatedRoute: ActivatedRoute,
+    private reportsExportService: ReportsExportService,
   ) {
     this.currentDate = new Date();
     this.formattedCurrentDate = this.currentDate.toLocaleDateString('es-ES', {
@@ -70,6 +74,10 @@ export class ListComponent implements OnInit {
     this.activatedRoute.queryParams.subscribe((data) => {
       // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
       const dataTransfered: IDataTransferInterface = JSON.parse(data['state']);
+      
+      // Guardar los datos de transferencia para usar en la exportación
+      this.transferData = dataTransfered;
+      
       return this.reportService
         .findAllPagination(
           dataTransfered.legalPersonIds,
@@ -166,5 +174,27 @@ export class ListComponent implements OnInit {
       total += item.count;
     }
     return total.toString();
+  }
+
+  /**
+   * Exporta el reporte actual a Excel
+   */
+  exportToExcel(): void {
+    if (!this.transferData) {
+      alert('No hay datos para exportar');
+      return;
+    }
+
+    const reportData = {
+      fileName: 'aiquip/equipos-con-motor-sin-numero-serie.jasper',
+      data: {
+        legalPersonIds: this.transferData.legalPersonIds,
+        includeChilds: this.transferData.includeChilds,
+        fechaGeneracion: this.formattedCurrentDate,
+      }
+    };
+
+    const filename = `equipos-con-motor-sin-numero-serie-${new Date().toISOString().split('T')[0]}`;
+    this.reportsExportService.exportToExcel(reportData, filename);
   }
 }

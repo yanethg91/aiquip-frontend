@@ -21,6 +21,7 @@ import {
   IEquipmentReportData,
   IEquipmentWithoutSerialInterface,
 } from '@feature/components/reports/report-motor-without-serial-number/list/auxiliar/equipment-without-serial.interface';
+import { ReportsExportService } from '@shared/services/reports-export.service';
 
 @Component({
   selector: 'ai-list-equipment',
@@ -49,6 +50,10 @@ export class ListComponent {
     // Partials Calcs in table
   };
 
+  currentDate: Date;
+  formattedCurrentDate: string;
+  private transferData: any = {};
+
   partial: ITablePartialCalc = {
     totalPartial: EQUIPMENT_PARTIAL_ROW_CALC(
       this.data.data as IEquipmentWithoutSerialInterface[],
@@ -61,7 +66,16 @@ export class ListComponent {
 
   constructor(
     private readonly reportService: ReportMotorWithoutSerialNumberService,
+    private reportsExportService: ReportsExportService,
   ) {
+    this.currentDate = new Date();
+    this.formattedCurrentDate = this.currentDate.toLocaleDateString('es-ES', {
+      weekday: 'long', //día de la semana
+      day: 'numeric', // día del mes
+      month: 'long', // mes
+      year: 'numeric', // año
+    });
+    
     this.reportService.findAllPagination(0, -1).subscribe((data) => {
       // Cuando tengan datos en la tabla equipo borren la línea de abajo. Es solo para que vean como queda
       // data.items = EXAMPLE_DATA;
@@ -131,4 +145,20 @@ export class ListComponent {
       return true;
     }
   };
+
+  /**
+   * Exporta el reporte actual a Excel
+   */
+  exportToExcel(): void {
+    const reportData = {
+      fileName: 'aiquip/motores-sin-numero-serie.jasper',
+      data: {
+        fechaGeneracion: this.formattedCurrentDate,
+        // Agregar otros parámetros específicos del reporte si los necesita
+      }
+    };
+
+    const filename = `motores-sin-numero-serie-${new Date().toISOString().split('T')[0]}`;
+    this.reportsExportService.exportToExcel(reportData, filename);
+  }
 }

@@ -21,6 +21,7 @@ import { ReportEquipmentByEngineTypeService } from '@feature/components/reports/
 import { ActivatedRoute } from '@angular/router';
 import { IDataTransferInterface } from '@feature/components/reports/reports-filtering/interface/i-data-transfer.interface';
 import { IPaginateDTO } from '@shared/components/data-grid/component/interface';
+import { ReportsExportService } from '@shared/services/reports-export.service';
 
 @Component({
   selector: 'ai-list',
@@ -40,6 +41,8 @@ export class ListComponent implements OnInit {
     data: [],
   };
 
+  private transferData: IDataTransferInterface | null = null;
+
   partial: ITablePartialCalc = {
     totalPartial: EQUIPMENT_BY_ENGINE_TYPE_PARTIAL_ROW_CALC(
       this.data.data as IEquipmentByEngineTypeInterface[],
@@ -53,8 +56,9 @@ export class ListComponent implements OnInit {
   };
 
   constructor(
-    private readonly reportService: ReportEquipmentByEngineTypeService,
+    private reportEquipmentByEngineTypeService: ReportEquipmentByEngineTypeService,
     private activatedRoute: ActivatedRoute,
+    private reportsExportService: ReportsExportService,
   ) {
     this.fechaActual = new Date();
     this.fechaFormateada = this.fechaActual.toLocaleDateString('es-ES', {
@@ -70,18 +74,22 @@ export class ListComponent implements OnInit {
       // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
       const dataTransfered: IDataTransferInterface = JSON.parse(data['state']);
       console.log('Data transfered: ', dataTransfered);
+      
+      // Guardar los datos de transferencia para usar en la exportación
+      this.transferData = dataTransfered;
+      
       const page: IPaginateDTO = {
         skip: 0,
         take: -1,
       };
 
-      return this.reportService
+      return this.reportEquipmentByEngineTypeService
         .findAllPaginationByEntities(
           page,
           dataTransfered.legalPersonIds,
           dataTransfered.includeChilds,
         )
-        .subscribe((data) => {
+        .subscribe((data: any) => {
           for (const dataum of data.items) {
             this.data.data.push({
               noInventary: dataum.noInventary,
@@ -170,5 +178,32 @@ export class ListComponent implements OnInit {
       total += item.count;
     }
     return total.toString();
+  }
+
+  /**
+   * Exporta el reporte actual a Excel
+   */
+  exportToExcel(): void {
+    if (!this.transferData) {
+      alert('No hay datos para exportar');
+      return;
+    }
+
+    // Preparar los datos para enviar al microservicio
+    const reportData = {
+      fileName: 'aiquip/equipos-por-tipo-maquinaria.jasper', // Ajustar según tu archivo real
+      data: {
+        legalPersonIds: this.transferData.legalPersonIds,
+        includeChilds: this.transferData.includeChilds,
+        fechaGeneracion: this.fechaFormateada,
+        // Agregar otros parámetros que necesite tu reporte Jasper
+      }
+    };
+
+    // Generar nombre del archivo con fecha
+    const filename = `equipos-por-tipo-maquinaria-${new Date().toISOString().split('T')[0]}`;
+
+    // Llamar al servicio de exportación
+    this.reportsExportService.exportToExcel(reportData, filename);
   }
 }
