@@ -1005,7 +1005,7 @@
                 </mat-form-field>
 
                 <!-- Stepper Step#2-Entidad -->
-                <div style="width: 75%">
+                <div style="width: 50%">
                   <ai-auto-complete
                     appearance="fill"
                     formControlName="legalPerson"
@@ -1036,14 +1036,33 @@
                 </div>
               </div>
 
-              <!-- Sección derecha (Stepper Step#2-AI Upload) -->
+              <!-- Sección derecha (Stepper Step#2-AI Upload y Download) -->
               <div fxFlex="25%">
                 <button mat-icon-button>
                   <div style="width: 250px; height: 250px">
-                    <ai-upload></ai-upload>
+                    <ai-upload [multiple]="true"></ai-upload>
                   </div>
                 </button>
               </div>
+              <div fxFlex="25%">
+                <!-- Reemplaza el botón existente con este código -->
+                <div class="files-container" *ngIf="documentFiles.length > 0">
+                  <h4>Archivos relacionados</h4>
+                  <div class="file-list">
+                    <div *ngFor="let file of documentFiles"
+                         class="file-item"
+                         (click)="onDownloadFile(file)"
+                         [matTooltip]="file.name">
+                      <mat-icon class="file-icon">{{ getFileIcon(file.name) }}</mat-icon>
+                      <span class="file-name">{{ truncateFileName(file.name) }}</span>
+                    </div>
+                  </div>
+                </div>
+                <div *ngIf="documentFiles.length === 0" class="no-files">
+                  <p>No hay archivos relacionados</p>
+                </div>
+              </div>
+
             </div>
           }
         </ng-template>

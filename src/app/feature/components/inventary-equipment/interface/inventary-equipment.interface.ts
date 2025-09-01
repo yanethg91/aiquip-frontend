@@ -43,4 +43,6 @@ export interface IInventaryEquipment {
   readonly isDecommissioned?: boolean; // Si es baja o no
   readonly downgradeDate?: string | null; // Fecha de aprobacion de la baja
   readonly downgradeType?: string | null; // Tipo de baja que se le dió
+
+  readonly documentIds?: string[] | null; // Ids de los documentos/imagenes almacenados en MinIO relacionados al equipo
 }

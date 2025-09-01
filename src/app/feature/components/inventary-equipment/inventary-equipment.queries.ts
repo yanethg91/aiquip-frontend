@@ -144,6 +144,7 @@ export const FIND_ALL_PAGINATION_EQUIPMENT = gql`
         isDecommissioned
         downgradeDate
         downgradeType
+        documentIds
       }
     }
   }

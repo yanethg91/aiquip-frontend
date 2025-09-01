@@ -1,9 +1,15 @@
 import { Injectable } from '@angular/core';
 import { Apollo } from 'apollo-angular';
 import { BehaviorSubject, map, take } from 'rxjs';
-import { DOWNLOAD_FILE, UPLOAD_FILE, UPLOAD_MULTIPLE_FILE } from './upload.query';
+import {
+  DOWNLOAD_FILE,
+  UPLOAD_FILE,
+  UPLOAD_MULTIPLE_FILE,
+} from './upload.query';
 
-@Injectable()
+@Injectable({
+  providedIn: 'root',
+})
 export class UploadService {
   private _fileSub: BehaviorSubject<File[]> = new BehaviorSubject<File[]>([]);
   private _clean: BehaviorSubject<boolean> = new BehaviorSubject<boolean>(
@@ -35,7 +41,7 @@ export class UploadService {
         mutation: UPLOAD_FILE,
         variables: {
           file: file,
-          bucket: 'aiquip'
+          bucket: 'aiquip',
         },
         context: {
           useMultipart: true,
@@ -54,14 +60,14 @@ export class UploadService {
       );
   }
 
-    uploadMultipleFile(file: File[]) {
+  uploadMultipleFile(file: File[]) {
     return this.apollo
       .use('storage')
       .mutate({
         mutation: UPLOAD_MULTIPLE_FILE,
         variables: {
           files: file,
-          bucket: 'aiquip'
+          bucket: 'aiquip',
         },
         context: {
           useMultipart: true,
@@ -80,7 +86,6 @@ export class UploadService {
       );
   }
 
-
   downloadFile(id: string) {
     return this.apollo
       .use('storage')
@@ -88,7 +93,7 @@ export class UploadService {
         query: DOWNLOAD_FILE,
         variables: {
           id,
-          bucket: 'aiquip'
+          bucket: 'aiquip',
         },
       })
       .valueChanges.pipe(

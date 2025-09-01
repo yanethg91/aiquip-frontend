@@ -31,6 +31,7 @@ export class InventaryEquipmentUpdateDto {
   public isDecommissioned: boolean; // Si es baja o no
   public downgradeDate: string | null; // Fecha en que fue dado de baja
   public downgradeType: string | null; // Tipo de baja en que fue dado
+  public documentIds: string[] | null = [];
 
   constructor(element?: Partial<IInventaryEquipment>) {
     this.id = element!.id!;
@@ -69,5 +70,6 @@ export class InventaryEquipmentUpdateDto {
     this.isDecommissioned = element?.isDecommissioned ?? false; // Si es baja o no
     this.downgradeDate = element?.downgradeDate ?? null; // Fecha de la baja
     this.downgradeType = element?.downgradeType ?? null; // Tipo de baja
+    this.documentIds = element?.documentIds ?? null;
   }
 }
