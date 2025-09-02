@@ -40,6 +40,7 @@ import { InventaryEquipmentService } from '../inventary-equipment.service';
 import { ModalPresenter } from './modal.presenter';
 import { LegalPersonService } from '@shared/services/legalPerson.service';
 import { UploadService } from '@shared/components/upload/upload.service';
+import { MatExpansionModule } from '@angular/material/expansion';
 
 export const MODAL_DEPENDENCIES = {
   imports: [
@@ -67,6 +68,7 @@ export const MODAL_DEPENDENCIES = {
     MatStepperModule,
     MatTableModule,
     AiDirectiveModule,
+    MatExpansionModule,
     UploadModule,
   ],
   providers: [
