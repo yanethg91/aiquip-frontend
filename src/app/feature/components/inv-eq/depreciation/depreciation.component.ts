@@ -251,7 +251,7 @@ export class DepreciationComponent implements OnInit {
       new DepreciationCreateDto({
         id: this.currentDepreciationId,
         initialValue: this.createForm.controls['initialValue'].value,
-        bookValue: this.createForm.controls['bookValue'].value,
+        bookValue: Number(this.createForm.controls['bookValue'].value),
         rateDepreciation: rateDepreciation,
         residualValue: Number(this.createForm.controls['residualValue'].value),
         accumulatedDepreciation: Number(
