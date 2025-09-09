@@ -89,7 +89,7 @@ export class DepreciationComponent implements OnInit {
           value: data.obj.depreciation[0].initialValue,
           disabled: true,
         }),
-        bookValue: new FormControl(data.obj.depreciation[0].initialValue, {
+        bookValue: new FormControl(data.obj.depreciation[0].bookValue, {
           validators: [
             Validators.required,
             Validators.maxLength(FormMaxLengthEnum.SMALL_SIZE),
