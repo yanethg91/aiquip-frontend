@@ -1,4 +1,4 @@
-import { Component, ViewChild } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { DialogBasicComponent } from '@core/components/dialog-basic/dialog-basic.component';
 import { SnackBarService } from '@core/components/snack-bar/snack-bar.service';
@@ -11,9 +11,9 @@ import { IInventaryEquipment } from '../interface/inventary-equipment.interface'
 import { InventaryEquipmentService } from '../inventary-equipment.service';
 import { CreateComponent } from '../module/create.component';
 import { EditComponent } from '../module/edit.component';
-import { catchError } from 'rxjs/operators';
+import { catchError, switchMap } from 'rxjs/operators';
 import { GlobalFormInputsMessage } from '@shared/enums/globals-form-messages.enum';
-import { throwError } from 'rxjs';
+import { interval, Subscription, throwError } from 'rxjs';
 import { IPaginateOutDTO } from '@shared/components/data-grid/component/interface';
 import { IEquipment } from '@feature/components/inv-eq/interface/equipment.interface';
 
@@ -29,12 +29,15 @@ pdfMake.vfs = pdfFonts.pdfMake.vfs;
   templateUrl: './list.component.html',
   styleUrls: ['./list.component.scss'],
 })
-export class ListComponent {
+export class ListComponent implements OnInit, OnDestroy {
   @ViewChild('tabla')
   tabla!: DataGridComponent<IInventaryEquipment>;
 
   data: IInventaryEquipment[] = [];
   public hasBlockedRows: boolean = false;
+
+  private _resfreshSubscription!: Subscription;
+  private readonly _intervalSeconds = 30000;
 
   constructor(
     public service: InventaryEquipmentService,
@@ -51,6 +54,21 @@ export class ListComponent {
 
   get hasDataSelected(): boolean {
     return this.tabla?.selection.hasValue() ?? false;
+  }
+
+  ngOnInit(): void {
+    console.log('Primer refresh inmediato en el onInit...');
+    this.initAutomaticRefresh();
+
+    // Refresh automático cada 30 segundos.
+    this._resfreshSubscription = interval(this._intervalSeconds).subscribe(() =>
+      this.initAutomaticRefresh(),
+    );
+  }
+
+  ngOnDestroy(): void {
+    console.log('Detener el refresco automático en el onDestroy...');
+    this.stopAutomaticRefresh();
   }
 
   add(): void {
@@ -292,5 +310,18 @@ export class ListComponent {
       body.push(rowData);
     });
     return body;
+  }
+
+  private initAutomaticRefresh(): void {
+    if (this.tabla?.reloadData) {
+      this.tabla.reloadData();
+      console.log('📊 Tabla refrescada:', new Date().toLocaleTimeString());
+    }
+  }
+
+  private stopAutomaticRefresh(): void {
+    if (this._resfreshSubscription) {
+      this._resfreshSubscription.unsubscribe();
+    }
   }
 }

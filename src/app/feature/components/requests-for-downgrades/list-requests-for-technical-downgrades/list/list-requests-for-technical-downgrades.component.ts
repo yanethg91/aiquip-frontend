@@ -1,3 +1,4 @@
+/* eslint-disable max-len */
 import { Component, ViewChild } from '@angular/core';
 import { DataGridComponent } from '@shared/components/data-grid/component/data-grid.component';
 import { SnackBarService } from '@core/components/snack-bar/snack-bar.service';
@@ -84,7 +85,8 @@ export class ListRequestsForTechnicalDowngradesComponent {
       .subscribe((result: boolean) => {
         if (result) {
           console.log(
-            'Llamar al servicio para aprobar las solicitudes...',
+            `1. Verificar si las solicitudes ya están aprobadas.
+            2. Llamar al servicio para aprobar las solicitudes.`,
             ids,
           );
           this.service
