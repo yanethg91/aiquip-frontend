@@ -24,7 +24,7 @@ export class ListTechnicalComponent implements AfterViewInit {
     private router: Router,
   ) {}
 
-    get dataSelectId(): string[] {
+  get dataSelectId(): string[] {
     return this.table?.selection.selected ?? [];
   }
 
@@ -36,8 +36,6 @@ export class ListTechnicalComponent implements AfterViewInit {
     console.log('ESTOY AQUI');
     console.log(this.table.dataSource.data);
   }
-
-
 
   navigateToApprovedTransferDowngrades() {
     this.router.navigate([
