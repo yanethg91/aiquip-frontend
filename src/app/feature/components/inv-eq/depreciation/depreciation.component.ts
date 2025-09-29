@@ -153,7 +153,8 @@ export class DepreciationComponent implements OnInit {
   }
 
   updateAccumulatedDepreciation() {
-    const rateToDepreciate: number = Number(this.rateToDepreciate) / 12 / 100;
+    //const rateToDepreciate: number = Number(this.rateToDepreciate) / 12 / 100;
+    const rateToDepreciate: number = Number(this.rateToDepreciate);
     const bookValue: number = Number(this.bookValue);
     if (!isNaN(rateToDepreciate) && !isNaN(bookValue)) {
       const previousDepreciation: number = this.previousAccumulatedDepreciation;
@@ -244,7 +245,7 @@ export class DepreciationComponent implements OnInit {
 
   accept(): void {
     const rateDepreciation = Number(
-      Number(this.createForm.controls['rateToDepreciate'].value) / 100,
+      Number(this.createForm.controls['rateToDepreciate'].value) / 12 / 100,
     );
 
     const depreciationCreateDto: DepreciationCreateDto =
