@@ -1047,7 +1047,7 @@
               <div fxFlex="25%">
                 <!-- Reemplaza el botón existente con este código -->
                 <div class="files-container" *ngIf="documentFiles.length > 0">
-                  <h4>Archivos relacionados</h4>
+                  <h4 class="upload-title-text">Archivos relacionados</h4>
                   <div class="file-list">
                     <div *ngFor="let file of documentFiles"
                          class="file-item"
@@ -1056,6 +1056,10 @@
                       <mat-icon class="file-icon">{{ getFileIcon(file.name) }}</mat-icon>
                       <span class="file-name">{{ truncateFileName(file.name) }}</span>
                     </div>
+                  </div>
+                  <!-- Indicador de más archivos - aparece cuando hay muchos -->
+                  <div *ngIf="documentFiles.length > 3" class="more-files-indicator">
+                    +{{ documentFiles.length - 3 }} más
                   </div>
                 </div>
                 <div *ngIf="documentFiles.length === 0" class="no-files">

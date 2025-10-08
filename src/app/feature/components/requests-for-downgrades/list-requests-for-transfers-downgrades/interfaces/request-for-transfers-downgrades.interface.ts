@@ -13,9 +13,34 @@ export interface IRequestsForTransfersDowngrades {
   readonly issuingLegalPerson: string;
   readonly receivingLegalPerson: string;
   readonly province: string;
-  readonly state: string;
-  readonly downgradeType: string;
-  readonly equipment: string;
+  readonly state: IState;
+  readonly downgradeType: IDowngradeType;
+  readonly equipment: IEquipment;
+}
+
+export interface IEquipment {
+  id: string;
+  noInventary: number;
+}
+
+export interface IState {
+  id: string;
+  name: string;
+}
+
+export interface IIssuingLegalPerson {
+  id: string;
+  name: string;
+}
+
+export interface IReceivingLegalPerson {
+  id: string;
+  name: string;
+}
+
+export interface IDowngradeType {
+  id: string;
+  name: string;
 }
 
 export interface ICreateRequestsForTransfersDowngrades {
