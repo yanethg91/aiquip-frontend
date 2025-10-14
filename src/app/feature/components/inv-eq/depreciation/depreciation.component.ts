@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-unsafe-member-access */
 import { DragDropModule } from '@angular/cdk/drag-drop';
 import { CommonModule } from '@angular/common';
 import { Component, Inject, OnInit } from '@angular/core';
@@ -245,7 +246,7 @@ export class DepreciationComponent implements OnInit {
 
   accept(): void {
     const rateDepreciation = Number(
-      Number(this.createForm.controls['rateToDepreciate'].value) / 12 / 100,
+      Number(this.createForm.controls['rateToDepreciate'].value),
     );
 
     const depreciationCreateDto: DepreciationCreateDto =

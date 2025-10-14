@@ -14,7 +14,29 @@
   padding: 16px;
   border: 1px solid #e0e0e0;
   border-radius: 8px;
-  background-color: #fafafa;
+  background-color: inherit;
+  max-width: 100%; // Asegura que no se salga del contenedor padre
+  position: relative; // Para posicionar el indicador
+}
+
+// Indicador de más archivos (Solución 3)
+.more-files-indicator {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(0, 0, 0, 0.7);
+  color: white;
+  padding: 4px 8px;
+  border-radius: 12px;
+  font-size: 11px;
+  z-index: 2;
+  pointer-events: none; // Para que no interfiera con los clicks
+}
+
+.upload-title-text {
+  color: inherit;
+  margin-bottom: 12px;
 }
 
 .file-list {
@@ -22,6 +44,29 @@
   flex-wrap: wrap;
   gap: 12px;
   margin-top: 12px;
+  overflow-x: auto; // Scroll horizontal
+  overflow-y: hidden;
+  padding-bottom: 8px; // Espacio para el scroll
+  scrollbar-width: thin; // Para Firefox
+  scrollbar-color: #c1c1c1 transparent; // Para Firefox
+
+  // Para navegadores Webkit (Chrome, Safari, Edge)
+  &::-webkit-scrollbar {
+    height: 6px;
+  }
+  
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  
+  &::-webkit-scrollbar-thumb {
+    background-color: #c1c1c1;
+    border-radius: 3px;
+  }
+  
+  &::-webkit-scrollbar-thumb:hover {
+    background-color: #a1a1a1;
+  }
 }
 
 .file-item {
@@ -33,7 +78,8 @@
   border-radius: 8px;
   cursor: pointer;
   transition: all 0.2s ease;
-  min-width: 60px;
+  min-width: 80px; // Un poco más ancho para mejor visualización
+  flex-shrink: 0; // Evita que los items se encojan
   background-color: white;
 }
 

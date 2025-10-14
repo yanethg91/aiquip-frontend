@@ -6,8 +6,8 @@ export interface IRequestsTechnicalDowngrades {
   readonly techParams: string;
   readonly otherBasicParams: string;
   readonly attBasicParams: string;
-  readonly madeBy: string;
-  readonly approvedBy: string;
+  readonly madeBy: IMadeBy;
+  readonly approvedBy: IApprovedBy;
   readonly repairsNumber: number;
   readonly stoppageDate: string;
   readonly updatedDate: string;
@@ -26,9 +26,89 @@ export interface IRequestsTechnicalDowngrades {
   readonly equipmentDirectorDate: string;
   readonly reparationEntityDirector: string;
   readonly reparationEntityDirectorDate: string;
-  readonly downgradeType: string;
-  readonly state: string;
-  readonly equipment: string;
+  readonly downgradeType: IDowngradeType;
+  readonly state: IState;
+  readonly equipment: IEquipment;
+}
+
+export interface IEquipment {
+  id: string;
+  noInventary: number;
+  province: IProvince;
+  classifier: IClassifier;
+  technicalState: ITechnicalState;
+  legalPerson: ILegalPerson;
+  equipmentEngine: IEquipmentEngine;
+}
+
+export interface ILegalPerson {
+  id: string;
+  name: string;
+  registryCode: string;
+}
+
+export interface IEquipmentEngine {
+  id: string;
+  serialNumber: string;
+}
+
+export interface IState {
+  id: string;
+  name: string;
+}
+
+export interface IDowngradeType {
+  id: string;
+  name: string;
+}
+
+export interface IMadeBy {
+  id: string;
+  name: string;
+}
+
+export interface IApprovedBy {
+  id: string;
+  name: string;
+}
+
+export interface IProvince {
+  id: string;
+  name: string;
+}
+
+export interface IClassifier {
+  id: string;
+  country: ICountry;
+  brand: IBrand;
+  model: IModel;
+  equipmentType: IEquipmentType;
+}
+
+export interface ICountry {
+  id: string;
+  name: string;
+}
+
+export interface IBrand {
+  id: string;
+  name: string;
+}
+
+export interface IModel {
+  id: string;
+  name: string;
+}
+
+export interface IEquipmentType {
+  id: string;
+  name: string;
+  initials: string;
+}
+
+export interface ITechnicalState {
+  id: string;
+  name: string;
 }
 
 export interface ICreateRequestsTechnicalDowngrades {
