@@ -307,6 +307,7 @@ export class ModalPresenter extends FormGroup<ICreateFormEquipment> {
     this.controls['adqValue'].setValue(data.adqValue);
 
     this.controls['initialValue'].setValue(data.initialValue);
+    this.controls['tankCapacity'].setValue(data.tankCapacity);
 
     if (data.sNumber != null) {
       this.controls['sNumber'].setValue(data.sNumber);

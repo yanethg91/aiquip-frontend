@@ -290,7 +290,7 @@ export const FIND_ONE_PAGINATION = gql`
           rateDepreciation
           residualValue
         }
-
+        tankCapacity
         isDecommissioned
         downgradeDate
         downgradeType
