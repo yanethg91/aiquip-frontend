@@ -37,7 +37,7 @@ export class ListComponent implements OnInit, OnDestroy {
   public hasBlockedRows: boolean = false;
 
   private _resfreshSubscription!: Subscription;
-  private readonly _intervalSeconds = 30000;
+  private readonly _intervalSeconds = 30000; // 30 seg
 
   constructor(
     public service: InventaryEquipmentService,

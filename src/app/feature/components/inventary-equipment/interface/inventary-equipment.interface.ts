@@ -35,7 +35,7 @@ export interface IInventaryEquipment {
   readonly technicalState: ITechStates;
   readonly legalPerson?: ILegalPerson;
   readonly province?: IProvince;
-  readonly tankCapacity: number;
+  readonly tankCapacity: string;
   readonly equipmentBattery?: IBatteryData[];
   readonly equipmentEngine?: IEngineData[];
   readonly equipmentWheel?: IWheelData[];
