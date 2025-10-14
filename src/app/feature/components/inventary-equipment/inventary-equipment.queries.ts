@@ -150,6 +150,156 @@ export const FIND_ALL_PAGINATION_EQUIPMENT = gql`
   }
 `;
 
+export const FIND_ONE_PAGINATION = gql`
+  query getOneEquipment($page: PaginateDTO!, $legalPersonId: String = null) {
+    getOneEquipment(paginationDto: $page, legalPersonId: $legalPersonId) {
+      count
+      items {
+        id
+        noInventary
+        sNumber
+        original
+        vin
+        tuition
+        initialValue
+        sNumber
+        fundamental
+        manofactureYear
+        startUp
+        adqValue
+        weigth
+        useLife
+        price
+        weigthG
+        observation
+        isBlocked
+        uomPF {
+          id
+          name
+          description
+        }
+
+        uomW {
+          id
+          name
+          description
+        }
+
+        uomWG {
+          id
+          name
+          description
+        }
+
+        currentSituation {
+          id
+          name
+          initials
+        }
+
+        technicalState {
+          id
+          name
+          initials
+        }
+
+        classifier {
+          id
+          code
+
+          brand {
+            id
+            name
+          }
+
+          model {
+            id
+            name
+            code
+          }
+
+          equipmentType {
+            id
+            name
+            code
+          }
+
+          country {
+            id
+            name
+            code
+            codeIsoAlpha3
+          }
+
+          machineryType {
+            id
+            name
+          }
+        }
+
+        province {
+          id
+          name
+        }
+
+        equipmentBattery {
+          id
+          amperage
+          voltage
+          amount
+        }
+
+        equipmentEngine {
+          id
+          serialNumber
+          brandModel
+          power
+
+          engineType {
+            id
+            name
+          }
+
+          uom {
+            id
+            name
+          }
+        }
+
+        equipmentWheel {
+          id
+          rin
+          measure
+          amount
+        }
+
+        legalPerson {
+          id
+          initials
+          name
+          address
+          titular
+          registryCode
+        }
+
+        depreciation {
+          id
+          accumulatedDepreciation
+          bookValue
+          initialValue
+          rateDepreciation
+          residualValue
+        }
+
+        isDecommissioned
+        downgradeDate
+        downgradeType
+        documentIds
+      }
+    }
+  }
+`;
+
 export const FIND_ALL_FOR_PRINT = gql`
   query getEquipment($page: PaginateDTO!) {
     getEquipment(paginationDto: $page) {

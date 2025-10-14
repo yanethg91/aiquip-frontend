@@ -89,7 +89,7 @@ export class EditComponent
     return new Promise((resolve) => {
       console.log('this.page', this.page);
       this.service
-        .findAllPagination(
+        .findOnePagination(
           this.page.skip,
           this.page.take,
           undefined,
