@@ -301,12 +301,11 @@ export class ModalPresenter extends FormGroup<ICreateFormEquipment> {
     this.loadSecond(data);
     this.loadThird(data);
 
-    this.controls['tuition'].setValue(data.tuition);
-
     this.controls['startUp'].setValue(data.startUp);
     this.controls['adqValue'].setValue(data.adqValue);
 
     this.controls['initialValue'].setValue(data.initialValue);
+    this.controls['tankCapacity'].setValue(data.tankCapacity);
 
     if (data.sNumber != null) {
       this.controls['sNumber'].setValue(data.sNumber);
@@ -314,6 +313,8 @@ export class ModalPresenter extends FormGroup<ICreateFormEquipment> {
 
     this.controls['observation'].setValue(data.observation);
     this.controls['legalPerson'].setValue(data.legalPerson);
+
+    this.controls['tuition'].setValue(data.tuition);
   }
 
   loadFirst(data: IInventaryEquipment) {

@@ -1,4 +1,11 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
+/* eslint-disable max-len */
+import {
+  Component,
+  ElementRef,
+  OnInit,
+  QueryList,
+  ViewChild,
+} from '@angular/core';
 import { MatStepper } from '@angular/material/stepper';
 import { DataGridComponent } from '@shared/components/data-grid/component/data-grid.component';
 import { AllowedOperation } from '@shared/components/data-grid/component/enum/paginate-operator.enum';
@@ -89,7 +96,7 @@ export class EditComponent
     return new Promise((resolve) => {
       console.log('this.page', this.page);
       this.service
-        .findAllPagination(
+        .findOnePagination(
           this.page.skip,
           this.page.take,
           undefined,

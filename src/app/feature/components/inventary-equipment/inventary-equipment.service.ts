@@ -1,3 +1,4 @@
+/* eslint-disable max-len */
 import { Injectable } from '@angular/core';
 import { SnackBarService } from '@core/components/snack-bar/snack-bar.service';
 import {
@@ -23,6 +24,7 @@ import {
   FIND_ALL_PAGINATION_EQUIPMENT,
   FIND_DUPLICATE_PAGINATION_EQUIPMENT,
   FIND_EQUIPMENT_BY_ID,
+  FIND_ONE_PAGINATION,
   REMOVE_EQUIPMENT,
   UPDATE_EQUIPMENT,
 } from './inventary-equipment.queries';
@@ -123,6 +125,73 @@ export class InventaryEquipmentService
               getEquipment: IPaginateOutDTO<IInventaryEquipment>;
             }
           ).getEquipment;
+        }),
+      );
+  }
+
+  findOnePagination(
+    skip?: number,
+    takeData?: number | undefined,
+    sortField?: ISorting | undefined,
+    searchFields?: ISearchFilter[],
+    orSearchFields?: ISearchFilter[],
+  ) {
+    // Convertir valores numéricos a strings
+    const processSearchFields = (fields: ISearchFilter[] | undefined) => {
+      if (!fields) return undefined;
+      return fields.map((field) => ({
+        ...field,
+        values: Array.isArray(field.values)
+          ? field.values.map((value) => value.toString())
+          : field.values.toString(),
+      }));
+    };
+
+    const page: IPaginateDTO = {
+      skip,
+      take: takeData,
+      sortField,
+      select: [
+        { key: 'equipment.classifier', alias: 'classifier' },
+        { key: 'classifier.brand', alias: 'brand' },
+        { key: 'classifier.model', alias: 'model' },
+        { key: 'classifier.equipmentType', alias: 'equipmentType' },
+        { key: 'classifier.machineryType', alias: 'machineryType' },
+        { key: 'classifier.country', alias: 'country' },
+        { key: 'equipment.currentSituation', alias: 'currentSituation' },
+        { key: 'equipment.technicalState', alias: 'technicalState' },
+        { key: 'equipment.province', alias: 'province' },
+        { key: 'equipment.uomWG', alias: 'uomWG' },
+        { key: 'equipment.uomW', alias: 'uomW' },
+        { key: 'equipment.uomPF', alias: 'uomPF' },
+        { key: 'equipment.equipmentBattery', alias: 'equipmentBattery' },
+        { key: 'equipment.equipmentEngine', alias: 'equipmentEngine' },
+        { key: 'equipmentEngine.engineType', alias: 'engineTypeEquipment' },
+        { key: 'equipmentEngine.uom', alias: 'engineEquipmentUom' },
+        { key: 'equipment.equipmentWheel', alias: 'equipmentWheel' },
+        { key: 'equipment.legalPerson', alias: 'legalPerson' },
+        { key: 'equipment.depreciation', alias: 'depreciation' },
+      ],
+      searchFields: processSearchFields(searchFields),
+      orSearchFields: processSearchFields(orSearchFields),
+    };
+
+    return this.apollo
+      .watchQuery({
+        query: FIND_ONE_PAGINATION,
+        variables: {
+          page,
+          legalPersonId: null,
+        },
+      })
+      .valueChanges.pipe(
+        take(1),
+        map((data) => {
+          return (
+            data.data as {
+              getOneEquipment: IPaginateOutDTO<IInventaryEquipment>;
+            }
+          ).getOneEquipment;
         }),
       );
   }

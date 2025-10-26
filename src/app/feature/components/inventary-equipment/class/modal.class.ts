@@ -109,7 +109,7 @@ export abstract class ModalComponent<T> {
   showEnable() {
     const obj: any = this.formPresenter.controls['classifier'].value;
     if (obj.serial) this.formPresenter.controls['sNumber']?.enable();
-    if (obj.tuiton) this.formPresenter.controls['tuition']?.enable();
+    if (obj.tuition) this.formPresenter.controls['tuition']?.enable();
   }
 
   initFormSubscription() {
