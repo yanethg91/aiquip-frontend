@@ -136,6 +136,17 @@ export class InventaryEquipmentService
     searchFields?: ISearchFilter[],
     orSearchFields?: ISearchFilter[],
   ) {
+    // Convertir valores numéricos a strings
+    const processSearchFields = (fields: ISearchFilter[] | undefined) => {
+      if (!fields) return undefined;
+      return fields.map((field) => ({
+        ...field,
+        values: Array.isArray(field.values)
+          ? field.values.map((value) => value.toString())
+          : field.values.toString(),
+      }));
+    };
+
     const page: IPaginateDTO = {
       skip,
       take: takeData,
@@ -161,8 +172,8 @@ export class InventaryEquipmentService
         { key: 'equipment.legalPerson', alias: 'legalPerson' },
         { key: 'equipment.depreciation', alias: 'depreciation' },
       ],
-      searchFields,
-      orSearchFields,
+      searchFields: processSearchFields(searchFields),
+      orSearchFields: processSearchFields(orSearchFields),
     };
 
     return this.apollo

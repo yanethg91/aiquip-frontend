@@ -1,13 +1,13 @@
-::ng-deep .mat-horizontal-stepper-header{
-    pointer-events: none !important;
+::ng-deep .mat-horizontal-stepper-header {
+  pointer-events: none !important;
 }
 
 .form-error {
-     position: relative;
-     top: -15px;
-     margin-bottom: -10px;
-     text-wrap: stable;
-     width: 180px;
+  position: relative;
+  top: -15px;
+  margin-bottom: -10px;
+  text-wrap: stable;
+  width: 180px;
 }
 
 .files-container {
@@ -15,58 +15,83 @@
   border: 1px solid #e0e0e0;
   border-radius: 8px;
   background-color: inherit;
-  max-width: 100%; // Asegura que no se salga del contenedor padre
-  position: relative; // Para posicionar el indicador
+  
+  // CONTENEDOR CON ANCHO LIMITADO - clave para forzar scroll
+  width: 400px; // ← Ancho fijo que forzará el scroll
+  max-width: 100%;
+  overflow: hidden;
+  position: relative;
+
+  // border: 2px solid red !important; // Ver contenedor
 }
 
 // Indicador de más archivos (Solución 3)
 .more-files-indicator {
   position: absolute;
-  right: 12px;
-  top: 50%;
-  transform: translateY(-50%);
+  right: 16px;
+  top: 16px;
   background: rgba(0, 0, 0, 0.7);
   color: white;
   padding: 4px 8px;
   border-radius: 12px;
   font-size: 11px;
-  z-index: 2;
-  pointer-events: none; // Para que no interfiera con los clicks
+  z-index: 10;
 }
 
 .upload-title-text {
   color: inherit;
   margin-bottom: 12px;
+  white-space: nowrap; // Evitar que el título se rompa
 }
 
 .file-list {
   display: flex;
-  flex-wrap: wrap;
   gap: 12px;
-  margin-top: 12px;
-  overflow-x: auto; // Scroll horizontal
+  
+  // CONTENIDO MÁS ANCHO que el contenedor - clave para scroll
+  min-width: 450px; // ← 50px más que el contenedor
+  width: auto;
+  
+  // Scroll forzado
+  overflow-x: auto;
   overflow-y: hidden;
-  padding-bottom: 8px; // Espacio para el scroll
-  scrollbar-width: thin; // Para Firefox
-  scrollbar-color: #c1c1c1 transparent; // Para Firefox
+  
+  padding-bottom: 12px;
+  
+  // Scrollbar siempre visible
+  scrollbar-width: auto;
+  scrollbar-color: #c1c1c1 #f1f1f1;
 
-  // Para navegadores Webkit (Chrome, Safari, Edge)
   &::-webkit-scrollbar {
-    height: 6px;
+    height: 8px;
+    display: block;
   }
   
   &::-webkit-scrollbar-track {
-    background: transparent;
+    background: #f1f1f1;
+    border-radius: 4px;
   }
   
   &::-webkit-scrollbar-thumb {
     background-color: #c1c1c1;
-    border-radius: 3px;
+    border-radius: 4px;
   }
   
   &::-webkit-scrollbar-thumb:hover {
     background-color: #a1a1a1;
   }
+  
+  // &::-webkit-scrollbar-thumb:hover {
+  //   background-color: #a1a1a1 !important;
+  // }
+
+  // border: 2px solid blue !important; // Ver área de scroll
+  // background-color: rgba(255, 0, 0, 0.1) !important; // Fondo para ver área
+  
+  // // Forzar dimensiones visibles
+  // min-height: 120px !important;
+  // min-width: 500px !important; // Forzar ancho grande
+  // width: 500px !important;
 }
 
 .file-item {
@@ -78,9 +103,14 @@
   border-radius: 8px;
   cursor: pointer;
   transition: all 0.2s ease;
-  min-width: 80px; // Un poco más ancho para mejor visualización
-  flex-shrink: 0; // Evita que los items se encojan
+  
+  // Elementos que NO se encogen
+  flex-shrink: 0;
+  min-width: 100px;
   background-color: white;
+
+  // border: 1px solid green !important; // Ver elementos
+  // background-color: rgba(0, 255, 0, 0.1) !important;
 }
 
 .file-item:hover {
@@ -96,10 +126,10 @@
 }
 
 .file-name {
-  font-size: 12px;
+  font-size: 11px;
   text-align: center;
   color: #616161;
-  max-width: 60px;
+  max-width: 90px;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -110,4 +140,5 @@
   text-align: center;
   color: #757575;
   font-style: italic;
+  width: 100%;
 }

@@ -1,257 +1,151 @@
-<ai-title
-  mat-dialog-title
-  cdkDrag
-  cdkDragHandle
-  cdkDragRootElement=".cdk-overlay-pane"
-  class="title-dialog--drag"
->
+<ai-title mat-dialog-title cdkDrag cdkDragHandle cdkDragRootElement=".cdk-overlay-pane" class="title-dialog--drag">
   {{ labelTitle }} Equipo
 </ai-title>
 
 <div mat-dialog-content>
   <form class="container form-container" [formGroup]="formPresenter">
     <!--Stepper-->
-    <mat-stepper
-      #stepper
-      [@.disabled]="true"
-      labelPosition="bottom"
-      [linear]="true"
-    >
+    <mat-stepper #stepper [@.disabled]="true" labelPosition="bottom" [linear]="true">
       <!--Stepper Step#1-->
-      <mat-step
-        [stepControl]="formPresenter.controls['classifier']"
-        label="Datos del clasificador"
-      >
+      <mat-step [stepControl]="formPresenter.controls['classifier']" label="Datos del clasificador">
         <!--Stepper Step#1-Código -->
-        <div
-          class="container form-container disable-input-text-color"
-          fxLayout="row"
-          fxLayout.lt-lg="column"
-          fxLayoutGap="10px"
-        >
+        <div class="container form-container disable-input-text-color" fxLayout="row" fxLayout.lt-lg="column"
+          fxLayoutGap="10px">
           <mat-form-field appearance="fill">
             <mat-label class="required">Código:</mat-label>
-            <input
-              matInput
-              disabled
-              type="text"
-              [value]="
+            <input matInput disabled type="text" [value]="
                 formPresenter.controls['classifier'].value['code'] !== undefined
                   ? formPresenter.controls['classifier'].value['code']
                   : ''
-              "
-            />
+              " />
           </mat-form-field>
 
           <!--Stepper Step#1-Marca -->
           <mat-form-field appearance="fill">
             <mat-label class="required">Marca:</mat-label>
-            <input
-              matInput
-              disabled
-              type="text"
-              [value]="
+            <input matInput disabled type="text" [value]="
                 formPresenter.controls['classifier'].value['brand']
                   ? formPresenter.controls['classifier'].value['brand']['name']
                   : ''
-              "
-            />
+              " />
           </mat-form-field>
 
           <!--Stepper Step#1-Modelo -->
           <mat-form-field appearance="fill">
             <mat-label class="required">Modelo:</mat-label>
-            <input
-              matInput
-              disabled
-              type="text"
-              [value]="
+            <input matInput disabled type="text" [value]="
                 formPresenter.controls['classifier'].value['model']
                   ? formPresenter.controls['classifier'].value['model']['name']
                   : ''
-              "
-            />
+              " />
           </mat-form-field>
         </div>
 
         <!--Stepper Step#1-Tipo de equipo -->
-        <div
-          class="container form-container disable-input-text-color"
-          fxLayout="row"
-          fxLayout.lt-lg="column"
-          fxLayoutGap="10px"
-        >
+        <div class="container form-container disable-input-text-color" fxLayout="row" fxLayout.lt-lg="column"
+          fxLayoutGap="10px">
           <mat-form-field appearance="fill">
             <mat-label class="required">Tipo de equipo:</mat-label>
-            <input
-              matInput
-              disabled
-              type="text"
-              [value]="
+            <input matInput disabled type="text" [value]="
                 formPresenter.controls['classifier'].value['equipmentType']
                   ? formPresenter.controls['classifier'].value['equipmentType'][
                       'name'
                     ]
                   : ''
-              "
-            />
+              " />
           </mat-form-field>
 
           <!--Stepper Step#1-País -->
           <mat-form-field appearance="fill">
             <mat-label class="required">País:</mat-label>
-            <input
-              matInput
-              disabled
-              type="text"
-              [value]="
+            <input matInput disabled type="text" [value]="
                 formPresenter.controls['classifier'].value['country']
                   ? formPresenter.controls['classifier'].value['country'][
                       'name'
                     ]
                   : ''
-              "
-            />
+              " />
           </mat-form-field>
 
           <!--Stepper Step#1-Tipo de maquinaria -->
           <mat-form-field appearance="fill">
             <mat-label class="required">Tipo de maquinaria:</mat-label>
-            <input
-              matInput
-              disabled
-              type="text"
-              [value]="
+            <input matInput disabled type="text" [value]="
                 formPresenter.controls['classifier'].value['machineryType']
                   ? formPresenter.controls['classifier'].value['machineryType'][
                       'name'
                     ]
                   : ''
-              "
-            />
+              " />
           </mat-form-field>
         </div>
 
         <!--Stepper Step#1-Listado de clasificadores de equipos + tabla -->
         <mat-card>
           <mat-card-content>
-            <ai-title
-              mat-dialog-title
-              cdkDrag
-              cdkDragHandle
-              cdkDragRootElement=".cdk-overlay-pane"
-              class="title-dialog--drag"
-            >
+            <ai-title mat-dialog-title cdkDrag cdkDragHandle cdkDragRootElement=".cdk-overlay-pane"
+              class="title-dialog--drag">
               Listado de clasificadores de equipos
             </ai-title>
-            <p
-              style="
+            <p style="
                 font-size: 12px;
                 color: lightslategray;
                 font-weight: bold;
                 position: relative;
                 top: -10px;
-              "
-            >
+              ">
               Seleccionar los datos del clasificador de equipos de la tabla
             </p>
-            <button
-              mat-raised-button
-              type="button"
-              color="primary"
-              class="btn-width"
-              [disabled]="this.classifierTable.selectionRaw.selected.length < 1"
-              (click)="
+            <button mat-raised-button type="button" color="primary" class="btn-width"
+              [disabled]="this.classifierTable.selectionRaw.selected.length < 1" (click)="
                 selectClassifier(this.classifierTable.selectionRaw.selected[0])
-              "
-            >
+              ">
               Agregar
             </button>
 
-            <ai-mat-data-table
-              [selectMultiple]="false"
-              #classifierTable
-              [selectAvailable]="true"
-              [serviceData]="equipmentClassService"
-              [verticalLine]="true"
-            >
+            <ai-mat-data-table [selectMultiple]="false" #classifierTable [selectAvailable]="true"
+              [serviceData]="equipmentClassService" [verticalLine]="true">
               <ai-mat-select-footer-cell matColumnDef="select">
                 <td mat-footer-cell *matFooterCellDef></td>
               </ai-mat-select-footer-cell>
 
-              <ai-mat-column-table
-                title="Código"
-                matColumnDef="classifier.code"
-                type="string"
-                [sort]="true"
-                [filter]="true"
-                minWidth="50px"
-              >
+              <ai-mat-column-table title="Código" matColumnDef="classifier.code" type="string" [sort]="true"
+                [filter]="true" minWidth="50px">
                 <td mat-cell *matCellDef="let row" class="text-left">
                   {{ row.code }}
                 </td>
               </ai-mat-column-table>
 
-              <ai-mat-column-table
-                title="País"
-                matColumnDef="country.name"
-                type="string"
-                [sort]="true"
-                [filter]="true"
-                minWidth="50px"
-              >
+              <ai-mat-column-table title="País" matColumnDef="country.name" type="string" [sort]="true" [filter]="true"
+                minWidth="50px">
                 <td mat-cell *matCellDef="let row" class="text-left">
                   {{ row.country.name }}
                 </td>
               </ai-mat-column-table>
 
-              <ai-mat-column-table
-                title="Marca"
-                matColumnDef="brand.name"
-                type="string"
-                [sort]="true"
-                [filter]="true"
-                minWidth="50px"
-              >
+              <ai-mat-column-table title="Marca" matColumnDef="brand.name" type="string" [sort]="true" [filter]="true"
+                minWidth="50px">
                 <td mat-cell *matCellDef="let row" class="text-left">
                   {{ row.brand.name }}
                 </td>
               </ai-mat-column-table>
 
-              <ai-mat-column-table
-                title="Modelo"
-                matColumnDef="model.name"
-                type="string"
-                [sort]="true"
-                [filter]="true"
-                minWidth="50px"
-              >
+              <ai-mat-column-table title="Modelo" matColumnDef="model.name" type="string" [sort]="true" [filter]="true"
+                minWidth="50px">
                 <td mat-cell *matCellDef="let row" class="text-left">
                   {{ row.model.name }}
                 </td>
               </ai-mat-column-table>
 
-              <ai-mat-column-table
-                title="Tipo de Equipo"
-                matColumnDef="equipmentType.name"
-                type="string"
-                [sort]="true"
-                [filter]="true"
-                minWidth="50px"
-              >
+              <ai-mat-column-table title="Tipo de Equipo" matColumnDef="equipmentType.name" type="string" [sort]="true"
+                [filter]="true" minWidth="50px">
                 <td mat-cell *matCellDef="let row" class="text-left">
                   {{ row.equipmentType.name }}
                 </td>
               </ai-mat-column-table>
 
-              <ai-mat-column-table
-                title="Tipo de Maquinaria"
-                matColumnDef="machineryType.name"
-                type="string"
-                [sort]="true"
-                [filter]="true"
-                minWidth="50px"
-              >
+              <ai-mat-column-table title="Tipo de Maquinaria" matColumnDef="machineryType.name" type="string"
+                [sort]="true" [filter]="true" minWidth="50px">
                 <td mat-cell *matCellDef="let row" class="text-left">
                   {{ row.machineryType.name }}
                 </td>
@@ -262,11 +156,7 @@
               <ai-mat-error-data-table>
                 Existen problemas al cargar los datos.
                 <br />
-                <button
-                  mat-raised-button
-                  color="warn"
-                  (click)="classifierTable.reloadData()"
-                >
+                <button mat-raised-button color="warn" (click)="classifierTable.reloadData()">
                   Recargar
                 </button>
               </ai-mat-error-data-table>
@@ -279,879 +169,590 @@
       <mat-step label="Datos primarios">
         <ng-template matStepContent>
           @if (
-            this.formPresenter.controls['classifier'].value['brand'] !=
-            undefined
+          this.formPresenter.controls['classifier'].value['brand'] !=
+          undefined
           ) {
-            <div
-              style="
+          <div style="
                 overflow-x: scroll;
                 overflow-y: hidden;
                 position: relative;
                 top: -5px;
                 width: 100%;
-              "
-              fxLayout="column"
-            >
-              <!-- part 1 -->
-              <div
-                class="container form-container"
-                fxLayout="row"
-                fxLayoutGap="10px"
-              >
-                <!--Stepper Step#2-No. inventario -->
-                <div fxFlex>
-                  <mat-form-field appearance="fill" style="width: 100%">
-                    <mat-label class="required">No. inventario:</mat-label>
-                    <input
-                      matInput
-                      appInventoryNumber
-                      formControlName="noInventary"
-                      maxlength="10"
-                      type="text"
-                      placeholder="Sólo admite números hasta 10 caracteres"
-                    />
-                    <mat-error
-                      *ngIf="
+              " fxLayout="column">
+            <!-- part 1 -->
+            <div class="container form-container" fxLayout="row" fxLayoutGap="10px">
+              <!--Stepper Step#2-No. inventario -->
+              <div fxFlex>
+                <mat-form-field appearance="fill" style="width: 100%">
+                  <mat-label class="required">No. inventario:</mat-label>
+                  <input matInput appInventoryNumber formControlName="noInventary" maxlength="10" type="text"
+                    placeholder="Sólo admite números hasta 10 caracteres" />
+                  <mat-error *ngIf="
                         this.formPresenter.controls['noInventary'].hasError(
                           formValidationErrorNameEnum.REQUIRED
                         )
-                      "
-                    >
-                      {{ globalFormInputsMessage.INPUT_REQUIERED }}
-                    </mat-error>
+                      ">
+                    {{ globalFormInputsMessage.INPUT_REQUIERED }}
+                  </mat-error>
 
-                    <mat-error
-                      *ngIf="
+                  <mat-error *ngIf="
                         this.formPresenter.controls['noInventary'].hasError(
                           formValidationErrorNameEnum.FIELD_ALREADY_EXIST
                         )
-                      "
-                    >
-                      {{ globalFormInputsMessage.INPUT_FIELD_ALREADY_EXIST }}
-                    </mat-error>
-                  </mat-form-field>
-                </div>
+                      ">
+                    {{ globalFormInputsMessage.INPUT_FIELD_ALREADY_EXIST }}
+                  </mat-error>
+                </mat-form-field>
+              </div>
 
-                <!--Stepper Step#2-VIN -->
-                <div fxFlex>
-                  <mat-form-field style="width: 100%" appearance="fill">
-                    <mat-label>VIN:</mat-label>
-                    <input
-                      matInput
-                      appEquipmentVIN
-                      appInputNoSpecialCharacters
-                      [formControlDirective]="
+              <!--Stepper Step#2-VIN -->
+              <div fxFlex>
+                <mat-form-field style="width: 100%" appearance="fill">
+                  <mat-label>VIN:</mat-label>
+                  <input matInput appEquipmentVIN appInputNoSpecialCharacters [formControlDirective]="
                         this.formPresenter.controls['vin']
-                      "
-                      formControlName="vin"
-                      placeholder="Sólo admite números hasta 17 caracteres"
-                      maxlength="17"
-                      type="text"
-                    />
-                    <mat-error
-                      *ngIf="
+                      " formControlName="vin" placeholder="Sólo admite números hasta 17 caracteres" maxlength="17"
+                    type="text" />
+                  <mat-error *ngIf="
                         this.formPresenter.controls['vin'].hasError(
                           formValidationErrorNameEnum.REQUIRED
                         )
-                      "
-                    >
-                      {{ globalFormInputsMessage.INPUT_REQUIERED }}
-                    </mat-error>
-                  </mat-form-field>
-                </div>
+                      ">
+                    {{ globalFormInputsMessage.INPUT_REQUIERED }}
+                  </mat-error>
+                </mat-form-field>
+              </div>
 
-                <!--Stepper Step#2-Original -->
-                <div fxFlex>
-                  <mat-form-field style="width: 100%" appearance="fill">
-                    <mat-label class="required">Original:</mat-label>
-                    <mat-select
-                      formControlName="original"
-                      placeholder="Seleccione 1 opción"
-                    >
-                      <mat-option [value]="true">Si</mat-option>
-                      <mat-option [value]="false">No</mat-option>
-                    </mat-select>
-                    <mat-error
-                      *ngIf="
+              <!--Stepper Step#2-Original -->
+              <div fxFlex>
+                <mat-form-field style="width: 100%" appearance="fill">
+                  <mat-label class="required">Original:</mat-label>
+                  <mat-select formControlName="original" placeholder="Seleccione 1 opción">
+                    <mat-option [value]="true">Si</mat-option>
+                    <mat-option [value]="false">No</mat-option>
+                  </mat-select>
+                  <mat-error *ngIf="
                         this.formPresenter.controls['original'].hasError(
                           formValidationErrorNameEnum.REQUIRED
                         )
-                      "
-                    >
-                      {{ globalFormInputsMessage.INPUT_REQUIERED }}
-                    </mat-error>
-                  </mat-form-field>
-                </div>
-
-                <!--Stepper Step#2-Vida útil -->
-                <div fxFlex>
-                  <mat-form-field style="width: 100%" appearance="fill">
-                    <mat-label>Vida útil:</mat-label>
-                    <input
-                      matInput
-                      appLifeIntegerNumber
-                      maxlength="3"
-                      placeholder="Sólo admite números hasta 3 caracteres"
-                      formControlName="useLife"
-                      type="string"
-                    />
-                  </mat-form-field>
-                </div>
+                      ">
+                    {{ globalFormInputsMessage.INPUT_REQUIERED }}
+                  </mat-error>
+                </mat-form-field>
               </div>
 
-              <!-- part 2 -->
-              <div
-                class="container form-container"
-                fxLayout="row"
-                fxLayoutGap="10px"
-              >
-                <!--Stepper Step#2-Matrícula -->
-                <div fxFlex>
-                  <mat-form-field style="width: 100%" appearance="fill">
-                    <mat-label class="required">Matrícula:</mat-label>
-                    <input
-                      matInput
-                      placeholder="Sólo admite números y letras hasta 7 caracteres"
-                      appInputNoEmoji
-                      appEquipmentTuition
-                      maxlength="7"
-                      formControlName="tuition"
-                      type="text"
-                    />
+              <!--Stepper Step#2-Vida útil -->
+              <div fxFlex>
+                <mat-form-field style="width: 100%" appearance="fill">
+                  <mat-label>Vida útil:</mat-label>
+                  <input matInput appLifeIntegerNumber maxlength="3"
+                    placeholder="Sólo admite números hasta 3 caracteres" formControlName="useLife" type="string" />
+                </mat-form-field>
+              </div>
+            </div>
 
-                    <mat-error
-                      *ngIf="
+            <!-- part 2 -->
+            <div class="container form-container" fxLayout="row" fxLayoutGap="10px">
+              <!--Stepper Step#2-Matrícula -->
+              <div fxFlex>
+                <mat-form-field style="width: 100%" appearance="fill">
+                  <mat-label class="required">Matrícula:</mat-label>
+                  <input matInput placeholder="Sólo admite números y letras hasta 7 caracteres" appInputNoEmoji
+                    appEquipmentTuition maxlength="7" formControlName="tuition" type="text" />
+
+                  <mat-error *ngIf="
                         this.formPresenter.controls['tuition'].hasError(
                           formValidationErrorNameEnum.REQUIRED
                         )
-                      "
-                    >
-                      {{ globalFormInputsMessage.INPUT_REQUIERED }}
-                    </mat-error>
-                  </mat-form-field>
-                </div>
+                      ">
+                    {{ globalFormInputsMessage.INPUT_REQUIERED }}
+                  </mat-error>
+                </mat-form-field>
+              </div>
 
-                <!--Stepper Step#2-No. serie -->
-                <div fxFlex>
-                  <mat-form-field style="width: 100%" appearance="fill">
-                    <mat-label class="required">No. serie:</mat-label>
-                    <input
-                      placeholder="Sólo admite números hasta 10 caracteres"
-                      maxlength="15"
-                      matInput
-                      appInputNoEmoji
-                      appEquipmentSNumber
-                      formControlName="sNumber"
-                      type="string"
-                    />
+              <!--Stepper Step#2-No. serie -->
+              <div fxFlex>
+                <mat-form-field style="width: 100%" appearance="fill">
+                  <mat-label class="required">No. serie:</mat-label>
+                  <input placeholder="Sólo admite números hasta 10 caracteres" maxlength="15" matInput appInputNoEmoji
+                    appEquipmentSNumber formControlName="sNumber" type="string" />
 
-                    <mat-error
-                      *ngIf="
+                  <mat-error *ngIf="
                         this.formPresenter.controls['sNumber'].hasError(
                           formValidationErrorNameEnum.FIELD_ALREADY_EXIST
                         )
-                      "
-                    >
-                      {{ globalFormInputsMessage.INPUT_FIELD_ALREADY_EXIST }}
-                    </mat-error>
-                  </mat-form-field>
-                </div>
+                      ">
+                    {{ globalFormInputsMessage.INPUT_FIELD_ALREADY_EXIST }}
+                  </mat-error>
+                </mat-form-field>
+              </div>
 
-                <!--Stepper Step#2-Parámetro fundamental -->
-                <div fxFlex>
-                  <mat-form-field style="width: 100%" appearance="fill">
-                    <mat-label class="required"
-                      >Parámetro fundamental:</mat-label
-                    >
-                    <input
-                      matInput
-                      appEquipmentFundamentalParameter
-                      placeholder="Sólo admite números enteros y decimales"
-                      formControlName="fundamental"
-                      maxlength="10"
-                      type="string"
-                    />
+              <!--Stepper Step#2-Parámetro fundamental -->
+              <div fxFlex>
+                <mat-form-field style="width: 100%" appearance="fill">
+                  <mat-label class="required">Parámetro fundamental:</mat-label>
+                  <input matInput appEquipmentFundamentalParameter placeholder="Sólo admite números enteros y decimales"
+                    formControlName="fundamental" maxlength="10" type="string" />
 
-                    <mat-error
-                      *ngIf="
+                  <mat-error *ngIf="
                         this.formPresenter.controls['fundamental'].hasError(
                           formValidationErrorNameEnum.REQUIRED
                         )
-                      "
-                    >
-                      {{ globalFormInputsMessage.INPUT_REQUIERED }}
-                    </mat-error>
-                  </mat-form-field>
-                </div>
+                      ">
+                    {{ globalFormInputsMessage.INPUT_REQUIERED }}
+                  </mat-error>
+                </mat-form-field>
+              </div>
 
-                <!--Stepper Step#2-uomPF -->
-                <div fxFlex>
-                  <ai-auto-complete
-                    appearance="fill"
-                    formControlName="uomPF"
-                    [datasource]="formPresenter.uomDataSource"
-                    [showExpr]="formPresenter.uomShowExpression"
-                    [label]="'UM:'"
-                    [fields]="formPresenter.uomBaseFields"
-                    [ngClass]="{
+              <!--Stepper Step#2-uomPF -->
+              <div fxFlex>
+                <ai-auto-complete appearance="fill" formControlName="uomPF" [datasource]="formPresenter.uomDataSource"
+                  [showExpr]="formPresenter.uomShowExpression" [label]="'UM:'" [fields]="formPresenter.uomBaseFields"
+                  [ngClass]="{
                       'error-full':
                         formPresenter.controls['uomPF'] &&
                         formPresenter.controls['uomPF'].invalid &&
                         (formPresenter.controls['uomPF'].dirty ||
                           formPresenter.controls['uomPF'].touched),
-                    }"
-                  >
-                  </ai-auto-complete>
+                    }">
+                </ai-auto-complete>
 
-                  <mat-error
-                    *ngIf="
+                <mat-error *ngIf="
                       formPresenter.controls['uomPF'].hasError(
                         formValidationErrorNameEnum.REQUIRED
                       ) &&
                       (formPresenter.controls['uomPF'].dirty ||
                         formPresenter.controls['uomPF'].touched)
-                    "
-                  >
-                    {{ globalFormInputsMessage.INPUT_REQUIERED }}
-                  </mat-error>
-                </div>
+                    ">
+                  {{ globalFormInputsMessage.INPUT_REQUIERED }}
+                </mat-error>
               </div>
+            </div>
 
-              <!-- Part 3 -->
-              <div
-                class="container form-container"
-                fxLayout="row"
-                fxLayoutGap="10px"
-              >
-                <!--Stepper Step#2-Año de fabricación -->
-                <div fxFlex>
-                  <mat-form-field
-                    style="width: 100% !important"
-                    appearance="fill"
-                  >
-                    <mat-label class="required">Año de fabricación:</mat-label>
-                    <input
-                      matInput
-                      placeholder=" Solo admite números enteros y positivos, no comenzando por cero, de hasta 4 caracteres"
-                      maxlength="4"
-                      appEquipmentYears
-                      formControlName="manofactureYear"
-                      type="string"
-                    />
+            <!-- Part 3 -->
+            <div class="container form-container" fxLayout="row" fxLayoutGap="10px">
+              <!--Stepper Step#2-Año de fabricación -->
+              <div fxFlex>
+                <mat-form-field style="width: 100% !important" appearance="fill">
+                  <mat-label class="required">Año de fabricación:</mat-label>
+                  <input matInput
+                    placeholder=" Solo admite números enteros y positivos, no comenzando por cero, de hasta 4 caracteres"
+                    maxlength="4" appEquipmentYears formControlName="manofactureYear" type="string" />
 
-                    <mat-error
-                      *ngIf="
+                  <mat-error *ngIf="
                         this.formPresenter.controls['manofactureYear'].hasError(
                           formValidationErrorNameEnum.REQUIRED
                         )
-                      "
-                    >
-                      {{ globalFormInputsMessage.INPUT_REQUIERED }}
-                    </mat-error>
-                  </mat-form-field>
-                </div>
+                      ">
+                    {{ globalFormInputsMessage.INPUT_REQUIERED }}
+                  </mat-error>
+                </mat-form-field>
+              </div>
 
-                <!--Stepper Step#2-Situación actual -->
-                <div fxFlex>
-                  <ai-auto-complete
-                    appearance="fill"
-                    formControlName="currentSituation"
-                    [datasource]="formPresenter.currentSituationDataSource"
-                    [showExpr]="
+              <!--Stepper Step#2-Situación actual -->
+              <div fxFlex>
+                <ai-auto-complete appearance="fill" formControlName="currentSituation"
+                  [datasource]="formPresenter.currentSituationDataSource" [showExpr]="
                       this.formPresenter.currentSituationShowExpression
-                    "
-                    [label]="'Situación actual'"
-                    [fields]="formPresenter.fieldCurrentSituation"
-                    [ngClass]="{
+                    " [label]="'Situación actual'" [fields]="formPresenter.fieldCurrentSituation" [ngClass]="{
                       'error-full':
                         formPresenter.controls['currentSituation'] &&
                         formPresenter.controls['currentSituation'].invalid &&
                         (formPresenter.controls['currentSituation'].dirty ||
                           formPresenter.controls['currentSituation'].touched),
-                    }"
-                  >
-                  </ai-auto-complete>
+                    }">
+                </ai-auto-complete>
 
-                  <mat-error
-                    *ngIf="
+                <mat-error *ngIf="
                       formPresenter.controls['currentSituation'].hasError(
                         formValidationErrorNameEnum.REQUIRED
                       ) &&
                       (formPresenter.controls['currentSituation'].dirty ||
                         formPresenter.controls['currentSituation'].touched)
-                    "
-                  >
-                    {{ globalFormInputsMessage.INPUT_REQUIERED }}
-                  </mat-error>
-                </div>
+                    ">
+                  {{ globalFormInputsMessage.INPUT_REQUIERED }}
+                </mat-error>
+              </div>
 
-                <!--Stepper Step#2-Estado Técnico -->
-                <div fxFlex>
-                  <ai-auto-complete
-                    appearance="fill"
-                    formControlName="technicalState"
-                    [datasource]="formPresenter.technicalStateDataSource"
-                    [showExpr]="this.formPresenter.technicalStateShowExpression"
-                    [label]="'Estado Técnico'"
-                    [fields]="formPresenter.technicalStateFields"
-                    [ngClass]="{
+              <!--Stepper Step#2-Estado Técnico -->
+              <div fxFlex>
+                <ai-auto-complete appearance="fill" formControlName="technicalState"
+                  [datasource]="formPresenter.technicalStateDataSource"
+                  [showExpr]="this.formPresenter.technicalStateShowExpression" [label]="'Estado Técnico'"
+                  [fields]="formPresenter.technicalStateFields" [ngClass]="{
                       'error-full':
                         formPresenter.controls['technicalState'] &&
                         formPresenter.controls['technicalState'].invalid &&
                         (formPresenter.controls['technicalState'].dirty ||
                           formPresenter.controls['technicalState'].touched),
-                    }"
-                  >
-                  </ai-auto-complete>
+                    }">
+                </ai-auto-complete>
 
-                  <mat-error
-                    *ngIf="
+                <mat-error *ngIf="
                       formPresenter.controls['technicalState'].hasError(
                         formValidationErrorNameEnum.REQUIRED
                       ) &&
                       (formPresenter.controls['technicalState'].dirty ||
                         formPresenter.controls['technicalState'].touched)
-                    "
-                  >
-                    {{ globalFormInputsMessage.INPUT_REQUIERED }}
-                  </mat-error>
-                </div>
+                    ">
+                  {{ globalFormInputsMessage.INPUT_REQUIERED }}
+                </mat-error>
+              </div>
 
-                <!--Stepper Step#2-Provincia -->
-                <div fxFlex>
-                  <ai-auto-complete
-                    appearance="fill"
-                    formControlName="province"
-                    [datasource]="formPresenter.provinceDataSource"
-                    [showExpr]="formPresenter.showExprPr"
-                    [label]="'Provincia'"
-                    [fields]="formPresenter.provinceFields"
-                    [ngClass]="{
+              <!--Stepper Step#2-Provincia -->
+              <div fxFlex>
+                <ai-auto-complete appearance="fill" formControlName="province"
+                  [datasource]="formPresenter.provinceDataSource" [showExpr]="formPresenter.showExprPr"
+                  [label]="'Provincia'" [fields]="formPresenter.provinceFields" [ngClass]="{
                       'error-full':
                         formPresenter.controls['province'] &&
                         formPresenter.controls['province'].invalid &&
                         (formPresenter.controls['province'].dirty ||
                           formPresenter.controls['province'].touched),
-                    }"
-                  ></ai-auto-complete>
+                    }"></ai-auto-complete>
 
-                  <mat-error
-                    *ngIf="
+                <mat-error *ngIf="
                       formPresenter.controls['province'].hasError(
                         formValidationErrorNameEnum.REQUIRED
                       ) &&
                       (formPresenter.controls['province'].dirty ||
                         formPresenter.controls['province'].touched)
-                    "
-                  >
-                    {{ globalFormInputsMessage.INPUT_REQUIERED }}
-                  </mat-error>
-                </div>
+                    ">
+                  {{ globalFormInputsMessage.INPUT_REQUIERED }}
+                </mat-error>
               </div>
-              <!-- Part 4 -->
-              <div
-                class="container form-container"
-                fxLayout="row"
-                fxLayoutGap="10px"
-              >
-                <!--Stepper Step#2 - Año de puesta en marcha -->
-                <div fxFlex>
-                  <mat-form-field style="width: 100%" appearance="fill">
-                    <mat-label class="required"
-                      >Año de puesta en marcha:</mat-label
-                    >
-                    <input
-                      matInput
-                      placeholder="Solo admite números enteros y positivos, no comenzando por cero, de hasta 4 caracteres"
-                      appEquipmentYears
-                      maxlength="4"
-                      formControlName="startUp"
-                      type="text"
-                    />
+            </div>
+            <!-- Part 4 -->
+            <div class="container form-container" fxLayout="row" fxLayoutGap="10px">
+              <!--Stepper Step#2 - Año de puesta en marcha -->
+              <div fxFlex>
+                <mat-form-field style="width: 100%" appearance="fill">
+                  <mat-label class="required">Año de puesta en marcha:</mat-label>
+                  <input matInput
+                    placeholder="Solo admite números enteros y positivos, no comenzando por cero, de hasta 4 caracteres"
+                    appEquipmentYears maxlength="4" formControlName="startUp" type="text" />
 
-                    <mat-error>
-                      <!-- Validación de campo requerido -->
-                      <ng-container
-                        *ngIf="
+                  <mat-error>
+                    <!-- Validación de campo requerido -->
+                    <ng-container *ngIf="
                           this.formPresenter.controls['startUp'].hasError(
                             formValidationErrorNameEnum.REQUIRED
                           )
-                        "
-                      >
-                        {{ globalFormInputsMessage.INPUT_REQUIERED }}
-                      </ng-container>
+                        ">
+                      {{ globalFormInputsMessage.INPUT_REQUIERED }}
+                    </ng-container>
 
-                      <!-- Validación: Si el año de puesta en marcha es menor que el año de fabricación del equipo -->
-                      <ng-container
-                        *ngIf="
+                    <!-- Validación: Si el año de puesta en marcha es menor que el año de fabricación del equipo -->
+                    <ng-container *ngIf="
                           formPresenter.controls['startUp'].hasError('badDate')
-                        "
-                      >
-                        Debe ser mayor o igual al de fabricación.
-                      </ng-container>
-                    </mat-error>
-                  </mat-form-field>
-                </div>
+                        ">
+                      Debe ser mayor o igual al de fabricación.
+                    </ng-container>
+                  </mat-error>
+                </mat-form-field>
+              </div>
 
-                <!--Stepper Step#2-Valor de adquisición -->
-                <div fxFlex>
-                  <mat-form-field style="width: 100%" appearance="fill">
-                    <mat-label class="required"
-                      >Valor de adquisición:</mat-label
-                    >
-                    <input
-                      matInput
-                      placeholder="Sólo admite números hasta 10 caracteres"
-                      appOnlyDecimalNumber
-                      appInputNumber
-                      appFourDecimal
-                      [floatNumber]="true"
-                      formControlName="adqValue"
-                      type="string"
-                    />
+              <!--Stepper Step#2-Valor de adquisición -->
+              <div fxFlex>
+                <mat-form-field style="width: 100%" appearance="fill">
+                  <mat-label class="required">Valor de adquisición:</mat-label>
+                  <input matInput placeholder="Sólo admite números hasta 10 caracteres" appOnlyDecimalNumber
+                    appInputNumber appFourDecimal [floatNumber]="true" formControlName="adqValue" type="string" />
 
-                    <mat-error
-                      *ngIf="
+                  <mat-error *ngIf="
                         this.formPresenter.controls['startUp'].hasError(
                           formValidationErrorNameEnum.REQUIRED
                         )
-                      "
-                    >
-                      {{ globalFormInputsMessage.INPUT_REQUIERED }}
-                    </mat-error>
-                  </mat-form-field>
-                </div>
+                      ">
+                    {{ globalFormInputsMessage.INPUT_REQUIERED }}
+                  </mat-error>
+                </mat-form-field>
+              </div>
 
-                <!--Stepper Step#2-Peso neto -->
-                <div fxFlex>
-                  <mat-form-field style="width: 100%" appearance="fill">
-                    <mat-label>Peso neto:</mat-label>
-                    <input
-                      matInput
-                      placeholder="Sólo admite números hasta 10 caracteres"
-                      appOnlyDecimalNumber
-                      appInputNumber
-                      appFourDecimal
-                      maxlength="10"
-                      [floatNumber]="true"
-                      formControlName="weigth"
-                      type="string"
-                    />
-                  </mat-form-field>
-                  <ng-container
-                    *ngIf="this.formPresenter.controls['weigth'].invalid"
-                  >
-                    <div class="form-error">
-                      <p
-                        *ngIf="
+              <!--Stepper Step#2-Peso neto -->
+              <div fxFlex>
+                <mat-form-field style="width: 100%" appearance="fill">
+                  <mat-label>Peso neto:</mat-label>
+                  <input matInput placeholder="Sólo admite números hasta 10 caracteres" appOnlyDecimalNumber
+                    appInputNumber appFourDecimal maxlength="10" [floatNumber]="true" formControlName="weigth"
+                    type="string" />
+                </mat-form-field>
+                <ng-container *ngIf="this.formPresenter.controls['weigth'].invalid">
+                  <div class="form-error">
+                    <p *ngIf="
                           this.formPresenter.controls['weigth'].hasError(
                             'initialZeroNoFloat'
                           )
-                        "
-                        style="color: red; font-size: 12px"
-                        mat-hint
-                      >
-                        {{ this.formMessages.INPUT_FLOAT_ERROR }}
-                      </p>
+                        " style="color: red; font-size: 12px" mat-hint>
+                      {{ this.formMessages.INPUT_FLOAT_ERROR }}
+                    </p>
 
-                      <p
-                        *ngIf="
+                    <p *ngIf="
                           this.formPresenter.controls['weigth'].hasError(
                             'maxlength'
                           )
-                        "
-                        style="color: red; font-size: 12px"
-                        mat-hint
-                      >
-                        {{ this.formMessages.INPUT_CODE }}
-                      </p>
-                    </div>
-                  </ng-container>
-                </div>
+                        " style="color: red; font-size: 12px" mat-hint>
+                      {{ this.formMessages.INPUT_CODE }}
+                    </p>
+                  </div>
+                </ng-container>
+              </div>
 
-                <!--Stepper Step#2-uomW -->
-                <div fxFlex>
-                  <ai-auto-complete
-                    style="width: 100% !important"
-                    appearance="fill"
-                    formControlName="uomW"
-                    [datasource]="formPresenter.uomMassDataSource"
-                    [showExpr]="formPresenter.uomShowExpression"
-                    [label]="'UM:'"
-                    [fields]="formPresenter.uomBaseFields"
-                    [ngClass]="{
+              <!--Stepper Step#2-uomW -->
+              <div fxFlex>
+                <ai-auto-complete style="width: 100% !important" appearance="fill" formControlName="uomW"
+                  [datasource]="formPresenter.uomMassDataSource" [showExpr]="formPresenter.uomShowExpression"
+                  [label]="'UM:'" [fields]="formPresenter.uomBaseFields" [ngClass]="{
                       'error-full':
                         formPresenter.controls['uomW'] &&
                         formPresenter.controls['uomW'].invalid,
-                    }"
-                  >
-                  </ai-auto-complete>
+                    }">
+                </ai-auto-complete>
 
-                  <mat-error
-                    *ngIf="
+                <mat-error *ngIf="
                       formPresenter.controls['uomW'].invalid &&
                       formPresenter.controls['uomW'].touched
-                    "
-                  >
-                    {{ globalFormInputsMessage.INPUT_REQUIERED }}
-                  </mat-error>
-                </div>
-              </div>
-
-              <!-- Part 5 -->
-              <div
-                class="container form-container"
-                fxLayout="row"
-                fxLayoutGap="10px"
-              >
-                <!--Stepper Step#2-Valor inicial -->
-                <div fxFlex>
-                  <mat-form-field style="width: 100%" appearance="fill">
-                    <mat-label class="required">Valor inicial:</mat-label>
-                    <input
-                      matInput
-                      appOnlyDecimalNumber
-                      appInputNumber
-                      appFourDecimal
-                      [floatNumber]="true"
-                      formControlName="initialValue"
-                      placeholder="Sólo admite números hasta 10 caracteres"
-                      type="string"
-                    />
-                    <mat-error
-                      *ngIf="
-                        this.formPresenter.controls['initialValue'].hasError(
-                          formValidationErrorNameEnum.REQUIRED
-                        )
-                      "
-                    >
-                      {{ globalFormInputsMessage.INPUT_REQUIERED }}
-                    </mat-error>
-                  </mat-form-field>
-                </div>
-
-                <!--Stepper Step#2-Precio -->
-                <div fxFlex>
-                  <mat-form-field style="width: 100%" appearance="fill">
-                    <mat-label>Precio:</mat-label>
-                    <input
-                      matInput
-                      appOnlyDecimalNumber
-                      appInputNumber
-                      [floatNumber]="true"
-                      appFourDecimal
-                      placeholder="Sólo admite números hasta 10 caracteres"
-                      maxlength="10"
-                      formControlName="price"
-                      type="string"
-                    />
-                  </mat-form-field>
-                  <ng-container
-                    *ngIf="this.formPresenter.controls['price'].invalid"
-                  >
-                    <div class="form-error">
-                      <p
-                        *ngIf="
-                          this.formPresenter.controls['price'].hasError(
-                            'required'
-                          )
-                        "
-                        style="color: red; font-size: 12px"
-                        mat-hint
-                      >
-                        {{ this.formMessages.INPUT_REQUIERED }}
-                      </p>
-                      <ng-container
-                        *ngIf="
-                          !this.formPresenter.controls['price'].hasError(
-                            'required'
-                          )
-                        "
-                      >
-                        <p
-                          *ngIf="
-                            this.formPresenter.controls['price'].hasError(
-                              'initialZeroNoFloat'
-                            )
-                          "
-                          style="color: red; font-size: 12px"
-                          mat-hint
-                        >
-                          {{ this.formMessages.INPUT_FLOAT_ERROR }}
-                        </p>
-
-                        <p
-                          *ngIf="
-                            this.formPresenter.controls['price'].hasError(
-                              'maxlength'
-                            )
-                          "
-                          style="color: red; font-size: 12px"
-                          mat-hint
-                        >
-                          {{ this.formMessages.INPUT_CODE }}
-                        </p>
-                      </ng-container>
-                    </div>
-                  </ng-container>
-                </div>
-
-                <!--Stepper Step#2-Peso bruto -->
-                <div fxFlex>
-                  <mat-form-field style="width: 100%" appearance="fill">
-                    <mat-label>Peso bruto:</mat-label>
-                    <input
-                      matInput
-                      appOnlyDecimalNumber
-                      appInputNumber
-                      appFourDecimal
-                      placeholder="Sólo admite números hasta 10 caracteres"
-                      maxlength="10"
-                      [floatNumber]="true"
-                      formControlName="weigthG"
-                      type="string"
-                    />
-                  </mat-form-field>
-                  <ng-container
-                    *ngIf="this.formPresenter.controls['weigthG'].invalid"
-                  >
-                    <div class="form-error">
-                      <p
-                        *ngIf="
-                          this.formPresenter.controls['weigthG'].hasError(
-                            'initialZeroNoFloat'
-                          )
-                        "
-                        style="color: red; font-size: 12px"
-                        mat-hint
-                      >
-                        {{ this.formMessages.INPUT_FLOAT_ERROR }}
-                      </p>
-
-                      <p
-                        *ngIf="
-                          this.formPresenter.controls['weigthG'].hasError(
-                            'maxlength'
-                          )
-                        "
-                        style="color: red; font-size: 12px"
-                        mat-hint
-                      >
-                        {{ this.formMessages.INPUT_CODE }}
-                      </p>
-                    </div>
-                  </ng-container>
-                </div>
-
-                <!--Stepper Step#2-uomWG -->
-                <div fxFlex>
-                  <ai-auto-complete
-                    style="width: 100% !important"
-                    appearance="fill"
-                    formControlName="uomWG"
-                    [datasource]="formPresenter.uomMassDataSource"
-                    [showExpr]="formPresenter.uomShowExpression"
-                    [label]="'UM:'"
-                    [fields]="formPresenter.uomBaseFields"
-                    [ngClass]="{
-                      'error-full':
-                        formPresenter.controls['uomWG'] &&
-                        formPresenter.controls['uomWG'].invalid,
-                    }"
-                  ></ai-auto-complete>
-
-                  <mat-error *ngIf="formPresenter.controls['uomWG'].invalid">
-                    {{ globalFormInputsMessage.INPUT_REQUIERED }}
-                  </mat-error>
-                </div>
+                    ">
+                  {{ globalFormInputsMessage.INPUT_REQUIERED }}
+                </mat-error>
               </div>
             </div>
 
-            <!-- Contenedor principal -->
-            <div fxLayout="row" fxLayoutGap="1">
-              <!-- Sección izquierda (Capacidad del tanque, Observaciones y Entidad) -->
-              <div fxFlex="75%" fxLayout="column" fxLayoutGap="1">
-                <!-- Stepper Step#2-Capacidad del tanque -->
-                <mat-form-field appearance="fill" style="width: 25%">
-                  <mat-label class="required">Capacidad del tanque:</mat-label>
-                  <input
-                    matInput
-                    appOnlyDecimalNumber
-                    appInputNumber
-                    appFourDecimal
-                    placeholder="Sólo admite números hasta 10 caracteres"
-                    maxlength="10"
-                    [floatNumber]="true"
-                    formControlName="tankCapacity"
-                    type="string"
-                  />
-                  <mat-error
-                    *ngIf="
+            <!-- Part 5 -->
+            <div class="container form-container" fxLayout="row" fxLayoutGap="10px">
+              <!--Stepper Step#2-Valor inicial -->
+              <div fxFlex>
+                <mat-form-field style="width: 100%" appearance="fill">
+                  <mat-label class="required">Valor inicial:</mat-label>
+                  <input matInput appOnlyDecimalNumber appInputNumber appFourDecimal [floatNumber]="true"
+                    formControlName="initialValue" placeholder="Sólo admite números hasta 10 caracteres"
+                    type="string" />
+                  <mat-error *ngIf="
+                        this.formPresenter.controls['initialValue'].hasError(
+                          formValidationErrorNameEnum.REQUIRED
+                        )
+                      ">
+                    {{ globalFormInputsMessage.INPUT_REQUIERED }}
+                  </mat-error>
+                </mat-form-field>
+              </div>
+
+              <!--Stepper Step#2-Precio -->
+              <div fxFlex>
+                <mat-form-field style="width: 100%" appearance="fill">
+                  <mat-label>Precio:</mat-label>
+                  <input matInput appOnlyDecimalNumber appInputNumber [floatNumber]="true" appFourDecimal
+                    placeholder="Sólo admite números hasta 10 caracteres" maxlength="10" formControlName="price"
+                    type="string" />
+                </mat-form-field>
+                <ng-container *ngIf="this.formPresenter.controls['price'].invalid">
+                  <div class="form-error">
+                    <p *ngIf="
+                          this.formPresenter.controls['price'].hasError(
+                            'required'
+                          )
+                        " style="color: red; font-size: 12px" mat-hint>
+                      {{ this.formMessages.INPUT_REQUIERED }}
+                    </p>
+                    <ng-container *ngIf="
+                          !this.formPresenter.controls['price'].hasError(
+                            'required'
+                          )
+                        ">
+                      <p *ngIf="
+                            this.formPresenter.controls['price'].hasError(
+                              'initialZeroNoFloat'
+                            )
+                          " style="color: red; font-size: 12px" mat-hint>
+                        {{ this.formMessages.INPUT_FLOAT_ERROR }}
+                      </p>
+
+                      <p *ngIf="
+                            this.formPresenter.controls['price'].hasError(
+                              'maxlength'
+                            )
+                          " style="color: red; font-size: 12px" mat-hint>
+                        {{ this.formMessages.INPUT_CODE }}
+                      </p>
+                    </ng-container>
+                  </div>
+                </ng-container>
+              </div>
+
+              <!--Stepper Step#2-Peso bruto -->
+              <div fxFlex>
+                <mat-form-field style="width: 100%" appearance="fill">
+                  <mat-label>Peso bruto:</mat-label>
+                  <input matInput appOnlyDecimalNumber appInputNumber appFourDecimal
+                    placeholder="Sólo admite números hasta 10 caracteres" maxlength="10" [floatNumber]="true"
+                    formControlName="weigthG" type="string" />
+                </mat-form-field>
+                <ng-container *ngIf="this.formPresenter.controls['weigthG'].invalid">
+                  <div class="form-error">
+                    <p *ngIf="
+                          this.formPresenter.controls['weigthG'].hasError(
+                            'initialZeroNoFloat'
+                          )
+                        " style="color: red; font-size: 12px" mat-hint>
+                      {{ this.formMessages.INPUT_FLOAT_ERROR }}
+                    </p>
+
+                    <p *ngIf="
+                          this.formPresenter.controls['weigthG'].hasError(
+                            'maxlength'
+                          )
+                        " style="color: red; font-size: 12px" mat-hint>
+                      {{ this.formMessages.INPUT_CODE }}
+                    </p>
+                  </div>
+                </ng-container>
+              </div>
+
+              <!--Stepper Step#2-uomWG -->
+              <div fxFlex>
+                <ai-auto-complete style="width: 100% !important" appearance="fill" formControlName="uomWG"
+                  [datasource]="formPresenter.uomMassDataSource" [showExpr]="formPresenter.uomShowExpression"
+                  [label]="'UM:'" [fields]="formPresenter.uomBaseFields" [ngClass]="{
+                      'error-full':
+                        formPresenter.controls['uomWG'] &&
+                        formPresenter.controls['uomWG'].invalid,
+                    }"></ai-auto-complete>
+
+                <mat-error *ngIf="formPresenter.controls['uomWG'].invalid">
+                  {{ globalFormInputsMessage.INPUT_REQUIERED }}
+                </mat-error>
+              </div>
+            </div>
+          </div>
+
+          <!-- Contenedor principal -->
+          <div fxLayout="row" fxLayoutGap="1">
+            <!-- Sección izquierda (Capacidad del tanque, Observaciones y Entidad) -->
+            <div fxFlex="75%" fxLayout="column" fxLayoutGap="1">
+              <!-- Stepper Step#2-Capacidad del tanque -->
+              <mat-form-field appearance="fill" style="width: 25%">
+                <mat-label class="required">Capacidad del tanque:</mat-label>
+                <input matInput appOnlyDecimalNumber appInputNumber appFourDecimal
+                  placeholder="Sólo admite números hasta 10 caracteres" maxlength="10" [floatNumber]="true"
+                  formControlName="tankCapacity" type="string" />
+                <mat-error *ngIf="
                       formPresenter.controls['tankCapacity'].hasError(
                         formValidationErrorNameEnum.REQUIRED
                       ) &&
                       (formPresenter.controls['tankCapacity'].dirty ||
                         formPresenter.controls['tankCapacity'].touched)
-                    "
-                  >
-                    {{ globalFormInputsMessage.INPUT_REQUIERED }}
-                  </mat-error>
-                </mat-form-field>
+                    ">
+                  {{ globalFormInputsMessage.INPUT_REQUIERED }}
+                </mat-error>
+              </mat-form-field>
 
-                <!-- Stepper Step#2-Observaciones -->
-                <mat-form-field appearance="fill" style="width: 75%">
-                  <mat-label>Observaciones:</mat-label>
-                  <input matInput type="text" formControlName="observation" />
-                </mat-form-field>
+              <!-- Stepper Step#2-Observaciones -->
+              <mat-form-field appearance="fill" style="width: 75%">
+                <mat-label>Observaciones:</mat-label>
+                <input matInput type="text" formControlName="observation" />
+              </mat-form-field>
 
-                <!-- Stepper Step#2-Entidad -->
-                <div style="width: 50%">
-                  <ai-auto-complete
-                    appearance="fill"
-                    formControlName="legalPerson"
-                    [datasource]="formPresenter.legalPersonDataSource"
-                    [showExpr]="formPresenter.legalPersonShowExpression"
-                    [label]="'Entidad'"
-                    [fields]="formPresenter.legalPersonFields"
-                    [ngClass]="{
+              <!-- Stepper Step#2-Entidad -->
+              <div style="width: 50%">
+                <ai-auto-complete appearance="fill" formControlName="legalPerson"
+                  [datasource]="formPresenter.legalPersonDataSource"
+                  [showExpr]="formPresenter.legalPersonShowExpression" [label]="'Entidad'"
+                  [fields]="formPresenter.legalPersonFields" [ngClass]="{
                       'error-full':
                         formPresenter.controls['legalPerson'] &&
                         formPresenter.controls['legalPerson'].invalid &&
                         (formPresenter.controls['legalPerson'].dirty ||
                           formPresenter.controls['legalPerson'].touched),
-                    }"
-                  >
-                  </ai-auto-complete>
-                  <mat-error
-                    *ngIf="
+                    }">
+                </ai-auto-complete>
+                <mat-error *ngIf="
                       formPresenter.controls['legalPerson'].hasError(
                         formValidationErrorNameEnum.REQUIRED
                       ) &&
                       (formPresenter.controls['legalPerson'].dirty ||
                         formPresenter.controls['legalPerson'].touched)
-                    "
-                  >
-                    {{ globalFormInputsMessage.INPUT_REQUIERED }}
-                  </mat-error>
-                </div>
+                    ">
+                  {{ globalFormInputsMessage.INPUT_REQUIERED }}
+                </mat-error>
               </div>
-
-              <!-- Sección derecha (Stepper Step#2-AI Upload y Download) -->
-              <div fxFlex="25%">
-                <button mat-icon-button>
-                  <div style="width: 200px; height: 200px">
-                    <ai-upload [multiple]="true"></ai-upload>
-                  </div>
-                </button>
-              </div>
-              <div fxFlex="25%">
-                <!-- Reemplaza el botón existente con este código -->
-                <div class="files-container" *ngIf="documentFiles.length > 0">
-                  <h4 class="upload-title-text">Archivos relacionados</h4>
-                  <div class="file-list">
-                    <div *ngFor="let file of documentFiles"
-                         class="file-item"
-                         (click)="onDownloadFile(file)"
-                         [matTooltip]="file.name">
-                      <mat-icon class="file-icon">{{ getFileIcon(file.name) }}</mat-icon>
-                      <span class="file-name">{{ truncateFileName(file.name) }}</span>
-                    </div>
-                  </div>
-                  <!-- Indicador de más archivos - aparece cuando hay muchos -->
-                  <div *ngIf="documentFiles.length > 3" class="more-files-indicator">
-                    +{{ documentFiles.length - 3 }} más
-                  </div>
-                </div>
-                <div *ngIf="documentFiles.length === 0" class="no-files">
-                  <p>No hay archivos relacionados</p>
-                </div>
-              </div>
-
             </div>
+
+            <!-- Sección derecha (Stepper Step#2-AI Upload y Download) -->
+            <div fxFlex="25%">
+              <button mat-icon-button>
+                <div style="width: 200px; height: 200px">
+                  <ai-upload [multiple]="true"></ai-upload>
+                </div>
+              </button>
+            </div>
+            <div fxFlex="25%">
+              
+              <div class="files-container" *ngIf="documentFiles.length > 0">
+                <h4 class="upload-title-text">Archivos relacionados</h4>
+                <div class="file-list">
+                  <div *ngFor="let file of documentFiles" class="file-item" (click)="onDownloadFile(file)"
+                    [matTooltip]="file.name">
+                    <mat-icon class="file-icon">{{ getFileIcon(file.name) }}</mat-icon>
+                    <span class="file-name">{{ truncateFileName(file.name) }}</span>
+                  </div>
+                </div>
+                <!-- Indicador de más archivos - aparece cuando hay muchos -->
+                <div *ngIf="documentFiles.length > 3" class="more-files-indicator">
+                  +{{ documentFiles.length - 3 }} más
+                </div>
+              </div>
+              <div *ngIf="documentFiles.length === 0" class="no-files">
+                <p>No hay archivos relacionados</p>
+              </div>
+            </div>
+
+          </div>
           }
         </ng-template>
       </mat-step>
 
       <!--Stepper Step#3 -->
       <mat-step fxLayoutAlign="center center" label="Datos de componentes">
-        <div
-          class="container form-container"
-          fxLayout="row"
-          style="padding-bottom: 2%"
-        >
+        <div class="container form-container" fxLayout="row" style="padding-bottom: 2%">
           <!-- Engine Data -->
           <mat-card style="overflow: auto; min-width: 100%; padding-left: 5px">
-            <label style="font-weight: bold; font-size: 15px"
-              >Datos de motor</label
-            >
+            <label style="font-weight: bold; font-size: 15px">Datos de motor</label>
             <mat-card-content>
-              <ai-mat-data-table
-                style="min-width: 100%"
-                [formGroup]="this.engineDataFormGroup"
-                [selectAvailable]="true"
-                [selectMultiple]="false"
-                [serviceData]="this.engineService"
-                #tablaEngine
-                [verticalLine]="true"
-              >
+              <ai-mat-data-table style="min-width: 100%" [formGroup]="this.engineDataFormGroup" [selectAvailable]="true"
+                [selectMultiple]="false" [serviceData]="this.engineService" #tablaEngine [verticalLine]="true">
                 <ai-mat-select-footer-cell matColumnDef="select">
                   <td mat-footer-cell *matFooterCellDef></td>
                 </ai-mat-select-footer-cell>
 
-                <ai-mat-column-table
-                  title="Tipo de motor"
-                  matColumnDef="engineType.name"
-                  type="string"
-                  [sort]="false"
-                  [filter]="false"
-                  minWidth="50px"
-                >
+                <ai-mat-column-table title="Tipo de motor" matColumnDef="engineType.name" type="string" [sort]="false"
+                  [filter]="false" minWidth="50px">
                   <td mat-cell *matCellDef="let row" class="text-left">
                     {{ row.engineType.name }}
                   </td>
 
                   <td mat-footer-cell tabindex="1" class="" *matFooterCellDef>
-                    <ng-container
-                      *ngIf="this.tablaEngine?.isInputRowVisibility"
-                    >
+                    <ng-container *ngIf="this.tablaEngine?.isInputRowVisibility">
                       <ng-container *ngTemplateOutlet="engine_type">
                       </ng-container>
                     </ng-container>
                   </td>
 
                   <ng-template #engine_type>
-                    <ai-auto-complete
-                      appearance="fill"
-                      formControlName="engineType"
+                    <ai-auto-complete appearance="fill" formControlName="engineType"
                       [datasource]="formPresenter.typeMotorStateDataSource"
-                      [showExpr]="formPresenter.typeMotorShowExpression"
-                      [label]="'Tipo de motor:'"
-                      [fields]="formPresenter.typeMotorStateFields"
-                    ></ai-auto-complete>
+                      [showExpr]="formPresenter.typeMotorShowExpression" [label]="'Tipo de motor:'"
+                      [fields]="formPresenter.typeMotorStateFields"></ai-auto-complete>
                   </ng-template>
                 </ai-mat-column-table>
 
-                <ai-mat-column-table
-                  title="No. serie"
-                  matColumnDef="serialNumber"
-                  type="string"
-                  [sort]="false"
-                  [filter]="false"
-                  minWidth="50px"
-                >
+                <ai-mat-column-table title="No. serie" matColumnDef="serialNumber" type="string" [sort]="false"
+                  [filter]="false" minWidth="50px">
                   <td mat-cell *matCellDef="let row" class="text-left">
                     {{ row.serialNumber }}
                   </td>
 
-                  <td
-                    mat-footer-cell
-                    tabindex="1"
-                    class="field-input brigade-input"
-                    *matFooterCellDef
-                  >
-                    <ng-container
-                      *ngIf="this.tablaEngine?.isInputRowVisibility"
-                    >
+                  <td mat-footer-cell tabindex="1" class="field-input brigade-input" *matFooterCellDef>
+                    <ng-container *ngIf="this.tablaEngine?.isInputRowVisibility">
                       <ng-container *ngTemplateOutlet="serial_number">
                       </ng-container>
                     </ng-container>
@@ -1160,39 +761,20 @@
                   <ng-template #serial_number>
                     <mat-form-field>
                       <mat-label class="required">Número de serie</mat-label>
-                      <input
-                        matInput
-                        appEquipmentSNumber
-                        maxlength="10"
-                        formControlName="serialNumber"
-                        #brigade_input_internal
-                        #input_elements
-                      />
+                      <input matInput appEquipmentSNumber maxlength="10" formControlName="serialNumber"
+                        #brigade_input_internal #input_elements />
                     </mat-form-field>
                   </ng-template>
                 </ai-mat-column-table>
 
-                <ai-mat-column-table
-                  title="Marca-Modelo"
-                  matColumnDef="brandModel"
-                  type="string"
-                  [sort]="false"
-                  [filter]="false"
-                  minWidth="50px"
-                >
+                <ai-mat-column-table title="Marca-Modelo" matColumnDef="brandModel" type="string" [sort]="false"
+                  [filter]="false" minWidth="50px">
                   <td mat-cell *matCellDef="let row" class="text-left">
                     {{ row.brandModel }}
                   </td>
 
-                  <td
-                    mat-footer-cell
-                    tabindex="1"
-                    class="field-input brigade-input"
-                    *matFooterCellDef
-                  >
-                    <ng-container
-                      *ngIf="this.tablaEngine?.isInputRowVisibility"
-                    >
+                  <td mat-footer-cell tabindex="1" class="field-input brigade-input" *matFooterCellDef>
+                    <ng-container *ngIf="this.tablaEngine?.isInputRowVisibility">
                       <ng-container *ngTemplateOutlet="brand_model">
                       </ng-container>
                     </ng-container>
@@ -1201,39 +783,20 @@
                   <ng-template #brand_model>
                     <mat-form-field>
                       <mat-label class="required">Marca-Modelo</mat-label>
-                      <input
-                        matInput
-                        maxlength="50"
-                        appEquipmentEngineBrandModelInput
-                        formControlName="brandModel"
-                        #brigade_input_internal
-                        #input_elements
-                      />
+                      <input matInput maxlength="50" appEquipmentEngineBrandModelInput formControlName="brandModel"
+                        #brigade_input_internal #input_elements />
                     </mat-form-field>
                   </ng-template>
                 </ai-mat-column-table>
 
-                <ai-mat-column-table
-                  title="Potencia"
-                  matColumnDef="power"
-                  type="string"
-                  [sort]="false"
-                  [filter]="false"
-                  minWidth="50px"
-                >
+                <ai-mat-column-table title="Potencia" matColumnDef="power" type="string" [sort]="false" [filter]="false"
+                  minWidth="50px">
                   <td mat-cell *matCellDef="let row" class="text-left">
                     {{ row.power }}
                   </td>
 
-                  <td
-                    mat-footer-cell
-                    tabindex="1"
-                    class="field-input brigade-input"
-                    *matFooterCellDef
-                  >
-                    <ng-container
-                      *ngIf="this.tablaEngine?.isInputRowVisibility"
-                    >
+                  <td mat-footer-cell tabindex="1" class="field-input brigade-input" *matFooterCellDef>
+                    <ng-container *ngIf="this.tablaEngine?.isInputRowVisibility">
                       <ng-container *ngTemplateOutlet="power"> </ng-container>
                     </ng-container>
                   </td>
@@ -1241,84 +804,49 @@
                   <ng-template #power>
                     <mat-form-field>
                       <mat-label class="required">Potencia</mat-label>
-                      <input
-                        matInput
-                        maxlength="4"
-                        appEquipmentEnginePowerInput
-                        formControlName="power"
-                        #brigade_input_internal
-                        #input_elements
-                      />
+                      <input matInput maxlength="4" appEquipmentEnginePowerInput formControlName="power"
+                        #brigade_input_internal #input_elements />
                     </mat-form-field>
                   </ng-template>
                 </ai-mat-column-table>
 
-                <ai-mat-column-table
-                  title="UM"
-                  matColumnDef="uom.name"
-                  type="string"
-                  [sort]="false"
-                  [filter]="false"
-                  minWidth="50px"
-                >
+                <ai-mat-column-table title="UM" matColumnDef="uom.name" type="string" [sort]="false" [filter]="false"
+                  minWidth="50px">
                   <td mat-cell *matCellDef="let row" class="text-left">
                     {{ row.uom.name }}
                   </td>
 
-                  <td
-                    mat-footer-cell
-                    tabindex="1"
-                    class="field-input brigade-input"
-                    *matFooterCellDef
-                  >
-                    <ng-container
-                      *ngIf="this.tablaEngine?.isInputRowVisibility"
-                    >
+                  <td mat-footer-cell tabindex="1" class="field-input brigade-input" *matFooterCellDef>
+                    <ng-container *ngIf="this.tablaEngine?.isInputRowVisibility">
                       <ng-container *ngTemplateOutlet="engine_uom">
                       </ng-container>
                     </ng-container>
                   </td>
 
                   <ng-template #engine_uom>
-                    <ai-auto-complete
-                      appearance="fill"
-                      formControlName="uomEngine"
-                      [datasource]="formPresenter.uomDataSource"
-                      [showExpr]="formPresenter.uomShowExpression"
-                      [label]="'UM:'"
-                      [fields]="formPresenter.uomBaseFields"
-                    ></ai-auto-complete>
+                    <ai-auto-complete appearance="fill" formControlName="uomEngine"
+                      [datasource]="formPresenter.uomDataSource" [showExpr]="formPresenter.uomShowExpression"
+                      [label]="'UM:'" [fields]="formPresenter.uomBaseFields"></ai-auto-complete>
                   </ng-template>
                 </ai-mat-column-table>
 
                 <ai-mat-footer>
                   <ai-mat-footer-cell matColumnDef="add1">
                     <td mat-footer-cell *matFooterCellDef>
-                      <button
-                        *ngIf="
+                      <button *ngIf="
                           !tablaEngine.isInputRowVisibility;
                           else close_one
-                        "
-                        (click)="
+                        " (click)="
                           $event.stopPropagation(); open(this.tablaEngine)
-                        "
-                        mat-icon-button
-                      >
-                        <mat-icon fontSet="material-icons-outlined"
-                          >add</mat-icon
-                        >
+                        " mat-icon-button>
+                        <mat-icon fontSet="material-icons-outlined">add</mat-icon>
                       </button>
 
                       <ng-template #close_one>
-                        <button
-                          (click)="
+                        <button (click)="
                             $event.stopPropagation(); close(this.tablaEngine)
-                          "
-                          mat-icon-button
-                        >
-                          <mat-icon fontSet="material-icons-outlined"
-                            >clear</mat-icon
-                          >
+                          " mat-icon-button>
+                          <mat-icon fontSet="material-icons-outlined">clear</mat-icon>
                         </button>
                       </ng-template>
                     </td>
@@ -1333,31 +861,17 @@
                   <td mat-cell *matCellDef="let row">
                     <div style="text-align: center">
                       <div style="display: inline-flex">
-                        <button
-                          mat-icon-button
-                          matTooltip="Eliminar"
-                          matTooltipPosition="above"
-                          (click)="
+                        <button mat-icon-button matTooltip="Eliminar" matTooltipPosition="above" (click)="
                             this.removeData(this.tablaEngine, row.id, 'engine')
-                          "
-                        >
-                          <mat-icon fontSet="material-icons-outlined"
-                            >delete</mat-icon
-                          >
+                          ">
+                          <mat-icon fontSet="material-icons-outlined">delete</mat-icon>
                         </button>
                       </div>
                     </div>
                   </td>
 
-                  <td
-                    mat-footer-cell
-                    tabindex="1"
-                    class="field-input brigade-input"
-                    *matFooterCellDef
-                  >
-                    <ng-container
-                      *ngIf="this.tablaEngine?.isInputRowVisibility"
-                    >
+                  <td mat-footer-cell tabindex="1" class="field-input brigade-input" *matFooterCellDef>
+                    <ng-container *ngIf="this.tablaEngine?.isInputRowVisibility">
                       <ng-container *ngTemplateOutlet="create_engine">
                       </ng-container>
                     </ng-container>
@@ -1366,16 +880,9 @@
                   <ng-template #create_engine>
                     <div style="text-align: center">
                       <div style="display: inline-flex">
-                        <button
-                          mat-icon-button
-                          matTooltip="Aceptar"
-                          matTooltipPosition="above"
-                          (click)="addElementToEngine(this.tablaEngine)"
-                          [disabled]="!this.engineDataFormGroup.valid"
-                        >
-                          <mat-icon fontSet="material-icons-outlined"
-                            >check</mat-icon
-                          >
+                        <button mat-icon-button matTooltip="Aceptar" matTooltipPosition="above"
+                          (click)="addElementToEngine(this.tablaEngine)" [disabled]="!this.engineDataFormGroup.valid">
+                          <mat-icon fontSet="material-icons-outlined">check</mat-icon>
                         </button>
                       </div>
                     </div>
@@ -1387,11 +894,7 @@
                 <ai-mat-error-data-table>
                   Existen problemas al cargar los datos.
                   <br />
-                  <button
-                    mat-raised-button
-                    color="warn"
-                    (click)="this.tablaEngine.reloadData()"
-                  >
+                  <button mat-raised-button color="warn" (click)="this.tablaEngine.reloadData()">
                     Recargar
                   </button>
                 </ai-mat-error-data-table>
@@ -1402,47 +905,23 @@
 
         <!-- Wheel Data-->
 
-        <div
-          class="container form-container"
-          fxLayout="row"
-          style="padding-bottom: 2%"
-        >
+        <div class="container form-container" fxLayout="row" style="padding-bottom: 2%">
           <mat-card style="min-width: 100%; overflow: auto; padding-left: 5px">
-            <label style="font-weight: bold; font-size: 15px"
-              >Datos de neumáticos</label
-            >
+            <label style="font-weight: bold; font-size: 15px">Datos de neumáticos</label>
             <mat-card-content>
-              <ai-mat-data-table
-                style="min-width: 100%"
-                [formGroup]="this.wheelDataFormGroup"
-                [selectAvailable]="true"
-                [selectMultiple]="false"
-                [serviceData]="this.wheelService"
-                #wheelTable
-                [verticalLine]="true"
-              >
+              <ai-mat-data-table style="min-width: 100%" [formGroup]="this.wheelDataFormGroup" [selectAvailable]="true"
+                [selectMultiple]="false" [serviceData]="this.wheelService" #wheelTable [verticalLine]="true">
                 <ai-mat-select-footer-cell matColumnDef="select">
                   <td mat-footer-cell *matFooterCellDef></td>
                 </ai-mat-select-footer-cell>
 
-                <ai-mat-column-table
-                  title="Medida"
-                  matColumnDef="measure"
-                  type="string"
-                  [sort]="false"
-                  [filter]="false"
-                  minWidth="50px"
-                >
+                <ai-mat-column-table title="Medida" matColumnDef="measure" type="string" [sort]="false" [filter]="false"
+                  minWidth="50px">
                   <td mat-cell *matCellDef="let row" class="text-left">
                     {{ row.measure }}
                   </td>
 
-                  <td
-                    mat-footer-cell
-                    tabindex="1"
-                    class="field-input brigade-input"
-                    *matFooterCellDef
-                  >
+                  <td mat-footer-cell tabindex="1" class="field-input brigade-input" *matFooterCellDef>
                     <ng-container *ngIf="this.wheelTable?.isInputRowVisibility">
                       <ng-container *ngTemplateOutlet="measure"> </ng-container>
                     </ng-container>
@@ -1451,36 +930,19 @@
                   <ng-template #measure>
                     <mat-form-field>
                       <mat-label class="required">Medida</mat-label>
-                      <input
-                        matInput
-                        maxlength="20"
-                        appTireSizeInput
-                        formControlName="measure"
-                        #brigade_input_internal
-                        #input_elements
-                      />
+                      <input matInput maxlength="20" appTireSizeInput formControlName="measure" #brigade_input_internal
+                        #input_elements />
                     </mat-form-field>
                   </ng-template>
                 </ai-mat-column-table>
 
-                <ai-mat-column-table
-                  title="Rin"
-                  matColumnDef="id"
-                  type="string"
-                  [sort]="false"
-                  [filter]="false"
-                  minWidth="50px"
-                >
+                <ai-mat-column-table title="Rin" matColumnDef="id" type="string" [sort]="false" [filter]="false"
+                  minWidth="50px">
                   <td mat-cell *matCellDef="let row" class="text-left">
                     {{ row.rin }}
                   </td>
 
-                  <td
-                    mat-footer-cell
-                    tabindex="1"
-                    class="field-input brigade-input"
-                    *matFooterCellDef
-                  >
+                  <td mat-footer-cell tabindex="1" class="field-input brigade-input" *matFooterCellDef>
                     <ng-container *ngIf="this.wheelTable?.isInputRowVisibility">
                       <ng-container *ngTemplateOutlet="rin"> </ng-container>
                     </ng-container>
@@ -1489,36 +951,19 @@
                   <ng-template #rin>
                     <mat-form-field>
                       <mat-label class="required">Rin</mat-label>
-                      <input
-                        matInput
-                        appOnlyIntegerNumber
-                        appInputNumber
-                        formControlName="rin"
-                        #brigade_input_internal
-                        #input_elements
-                      />
+                      <input matInput appOnlyIntegerNumber appInputNumber formControlName="rin" #brigade_input_internal
+                        #input_elements />
                     </mat-form-field>
                   </ng-template>
                 </ai-mat-column-table>
 
-                <ai-mat-column-table
-                  title="Cantidad"
-                  matColumnDef="amount"
-                  type="string"
-                  [sort]="false"
-                  [filter]="false"
-                  minWidth="50px"
-                >
+                <ai-mat-column-table title="Cantidad" matColumnDef="amount" type="string" [sort]="false"
+                  [filter]="false" minWidth="50px">
                   <td mat-cell *matCellDef="let row" class="text-left">
                     {{ row.amount }}
                   </td>
 
-                  <td
-                    mat-footer-cell
-                    tabindex="1"
-                    class="field-input brigade-input"
-                    *matFooterCellDef
-                  >
+                  <td mat-footer-cell tabindex="1" class="field-input brigade-input" *matFooterCellDef>
                     <ng-container *ngIf="this.wheelTable?.isInputRowVisibility">
                       <ng-container *ngTemplateOutlet="amount_wheel">
                       </ng-container>
@@ -1528,15 +973,8 @@
                   <ng-template #amount_wheel>
                     <mat-form-field>
                       <mat-label class="required">Cantidad</mat-label>
-                      <input
-                        matInput
-                        appOnlyIntegerNumber
-                        appInputNumber
-                        formControlName="amount"
-                        #brigade_input_internal
-                        #input_elements
-                        maxlength="2"
-                      />
+                      <input matInput appOnlyIntegerNumber appInputNumber formControlName="amount"
+                        #brigade_input_internal #input_elements maxlength="2" />
                     </mat-form-field>
                   </ng-template>
                 </ai-mat-column-table>
@@ -1544,31 +982,20 @@
                 <ai-mat-footer>
                   <ai-mat-footer-cell matColumnDef="add1">
                     <td mat-footer-cell *matFooterCellDef>
-                      <button
-                        *ngIf="
+                      <button *ngIf="
                           !wheelTable.isInputRowVisibility;
                           else close_wheel_one
-                        "
-                        (click)="
+                        " (click)="
                           $event.stopPropagation(); open(this.wheelTable)
-                        "
-                        mat-icon-button
-                      >
-                        <mat-icon fontSet="material-icons-outlined"
-                          >add</mat-icon
-                        >
+                        " mat-icon-button>
+                        <mat-icon fontSet="material-icons-outlined">add</mat-icon>
                       </button>
 
                       <ng-template #close_wheel_one>
-                        <button
-                          (click)="
+                        <button (click)="
                             $event.stopPropagation(); close(this.wheelTable)
-                          "
-                          mat-icon-button
-                        >
-                          <mat-icon fontSet="material-icons-outlined"
-                            >clear</mat-icon
-                          >
+                          " mat-icon-button>
+                          <mat-icon fontSet="material-icons-outlined">clear</mat-icon>
                         </button>
                       </ng-template>
                     </td>
@@ -1579,28 +1006,16 @@
                   <td mat-cell *matCellDef="let row" style="padding-right: 0">
                     <div style="text-align: center">
                       <div style="display: inline-flex">
-                        <button
-                          mat-icon-button
-                          matTooltip="Eliminar"
-                          matTooltipPosition="above"
-                          (click)="
+                        <button mat-icon-button matTooltip="Eliminar" matTooltipPosition="above" (click)="
                             this.removeData(this.wheelTable, row.id, 'wheel')
-                          "
-                        >
-                          <mat-icon fontSet="material-icons-outlined"
-                            >delete</mat-icon
-                          >
+                          ">
+                          <mat-icon fontSet="material-icons-outlined">delete</mat-icon>
                         </button>
                       </div>
                     </div>
                   </td>
 
-                  <td
-                    mat-footer-cell
-                    tabindex="1"
-                    class="field-input brigade-input"
-                    *matFooterCellDef
-                  >
+                  <td mat-footer-cell tabindex="1" class="field-input brigade-input" *matFooterCellDef>
                     <ng-container *ngIf="this.wheelTable?.isInputRowVisibility">
                       <ng-container *ngTemplateOutlet="create_wheel">
                       </ng-container>
@@ -1610,16 +1025,9 @@
                   <ng-template #create_wheel>
                     <div style="text-align: center">
                       <div style="display: inline-flex">
-                        <button
-                          mat-icon-button
-                          matTooltip="Aceptar"
-                          matTooltipPosition="above"
-                          [disabled]="!this.wheelDataFormGroup.valid"
-                          (click)="addElementToWheel(this.wheelTable)"
-                        >
-                          <mat-icon fontSet="material-icons-outlined"
-                            >check</mat-icon
-                          >
+                        <button mat-icon-button matTooltip="Aceptar" matTooltipPosition="above"
+                          [disabled]="!this.wheelDataFormGroup.valid" (click)="addElementToWheel(this.wheelTable)">
+                          <mat-icon fontSet="material-icons-outlined">check</mat-icon>
                         </button>
                       </div>
                     </div>
@@ -1631,11 +1039,7 @@
                 <ai-mat-error-data-table>
                   Existen problemas al cargar los datos.
                   <br />
-                  <button
-                    mat-raised-button
-                    color="warn"
-                    (click)="wheelTable.reloadData()"
-                  >
+                  <button mat-raised-button color="warn" (click)="wheelTable.reloadData()">
                     Recargar
                   </button>
                 </ai-mat-error-data-table>
@@ -1645,50 +1049,24 @@
         </div>
 
         <!-- BATTERY DATA TABLE -->
-        <div
-          class="container form-container"
-          fxLayout="row"
-          style="padding-bottom: 2%"
-        >
+        <div class="container form-container" fxLayout="row" style="padding-bottom: 2%">
           <mat-card style="overflow: auto; min-width: 100%; padding-left: 5px">
-            <label style="font-weight: bold; font-size: 15px"
-              >Datos de batería</label
-            >
+            <label style="font-weight: bold; font-size: 15px">Datos de batería</label>
             <mat-card-content>
-              <ai-mat-data-table
-                style="min-width: 100%"
-                [formGroup]="batteryDataFormGroup"
-                [selectAvailable]="true"
-                [selectMultiple]="false"
-                [serviceData]="this.batteryService"
-                #batteryTable
-                [verticalLine]="true"
-              >
+              <ai-mat-data-table style="min-width: 100%" [formGroup]="batteryDataFormGroup" [selectAvailable]="true"
+                [selectMultiple]="false" [serviceData]="this.batteryService" #batteryTable [verticalLine]="true">
                 <ai-mat-select-footer-cell matColumnDef="select">
                   <td mat-footer-cell *matFooterCellDef></td>
                 </ai-mat-select-footer-cell>
 
-                <ai-mat-column-table
-                  title="Voltaje"
-                  matColumnDef="voltage"
-                  type="string"
-                  [sort]="false"
-                  [filter]="false"
-                  minWidth="50px"
-                >
+                <ai-mat-column-table title="Voltaje" matColumnDef="voltage" type="string" [sort]="false"
+                  [filter]="false" minWidth="50px">
                   <td mat-cell *matCellDef="let row" class="text-left">
                     {{ row.voltage }}
                   </td>
 
-                  <td
-                    mat-footer-cell
-                    tabindex="1"
-                    class="field-input brigade-input"
-                    *matFooterCellDef
-                  >
-                    <ng-container
-                      *ngIf="this.batteryTable?.isInputRowVisibility"
-                    >
+                  <td mat-footer-cell tabindex="1" class="field-input brigade-input" *matFooterCellDef>
+                    <ng-container *ngIf="this.batteryTable?.isInputRowVisibility">
                       <ng-container *ngTemplateOutlet="voltage"> </ng-container>
                     </ng-container>
                   </td>
@@ -1696,39 +1074,20 @@
                   <ng-template #voltage>
                     <mat-form-field>
                       <mat-label class="required">Voltaje</mat-label>
-                      <input
-                        matInput
-                        appOnlyDecimalNumber
-                        appInputNumber
-                        formControlName="voltage"
-                        #brigade_input_internal
-                        #input_elements
-                      />
+                      <input matInput appOnlyDecimalNumber appInputNumber formControlName="voltage"
+                        #brigade_input_internal #input_elements />
                     </mat-form-field>
                   </ng-template>
                 </ai-mat-column-table>
 
-                <ai-mat-column-table
-                  title="Amperaje"
-                  matColumnDef="amperage"
-                  type="string"
-                  [sort]="false"
-                  [filter]="false"
-                  minWidth="50px"
-                >
+                <ai-mat-column-table title="Amperaje" matColumnDef="amperage" type="string" [sort]="false"
+                  [filter]="false" minWidth="50px">
                   <td mat-cell *matCellDef="let row" class="text-left">
                     {{ row.amperage }}
                   </td>
 
-                  <td
-                    mat-footer-cell
-                    tabindex="1"
-                    class="field-input brigade-input"
-                    *matFooterCellDef
-                  >
-                    <ng-container
-                      *ngIf="this.batteryTable?.isInputRowVisibility"
-                    >
+                  <td mat-footer-cell tabindex="1" class="field-input brigade-input" *matFooterCellDef>
+                    <ng-container *ngIf="this.batteryTable?.isInputRowVisibility">
                       <ng-container *ngTemplateOutlet="amperage">
                       </ng-container>
                     </ng-container>
@@ -1737,39 +1096,20 @@
                   <ng-template #amperage>
                     <mat-form-field>
                       <mat-label class="required">Amperaje</mat-label>
-                      <input
-                        matInput
-                        appOnlyDecimalNumber
-                        appInputNumber
-                        formControlName="amperage"
-                        #brigade_input_internal
-                        #input_elements
-                      />
+                      <input matInput appOnlyDecimalNumber appInputNumber formControlName="amperage"
+                        #brigade_input_internal #input_elements />
                     </mat-form-field>
                   </ng-template>
                 </ai-mat-column-table>
 
-                <ai-mat-column-table
-                  title="Cantidad"
-                  matColumnDef="amount"
-                  type="string"
-                  [sort]="false"
-                  [filter]="false"
-                  minWidth="50px"
-                >
+                <ai-mat-column-table title="Cantidad" matColumnDef="amount" type="string" [sort]="false"
+                  [filter]="false" minWidth="50px">
                   <td mat-cell *matCellDef="let row" class="text-left">
                     {{ row.amount }}
                   </td>
 
-                  <td
-                    mat-footer-cell
-                    tabindex="1"
-                    class="field-input brigade-input"
-                    *matFooterCellDef
-                  >
-                    <ng-container
-                      *ngIf="this.batteryTable?.isInputRowVisibility"
-                    >
+                  <td mat-footer-cell tabindex="1" class="field-input brigade-input" *matFooterCellDef>
+                    <ng-container *ngIf="this.batteryTable?.isInputRowVisibility">
                       <ng-container *ngTemplateOutlet="amount"> </ng-container>
                     </ng-container>
                   </td>
@@ -1777,16 +1117,8 @@
                   <ng-template #amount>
                     <mat-form-field>
                       <mat-label class="required">Cantidad</mat-label>
-                      <input
-                        matInput
-                        appOnlyIntegerNumber
-                        appInputNumber
-                        type="string"
-                        formControlName="amountBattery"
-                        #brigade_input_internal
-                        #input_elements
-                        maxlength="2"
-                      />
+                      <input matInput appOnlyIntegerNumber appInputNumber type="string" formControlName="amountBattery"
+                        #brigade_input_internal #input_elements maxlength="2" />
                     </mat-form-field>
                   </ng-template>
                 </ai-mat-column-table>
@@ -1794,31 +1126,20 @@
                 <ai-mat-footer>
                   <ai-mat-footer-cell matColumnDef="add1">
                     <td mat-footer-cell *matFooterCellDef>
-                      <button
-                        *ngIf="
+                      <button *ngIf="
                           !batteryTable.isInputRowVisibility;
                           else close_battery_one
-                        "
-                        (click)="
+                        " (click)="
                           $event.stopPropagation(); open(this.batteryTable)
-                        "
-                        mat-icon-button
-                      >
-                        <mat-icon fontSet="material-icons-outlined"
-                          >add</mat-icon
-                        >
+                        " mat-icon-button>
+                        <mat-icon fontSet="material-icons-outlined">add</mat-icon>
                       </button>
 
                       <ng-template #close_battery_one>
-                        <button
-                          (click)="
+                        <button (click)="
                             $event.stopPropagation(); close(this.batteryTable)
-                          "
-                          mat-icon-button
-                        >
-                          <mat-icon fontSet="material-icons-outlined"
-                            >clear</mat-icon
-                          >
+                          " mat-icon-button>
+                          <mat-icon fontSet="material-icons-outlined">clear</mat-icon>
                         </button>
                       </ng-template>
                     </td>
@@ -1829,35 +1150,21 @@
                   <td mat-cell *matCellDef="let row" style="padding-right: 0">
                     <div style="text-align: center">
                       <div style="display: inline-flex">
-                        <button
-                          mat-icon-button
-                          matTooltip="Eliminar"
-                          matTooltipPosition="above"
-                          (click)="
+                        <button mat-icon-button matTooltip="Eliminar" matTooltipPosition="above" (click)="
                             this.removeData(
                               this.batteryTable,
                               row.id,
                               'battery'
                             )
-                          "
-                        >
-                          <mat-icon fontSet="material-icons-outlined"
-                            >delete</mat-icon
-                          >
+                          ">
+                          <mat-icon fontSet="material-icons-outlined">delete</mat-icon>
                         </button>
                       </div>
                     </div>
                   </td>
 
-                  <td
-                    mat-footer-cell
-                    tabindex="1"
-                    class="field-input brigade-input"
-                    *matFooterCellDef
-                  >
-                    <ng-container
-                      *ngIf="this.batteryTable?.isInputRowVisibility"
-                    >
+                  <td mat-footer-cell tabindex="1" class="field-input brigade-input" *matFooterCellDef>
+                    <ng-container *ngIf="this.batteryTable?.isInputRowVisibility">
                       <ng-container *ngTemplateOutlet="create_battery">
                       </ng-container>
                     </ng-container>
@@ -1866,16 +1173,10 @@
                   <ng-template #create_battery>
                     <div style="text-align: center">
                       <div style="display: inline-flex">
-                        <button
-                          mat-icon-button
-                          matTooltip="Aceptar"
-                          matTooltipPosition="above"
+                        <button mat-icon-button matTooltip="Aceptar" matTooltipPosition="above"
                           [disabled]="!this.batteryDataFormGroup.valid"
-                          (click)="addElementToBattery(this.batteryTable)"
-                        >
-                          <mat-icon fontSet="material-icons-outlined"
-                            >check</mat-icon
-                          >
+                          (click)="addElementToBattery(this.batteryTable)">
+                          <mat-icon fontSet="material-icons-outlined">check</mat-icon>
                         </button>
                       </div>
                     </div>
@@ -1887,11 +1188,7 @@
                 <ai-mat-error-data-table>
                   Existen problemas al cargar los datos.
                   <br />
-                  <button
-                    mat-raised-button
-                    color="warn"
-                    (click)="batteryTable.reloadData()"
-                  >
+                  <button mat-raised-button color="warn" (click)="batteryTable.reloadData()">
                     Recargar
                   </button>
                 </ai-mat-error-data-table>
@@ -1908,34 +1205,16 @@
   <button mat-raised-button type="button" class="btn-width" (click)="cancel()">
     Cancelar
   </button>
-  <button
-    (click)="back()"
-    [disabled]="this.currentStep < 1"
-    class="left-space btn-width"
-    mat-raised-button
-    type="submit"
-    color="primary"
-  >
+  <button (click)="back()" [disabled]="this.currentStep < 1" class="left-space btn-width" mat-raised-button
+    type="submit" color="primary">
     Anterior
   </button>
-  <button
-    (click)="next()"
-    class="left-space btn-width"
-    mat-raised-button
-    type="submit"
-    color="primary"
-    [disabled]="disableStep()"
-  >
+  <button (click)="next()" class="left-space btn-width" mat-raised-button type="submit" color="primary"
+    [disabled]="disableStep()">
     Siguiente
   </button>
-  <button
-    (click)="accept()"
-    class="left-space btn-width"
-    mat-raised-button
-    type="submit"
-    color="primary"
-    [disabled]="!formPresenter.valid"
-  >
+  <button (click)="accept()" class="left-space btn-width" mat-raised-button type="submit" color="primary"
+    [disabled]="!formPresenter.valid">
     Aceptar
   </button>
 </div>

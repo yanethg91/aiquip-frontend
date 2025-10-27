@@ -71,6 +71,7 @@ export class DepreciationComponent implements OnInit {
 
   previousAccumulatedDepreciation: number = 0;
   currentDepreciationId: string = '';
+  previousRateToDepreciate: number = 0;
 
   constructor(
     private service: InvEqService,
@@ -82,6 +83,7 @@ export class DepreciationComponent implements OnInit {
     console.log('Depreciación: ', data.obj.depreciation);
     if (data.obj.depreciation && data.obj.depreciation.length > 0) {
       this.currentDepreciationId = data.obj.depreciation[0].id;
+      this.previousRateToDepreciate = data.obj.depreciation[0].rateDepreciation;
       this.previousAccumulatedDepreciation =
         data.obj.depreciation[0].accumulatedDepreciation;
 
@@ -155,7 +157,18 @@ export class DepreciationComponent implements OnInit {
 
   updateAccumulatedDepreciation() {
     //const rateToDepreciate: number = Number(this.rateToDepreciate) / 12 / 100;
-    const rateToDepreciate: number = Number(this.rateToDepreciate);
+    let rateToDepreciate: number = 0;
+    if (this.previousRateToDepreciate !== 0) {
+      if (Number(this.rateToDepreciate) !== this.previousRateToDepreciate) {
+        rateToDepreciate = Number(this.rateToDepreciate) / 12 / 100;
+      } else {
+        rateToDepreciate = this.previousRateToDepreciate / 12 / 100;
+      }
+    } else {
+      rateToDepreciate = Number(this.rateToDepreciate) / 12 / 100;
+    }
+
+    //const rateToDepreciate: number = Number(this.rateToDepreciate);
     const bookValue: number = Number(this.bookValue);
     if (!isNaN(rateToDepreciate) && !isNaN(bookValue)) {
       const previousDepreciation: number = this.previousAccumulatedDepreciation;
