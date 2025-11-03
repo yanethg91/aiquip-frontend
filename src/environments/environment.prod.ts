@@ -6,5 +6,5 @@ export const environment = {
   uom: 'https://aiumo-dev.aicros.cu/backend/graphql',
   geolocation: 'https://aigeo-dev.aicros.cu/backend/graphql',
   structure: 'https://aigeo-dev.aicros.cu/backend/graphql',
-  MINIO_API: 'https://aistorage.netcons.com.cu',
+  MINIO_API: 'https://aistorage.aicros.com.cu',
 };
