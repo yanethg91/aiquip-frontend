@@ -5,6 +5,6 @@ export const environment = {
   SECRET_KEY_LS: 'secret',
   uom: 'https://aiumo-dev.aicros.cu/backend',
   geolocation: 'https://aigeo-dev.aicros.cu/backend',
-  structure: 'https://aigeo-dev.aicros.cu/backend,
+  structure: 'https://aigeo-dev.aicros.cu/backend',
   MINIO_API: 'https://aistorage.aicros.cu',
 };
