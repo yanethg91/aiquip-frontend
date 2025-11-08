@@ -1,3 +1,5 @@
+/* eslint-disable @typescript-eslint/no-unsafe-argument */
+/* eslint-disable @typescript-eslint/no-unsafe-member-access */
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { MatStepper } from '@angular/material/stepper';
 import { DataGridComponent } from '@shared/components/data-grid/component/data-grid.component';
@@ -112,16 +114,16 @@ export class CreateComponent
     };
 
     const documents: string[] = [];
-    if (this.formPresenter.uploadService.getFileSub().length > 0) {
+    const files = this.formPresenter.uploadService.getFileSub();
+    if (files.length > 0) {
       try {
         const data = await lastValueFrom(
           this.formPresenter.uploadService
-            .uploadMultipleFile(this.formPresenter.uploadService.getFileSub())
+            .uploadMultipleFile(files)
             .pipe(take(1)),
         );
 
         for (const datum of data) {
-          // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
           documents.push(datum.id);
         }
         console.log('Create con los documents: ', create);
