@@ -93,7 +93,7 @@ export class MenuItems {
             {
               displayName: 'Normas de Equipos',
               // route: 'exploitation/equipment_standards',
-              route: '',
+              route: 'exploitation/equipment_standards',
             },
             {
               displayName: 'Conceptos del Modelo 126254',
