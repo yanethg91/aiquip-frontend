@@ -147,6 +147,13 @@ const routes: Routes = [
                 '../components/exploitation/type-fuel/fuel-type.module'
               ).then((m) => m.FuelTypeModule),
           },
+          {
+            path: 'equipment_standards',
+            loadChildren: () => 
+              import(
+                '../components/exploitation/equipment-standard/equipment-standard.module'
+              ).then((m) => m.EquipmentStandardModule),
+          }
         ],
       },
 
