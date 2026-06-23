@@ -8,7 +8,7 @@
   <button
     class="btn-width"
     mat-raised-button
-    
+
     (click)="$event.stopPropagation(); print()"
   >
     Imprimir
@@ -193,9 +193,7 @@
                 matTooltip="Planilla"
                 matTooltipPosition="above"
               >
-                <mat-icon fontSet="material-icons-outlined"
-                  >assignment</mat-icon
-                >
+                <mat-icon fontSet="material-icons-outlined">assignment</mat-icon>
               </button>
               <button
                 (click)="$event.stopPropagation(); depreciation(row)"
@@ -213,6 +211,17 @@
               >
                 <mat-icon fontSet="material-icons-outlined"
                   >subtitles_off</mat-icon
+                >
+              </button>
+
+              <button
+                (click)="$event.stopPropagation(); exploitationList(row)"
+                mat-icon-button
+                matTooltip="Explotación de Equipos"
+                matTooltipPosition="above"
+              >
+                <mat-icon fontSet="material-icons-outlined"
+                >reorder</mat-icon
                 >
               </button>
             </div>

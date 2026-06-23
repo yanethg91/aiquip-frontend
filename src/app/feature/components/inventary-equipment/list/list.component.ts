@@ -22,6 +22,7 @@ import pdfMake from 'pdfmake/build/pdfmake';
 import pdfFonts from 'pdfmake/build/vfs_fonts';
 import { TDocumentDefinitions } from 'pdfmake/interfaces';
 import { UserDataService } from '@shared/services/user-data.service';
+import { Router } from '@angular/router';
 pdfMake.vfs = pdfFonts.pdfMake.vfs;
 
 @Component({
@@ -44,6 +45,7 @@ export class ListComponent implements OnInit, OnDestroy {
     private snackBarService: SnackBarService,
     private userDataService: UserDataService,
     public dialog: MatDialog,
+    private router: Router,
   ) {
     this.userDataService.loadUserData();
   }
@@ -177,6 +179,37 @@ export class ListComponent implements OnInit, OnDestroy {
         console.log('Recargar datos de la tabla...');
         this.tabla.reloadData();
       });
+  }
+
+  exploitationList(row: any) {
+    this.service.findOneById(row.id).subscribe((result) => {
+      console.log('Equipo: ', result);
+      if (result) {
+        if (result.classifier.c32) {
+          // Redirigir al componente C32Component
+          this.router.navigate(['/registry_c32'], {
+            queryParams: {
+              id: row.id,
+              name: result.classifier.equipmentType.name,
+            },
+          });
+        } else {
+          // Redirigir al componente Roadmap
+          this.router.navigate(['/roadmap'], {
+            queryParams: {
+              id: row.id,
+              name: result.classifier.equipmentType.name,
+            },
+          });
+        }
+      } else {
+        this.snackBarService.openSnackBar(
+          'Ocurrió un error al recuperar la información del equipo seleccionado.',
+          'error',
+          { duration: 5000 },
+        );
+      }
+    });
   }
 
   isRowBlocked(row: IInventaryEquipment): boolean {
