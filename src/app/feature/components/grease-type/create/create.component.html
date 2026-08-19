@@ -1,0 +1,18 @@
+<h2 mat-dialog-title>{{ title }}</h2>
+<mat-dialog-content>
+  <form [formGroup]="form" fxLayout="column" fxLayoutGap="16px">
+    <mat-form-field appearance="outline">
+      <mat-label>Nombre</mat-label>
+      <input matInput formControlName="name" placeholder="Ej: Aceite Hidraulico SAE 46" />
+      <mat-error *ngIf="form.get('name')?.hasError('required')">El nombre es requerido</mat-error>
+    </mat-form-field>
+    <mat-form-field appearance="outline">
+      <mat-label>Descripcion</mat-label>
+      <input matInput formControlName="description" placeholder="Descripcion opcional" />
+    </mat-form-field>
+  </form>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+  <button mat-raised-button color="warn" (click)="cancel()">Cancelar</button>
+  <button mat-raised-button color="primary" (click)="accept()" [disabled]="form.invalid">{{ isEdit ? 'Actualizar' : 'Crear' }}</button>
+</mat-dialog-actions>
