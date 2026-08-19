@@ -23,12 +23,16 @@ import { ConnectionErrorInterceptor } from '@core/interceptor/connection-error.i
     CoreModule,
     MatFormFieldModule,
     GraphQLModule,
+
   ],
-  providers: [SnackBarService, {
-    provide: HTTP_INTERCEPTORS,
-    useClass: ConnectionErrorInterceptor,
-    multi: true
-  }],
+  providers: [
+    SnackBarService,
+    {
+      provide: HTTP_INTERCEPTORS,
+      useClass: ConnectionErrorInterceptor,
+      multi: true,
+    },
+  ],
   bootstrap: [AppComponent],
 })
 export class AppModule {}

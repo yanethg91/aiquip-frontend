@@ -99,6 +99,15 @@ export class MenuItems {
               displayName: 'Conceptos del Modelo 126254',
               route: 'exploitation/model_126254',
             },
+            // {
+            //   displayName: 'Índice Consumo de Aceites',
+            //   route: 'exploitation/oil-consumption',
+            // },
+            {
+              displayName: 'Índice Consumo',
+              route: 'exploitation/consumption-index',
+            },
+
           ],
         },
         {
@@ -114,6 +123,42 @@ export class MenuItems {
               iconName: '',
               route: 'nomenclators/workflow-status-transition',
             },
+          ],
+        },
+        {
+          displayName: 'Tarifa Horaria',
+          children: [
+            {
+              displayName: 'Coeficientes',
+              iconName: '',
+              route: '/coefficients',
+            },
+            {
+              displayName: 'Tipos de Aceite',
+              iconName: '',
+              route: '/oil-types',
+            },
+            {
+              displayName: 'Tipos de Grasa',
+              iconName: '',
+              route: '/grease-types',
+            },
+            {
+              displayName: 'Grasa',
+              iconName: '',
+              route: '/greases',
+            },
+            {
+              displayName: 'Aceites',
+              iconName: '',
+              route: '/oils',
+            },
+            {
+              displayName: 'Combustibles',
+              iconName: '',
+              route: '/fuels',
+            },
+
           ],
         },
       ],

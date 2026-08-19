@@ -149,11 +149,18 @@ const routes: Routes = [
           },
           {
             path: 'equipment_standards',
-            loadChildren: () => 
+            loadChildren: () =>
               import(
                 '../components/exploitation/equipment-standard/equipment-standard.module'
               ).then((m) => m.EquipmentStandardModule),
-          }
+          },
+          {
+            path: 'consumption-index',
+            loadChildren: () =>
+              import(
+                'src/app/feature/components/exploitation/consumption-index/consumption-index.module'
+              ).then((m) => m.ConsumptionIndexModule),
+          },
         ],
       },
 
@@ -316,6 +323,44 @@ const routes: Routes = [
               ).then((m) => m.ListTechnicalModule),
           },
         ],
+      },
+      {
+        path: 'coefficients',
+        loadChildren: () =>
+          import('@feature/components/coefficient/coefficient.module').then(
+            (m) => m.CoefficientModule,
+          ),
+      },
+      {
+        path: 'oil-types',
+        loadChildren: () =>
+          import('@feature/components/oil-type/oil-type.module').then(
+            (m) => m.OilTypeModule,
+          ),
+      },
+      {
+        path: 'grease-types',
+        loadChildren: () =>
+          import('@feature/components/grease-type/grease-type.module').then(
+            (m) => m.GreaseTypeModule,
+          ),
+      },
+      {
+        path: 'greases',
+        loadChildren: () =>
+          import('../components/grease/grease.module').then(
+            (m) => m.GreaseModule,
+          ),
+      },
+      {
+        path: 'oils',
+        loadChildren: () =>
+          import('../components/oil/oil.module').then((m) => m.OilModule),
+      },
+      {
+        path: 'fuels',
+        loadChildren: () =>
+          import('../components/fuel/fuel.module').then((m) => m.FuelModule),
       },
     ],
   },
