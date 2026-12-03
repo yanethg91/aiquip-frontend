@@ -1,0 +1,105 @@
+<ai-title>Insumos</ai-title>
+
+<div class="buttons-row">
+  <button class="btn-width" mat-raised-button color="primary" (click)="add()">
+    Adicionar
+  </button>
+  <button
+    class="left-space btn-width"
+    mat-raised-button
+    color="primary"
+    [disabled]="!hasDataSelected"
+    (click)="$event.stopPropagation(); deleteMany()"
+  >
+    Eliminar
+  </button>
+</div>
+
+<mat-card>
+  <mat-card-content>
+    <ai-mat-data-table
+      [selectAvailable]="true"
+      #tabla
+      [serviceData]="service"
+      [verticalLine]="true"
+    >
+      <ai-mat-select-footer-cell matColumnDef="select">
+        <td mat-footer-cell *matFooterCellDef></td>
+      </ai-mat-select-footer-cell>
+
+      <ai-mat-column-table
+        title="Descripcion"
+        matColumnDef="description"
+        type="string"
+        [sort]="true"
+        minWidth="250px"
+        defaultFilter="STARTS_WITH"
+      >
+        <td mat-cell *matCellDef="let row" class="text-left">
+          {{ row.description }}
+        </td>
+      </ai-mat-column-table>
+
+      <ai-mat-column-table
+        title="Clasificacion"
+        matColumnDef="classification"
+        type="string"
+        [sort]="true"
+        minWidth="180px"
+      >
+        <td mat-cell *matCellDef="let row" class="text-left">
+          {{ getClassificationLabel(row.classification) }}
+        </td>
+      </ai-mat-column-table>
+
+      <ai-mat-column-table
+        title="Precio Actual"
+        matColumnDef="currentPrice"
+        type="number"
+        [sort]="true"
+        minWidth="150px"
+      >
+        <td mat-cell *matCellDef="let row" class="text-left">
+          {{ row.currentPrice ?? 'Sin precio' }}
+        </td>
+      </ai-mat-column-table>
+
+      <ai-mat-option-table title="Opciones" matColumnDef="opcion">
+        <td mat-cell *matCellDef="let row" style="padding-right: 0">
+          <!-- Se simplifica el centrado y se agrega 'gap' para separar los botones -->
+          <div style="display: flex; justify-content: center; gap: 8px;">
+
+            <button
+              mat-icon-button
+              (click)="$event.stopPropagation(); viewPrices(row)"
+              matTooltip="Historial de precios"
+              matTooltipPosition="above"
+            >
+              <mat-icon fontSet="material-icons-outlined">attach_money</mat-icon>
+            </button>
+
+            <button
+              mat-icon-button
+              (click)="$event.stopPropagation(); edit(row)"
+              matTooltip="Editar"
+              matTooltipPosition="above"
+            >
+              <mat-icon fontSet="material-icons-outlined">edit</mat-icon>
+            </button>
+
+          </div>
+        </td>
+      </ai-mat-option-table>
+
+      <ai-mat-paginator-data-table></ai-mat-paginator-data-table>
+
+      <ai-mat-error-data-table>
+        Existen problemas al cargar los datos.
+        <br />
+        <button mat-raised-button color="warn" (click)="tabla.reloadData()">
+          Recargar
+        </button>
+      </ai-mat-error-data-table>
+    </ai-mat-data-table>
+  </mat-card-content>
+</mat-card>

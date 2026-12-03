@@ -161,6 +161,60 @@ const routes: Routes = [
                 'src/app/feature/components/exploitation/consumption-index/consumption-index.module'
               ).then((m) => m.ConsumptionIndexModule),
           },
+          {
+            path: 'tarifa-horaria',
+            children: [
+              {
+                path: 'salary-scale',
+                loadChildren: () =>
+                  import(
+                    '../components/exploitation/tarifa-horaria/salary-scale/salary-scale.module'
+                  ).then((m) => m.SalaryScaleModule),
+              },
+              {
+                path: 'salary-group',
+                loadChildren: () =>
+                  import(
+                    '../components/exploitation/tarifa-horaria/salary-group/salary-group.module'
+                  ).then((m) => m.SalaryGroupModule),
+              },
+              {
+                path: 'insurance-rate',
+                loadChildren: () =>
+                  import(
+                    '../components/exploitation/tarifa-horaria/insurance-rate/insurance-rate.module'
+                  ).then((m) => m.InsuranceRateModule),
+              },
+              {
+                path: 'tax-type',
+                loadChildren: () =>
+                  import(
+                    '../components/exploitation/tarifa-horaria/tax-type/tax-type.module'
+                  ).then((m) => m.TaxTypeModule),
+              },
+              {
+                path: 'repair-coeff',
+                loadChildren: () =>
+                  import(
+                    '../components/exploitation/tarifa-horaria/repair-coeff/repair-coeff.module'
+                  ).then((m) => m.RepairCoeffModule),
+              },
+              {
+                path: 'price-parameter',
+                loadChildren: () =>
+                  import(
+                    '../components/exploitation/tarifa-horaria/price-parameter/price-parameter.module'
+                  ).then((m) => m.PriceParameterModule),
+              },
+              {
+                path: 'equipment-hourly-cost-profile',
+                loadChildren: () =>
+                  import(
+                    '../components/exploitation/tarifa-horaria/equipment-hourly-cost-profile/equipment-hourly-cost-profile.module'
+                  ).then((m) => m.EquipmentHourlyCostProfileModule),
+              },
+            ],
+          },
         ],
       },
 
@@ -361,6 +415,13 @@ const routes: Routes = [
         path: 'fuels',
         loadChildren: () =>
           import('../components/fuel/fuel.module').then((m) => m.FuelModule),
+      },
+      {
+        path: 'insumos',
+        loadChildren: () =>
+          import('../components/insumo/insumo.module').then(
+            (m) => m.InsumoModule,
+          ),
       },
     ],
   },

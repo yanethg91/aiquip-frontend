@@ -1,0 +1,136 @@
+.dialog-content {
+  width: 100%;
+  max-width: 520px;
+  max-height: 70vh;
+  overflow-y: auto;
+  padding-top: 8px;
+}
+
+.table-container {
+  margin-bottom: 16px;
+}
+
+.table-wrapper {
+  overflow-x: auto;
+}
+
+.price-table {
+  width: 100%;
+  min-width: 400px;
+}
+
+.price-table th {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #555;
+  white-space: nowrap;
+}
+
+.price-table td {
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+
+.current-chip {
+  font-size: 0.75rem;
+  height: 24px;
+}
+
+.expired-text {
+  font-size: 0.8rem;
+  color: #999;
+  font-style: italic;
+}
+
+.delete-icon {
+  color: #f44336;
+}
+
+.empty-msg {
+  padding: 24px;
+  text-align: center;
+  color: #999;
+  font-style: italic;
+}
+
+.loading-container {
+  display: flex;
+  justify-content: center;
+  padding: 32px 0;
+}
+
+.add-price-section {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid #e0e0e0;
+}
+
+.section-title {
+  font-size: 0.9rem;
+  font-weight: 500;
+  margin-bottom: 12px;
+  color: #333;
+}
+
+.price-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+}
+
+.form-row {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.field-price {
+  flex: 1;
+  min-width: 140px;
+}
+
+.field-date {
+  flex: 1;
+  min-width: 140px;
+}
+
+.btn-add {
+  min-width: 120px;
+  align-self: flex-start;
+}
+
+.btn-width {
+  min-width: 100px;
+}
+
+/* Responsive para móviles */
+@media (max-width: 480px) {
+  .dialog-content {
+    max-width: 95vw;
+    padding: 8px;
+  }
+
+  .price-form {
+    gap: 12px;
+  }
+
+  .form-row {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .field-price,
+  .field-date {
+    width: 100%;
+    min-width: unset;
+  }
+
+  .btn-add {
+    width: 100%;
+  }
+
+  .displayed-columns {
+    font-size: 0.75rem;
+  }
+}

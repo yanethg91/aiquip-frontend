@@ -129,6 +129,41 @@ export class MenuItems {
           displayName: 'Tarifa Horaria',
           children: [
             {
+              displayName: 'Escalas Salariales',
+              iconName: '',
+              route: 'exploitation/tarifa-horaria/salary-scale',
+            },
+            {
+              displayName: 'Grupos Salariales',
+              iconName: '',
+              route: 'exploitation/tarifa-horaria/salary-group',
+            },
+            {
+              displayName: 'Tasas de Seguro',
+              iconName: '',
+              route: 'exploitation/tarifa-horaria/insurance-rate',
+            },
+            {
+              displayName: 'Tipos de Impuesto',
+              iconName: '',
+              route: 'exploitation/tarifa-horaria/tax-type',
+            },
+            {
+              displayName: 'Coeficientes de Mantenimiento',
+              iconName: '',
+              route: 'exploitation/tarifa-horaria/repair-coeff',
+            },
+            {
+              displayName: 'Parámetros de Precio',
+              iconName: '',
+              route: 'exploitation/tarifa-horaria/price-parameter',
+            },
+            {
+              displayName: 'Perfil Tarifa Horaria por Equipo',
+              iconName: '',
+              route: 'exploitation/tarifa-horaria/equipment-hourly-cost-profile',
+            },
+            {
               displayName: 'Coeficientes',
               iconName: '',
               route: '/coefficients',
@@ -157,6 +192,11 @@ export class MenuItems {
               displayName: 'Combustibles',
               iconName: '',
               route: '/fuels',
+            },
+            {
+              displayName: 'Insumos',
+              iconName: '',
+              route: '/insumos',
             },
 
           ],
