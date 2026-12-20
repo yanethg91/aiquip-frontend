@@ -1,21 +1,17 @@
-import { Component } from '@angular/core';
-// import { PermissionsService } from '../../../../_helpers/security/permissions.service';
-// import { LocalstorageService } from '../../../../_helpers/services/localstorage.service';
-// import { SecurityService } from '../../../../_helpers/security/security.service';
-// import { CookieService } from 'ngx-cookie-service';
-
-// import { HeaderService } from '../header.service';
+import { Component, OnInit } from '@angular/core';
+import { Router } from '@angular/router';
+import { AuthService } from '../../../core/services/auth.service';
 
 @Component({
   selector: 'ai-profile',
   templateUrl: './profile.component.html',
   styleUrls: ['./profile.component.scss'],
 })
-export class ProfileComponent {
+export class ProfileComponent implements OnInit {
   accessCount = 0;
-  userFullName = 'Luis Angel Llull Cespedes';
+  userFullName = 'Usuario aiQuip';
   dynamicUrl?: string;
-  username = 'allull';
+  username = 'usuario';
   menu = [
     {
       title: 'Ver perfil',
@@ -37,45 +33,34 @@ export class ProfileComponent {
     },
   ];
 
-  constructor() {} // private cookie: CookieService // private headerService: HeaderService, // private securityService: SecurityService, // private localstorageService: LocalstorageService, // private permissionsService: PermissionsService,
+  constructor(
+    private readonly authService: AuthService,
+    private readonly router: Router,
+  ) {}
 
-  onInit(): void {
-    // const userInfo = await this.permissionsService.getUserInfo();
-    // this.userFullName = userInfo.fullName;
-    // this.username = userInfo.username;
-    // this.accessCount = this.localstorageService.getKey('accessCount') ?? 0;
-    //this.accessCount = JSON.parse(this.cookie.get('accessCount')) ?? 0
-    // this.getApiData();
+  ngOnInit(): void {
+    const user = this.authService.getUser();
+    if (user) {
+      this.userFullName = user.fullName ?? user.username;
+      this.username = user.username;
+    }
   }
 
   /**
    * Execute the menu action
    *
-   * @param key 'profile' | 'security' | 'privacity' | 'settings' | 'logout'
+   * @param key 'profile' | 'security' | 'logout'
    */
-  // menuAction(
-  //   key: 'profile' | 'security' | 'privacity' | 'settings' | 'logout'
-  // ) {
-  //   switch (key) {
-  //     case 'profile':
-  //       this.securityService.goToProfile();
-  //       break;
-  //     case 'security':
-  //       this.securityService.goToChangePassword();
-  //       break;
-  //     case 'logout':
-  //       // this.permissionsService.logout()
-  //       this.securityService.logout(this.dynamicUrl);
-  //       break;
-  //   }
-  // }
-
-  /**
-   * Getting dinamic url
-   */
-  // getApiData() {
-  //   this.headerService.getApiData().subscribe((values) => {
-  //     this.dynamicUrl = values.items[0].dirApi;
-  //   });
-  // }
+  menuAction(key: string): void {
+    switch (key) {
+      case 'profile':
+      case 'security':
+        this.router.navigate(['/dashboard']);
+        break;
+      case 'logout':
+        this.authService.logout();
+        this.router.navigate(['/login']);
+        break;
+    }
+  }
 }

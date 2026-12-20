@@ -187,7 +187,7 @@ export class ListComponent implements OnInit, OnDestroy {
       if (result) {
         if (result.classifier.c32) {
           // Redirigir al componente C32Component
-          this.router.navigate(['/registry_c32'], {
+          this.router.navigate(['/exp/work-order-c32a/list'], {
             queryParams: {
               id: row.id,
               name: result.classifier.equipmentType.name,
@@ -195,7 +195,7 @@ export class ListComponent implements OnInit, OnDestroy {
           });
         } else {
           // Redirigir al componente Roadmap
-          this.router.navigate(['/roadmap'], {
+          this.router.navigate(['/exp/production-c33/list'], {
             queryParams: {
               id: row.id,
               name: result.classifier.equipmentType.name,

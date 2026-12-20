@@ -27,7 +27,7 @@
 
   <div class="list-menu">
     <!--    <a *ngFor="let item of menu" class="flexy" (click)=menuAction(item.key)>-->
-    <a *ngFor="let item of menu" class="flexy">
+    <a *ngFor="let item of menu" class="flexy" (click)="menuAction(item.key)">
       <!--      <mat-icon pack="{{item.pack}}">{{item.icon}}</mat-icon>-->
       <mat-icon>{{item.icon}}</mat-icon>
       {{item.title}}

@@ -1,6 +1,7 @@
 /* eslint-disable max-len */
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Injectable } from '@angular/core';
+import { AuthService } from '@core/services/auth.service';
 import {
   ISecurityUserData,
   IRawJsonData,
@@ -13,7 +14,10 @@ import { map, take, catchError, of, Observable } from 'rxjs';
 export class UserDataService {
   private _userData!: ISecurityUserData;
 
-  constructor(private httpClient: HttpClient) {}
+  constructor(
+    private httpClient: HttpClient,
+    private readonly authService: AuthService,
+  ) {}
 
   /**
    * Getter público que expone los datos del usuario cargados desde el JSON estático.
@@ -27,6 +31,27 @@ export class UserDataService {
    * y los guarda en la propiedad privada `_userData`.
    */
   loadUserData(): void {
+    // RF-INF-16: si hay sesión activa (login JWT), usar el usuario autenticado;
+    // en caso contrario se mantiene el usuario de prueba del JSON estático.
+    const session = this.authService.getUser();
+    if (session) {
+      this._userData = {
+        id: session.id,
+        fullName: session.fullName ?? session.username,
+        email: session.email ?? '',
+        firstName: session.fullName?.split(' ')[0] ?? session.username,
+        lastName: session.fullName?.split(' ').slice(1).join(' ') ?? '',
+        password: '',
+        active: true,
+        userType: 'Usuario',
+        legalPersonDetails: {
+          id: session.legalPersonId ?? '',
+          name: '',
+        },
+        roles: [{ name: session.role ?? 'OPERADOR' }],
+      };
+      return;
+    }
     this.loadStaticJson()
       .pipe(
         map((raw) => this.transform(raw)),

@@ -159,6 +159,56 @@ export class MenuItems {
               route: 'exploitation/tarifa-horaria/price-parameter',
             },
             {
+              displayName: 'Regla de Costo de Capital',
+              iconName: '',
+              route: 'exploitation/tarifa-horaria/capital-cost-rule/list',
+            },
+            {
+              displayName: 'Regla de Depreciación',
+              iconName: '',
+              route: 'exploitation/tarifa-horaria/depreciation-rule/list',
+            },
+            {
+              displayName: 'Regla de Combustible',
+              iconName: '',
+              route: 'exploitation/tarifa-horaria/fuel-cost-rule/list',
+            },
+            {
+              displayName: 'Regla de Aceite',
+              iconName: '',
+              route: 'exploitation/tarifa-horaria/oil-cost-rule/list',
+            },
+            {
+              displayName: 'Regla de Grasa',
+              iconName: '',
+              route: 'exploitation/tarifa-horaria/grease-cost-rule/list',
+            },
+            {
+              displayName: 'Regla de Mano de Obra',
+              iconName: '',
+              route: 'exploitation/tarifa-horaria/labor-cost-rule/list',
+            },
+            {
+              displayName: 'Regla de Carga Social',
+              iconName: '',
+              route: 'exploitation/tarifa-horaria/social-charge-rule/list',
+            },
+            {
+              displayName: 'Regla de Reparación',
+              iconName: '',
+              route: 'exploitation/tarifa-horaria/repair-rule/list',
+            },
+            {
+              displayName: 'Regla de Impuestos',
+              iconName: '',
+              route: 'exploitation/tarifa-horaria/tax-rule/list',
+            },
+            {
+              displayName: 'Regla de Utilidad',
+              iconName: '',
+              route: 'exploitation/tarifa-horaria/profit-rule/list',
+            },
+            {
               displayName: 'Perfil Tarifa Horaria por Equipo',
               iconName: '',
               route: 'exploitation/tarifa-horaria/equipment-hourly-cost-profile',

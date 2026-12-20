@@ -256,6 +256,76 @@ const routes: Routes = [
                   ).then((m) => m.PriceParameterModule),
               },
               {
+                path: 'capital-cost-rule/list',
+                loadChildren: () =>
+                  import(
+                    '../components/exploitation/tarifa-horaria/capital-cost-rule/list/list.module'
+                  ).then((m) => m.ListModule),
+              },
+              {
+                path: 'depreciation-rule/list',
+                loadChildren: () =>
+                  import(
+                    '../components/exploitation/tarifa-horaria/depreciation-rule/list/list.module'
+                  ).then((m) => m.ListModule),
+              },
+              {
+                path: 'fuel-cost-rule/list',
+                loadChildren: () =>
+                  import(
+                    '../components/exploitation/tarifa-horaria/fuel-cost-rule/list/list.module'
+                  ).then((m) => m.ListModule),
+              },
+              {
+                path: 'grease-cost-rule/list',
+                loadChildren: () =>
+                  import(
+                    '../components/exploitation/tarifa-horaria/grease-cost-rule/list/list.module'
+                  ).then((m) => m.ListModule),
+              },
+              {
+                path: 'labor-cost-rule/list',
+                loadChildren: () =>
+                  import(
+                    '../components/exploitation/tarifa-horaria/labor-cost-rule/list/list.module'
+                  ).then((m) => m.ListModule),
+              },
+              {
+                path: 'oil-cost-rule/list',
+                loadChildren: () =>
+                  import(
+                    '../components/exploitation/tarifa-horaria/oil-cost-rule/list/list.module'
+                  ).then((m) => m.ListModule),
+              },
+              {
+                path: 'profit-rule/list',
+                loadChildren: () =>
+                  import(
+                    '../components/exploitation/tarifa-horaria/profit-rule/list/list.module'
+                  ).then((m) => m.ListModule),
+              },
+              {
+                path: 'repair-rule/list',
+                loadChildren: () =>
+                  import(
+                    '../components/exploitation/tarifa-horaria/repair-rule/list/list.module'
+                  ).then((m) => m.ListModule),
+              },
+              {
+                path: 'social-charge-rule/list',
+                loadChildren: () =>
+                  import(
+                    '../components/exploitation/tarifa-horaria/social-charge-rule/list/list.module'
+                  ).then((m) => m.ListModule),
+              },
+              {
+                path: 'tax-rule/list',
+                loadChildren: () =>
+                  import(
+                    '../components/exploitation/tarifa-horaria/tax-rule/list/list.module'
+                  ).then((m) => m.ListModule),
+              },
+              {
                 path: 'equipment-hourly-cost-profile',
                 loadChildren: () =>
                   import(

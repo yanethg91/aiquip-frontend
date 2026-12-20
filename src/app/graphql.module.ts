@@ -3,7 +3,17 @@ import { InMemoryCache } from '@apollo/client/core';
 import { APOLLO_NAMED_OPTIONS, ApolloModule } from 'apollo-angular';
 import { HttpLink } from 'apollo-angular/http';
 import createUploadLink from 'apollo-upload-client/createUploadLink.mjs';
+import { setContext } from '@apollo/client/link/context';
 import { environment } from '../environments/environment';
+
+/**
+ * AuthLink (RF-INF-16): adjunta el token JWT de la sesión activa a cada
+ * operación GraphQL dirigida al backend aiQuip.
+ */
+const authLink = setContext(() => {
+  const token = typeof localStorage !== 'undefined' ? localStorage.getItem('aiquip_token') : null;
+  return token ? { headers: { Authorization: `Bearer ${token}` } } : {};
+});
 
 const defaultValues = {
   defaultOptions: {
@@ -30,7 +40,7 @@ export function createApollo(httpLink: HttpLink) {
         },
       },
       cache: new InMemoryCache(),
-      link: httpLink.create({ uri: environment.url }),
+      link: authLink.concat(httpLink.create({ uri: environment.url })),
     },
     uom: {
       defaultOptions: {
@@ -42,7 +52,7 @@ export function createApollo(httpLink: HttpLink) {
         },
       },
       cache: new InMemoryCache(),
-      link: httpLink.create({ uri: environment.uom }),
+      link: authLink.concat(httpLink.create({ uri: environment.uom })),
     },
     geolocation: {
       defaultOptions: {
@@ -54,7 +64,7 @@ export function createApollo(httpLink: HttpLink) {
         },
       },
       cache: new InMemoryCache(),
-      link: httpLink.create({ uri: environment.geolocation }),
+      link: authLink.concat(httpLink.create({ uri: environment.geolocation })),
     },
     structure: {
       defaultOptions: {
@@ -66,7 +76,7 @@ export function createApollo(httpLink: HttpLink) {
         },
       },
       cache: new InMemoryCache(),
-      link: httpLink.create({ uri: environment.structure }),
+      link: authLink.concat(httpLink.create({ uri: environment.structure })),
     },
     storage: {
       defaultOptions: {
@@ -77,7 +87,7 @@ export function createApollo(httpLink: HttpLink) {
           fetchPolicy: 'no-cache',
         },
       },
-      link: createUploadLink({ uri: environment.MINIO_API }),
+      link: authLink.concat(createUploadLink({ uri: environment.MINIO_API }) as any),
       cache: new InMemoryCache(),
     },
   };
