@@ -1,0 +1,50 @@
+<!-- @Autor: aiQuip -->
+<ai-title>{{ labelTitle }}</ai-title>
+
+<mat-card>
+  <mat-card-content>
+    <form [formGroup]="createForm">
+      <mat-form-field appearance="outline">
+        <mat-label>Sigla del Equipo</mat-label>
+        <input matInput formControlName="sigla" required />
+        <mat-error *ngIf="createForm.get('sigla')?.hasError('required')">
+          Campo requerido
+        </mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Año del Plan</mat-label>
+        <input matInput formControlName="planYear" required />
+        <mat-error *ngIf="createForm.get('planYear')?.hasError('required')">
+          Campo requerido
+        </mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Estado</mat-label>
+        <mat-select formControlName="status" required>
+          <mat-option value="DRAFT">Borrador</mat-option>
+          <mat-option value="APPROVED">Aprobado</mat-option>
+          <mat-option value="EXECUTED">Ejecutado</mat-option>
+        </mat-select>
+        <mat-error *ngIf="createForm.get('status')?.hasError('required')">
+          El estado es requerido.
+        </mat-error>
+      </mat-form-field>
+
+      <div class="dialog-actions">
+        <button mat-button mat-dialog-close color="warn" (click)="cancel()">
+          Cancelar
+        </button>
+        <button
+          mat-raised-button
+          color="primary"
+          [disabled]="!createForm.valid"
+          (click)="accept()"
+        >
+          {{ labelCreate }}
+        </button>
+      </div>
+    </form>
+  </mat-card-content>
+</mat-card>

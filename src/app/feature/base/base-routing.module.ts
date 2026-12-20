@@ -74,6 +74,55 @@ const routes: Routes = [
                 (m) => m.ClasEqModule,
               ),
           },
+          {
+            path: 'country',
+            loadChildren: () =>
+              import('../components/country/country.module').then(
+                (m) => m.CountryModule,
+              ),
+          },
+          {
+            path: 'province',
+            loadChildren: () =>
+              import('../components/province/province.module').then(
+                (m) => m.ProvinceModule,
+              ),
+          },
+          {
+            path: 'municipality',
+            loadChildren: () =>
+              import('../components/municipality/municipality.module').then(
+                (m) => m.MunicipalityModule,
+              ),
+          },
+          {
+            path: 'legal-person',
+            loadChildren: () =>
+              import(
+                '../components/legal-person/legal-person.module'
+              ).then((m) => m.LegalPersonModule),
+          },
+          {
+            path: 'legal-person-registry',
+            loadChildren: () =>
+              import(
+                '../components/legal-person-registry/legal-person-registry.module'
+              ).then((m) => m.LegalPersonRegistryModule),
+          },
+          {
+            path: 'structure',
+            loadChildren: () =>
+              import('../components/structure/structure.module').then(
+                (m) => m.StructureModule,
+              ),
+          },
+          {
+            path: 'operation',
+            loadChildren: () =>
+              import('../components/operation/operation.module').then(
+                (m) => m.OperationModule,
+              ),
+          },
         ],
       },
       {
@@ -422,6 +471,377 @@ const routes: Routes = [
           import('../components/insumo/insumo.module').then(
             (m) => m.InsumoModule,
           ),
+      },
+      {
+        path: 'mnt',
+        children: [
+          {
+            path: 'mtp1',
+            loadChildren: () =>
+              import('../components/mtp1/mtp1.module').then(
+                (m) => m.Mtp1Module,
+              ),
+          },
+          {
+            path: 'mtp4-2',
+            loadChildren: () =>
+              import('../components/mtp4-2/mtp4-2.module').then(
+                (m) => m.Mtp42Module,
+              ),
+          },
+          {
+            path: 'mtp5',
+            loadChildren: () =>
+              import('../components/mtp5/mtp5.module').then(
+                (m) => m.Mtp5Module,
+              ),
+          },
+          {
+            path: 'mtp6',
+            loadChildren: () =>
+              import('../components/mtp6/mtp6.module').then(
+                (m) => m.Mtp6Module,
+              ),
+          },
+          {
+            path: 'mtp10',
+            loadChildren: () =>
+              import('../components/mtp10/mtp10.module').then(
+                (m) => m.Mtp10Module,
+              ),
+          },
+          {
+            path: 'mtp11',
+            loadChildren: () =>
+              import('../components/mtp11/mtp11.module').then(
+                (m) => m.Mtp11Module,
+              ),
+          },
+          {
+            path: 'mtp12',
+            loadChildren: () =>
+              import('../components/mtp12/mtp12.module').then(
+                (m) => m.Mtp12Module,
+              ),
+          },
+          {
+            path: 'mtp13',
+            loadChildren: () =>
+              import('../components/mtp13/mtp13.module').then(
+                (m) => m.Mtp13Module,
+              ),
+          },
+        ],
+      },
+      {
+        path: 'rep',
+        children: [
+          {
+            path: 'mtp8',
+            loadChildren: () =>
+              import('../components/mtp8/mtp8.module').then(
+                (m) => m.Mtp8Module,
+              ),
+          },
+          {
+            path: 'mtp9',
+            loadChildren: () =>
+              import('../components/mtp9/mtp9.module').then(
+                (m) => m.Mtp9Module,
+              ),
+          },
+          {
+            path: 'nt1',
+            loadChildren: () =>
+              import('../components/nt1/nt1.module').then(
+                (m) => m.Nt1Module,
+              ),
+          },
+          {
+            path: 'nt2',
+            loadChildren: () =>
+              import('../components/nt2/nt2.module').then(
+                (m) => m.Nt2Module,
+              ),
+          },
+          {
+            path: 'nt3',
+            loadChildren: () =>
+              import('../components/nt3/nt3.module').then(
+                (m) => m.Nt3Module,
+              ),
+          },
+          {
+            path: 'nt4',
+            loadChildren: () =>
+              import('../components/nt4/nt4.module').then(
+                (m) => m.Nt4Module,
+              ),
+          },
+          {
+            path: 't4',
+            loadChildren: () =>
+              import('../components/t4/t4.module').then((m) => m.T4Module),
+          },
+        ],
+      },
+      {
+        path: 'bal',
+        children: [
+          {
+            path: 'model1',
+            loadChildren: () =>
+              import('../components/model1/model1.module').then(
+                (m) => m.Model1Module,
+              ),
+          },
+          {
+            path: 'model2',
+            loadChildren: () =>
+              import('../components/model2/model2.module').then(
+                (m) => m.Model2Module,
+              ),
+          },
+          {
+            path: 'c39',
+            loadChildren: () =>
+              import('../components/c39/c39.module').then(
+                (m) => m.BalanceC39Module,
+              ),
+          },
+          {
+            path: 'validation',
+            loadChildren: () =>
+              import('../components/validation/validation.module').then(
+                (m) => m.BalanceValidationModule,
+              ),
+          },
+        ],
+      },
+      {
+        path: 'inv',
+        children: [
+          {
+            path: 'inv-component',
+            loadChildren: () =>
+              import('../components/inv-component/inv-component.module').then(
+                (m) => m.InvComponentModule,
+              ),
+          },
+          {
+            path: 'inv-decommissioning-document',
+            loadChildren: () =>
+              import(
+                '../components/inv-decommissioning-document/inv-decommissioning-document.module'
+              ).then((m) => m.InvDecommissioningDocumentModule),
+          },
+          {
+            path: 'inv-decommissioning-request',
+            loadChildren: () =>
+              import(
+                '../components/inv-decommissioning-request/inv-decommissioning-request.module'
+              ).then((m) => m.InvDecommissioningRequestModule),
+          },
+          {
+            path: 'inv-decommissioning-transfer-request',
+            loadChildren: () =>
+              import(
+                '../components/inv-decommissioning-transfer-request/inv-decommissioning-transfer-request.module'
+              ).then((m) => m.InvDecommissioningTransferRequestModule),
+          },
+          {
+            path: 'inv-depreciation',
+            loadChildren: () =>
+              import('../components/inv-depreciation/inv-depreciation.module').then(
+                (m) => m.InvDepreciationModule,
+              ),
+          },
+          {
+            path: 'inv-equipment',
+            loadChildren: () =>
+              import('../components/inv-equipment/inv-equipment.module').then(
+                (m) => m.InvEquipmentModule,
+              ),
+          },
+          {
+            path: 'inv-operator-assignment',
+            loadChildren: () =>
+              import(
+                '../components/inv-operator-assignment/inv-operator-assignment.module'
+              ).then((m) => m.InvOperatorAssignmentModule),
+          },
+          {
+            path: 'inv-technical-sheet',
+            loadChildren: () =>
+              import(
+                '../components/inv-technical-sheet/inv-technical-sheet.module'
+              ).then((m) => m.InvTechnicalSheetModule),
+          },
+          {
+            path: 'inv-transfer',
+            loadChildren: () =>
+              import('../components/inv-transfer/inv-transfer.module').then(
+                (m) => m.InvTransferModule,
+              ),
+          },
+          {
+            path: 'inv-weekly-paralysis',
+            loadChildren: () =>
+              import(
+                '../components/inv-weekly-paralysis/inv-weekly-paralysis.module'
+              ).then((m) => m.InvWeeklyParalysisModule),
+          },
+        ],
+      },
+      {
+        path: 'exp',
+        children: [
+          {
+            path: 'analysis-c35',
+            loadChildren: () =>
+              import('../components/analysis-c35/analysis-c35.module').then(
+                (m) => m.AnalysisC35Module,
+              ),
+          },
+          {
+            path: 'analysis-c37',
+            loadChildren: () =>
+              import('../components/analysis-c37/analysis-c37.module').then(
+                (m) => m.AnalysisC37Module,
+              ),
+          },
+          {
+            path: 'analysis-c38-1',
+            loadChildren: () =>
+              import(
+                '../components/analysis-c38-1/analysis-c38-1.module'
+              ).then((m) => m.AnalysisC38_1Module),
+          },
+          {
+            path: 'analysis-c38-2',
+            loadChildren: () =>
+              import(
+                '../components/analysis-c38-2/analysis-c38-2.module'
+              ).then((m) => m.AnalysisC38_2Module),
+          },
+          {
+            path: 'form-126-204',
+            loadChildren: () =>
+              import('../components/form-126-204/form-126-204.module').then(
+                (m) => m.Form126_204Module,
+              ),
+          },
+          {
+            path: 'form-126-241',
+            loadChildren: () =>
+              import('../components/form-126-241/form-126-241.module').then(
+                (m) => m.Form126_241Module,
+              ),
+          },
+          {
+            path: 'form-126-254',
+            loadChildren: () =>
+              import('../components/form-126-254/form-126-254.module').then(
+                (m) => m.Form126_254Module,
+              ),
+          },
+          {
+            path: 'fuel-consumption',
+            loadChildren: () =>
+              import('../components/fuel-consumption/fuel-consumption.module').then(
+                (m) => m.FuelConsumptionModule,
+              ),
+          },
+          {
+            path: 'production-c33',
+            loadChildren: () =>
+              import('../components/production-c33/production-c33.module').then(
+                (m) => m.ProductionC33Module,
+              ),
+          },
+          {
+            path: 'tariff',
+            loadChildren: () =>
+              import('../components/tariff/tariff.module').then(
+                (m) => m.TariffModule,
+              ),
+          },
+          {
+            path: 'tire-battery',
+            loadChildren: () =>
+              import('../components/tire-battery/tire-battery.module').then(
+                (m) => m.TireBatteryModule,
+              ),
+          },
+          {
+            path: 'utilization-c34',
+            loadChildren: () =>
+              import('../components/utilization-c34/utilization-c34.module').then(
+                (m) => m.UtilizationC34Module,
+              ),
+          },
+          {
+            path: 'work-order-c32a',
+            loadChildren: () =>
+              import('../components/work-order-c32a/work-order-c32a.module').then(
+                (m) => m.WorkOrderC32AModule,
+              ),
+          },
+        ],
+      },
+      {
+        path: 'inf',
+        children: [
+          {
+            path: 'audit-log',
+            loadChildren: () =>
+              import('../components/audit-log/audit-log.module').then(
+                (m) => m.AuditLogModule,
+              ),
+          },
+          {
+            path: 'digital-expediente',
+            loadChildren: () =>
+              import('../components/digital-expediente/digital-expediente.module').then(
+                (m) => m.DigitalExpedienteModule,
+              ),
+          },
+          {
+            path: 'historical-series',
+            loadChildren: () =>
+              import('../components/historical-series/historical-series.module').then(
+                (m) => m.HistoricalSeriesModule,
+              ),
+          },
+          {
+            path: 'indicator-dashboard',
+            loadChildren: () =>
+              import('../components/indicator-dashboard/indicator-dashboard.module').then(
+                (m) => m.IndicatorDashboardModule,
+              ),
+          },
+          {
+            path: 'notification',
+            loadChildren: () =>
+              import('../components/notification/notification.module').then(
+                (m) => m.NotificationModule,
+              ),
+          },
+          {
+            path: 'report-config',
+            loadChildren: () =>
+              import('../components/report-config/report-config.module').then(
+                (m) => m.ReportConfigModule,
+              ),
+          },
+          {
+            path: 'user-role',
+            loadChildren: () =>
+              import('../components/user-role/user-role.module').then(
+                (m) => m.UserRoleModule,
+              ),
+          },
+        ],
       },
     ],
   },

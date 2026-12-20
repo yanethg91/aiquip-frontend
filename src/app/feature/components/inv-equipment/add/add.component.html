@@ -1,0 +1,79 @@
+<ai-title
+  mat-dialog-title
+  cdkDrag
+  cdkDragHandle
+  cdkDragRootElement=".cdk-overlay-pane"
+  class="title-dialog--drag"
+>
+  {{ labelTitle }} Equipo
+</ai-title>
+
+<div mat-dialog-content>
+  <form class="container form-container" [formGroup]="createForm">
+    <mat-form-field appearance="fill" fxFlex="100">
+      <mat-label class="required">Entity Code:</mat-label>
+      <input matInput formControlName="entityCode" type="text" [placeholder]="globalFormInputsMessage.INPUT_LAE" />
+      <mat-error *ngIf="this.createForm.controls['entityCode'].hasError(formValidationErrorNameEnum.REQUIRED)">
+        {{globalFormInputsMessage.INPUT_REQUIERED}}
+      </mat-error>
+    </mat-form-field>
+    <mat-form-field appearance="fill" fxFlex="100">
+      <mat-label class="required">Sigla:</mat-label>
+      <input matInput formControlName="sigla" type="text" [placeholder]="globalFormInputsMessage.INPUT_LAE" />
+      <mat-error *ngIf="this.createForm.controls['sigla'].hasError(formValidationErrorNameEnum.REQUIRED)">
+        {{globalFormInputsMessage.INPUT_REQUIERED}}
+      </mat-error>
+    </mat-form-field>
+    <mat-form-field appearance="fill" fxFlex="100">
+      <mat-label class="required">Inventory Number:</mat-label>
+      <input matInput formControlName="inventoryNumber" type="text" [placeholder]="globalFormInputsMessage.INPUT_LAE" />
+      <mat-error *ngIf="this.createForm.controls['inventoryNumber'].hasError(formValidationErrorNameEnum.REQUIRED)">
+        {{globalFormInputsMessage.INPUT_REQUIERED}}
+      </mat-error>
+    </mat-form-field>
+    <mat-form-field appearance="fill" fxFlex="100">
+      <mat-label >Ua Number:</mat-label>
+      <input matInput formControlName="uaNumber" type="text" [placeholder]="globalFormInputsMessage.INPUT_LAE" />
+      <mat-error *ngIf="this.createForm.controls['uaNumber'].hasError(formValidationErrorNameEnum.REQUIRED)">
+        {{globalFormInputsMessage.INPUT_REQUIERED}}
+      </mat-error>
+    </mat-form-field>
+    <mat-form-field appearance="fill" fxFlex="100">
+      <mat-label >Serial Number:</mat-label>
+      <input matInput formControlName="serialNumber" type="text" [placeholder]="globalFormInputsMessage.INPUT_LAE" />
+      <mat-error *ngIf="this.createForm.controls['serialNumber'].hasError(formValidationErrorNameEnum.REQUIRED)">
+        {{globalFormInputsMessage.INPUT_REQUIERED}}
+      </mat-error>
+    </mat-form-field>
+    <mat-form-field appearance="fill" fxFlex="100">
+      <mat-label >Motor Serial:</mat-label>
+      <input matInput formControlName="motorSerial" type="text" [placeholder]="globalFormInputsMessage.INPUT_LAE" />
+      <mat-error *ngIf="this.createForm.controls['motorSerial'].hasError(formValidationErrorNameEnum.REQUIRED)">
+        {{globalFormInputsMessage.INPUT_REQUIERED}}
+      </mat-error>
+    </mat-form-field>
+    <mat-form-field appearance="fill" fxFlex="100">
+      <mat-label >Chassis Number:</mat-label>
+      <input matInput formControlName="chassisNumber" type="text" [placeholder]="globalFormInputsMessage.INPUT_LAE" />
+      <mat-error *ngIf="this.createForm.controls['chassisNumber'].hasError(formValidationErrorNameEnum.REQUIRED)">
+        {{globalFormInputsMessage.INPUT_REQUIERED}}
+      </mat-error>
+    </mat-form-field>
+  </form>
+</div>
+
+<div mat-dialog-actions align="end">
+  <button mat-raised-button type="button" class="btn-width" (click)="cancel()">
+    Cancelar
+  </button>
+  <button
+    (click)="accept()"
+    class="left-space btn-width"
+    mat-raised-button
+    type="submit"
+    color="primary"
+    [disabled]="!createForm.valid"
+  >
+    {{ labelCreate }}
+  </button>
+</div>

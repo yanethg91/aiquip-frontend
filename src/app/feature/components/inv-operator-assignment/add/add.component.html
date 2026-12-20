@@ -1,0 +1,65 @@
+<ai-title
+  mat-dialog-title
+  cdkDrag
+  cdkDragHandle
+  cdkDragRootElement=".cdk-overlay-pane"
+  class="title-dialog--drag"
+>
+  {{ labelTitle }} Asignación de Operador
+</ai-title>
+
+<div mat-dialog-content>
+  <form class="container form-container" [formGroup]="createForm">
+    <mat-form-field appearance="fill" fxFlex="100">
+      <mat-label class="required">Entity Code:</mat-label>
+      <input matInput formControlName="entityCode" type="text" [placeholder]="globalFormInputsMessage.INPUT_LAE" />
+      <mat-error *ngIf="this.createForm.controls['entityCode'].hasError(formValidationErrorNameEnum.REQUIRED)">
+        {{globalFormInputsMessage.INPUT_REQUIERED}}
+      </mat-error>
+    </mat-form-field>
+    <mat-form-field appearance="fill" fxFlex="100">
+      <mat-label class="required">Operator Name:</mat-label>
+      <input matInput formControlName="operatorName" type="text" [placeholder]="globalFormInputsMessage.INPUT_LAE" />
+      <mat-error *ngIf="this.createForm.controls['operatorName'].hasError(formValidationErrorNameEnum.REQUIRED)">
+        {{globalFormInputsMessage.INPUT_REQUIERED}}
+      </mat-error>
+    </mat-form-field>
+    <mat-form-field appearance="fill" fxFlex="100">
+      <mat-label >Labor File:</mat-label>
+      <input matInput formControlName="laborFile" type="text" [placeholder]="globalFormInputsMessage.INPUT_LAE" />
+      <mat-error *ngIf="this.createForm.controls['laborFile'].hasError(formValidationErrorNameEnum.REQUIRED)">
+        {{globalFormInputsMessage.INPUT_REQUIERED}}
+      </mat-error>
+    </mat-form-field>
+    <mat-form-field appearance="fill" fxFlex="100">
+      <mat-label class="required">From Date:</mat-label>
+      <input matInput formControlName="fromDate" type="date" [placeholder]="globalFormInputsMessage.INPUT_LAE" />
+      <mat-error *ngIf="this.createForm.controls['fromDate'].hasError(formValidationErrorNameEnum.REQUIRED)">
+        {{globalFormInputsMessage.INPUT_REQUIERED}}
+      </mat-error>
+    </mat-form-field>
+    <mat-form-field appearance="fill" fxFlex="100">
+      <mat-label >To Date:</mat-label>
+      <input matInput formControlName="toDate" type="date" [placeholder]="globalFormInputsMessage.INPUT_LAE" />
+      <mat-error *ngIf="this.createForm.controls['toDate'].hasError(formValidationErrorNameEnum.REQUIRED)">
+        {{globalFormInputsMessage.INPUT_REQUIERED}}
+      </mat-error>
+    </mat-form-field>
+  </form>
+</div>
+
+<div mat-dialog-actions align="end">
+  <button mat-raised-button type="button" class="btn-width" (click)="cancel()">
+    Cancelar
+  </button>
+  <button
+    (click)="accept()"
+    class="left-space btn-width"
+    mat-raised-button
+    type="submit"
+    color="primary"
+    [disabled]="!createForm.valid"
+  >
+    {{ labelCreate }}
+  </button>
+</div>

@@ -1,0 +1,65 @@
+<ai-title
+  mat-dialog-title
+  cdkDrag
+  cdkDragHandle
+  cdkDragRootElement=".cdk-overlay-pane"
+  class="title-dialog--drag"
+>
+  {{ labelTitle }} Panel de Indicadores
+</ai-title>
+
+<div mat-dialog-content>
+  <form class="container form-container" [formGroup]="createForm">
+    <mat-form-field appearance="fill" fxFlex="100">
+      <mat-label class="required">Entity Code:</mat-label>
+      <input matInput formControlName="entityCode" type="text" [placeholder]="globalFormInputsMessage.INPUT_LAE" />
+      <mat-error *ngIf="this.createForm.controls['entityCode'].hasError(formValidationErrorNameEnum.REQUIRED)">
+        {{globalFormInputsMessage.INPUT_REQUIERED}}
+      </mat-error>
+    </mat-form-field>
+    <mat-form-field appearance="fill" fxFlex="100">
+      <mat-label class="required">Indicator Name:</mat-label>
+      <input matInput formControlName="indicatorName" type="text" [placeholder]="globalFormInputsMessage.INPUT_LAE" />
+      <mat-error *ngIf="this.createForm.controls['indicatorName'].hasError(formValidationErrorNameEnum.REQUIRED)">
+        {{globalFormInputsMessage.INPUT_REQUIERED}}
+      </mat-error>
+    </mat-form-field>
+    <mat-form-field appearance="fill" fxFlex="100">
+      <mat-label class="required">Value:</mat-label>
+      <input matInput formControlName="value" type="number" [placeholder]="globalFormInputsMessage.INPUT_LAE" />
+      <mat-error *ngIf="this.createForm.controls['value'].hasError(formValidationErrorNameEnum.REQUIRED)">
+        {{globalFormInputsMessage.INPUT_REQUIERED}}
+      </mat-error>
+    </mat-form-field>
+    <mat-form-field appearance="fill" fxFlex="100">
+      <mat-label >Target:</mat-label>
+      <input matInput formControlName="target" type="number" [placeholder]="globalFormInputsMessage.INPUT_LAE" />
+      <mat-error *ngIf="this.createForm.controls['target'].hasError(formValidationErrorNameEnum.REQUIRED)">
+        {{globalFormInputsMessage.INPUT_REQUIERED}}
+      </mat-error>
+    </mat-form-field>
+    <mat-form-field appearance="fill" fxFlex="100">
+      <mat-label class="required">Year:</mat-label>
+      <input matInput formControlName="year" type="text" [placeholder]="globalFormInputsMessage.INPUT_LAE" />
+      <mat-error *ngIf="this.createForm.controls['year'].hasError(formValidationErrorNameEnum.REQUIRED)">
+        {{globalFormInputsMessage.INPUT_REQUIERED}}
+      </mat-error>
+    </mat-form-field>
+  </form>
+</div>
+
+<div mat-dialog-actions align="end">
+  <button mat-raised-button type="button" class="btn-width" (click)="cancel()">
+    Cancelar
+  </button>
+  <button
+    (click)="accept()"
+    class="left-space btn-width"
+    mat-raised-button
+    type="submit"
+    color="primary"
+    [disabled]="!createForm.valid"
+  >
+    {{ labelCreate }}
+  </button>
+</div>

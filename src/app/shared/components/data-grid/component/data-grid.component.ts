@@ -71,7 +71,7 @@ export type GroupByType = { key: string; label: string };
   templateUrl: './data-grid.component.html',
   styleUrls: ['./data-grid.component.scss'],
 })
-export class DataGridComponent<T extends { id: string }>
+export class DataGridComponent<T extends { id: string | number }>
   implements OnChanges, AfterViewInit, AfterContentInit, OnDestroy
 {
   @Input() verticalLine = false;
@@ -286,14 +286,14 @@ export class DataGridComponent<T extends { id: string }>
 
   selectRow(row: T): void {
     if (this.selectAvailable) {
-      this.selection.toggle(row.id);
+      this.selection.toggle(row.id as string);
       this.selectionRaw.toggle(row);
     }
   }
 
   deselectRows(
     ids: string[],
-    filterFunction = (id: string, raw: IRow) => id === raw.id,
+    filterFunction = (id: string, raw: T) => id === raw.id,
   ): void {
     if (ids.length === 0) {
       this.selection.clear();
@@ -302,7 +302,7 @@ export class DataGridComponent<T extends { id: string }>
     }
     this.selection.deselect(...ids);
     this.selectionRaw.deselect(
-      ...this.selectionRaw.selected.filter((raw: IRow) =>
+      ...this.selectionRaw.selected.filter((raw: T) =>
         ids.some((id) => filterFunction(id, raw)),
       ),
     );
@@ -336,7 +336,7 @@ export class DataGridComponent<T extends { id: string }>
   /** Whether the number of selected elements matches the total number of rows in actually page. */
   isAllSelectedInActuallyPage(): boolean {
     for (const i of this.data) {
-      if (!this.selection.isSelected(i.id)) {
+      if (!this.selection.isSelected(i.id as string)) {
         return false;
       }
     }
@@ -353,13 +353,13 @@ export class DataGridComponent<T extends { id: string }>
 
     if (this.isAllSelectedInActuallyPage()) {
       for (const i of this.data) {
-        this.selection.toggle(i.id);
+        this.selection.toggle(i.id as string);
         this.selectionRaw.toggle(i);
       }
       return;
     }
     for (const i of this.data) {
-      this.selection.select(i.id);
+        this.selection.select(i.id as string);
       this.selectionRaw.select(i);
     }
   }

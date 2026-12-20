@@ -1,0 +1,86 @@
+<ai-title
+  mat-dialog-title
+  cdkDrag
+  cdkDragHandle
+  cdkDragRootElement=".cdk-overlay-pane"
+  class="title-dialog--drag"
+>
+  {{ labelTitle }} Solicitud de Transferencia de Baja
+</ai-title>
+
+<div mat-dialog-content>
+  <form class="container form-container" [formGroup]="createForm">
+    <mat-form-field appearance="fill" fxFlex="100">
+      <mat-label class="required">Entity Code:</mat-label>
+      <input matInput formControlName="entityCode" type="text" [placeholder]="globalFormInputsMessage.INPUT_LAE" />
+      <mat-error *ngIf="this.createForm.controls['entityCode'].hasError(formValidationErrorNameEnum.REQUIRED)">
+        {{globalFormInputsMessage.INPUT_REQUIERED}}
+      </mat-error>
+    </mat-form-field>
+    <mat-form-field appearance="fill" fxFlex="100">
+      <mat-label class="required">Sigla:</mat-label>
+      <input matInput formControlName="sigla" type="text" [placeholder]="globalFormInputsMessage.INPUT_LAE" />
+      <mat-error *ngIf="this.createForm.controls['sigla'].hasError(formValidationErrorNameEnum.REQUIRED)">
+        {{globalFormInputsMessage.INPUT_REQUIERED}}
+      </mat-error>
+    </mat-form-field>
+    <mat-form-field appearance="fill" fxFlex="100">
+      <mat-label class="required">Transfer Variant:</mat-label>
+      <input matInput formControlName="transferVariant" type="text" [placeholder]="globalFormInputsMessage.INPUT_LAE" />
+      <mat-error *ngIf="this.createForm.controls['transferVariant'].hasError(formValidationErrorNameEnum.REQUIRED)">
+        {{globalFormInputsMessage.INPUT_REQUIERED}}
+      </mat-error>
+    </mat-form-field>
+    <mat-form-field appearance="fill" fxFlex="100">
+      <mat-label >Reason:</mat-label>
+      <input matInput formControlName="reason" type="text" [placeholder]="globalFormInputsMessage.INPUT_LAE" />
+      <mat-error *ngIf="this.createForm.controls['reason'].hasError(formValidationErrorNameEnum.REQUIRED)">
+        {{globalFormInputsMessage.INPUT_REQUIERED}}
+      </mat-error>
+    </mat-form-field>
+    <mat-form-field appearance="fill" fxFlex="100">
+      <mat-label class="required">Status:</mat-label>
+      <input matInput formControlName="status" type="text" [placeholder]="globalFormInputsMessage.INPUT_LAE" />
+      <mat-error *ngIf="this.createForm.controls['status'].hasError(formValidationErrorNameEnum.REQUIRED)">
+        {{globalFormInputsMessage.INPUT_REQUIERED}}
+      </mat-error>
+    </mat-form-field>
+    <mat-form-field appearance="fill" fxFlex="100">
+      <mat-label class="required">Request Date:</mat-label>
+      <input matInput formControlName="requestDate" type="date" [placeholder]="globalFormInputsMessage.INPUT_LAE" />
+      <mat-error *ngIf="this.createForm.controls['requestDate'].hasError(formValidationErrorNameEnum.REQUIRED)">
+        {{globalFormInputsMessage.INPUT_REQUIERED}}
+      </mat-error>
+    </mat-form-field>
+    <mat-form-field appearance="fill" fxFlex="100">
+      <mat-label >Approver Name:</mat-label>
+      <input matInput formControlName="approverName" type="text" [placeholder]="globalFormInputsMessage.INPUT_LAE" />
+      <mat-error *ngIf="this.createForm.controls['approverName'].hasError(formValidationErrorNameEnum.REQUIRED)">
+        {{globalFormInputsMessage.INPUT_REQUIERED}}
+      </mat-error>
+    </mat-form-field>
+    <mat-form-field appearance="fill" fxFlex="100">
+      <mat-label >Approval Date:</mat-label>
+      <input matInput formControlName="approvalDate" type="date" [placeholder]="globalFormInputsMessage.INPUT_LAE" />
+      <mat-error *ngIf="this.createForm.controls['approvalDate'].hasError(formValidationErrorNameEnum.REQUIRED)">
+        {{globalFormInputsMessage.INPUT_REQUIERED}}
+      </mat-error>
+    </mat-form-field>
+  </form>
+</div>
+
+<div mat-dialog-actions align="end">
+  <button mat-raised-button type="button" class="btn-width" (click)="cancel()">
+    Cancelar
+  </button>
+  <button
+    (click)="accept()"
+    class="left-space btn-width"
+    mat-raised-button
+    type="submit"
+    color="primary"
+    [disabled]="!createForm.valid"
+  >
+    {{ labelCreate }}
+  </button>
+</div>
