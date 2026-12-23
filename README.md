@@ -2,6 +2,11 @@
 
 This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 17.0.0.
 
+## Documentación
+
+- **[Manual de Usuario del sistema aiQuip](docs/Manual_Usuario_aiQuip.pdf)** — guía completa de uso por módulos (inventario, explotación, mantenimiento y reparaciones, balance y reportes), con el flujo de vida del equipo, pasos por pantalla y solución de problemas frecuentes. Versión editable en Word: [docs/Manual_Usuario_aiQuip.docx](docs/Manual_Usuario_aiQuip.docx).
+
+
 ## Development server
 
 Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
