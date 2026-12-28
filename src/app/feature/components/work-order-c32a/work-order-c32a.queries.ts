@@ -10,6 +10,7 @@ export const GET_ALL_WorkOrderC32A = gql`
         year
         month
         brigade
+        data
       }
     }
   }
@@ -17,7 +18,7 @@ export const GET_ALL_WorkOrderC32A = gql`
 
 export const CREATE_CreateWorkOrderC32A = gql`
   mutation createWorkOrderC32A($input: CreateWorkOrderC32AInput!) {
-    createWorkOrderC32A(createWorkOrderC32A: $input) {
+    createWorkOrderC32A(input: $input) {
         id
         entityCode
         year
@@ -29,7 +30,7 @@ export const CREATE_CreateWorkOrderC32A = gql`
 
 export const UPDATE_UpdateWorkOrderC32A = gql`
   mutation updateWorkOrderC32A($input: UpdateWorkOrderC32AInput!) {
-    updateWorkOrderC32A(updateWorkOrderC32A: $input) {
+    updateWorkOrderC32A(input: $input) {
         id
         entityCode
         year

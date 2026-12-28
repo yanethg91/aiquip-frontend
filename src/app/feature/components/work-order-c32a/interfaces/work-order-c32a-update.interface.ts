@@ -4,4 +4,5 @@ export interface IWorkOrderC32AUpdate {
   year: string;
   month: string;
   brigade: string;
+  data?: { kmDia?: number; tripCount?: number; capacityTons?: number };
 }
