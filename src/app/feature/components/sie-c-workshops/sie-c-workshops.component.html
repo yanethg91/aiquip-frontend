@@ -1,0 +1,90 @@
+<!-- @Autor: aiQuip — RF-REP-12 -->
+<ai-title>Estadística de talleres — Informe estatal SIE-C</ai-title>
+
+<mat-card>
+  <mat-card-content>
+    <!-- Filtros -->
+    <div fxLayout="row" fxLayoutAlign="start center" fxLayoutGap="12px">
+      <mat-form-field appearance="fill" style="width: 130px">
+        <mat-label>Año</mat-label>
+        <input matInput [(ngModel)]="year" type="text" maxlength="4" />
+      </mat-form-field>
+      <mat-form-field appearance="fill" style="width: 160px">
+        <mat-label>Semestre</mat-label>
+        <mat-select [(ngModel)]="semestre">
+          <mat-option [value]="1">Semestre 1 (ene-jun)</mat-option>
+          <mat-option [value]="2">Semestre 2 (jul-dic)</mat-option>
+        </mat-select>
+      </mat-form-field>
+      <button mat-raised-button color="primary" (click)="refresh()">
+        Generar cuadros
+      </button>
+      <span fxFlex></span>
+      <button
+        mat-raised-button
+        color="primary"
+        [disabled]="exporting !== null"
+        (click)="export('pdf')"
+        matTooltip="Exportar a PDF"
+      >
+        <mat-icon fontSet="material-icons-outlined">picture_as_pdf</mat-icon>
+        PDF
+      </button>
+      <button
+        mat-raised-button
+        color="primary"
+        [disabled]="exporting !== null"
+        (click)="export('xls')"
+        matTooltip="Exportar a Excel"
+      >
+        <mat-icon fontSet="material-icons-outlined">table_view</mat-icon>
+        Excel
+      </button>
+    </div>
+  </mat-card-content>
+</mat-card>
+
+<div *ngIf="loading" style="margin-top: 16px">Generando cuadros…</div>
+<div *ngIf="!loading && !report" style="margin-top: 16px">
+  Sin datos para el período seleccionado.
+</div>
+
+<mat-card *ngIf="!loading && report" style="margin-top: 16px">
+  <mat-card-content>
+    <h3>
+      Cuadros SIE-C — año {{ report.year }}, semestre {{ report.semestre }}
+    </h3>
+    <table style="width: 100%">
+      <thead>
+        <tr>
+          <th style="text-align: left">Categoría de taller</th>
+          <th style="text-align: right">Entradas (NT-1)</th>
+          <th style="text-align: right">Salidas (NT-3)</th>
+          <th style="text-align: right">Equipos</th>
+          <th style="text-align: right">Tiempo promedio en taller (días)</th>
+          <th style="text-align: left">Talleres</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let c of report.cuadros">
+          <td>{{ c.categoria }}</td>
+          <td style="text-align: right">{{ c.entradas }}</td>
+          <td style="text-align: right">{{ c.salidas }}</td>
+          <td style="text-align: right">{{ c.equipos }}</td>
+          <td style="text-align: right">
+            {{ c.tiempoPromedioEnTallerDias !== null && c.tiempoPromedioEnTallerDias !== undefined ? c.tiempoPromedioEnTallerDias : 'n/a' }}
+          </td>
+          <td>{{ c.talleres.join(', ') || '—' }}</td>
+        </tr>
+        <tr>
+          <td><strong>TOTAL</strong></td>
+          <td style="text-align: right"><strong>{{ report.totalEntradas }}</strong></td>
+          <td style="text-align: right"><strong>{{ report.totalSalidas }}</strong></td>
+          <td></td>
+          <td></td>
+          <td></td>
+        </tr>
+      </tbody>
+    </table>
+  </mat-card-content>
+</mat-card>

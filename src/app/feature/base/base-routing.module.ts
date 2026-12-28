@@ -455,6 +455,13 @@ const routes: Routes = [
               ).then((m) => m.ReportFilteredFieldsModule),
           },
           {
+            path: 'sie-c-workshops',
+            loadChildren: () =>
+              import('../components/sie-c-workshops/sie-c-workshops.module').then(
+                (m) => m.SieCWorkshopsModule,
+              ),
+          },
+          {
             path: 'report-overdue-requests-discharge-transfer',
             loadChildren: () =>
               import(
