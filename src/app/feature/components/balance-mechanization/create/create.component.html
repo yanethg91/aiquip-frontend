@@ -1,0 +1,71 @@
+<ai-title
+  mat-dialog-title
+  cdkDrag
+  cdkDragHandle
+  cdkDragRootElement=".cdk-overlay-pane"
+  class="title-dialog--drag"
+>
+  {{ labelTitle }} Informe de trabajos mecanizados
+</ai-title>
+
+<div mat-dialog-content>
+  <form class="container form-container">
+    <mat-form-field appearance="fill" fxFlex="100">
+      <mat-label class="required">Año (yyyy):</mat-label>
+      <input matInput [formControl]="yearCtrl" type="text" maxlength="4" />
+      <mat-error *ngIf="yearCtrl.hasError('pattern')">El año debe ser yyyy</mat-error>
+    </mat-form-field>
+    <mat-form-field appearance="fill" fxFlex="100">
+      <mat-label>UEB / código de entidad:</mat-label>
+      <input matInput [formControl]="entityCode" type="text" />
+    </mat-form-field>
+
+    <!-- Líneas por actividad (RF-BAL-12) -->
+    <div fxFlex="100" style="margin: 8px 0 4px; font-weight: 600">
+      Líneas por actividad (UT mecanizadas / manuales)
+    </div>
+    <div fxFlex="100" *ngFor="let line of activities.controls; let i = index" fxLayout="row" fxLayoutGap="8px">
+      <mat-form-field appearance="fill" fxFlex="40">
+        <mat-label class="required">Actividad:</mat-label>
+        <input matInput [formControl]="line.controls.actividad" type="text" />
+      </mat-form-field>
+      <mat-form-field appearance="fill" fxFlex="20">
+        <mat-label class="required">UT mec:</mat-label>
+        <input matInput [formControl]="line.controls.utMecanizada" type="number" min="0" />
+        <mat-error *ngIf="line.controls.utMecanizada.hasError('min')">≥ 0</mat-error>
+      </mat-form-field>
+      <mat-form-field appearance="fill" fxFlex="20">
+        <mat-label class="required">UT man:</mat-label>
+        <input matInput [formControl]="line.controls.utManual" type="number" min="0" />
+        <mat-error *ngIf="line.controls.utManual.hasError('min')">≥ 0</mat-error>
+      </mat-form-field>
+      <button mat-icon-button type="button" (click)="removeLine(i)" matTooltip="Quitar línea" [disabled]="activities.length <= 1">
+        <mat-icon fontSet="material-icons-outlined">delete</mat-icon>
+      </button>
+    </div>
+    <button mat-button type="button" color="primary" (click)="addLine()">
+      Adicionar actividad
+    </button>
+
+    <mat-form-field appearance="fill" fxFlex="100">
+      <mat-label>Observaciones:</mat-label>
+      <input matInput [formControl]="notes" type="text" />
+    </mat-form-field>
+  </form>
+</div>
+
+<div mat-dialog-actions align="end">
+  <button mat-raised-button type="button" class="btn-width" (click)="cancel()">
+    Cancelar
+  </button>
+  <button
+    (click)="accept()"
+    class="left-space btn-width"
+    mat-raised-button
+    type="submit"
+    color="primary"
+    [disabled]="!valid"
+  >
+    {{ labelCreate }}
+  </button>
+</div>

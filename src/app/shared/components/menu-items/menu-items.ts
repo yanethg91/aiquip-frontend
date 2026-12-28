@@ -293,6 +293,10 @@ export class MenuItems {
               displayName: 'Reportes de inventario',
               route: 'reports/inv-reports',
             },
+            {
+              displayName: 'Trabajos mecanizados',
+              route: 'bal/mechanization',
+            },
           ],
         },
       ],
