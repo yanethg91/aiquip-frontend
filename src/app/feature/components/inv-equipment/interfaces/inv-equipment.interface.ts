@@ -7,4 +7,5 @@ export interface IInvEquipment {
   readonly serialNumber?: string;
   readonly motorSerial?: string;
   readonly chassisNumber?: string;
+  readonly gpsNumber?: string;
 }

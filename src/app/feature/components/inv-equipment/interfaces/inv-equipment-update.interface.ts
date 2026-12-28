@@ -7,4 +7,5 @@ export interface IInvEquipmentUpdate {
   serialNumber?: string;
   motorSerial?: string;
   chassisNumber?: string;
+  gpsNumber?: string;
 }

@@ -98,6 +98,17 @@
           {{ row.chassisNumber }}
         </td>
       </ai-mat-column-table>
+      <ai-mat-column-table
+        title="GPS"
+        matColumnDef="gpsNumber"
+        type="string"
+        [sort]="true"
+        minWidth="100px"
+      >
+        <td mat-cell *matCellDef="let row" class="text-left">
+          {{ row.gpsNumber }}
+        </td>
+      </ai-mat-column-table>
       <ai-mat-option-table title="Opciones" matColumnDef="option">
         <td mat-cell *matCellDef="let row" style="padding-right: 0">
           <div style="text-align: center">

@@ -16,6 +16,13 @@ const routes: Routes = [
           ).then((m) => m.InventaryEquipmentModule),
       },
       {
+        path: 'inv-gps-link',
+        loadChildren: () =>
+          import(
+            '../components/inv-gps-link/inv-gps-link.module'
+          ).then((m) => m.InvGpsLinkModule),
+      },
+      {
         path: 'nomenclators',
         children: [
           {

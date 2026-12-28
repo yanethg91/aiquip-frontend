@@ -262,6 +262,10 @@ export class MenuItems {
           route: 'inv-eq',
         },
         {
+          displayName: 'Vinculación GPS de equipos',
+          route: 'inv-gps-link',
+        },
+        {
           displayName: 'Solicitudes de baja',
           route: '',
           children: [

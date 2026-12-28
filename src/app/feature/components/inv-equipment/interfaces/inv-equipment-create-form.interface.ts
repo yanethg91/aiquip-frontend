@@ -8,4 +8,5 @@ export interface ICreateFormInvEquipment {
   serialNumber: FormControl<string | null>;
   motorSerial: FormControl<string | null>;
   chassisNumber: FormControl<string | null>;
+  gpsNumber: FormControl<string | null>;
 }
