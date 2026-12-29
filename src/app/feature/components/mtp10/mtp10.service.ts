@@ -6,6 +6,7 @@ import {
   CREATE_Mtp10,
   UPDATE_Mtp10,
   REMOVE_Mtp10,
+  GET_MTP10_RG_CONTEXT,
 } from './mtp10.queries';
 import { Apollo } from 'apollo-angular';
 import { SnackBarService } from '@core/components/snack-bar/snack-bar.service';
@@ -105,4 +106,18 @@ export class Mtp10Service {
       variables: { ids },
     });
   }
+
+  /** RF-MNT-12/13: contexto RG del aviso (RG previas, acumulado, 30 dias). */
+  rgContext(mtp10Id: string | number): Observable<any> {
+    return this.apollo
+      .watchQuery({
+        query: GET_MTP10_RG_CONTEXT,
+        variables: { mtp10Id: String(mtp10Id) },
+      })
+      .valueChanges.pipe(
+        take(1),
+        map((data) => (data.data as { mtp10RgContext: any }).mtp10RgContext),
+      );
+  }
 }
+

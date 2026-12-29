@@ -11,9 +11,16 @@ const routes: Routes = [
       {
         path: 'inv-eq',
         loadChildren: () =>
-          import(
-            '../components/inventary-equipment/inventary-equipment.module'
-          ).then((m) => m.InventaryEquipmentModule),
+          import('../components/inventary-equipment/inventary-equipment.module').then(
+            (m) => m.InventaryEquipmentModule,
+          ),
+      },
+      {
+        path: 'inv-gps-link',
+        loadChildren: () =>
+          import('../components/inv-gps-link/inv-gps-link.module').then(
+            (m) => m.InvGpsLinkModule,
+          ),
       },
       {
         path: 'nomenclators',
@@ -28,16 +35,16 @@ const routes: Routes = [
           {
             path: 'workflow-status',
             loadChildren: () =>
-              import(
-                '../components/workflow-status/workflow-status.module'
-              ).then((m) => m.WorkflowStatusModule),
+              import('../components/workflow-status/workflow-status.module').then(
+                (m) => m.WorkflowStatusModule,
+              ),
           },
           {
             path: 'workflow-status-transition',
             loadChildren: () =>
-              import(
-                '../components/workflow-status-transition/workflow-status-transition.module'
-              ).then((m) => m.WorkflowStatusTransitionModule),
+              import('../components/workflow-status-transition/workflow-status-transition.module').then(
+                (m) => m.WorkflowStatusTransitionModule,
+              ),
           },
           {
             path: 'equips/types-motor',
@@ -98,16 +105,16 @@ const routes: Routes = [
           {
             path: 'legal-person',
             loadChildren: () =>
-              import(
-                '../components/legal-person/legal-person.module'
-              ).then((m) => m.LegalPersonModule),
+              import('../components/legal-person/legal-person.module').then(
+                (m) => m.LegalPersonModule,
+              ),
           },
           {
             path: 'legal-person-registry',
             loadChildren: () =>
-              import(
-                '../components/legal-person-registry/legal-person-registry.module'
-              ).then((m) => m.LegalPersonRegistryModule),
+              import('../components/legal-person-registry/legal-person-registry.module').then(
+                (m) => m.LegalPersonRegistryModule,
+              ),
           },
           {
             path: 'structure',
@@ -166,9 +173,9 @@ const routes: Routes = [
           {
             path: 'equips/state-low-components',
             loadChildren: () =>
-              import(
-                '../components/state-low-components/state-low-components.module'
-              ).then((m) => m.StateLowComponentsModule),
+              import('../components/state-low-components/state-low-components.module').then(
+                (m) => m.StateLowComponentsModule,
+              ),
           },
         ],
       },
@@ -185,30 +192,30 @@ const routes: Routes = [
           {
             path: 'model_126254',
             loadChildren: () =>
-              import(
-                '../components/exploitation/model-126254/model-126254.module'
-              ).then((m) => m.Model126254Module),
+              import('../components/exploitation/model-126254/model-126254.module').then(
+                (m) => m.Model126254Module,
+              ),
           },
           {
             path: 'types_fuel',
             loadChildren: () =>
-              import(
-                '../components/exploitation/type-fuel/fuel-type.module'
-              ).then((m) => m.FuelTypeModule),
+              import('../components/exploitation/type-fuel/fuel-type.module').then(
+                (m) => m.FuelTypeModule,
+              ),
           },
           {
             path: 'equipment_standards',
             loadChildren: () =>
-              import(
-                '../components/exploitation/equipment-standard/equipment-standard.module'
-              ).then((m) => m.EquipmentStandardModule),
+              import('../components/exploitation/equipment-standard/equipment-standard.module').then(
+                (m) => m.EquipmentStandardModule,
+              ),
           },
           {
             path: 'consumption-index',
             loadChildren: () =>
-              import(
-                'src/app/feature/components/exploitation/consumption-index/consumption-index.module'
-              ).then((m) => m.ConsumptionIndexModule),
+              import('src/app/feature/components/exploitation/consumption-index/consumption-index.module').then(
+                (m) => m.ConsumptionIndexModule,
+              ),
           },
           {
             path: 'tarifa-horaria',
@@ -216,121 +223,121 @@ const routes: Routes = [
               {
                 path: 'salary-scale',
                 loadChildren: () =>
-                  import(
-                    '../components/exploitation/tarifa-horaria/salary-scale/salary-scale.module'
-                  ).then((m) => m.SalaryScaleModule),
+                  import('../components/exploitation/tarifa-horaria/salary-scale/salary-scale.module').then(
+                    (m) => m.SalaryScaleModule,
+                  ),
               },
               {
                 path: 'salary-group',
                 loadChildren: () =>
-                  import(
-                    '../components/exploitation/tarifa-horaria/salary-group/salary-group.module'
-                  ).then((m) => m.SalaryGroupModule),
+                  import('../components/exploitation/tarifa-horaria/salary-group/salary-group.module').then(
+                    (m) => m.SalaryGroupModule,
+                  ),
               },
               {
                 path: 'insurance-rate',
                 loadChildren: () =>
-                  import(
-                    '../components/exploitation/tarifa-horaria/insurance-rate/insurance-rate.module'
-                  ).then((m) => m.InsuranceRateModule),
+                  import('../components/exploitation/tarifa-horaria/insurance-rate/insurance-rate.module').then(
+                    (m) => m.InsuranceRateModule,
+                  ),
               },
               {
                 path: 'tax-type',
                 loadChildren: () =>
-                  import(
-                    '../components/exploitation/tarifa-horaria/tax-type/tax-type.module'
-                  ).then((m) => m.TaxTypeModule),
+                  import('../components/exploitation/tarifa-horaria/tax-type/tax-type.module').then(
+                    (m) => m.TaxTypeModule,
+                  ),
               },
               {
                 path: 'repair-coeff',
                 loadChildren: () =>
-                  import(
-                    '../components/exploitation/tarifa-horaria/repair-coeff/repair-coeff.module'
-                  ).then((m) => m.RepairCoeffModule),
+                  import('../components/exploitation/tarifa-horaria/repair-coeff/repair-coeff.module').then(
+                    (m) => m.RepairCoeffModule,
+                  ),
               },
               {
                 path: 'price-parameter',
                 loadChildren: () =>
-                  import(
-                    '../components/exploitation/tarifa-horaria/price-parameter/price-parameter.module'
-                  ).then((m) => m.PriceParameterModule),
+                  import('../components/exploitation/tarifa-horaria/price-parameter/price-parameter.module').then(
+                    (m) => m.PriceParameterModule,
+                  ),
               },
               {
                 path: 'capital-cost-rule/list',
                 loadChildren: () =>
-                  import(
-                    '../components/exploitation/tarifa-horaria/capital-cost-rule/list/list.module'
-                  ).then((m) => m.ListModule),
+                  import('../components/exploitation/tarifa-horaria/capital-cost-rule/list/list.module').then(
+                    (m) => m.ListModule,
+                  ),
               },
               {
                 path: 'depreciation-rule/list',
                 loadChildren: () =>
-                  import(
-                    '../components/exploitation/tarifa-horaria/depreciation-rule/list/list.module'
-                  ).then((m) => m.ListModule),
+                  import('../components/exploitation/tarifa-horaria/depreciation-rule/list/list.module').then(
+                    (m) => m.ListModule,
+                  ),
               },
               {
                 path: 'fuel-cost-rule/list',
                 loadChildren: () =>
-                  import(
-                    '../components/exploitation/tarifa-horaria/fuel-cost-rule/list/list.module'
-                  ).then((m) => m.ListModule),
+                  import('../components/exploitation/tarifa-horaria/fuel-cost-rule/list/list.module').then(
+                    (m) => m.ListModule,
+                  ),
               },
               {
                 path: 'grease-cost-rule/list',
                 loadChildren: () =>
-                  import(
-                    '../components/exploitation/tarifa-horaria/grease-cost-rule/list/list.module'
-                  ).then((m) => m.ListModule),
+                  import('../components/exploitation/tarifa-horaria/grease-cost-rule/list/list.module').then(
+                    (m) => m.ListModule,
+                  ),
               },
               {
                 path: 'labor-cost-rule/list',
                 loadChildren: () =>
-                  import(
-                    '../components/exploitation/tarifa-horaria/labor-cost-rule/list/list.module'
-                  ).then((m) => m.ListModule),
+                  import('../components/exploitation/tarifa-horaria/labor-cost-rule/list/list.module').then(
+                    (m) => m.ListModule,
+                  ),
               },
               {
                 path: 'oil-cost-rule/list',
                 loadChildren: () =>
-                  import(
-                    '../components/exploitation/tarifa-horaria/oil-cost-rule/list/list.module'
-                  ).then((m) => m.ListModule),
+                  import('../components/exploitation/tarifa-horaria/oil-cost-rule/list/list.module').then(
+                    (m) => m.ListModule,
+                  ),
               },
               {
                 path: 'profit-rule/list',
                 loadChildren: () =>
-                  import(
-                    '../components/exploitation/tarifa-horaria/profit-rule/list/list.module'
-                  ).then((m) => m.ListModule),
+                  import('../components/exploitation/tarifa-horaria/profit-rule/list/list.module').then(
+                    (m) => m.ListModule,
+                  ),
               },
               {
                 path: 'repair-rule/list',
                 loadChildren: () =>
-                  import(
-                    '../components/exploitation/tarifa-horaria/repair-rule/list/list.module'
-                  ).then((m) => m.ListModule),
+                  import('../components/exploitation/tarifa-horaria/repair-rule/list/list.module').then(
+                    (m) => m.ListModule,
+                  ),
               },
               {
                 path: 'social-charge-rule/list',
                 loadChildren: () =>
-                  import(
-                    '../components/exploitation/tarifa-horaria/social-charge-rule/list/list.module'
-                  ).then((m) => m.ListModule),
+                  import('../components/exploitation/tarifa-horaria/social-charge-rule/list/list.module').then(
+                    (m) => m.ListModule,
+                  ),
               },
               {
                 path: 'tax-rule/list',
                 loadChildren: () =>
-                  import(
-                    '../components/exploitation/tarifa-horaria/tax-rule/list/list.module'
-                  ).then((m) => m.ListModule),
+                  import('../components/exploitation/tarifa-horaria/tax-rule/list/list.module').then(
+                    (m) => m.ListModule,
+                  ),
               },
               {
                 path: 'equipment-hourly-cost-profile',
                 loadChildren: () =>
-                  import(
-                    '../components/exploitation/tarifa-horaria/equipment-hourly-cost-profile/equipment-hourly-cost-profile.module'
-                  ).then((m) => m.EquipmentHourlyCostProfileModule),
+                  import('../components/exploitation/tarifa-horaria/equipment-hourly-cost-profile/equipment-hourly-cost-profile.module').then(
+                    (m) => m.EquipmentHourlyCostProfileModule,
+                  ),
               },
             ],
           },
@@ -343,9 +350,9 @@ const routes: Routes = [
           {
             path: 'inv-reports',
             loadChildren: () =>
-              import(
-                '../components/reports/reports-filtering/reports-filtering.module'
-              ).then((m) => m.ReportsFilteringModule),
+              import('../components/reports/reports-filtering/reports-filtering.module').then(
+                (m) => m.ReportsFilteringModule,
+              ),
           },
           {
             path: 'report406',
@@ -371,95 +378,100 @@ const routes: Routes = [
           {
             path: 'reportEntityAndBrand',
             loadChildren: () =>
-              import(
-                '../components/reports/report-entity-and-brand/report-entity-and-brand.module'
-              ).then((m) => m.ReportEntityAndBrandModule),
+              import('../components/reports/report-entity-and-brand/report-entity-and-brand.module').then(
+                (m) => m.ReportEntityAndBrandModule,
+              ),
           },
           {
             path: 'report-motor-without-serial-number',
             loadChildren: () =>
-              import(
-                '../components/reports/report-motor-without-serial-number/report-motor-without-serial-number.module'
-              ).then((m) => m.ReportMotorWithoutSerialNumberModule),
+              import('../components/reports/report-motor-without-serial-number/report-motor-without-serial-number.module').then(
+                (m) => m.ReportMotorWithoutSerialNumberModule,
+              ),
           },
           {
             path: 'report-equipment-without-serial-number',
             loadChildren: () =>
-              import(
-                '../components/reports/report-equipment-without-serial-number/report-equipment-without-serial-number.module'
-              ).then((m) => m.ReportEquipmentWithoutSerialNumberModule),
+              import('../components/reports/report-equipment-without-serial-number/report-equipment-without-serial-number.module').then(
+                (m) => m.ReportEquipmentWithoutSerialNumberModule,
+              ),
           },
           {
             path: 'report-unregistered-equipment',
             loadChildren: () =>
-              import(
-                '../components/reports/report-unregistered-equipment/report-unregistered-equipment.module'
-              ).then((m) => m.ReportUnregisteredEquipmentModule),
+              import('../components/reports/report-unregistered-equipment/report-unregistered-equipment.module').then(
+                (m) => m.ReportUnregisteredEquipmentModule,
+              ),
           },
           {
             path: 'report110',
             loadChildren: () =>
-              import(
-                '../components/reports/report110/report-equipments-with-same-registration.module'
-              ).then((m) => m.ReportEquipmentsWithSameRegistrationModule),
+              import('../components/reports/report110/report-equipments-with-same-registration.module').then(
+                (m) => m.ReportEquipmentsWithSameRegistrationModule,
+              ),
           },
           {
             path: 'report-depreciation',
             loadChildren: () =>
-              import(
-                '../components/reports/report-depreciation/report-depreciation.module'
-              ).then((m) => m.ReportDepreciationModule),
+              import('../components/reports/report-depreciation/report-depreciation.module').then(
+                (m) => m.ReportDepreciationModule,
+              ),
           },
           {
             path: 'report-equipments-by-engine-type',
             loadChildren: () =>
-              import(
-                '../components/reports/report-equipment-by-engine-type/report-equipment-by-engine-type.module'
-              ).then((m) => m.ReportEquipmentByEngineTypeModule),
+              import('../components/reports/report-equipment-by-engine-type/report-equipment-by-engine-type.module').then(
+                (m) => m.ReportEquipmentByEngineTypeModule,
+              ),
           },
           {
             path: 'report-equipments-with-engine-without-serial-number',
             loadChildren: () =>
-              import(
-                '../components/reports/report-equipment-with-engine-without-serial-number/report-equipment-with-engine-without-serial-number.module'
-              ).then(
+              import('../components/reports/report-equipment-with-engine-without-serial-number/report-equipment-with-engine-without-serial-number.module').then(
                 (m) => m.ReportEquipmentWithEngineWithoutSerialNumberModule,
               ),
           },
           {
             path: 'report-equipments-with-repeated-inventory-number',
             loadChildren: () =>
-              import(
-                '../components/reports/report-equipments-with-repeated-inventory-number/report-equipments-with-repeated-inventory-number.module'
-              ).then((m) => m.ReportEquipmentWithRepeatedInventoryNumberModule),
+              import('../components/reports/report-equipments-with-repeated-inventory-number/report-equipments-with-repeated-inventory-number.module').then(
+                (m) => m.ReportEquipmentWithRepeatedInventoryNumberModule,
+              ),
           },
           {
             path: 'report-unsuscribe-request',
             loadChildren: () =>
-              import(
-                '../components/reports/report-unsuscribe-request/report-unsuscribe-request.module'
-              ).then((m) => m.ReportUnsuscribeRequestModule),
+              import('../components/reports/report-unsuscribe-request/report-unsuscribe-request.module').then(
+                (m) => m.ReportUnsuscribeRequestModule,
+              ),
           },
           {
             path: 'report-equip-by-osde',
             loadChildren: () =>
-              import(
-                '../components/reports/report-equip-by-osde/report-equip-by-osde.module'
-              ).then((m) => m.ReportEquipByOsdeModule),
+              import('../components/reports/report-equip-by-osde/report-equip-by-osde.module').then(
+                (m) => m.ReportEquipByOsdeModule,
+              ),
           },
           {
             path: 'report-filtered-fields',
             loadChildren: () =>
-              import(
-                '../components/reports/report-filtered-fields/report-filtered-fields.module'
-              ).then((m) => m.ReportFilteredFieldsModule),
+              import('../components/reports/report-filtered-fields/report-filtered-fields.module').then(
+                (m) => m.ReportFilteredFieldsModule,
+              ),
+          },
+          {
+            path: 'sie-c-workshops',
+            loadChildren: () =>
+              import('../components/sie-c-workshops/sie-c-workshops.module').then(
+                (m) => m.SieCWorkshopsModule,
+              ),
           },
           {
             path: 'report-overdue-requests-discharge-transfer',
             loadChildren: () =>
-              import(
-                '../components/reports/report-overdue-requests-discharge-transfer/report-overdue-requests-discharge-transfer.module'
-              ).then((m) => m.ReportOverdueRequestsDischargeTransferModule),
+              import('../components/reports/report-overdue-requests-discharge-transfer/report-overdue-requests-discharge-transfer.module').then(
+                (m) => m.ReportOverdueRequestsDischargeTransferModule,
+              ),
           },
         ],
       },
@@ -470,30 +482,30 @@ const routes: Routes = [
           {
             path: 'requests-for-technical-downgrades',
             loadChildren: () =>
-              import(
-                '@feature/components/requests-for-downgrades/list-requests-for-technical-downgrades/requests-for-technical-downgrades.module'
-              ).then((m) => m.RequestsForTechnicalDowngradesModule),
+              import('@feature/components/requests-for-downgrades/list-requests-for-technical-downgrades/requests-for-technical-downgrades.module').then(
+                (m) => m.RequestsForTechnicalDowngradesModule,
+              ),
           },
           {
             path: 'requests-for-transfers-downgrades',
             loadChildren: () =>
-              import(
-                '../components/requests-for-downgrades/list-requests-for-transfers-downgrades/list-requests-for-transfers-downgrades.module'
-              ).then((m) => m.ListRequestsForTransfersDowngradesModule),
+              import('../components/requests-for-downgrades/list-requests-for-transfers-downgrades/list-requests-for-transfers-downgrades.module').then(
+                (m) => m.ListRequestsForTransfersDowngradesModule,
+              ),
           },
           {
             path: 'approved-requests-tech-trans-downgrades',
             loadChildren: () =>
-              import(
-                '../components/requests-for-downgrades/list-approved-technical-transfers-downgrades/approved-technical-transfers-downgrades.module'
-              ).then((m) => m.ApprovedTechnicalTransfersDowngradesModule),
+              import('../components/requests-for-downgrades/list-approved-technical-transfers-downgrades/approved-technical-transfers-downgrades.module').then(
+                (m) => m.ApprovedTechnicalTransfersDowngradesModule,
+              ),
           },
           {
             path: 'approved-technical-downgrades',
             loadChildren: () =>
-              import(
-                '../components/requests-for-downgrades/list-approved-technical-transfers-downgrades/list-technical/list-technical.module'
-              ).then((m) => m.ListTechnicalModule),
+              import('../components/requests-for-downgrades/list-approved-technical-transfers-downgrades/list-technical/list-technical.module').then(
+                (m) => m.ListTechnicalModule,
+              ),
           },
         ],
       },
@@ -623,30 +635,22 @@ const routes: Routes = [
           {
             path: 'nt1',
             loadChildren: () =>
-              import('../components/nt1/nt1.module').then(
-                (m) => m.Nt1Module,
-              ),
+              import('../components/nt1/nt1.module').then((m) => m.Nt1Module),
           },
           {
             path: 'nt2',
             loadChildren: () =>
-              import('../components/nt2/nt2.module').then(
-                (m) => m.Nt2Module,
-              ),
+              import('../components/nt2/nt2.module').then((m) => m.Nt2Module),
           },
           {
             path: 'nt3',
             loadChildren: () =>
-              import('../components/nt3/nt3.module').then(
-                (m) => m.Nt3Module,
-              ),
+              import('../components/nt3/nt3.module').then((m) => m.Nt3Module),
           },
           {
             path: 'nt4',
             loadChildren: () =>
-              import('../components/nt4/nt4.module').then(
-                (m) => m.Nt4Module,
-              ),
+              import('../components/nt4/nt4.module').then((m) => m.Nt4Module),
           },
           {
             path: 't4',
@@ -663,6 +667,20 @@ const routes: Routes = [
             loadChildren: () =>
               import('../components/model1/model1.module').then(
                 (m) => m.Model1Module,
+              ),
+          },
+          {
+            path: 'mechanization',
+            loadChildren: () =>
+              import('../components/balance-mechanization/balance-mechanization.module').then(
+                (m) => m.BalanceMechanizationModule,
+              ),
+          },
+          {
+            path: 'balance-indicators',
+            loadChildren: () =>
+              import('../components/balance-indicators/balance-indicators.module').then(
+                (m) => m.BalanceIndicatorsModule,
               ),
           },
           {
@@ -701,23 +719,23 @@ const routes: Routes = [
           {
             path: 'inv-decommissioning-document',
             loadChildren: () =>
-              import(
-                '../components/inv-decommissioning-document/inv-decommissioning-document.module'
-              ).then((m) => m.InvDecommissioningDocumentModule),
+              import('../components/inv-decommissioning-document/inv-decommissioning-document.module').then(
+                (m) => m.InvDecommissioningDocumentModule,
+              ),
           },
           {
             path: 'inv-decommissioning-request',
             loadChildren: () =>
-              import(
-                '../components/inv-decommissioning-request/inv-decommissioning-request.module'
-              ).then((m) => m.InvDecommissioningRequestModule),
+              import('../components/inv-decommissioning-request/inv-decommissioning-request.module').then(
+                (m) => m.InvDecommissioningRequestModule,
+              ),
           },
           {
             path: 'inv-decommissioning-transfer-request',
             loadChildren: () =>
-              import(
-                '../components/inv-decommissioning-transfer-request/inv-decommissioning-transfer-request.module'
-              ).then((m) => m.InvDecommissioningTransferRequestModule),
+              import('../components/inv-decommissioning-transfer-request/inv-decommissioning-transfer-request.module').then(
+                (m) => m.InvDecommissioningTransferRequestModule,
+              ),
           },
           {
             path: 'inv-depreciation',
@@ -736,16 +754,16 @@ const routes: Routes = [
           {
             path: 'inv-operator-assignment',
             loadChildren: () =>
-              import(
-                '../components/inv-operator-assignment/inv-operator-assignment.module'
-              ).then((m) => m.InvOperatorAssignmentModule),
+              import('../components/inv-operator-assignment/inv-operator-assignment.module').then(
+                (m) => m.InvOperatorAssignmentModule,
+              ),
           },
           {
             path: 'inv-technical-sheet',
             loadChildren: () =>
-              import(
-                '../components/inv-technical-sheet/inv-technical-sheet.module'
-              ).then((m) => m.InvTechnicalSheetModule),
+              import('../components/inv-technical-sheet/inv-technical-sheet.module').then(
+                (m) => m.InvTechnicalSheetModule,
+              ),
           },
           {
             path: 'inv-transfer',
@@ -757,9 +775,9 @@ const routes: Routes = [
           {
             path: 'inv-weekly-paralysis',
             loadChildren: () =>
-              import(
-                '../components/inv-weekly-paralysis/inv-weekly-paralysis.module'
-              ).then((m) => m.InvWeeklyParalysisModule),
+              import('../components/inv-weekly-paralysis/inv-weekly-paralysis.module').then(
+                (m) => m.InvWeeklyParalysisModule,
+              ),
           },
         ],
       },
@@ -783,16 +801,16 @@ const routes: Routes = [
           {
             path: 'analysis-c38-1',
             loadChildren: () =>
-              import(
-                '../components/analysis-c38-1/analysis-c38-1.module'
-              ).then((m) => m.AnalysisC38_1Module),
+              import('../components/analysis-c38-1/analysis-c38-1.module').then(
+                (m) => m.AnalysisC38_1Module,
+              ),
           },
           {
             path: 'analysis-c38-2',
             loadChildren: () =>
-              import(
-                '../components/analysis-c38-2/analysis-c38-2.module'
-              ).then((m) => m.AnalysisC38_2Module),
+              import('../components/analysis-c38-2/analysis-c38-2.module').then(
+                (m) => m.AnalysisC38_2Module,
+              ),
           },
           {
             path: 'form-126-204',
@@ -848,6 +866,13 @@ const routes: Routes = [
             loadChildren: () =>
               import('../components/utilization-c34/utilization-c34.module').then(
                 (m) => m.UtilizationC34Module,
+              ),
+          },
+          {
+            path: 'km-record',
+            loadChildren: () =>
+              import('../components/km-record/km-record.module').then(
+                (m) => m.KmRecordModule,
               ),
           },
           {

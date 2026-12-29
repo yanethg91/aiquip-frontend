@@ -13,6 +13,7 @@ export const GET_ALL_InvEquipment = gql`
         serialNumber
         motorSerial
         chassisNumber
+        gpsNumber
       }
     }
   }
@@ -20,7 +21,7 @@ export const GET_ALL_InvEquipment = gql`
 
 export const CREATE_CreateInvEquipment = gql`
   mutation createInvEquipment($input: CreateInvEquipmentInput!) {
-    createInvEquipment(createInvEquipment: $input) {
+    createInvEquipment(input: $input) {
         id
         entityCode
         sigla
@@ -29,13 +30,14 @@ export const CREATE_CreateInvEquipment = gql`
         serialNumber
         motorSerial
         chassisNumber
+        gpsNumber
       }
   }
 `;
 
 export const UPDATE_UpdateInvEquipment = gql`
   mutation updateInvEquipment($input: UpdateInvEquipmentInput!) {
-    updateInvEquipment(updateInvEquipment: $input) {
+    updateInvEquipment(input: $input) {
         id
         entityCode
         sigla
@@ -44,6 +46,7 @@ export const UPDATE_UpdateInvEquipment = gql`
         serialNumber
         motorSerial
         chassisNumber
+        gpsNumber
       }
   }
 `;

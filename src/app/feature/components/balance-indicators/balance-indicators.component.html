@@ -1,0 +1,293 @@
+<!-- @Autor: aiQuip — RF-BAL-04/07/08/09/10/14 -->
+<ai-title>Indicadores del balance</ai-title>
+
+<!-- Selector de año + Calcular -->
+<mat-card>
+  <mat-card-content>
+    <div fxLayout="row" fxLayoutAlign="start center" fxLayoutGap="12px">
+      <mat-form-field appearance="fill" style="width: 140px">
+        <mat-label>Año</mat-label>
+        <input matInput [(ngModel)]="year" type="text" maxlength="4" />
+      </mat-form-field>
+      <button
+        mat-raised-button
+        color="primary"
+        [disabled]="loading"
+        (click)="calcular()"
+        matTooltip="Calcula los indicadores del balance para el año seleccionado"
+      >
+        Calcular
+      </button>
+      <span fxFlex></span>
+      <mat-spinner *ngIf="loading" [diameter]="28"></mat-spinner>
+    </div>
+    <div *ngIf="hasError" class="error-line">
+      Error al calcular los indicadores del balance para el año {{ year }}. Verifique que existan
+      los registros de balance (Modelo 1, Modelo 2 y mecanización) y reintente.
+    </div>
+  </mat-card-content>
+</mat-card>
+
+<ng-container *ngIf="!loading && model2">
+
+  <!-- (a) Modelo 2: filas 1-33 -->
+  <mat-card class="block-card">
+    <mat-card-content>
+      <h3>Modelo 2 — balance por indicadores (año {{ model2.year }})</h3>
+
+      <div fxLayout="row" fxLayoutAlign="start center" fxLayoutGap="24px" class="stat-strip">
+        <span>
+          <strong>MB año plan (C17):</strong> {{ fmt(model2.totalMaquinasBasicas) }}
+        </span>
+        <span>
+          <strong>MB teóricas (VP/EEMB):</strong> {{ fmt(model2.maquinasBasicasCalculadas) }}
+        </span>
+        <span class="destacado-stat">
+          <strong>Disponibilidad técnica:</strong> {{ fmtPct(model2.disponibilidadTecnicaPct) }}
+        </span>
+        <span>
+          <strong>Grado de mecanización:</strong> {{ fmtPct(model2.gradoMecanizacionPct) }}
+        </span>
+        <span>
+          <strong>Valor mecanizado:</strong> {{ fmt(model2.valorMecanizado) }} pesos
+        </span>
+      </div>
+
+      <div *ngIf="model2.avisos.length" class="chips-row">
+        <mat-chip-set aria-label="Avisos del Modelo 2">
+          <mat-chip *ngFor="let aviso of model2.avisos">{{ aviso }}</mat-chip>
+        </mat-chip-set>
+      </div>
+
+      <div class="table-scroll">
+        <table class="ai-table">
+          <thead>
+            <tr>
+              <th class="col-num">№</th>
+              <th class="col-left">Indicador</th>
+              <th class="col-um">UM</th>
+              <th class="col-num">Base</th>
+              <th class="col-num">Plan</th>
+              <th class="col-num">Diferencia</th>
+              <th class="col-num">Relación %</th>
+              <th class="col-left">Fórmula</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr
+              *ngFor="let fila of model2.filas"
+              [class.fila-destacada]="filaDestacada(fila)"
+            >
+              <td class="col-num">{{ fila.numero }}</td>
+              <td class="col-left">
+                {{ fila.indicador }}<span *ngIf="fila.numero === 9" class="tag-mb">MB</span>
+              </td>
+              <td class="col-um">{{ fila.um || '—' }}</td>
+              <td class="col-num">{{ fmt(fila.base) }}</td>
+              <td class="col-num">{{ fmt(fila.plan) }}</td>
+              <td class="col-num">{{ fmt(fila.diferencia) }}</td>
+              <td class="col-num">{{ fmtPct(fila.relacionPct) }}</td>
+              <td class="col-left formula">{{ fila.formula || '—' }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </mat-card-content>
+  </mat-card>
+
+  <!-- (b) Modelo 1: totales del parque C8-C23 -->
+  <mat-card class="block-card">
+    <mat-card-content>
+      <h3>Modelo 1 — totales del parque C8-C23 (año {{ model1?.year }})</h3>
+
+      <div *ngIf="model1?.avisos?.length" class="chips-row">
+        <mat-chip-set aria-label="Avisos del Modelo 1">
+          <mat-chip *ngFor="let aviso of model1?.avisos">{{ aviso }}</mat-chip>
+        </mat-chip-set>
+      </div>
+
+      <div class="table-scroll">
+        <table class="ai-table">
+          <thead>
+            <tr>
+              <th class="col-left">Marca / Modelo</th>
+              <th class="col-num">C8 Inv. total</th>
+              <th class="col-num">C9 Activo</th>
+              <th class="col-num">C10 Paralizado</th>
+              <th class="col-num">C13 Bajas</th>
+              <th class="col-num">C11 MB base</th>
+              <th class="col-num">C15 A reparar</th>
+              <th class="col-num">C16 Ampliación</th>
+              <th class="col-num">C14 Reposición</th>
+              <th class="col-num">C17 Necesario plan</th>
+              <th class="col-num">C12 Sobrantes</th>
+              <th class="col-num">C18 Valor inv. base</th>
+              <th class="col-num">C23 Valor inv. plan</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let fila of model1?.filas">
+              <td class="col-left">{{ fila.marcaModelo || '—' }}</td>
+              <td class="col-num">{{ fmt(fila.inventarioTotal) }}</td>
+              <td class="col-num">{{ fmt(fila.activo) }}</td>
+              <td class="col-num">{{ fmt(fila.paralizado) }}</td>
+              <td class="col-num">{{ fmt(fila.bajas) }}</td>
+              <td class="col-num">{{ fmt(fila.mbBase) }}</td>
+              <td class="col-num">{{ fmt(fila.aRepararPlan) }}</td>
+              <td class="col-num">{{ fmt(fila.ampliacion) }}</td>
+              <td class="col-num">{{ fmt(fila.reposicion) }}</td>
+              <td class="col-num">{{ fmt(fila.necesarioPlan) }}</td>
+              <td class="col-num">{{ fmt(fila.sobrantes) }}</td>
+              <td class="col-num">{{ fmt(fila.valorInventarioBase) }}</td>
+              <td class="col-num">{{ fmt(fila.valorInventarioPlan) }}</td>
+            </tr>
+            <tr class="fila-total" *ngIf="model1?.total">
+              <td class="col-left"><strong>TOTAL</strong></td>
+              <td class="col-num"><strong>{{ fmt(model1?.total?.inventarioTotal) }}</strong></td>
+              <td class="col-num"><strong>{{ fmt(model1?.total?.activo) }}</strong></td>
+              <td class="col-num"><strong>{{ fmt(model1?.total?.paralizado) }}</strong></td>
+              <td class="col-num"><strong>{{ fmt(model1?.total?.bajas) }}</strong></td>
+              <td class="col-num"><strong>{{ fmt(model1?.total?.mbBase) }}</strong></td>
+              <td class="col-num"><strong>{{ fmt(model1?.total?.aRepararPlan) }}</strong></td>
+              <td class="col-num"><strong>{{ fmt(model1?.total?.ampliacion) }}</strong></td>
+              <td class="col-num"><strong>{{ fmt(model1?.total?.reposicion) }}</strong></td>
+              <td class="col-num"><strong>{{ fmt(model1?.total?.necesarioPlan) }}</strong></td>
+              <td class="col-num"><strong>{{ fmt(model1?.total?.sobrantes) }}</strong></td>
+              <td class="col-num"><strong>{{ fmt(model1?.total?.valorInventarioBase) }}</strong></td>
+              <td class="col-num"><strong>{{ fmt(model1?.total?.valorInventarioPlan) }}</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Edades del parque (C19-C22) -->
+      <h4>Edades del parque (C19-C22)</h4>
+      <div fxLayout="row" fxLayoutGap="24px" fxLayout.xs="column">
+        <div fxFlex="45">
+          <table class="ai-table ai-table-compact" *ngIf="model1?.edadesEquipo?.length">
+            <thead>
+              <tr>
+                <th class="col-left">Edad del equipo</th>
+                <th class="col-num">Cantidad</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let e of model1?.edadesEquipo">
+                <td class="col-left">{{ e.rango }}</td>
+                <td class="col-num">{{ fmt(e.cantidad) }}</td>
+              </tr>
+            </tbody>
+          </table>
+          <div *ngIf="!model1?.edadesEquipo?.length" class="sin-datos">Sin datos de edades de equipos.</div>
+        </div>
+        <div fxFlex="45">
+          <table class="ai-table ai-table-compact" *ngIf="model1?.edadesMotor?.length">
+            <thead>
+              <tr>
+                <th class="col-left">Edad del motor</th>
+                <th class="col-num">Cantidad</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let e of model1?.edadesMotor">
+                <td class="col-left">{{ e.rango }}</td>
+                <td class="col-num">{{ fmt(e.cantidad) }}</td>
+              </tr>
+            </tbody>
+          </table>
+          <div *ngIf="!model1?.edadesMotor?.length" class="sin-datos">Sin datos de edades de motores.</div>
+        </div>
+      </div>
+    </mat-card-content>
+  </mat-card>
+
+  <!-- (c) Validaciones cruzadas V1-V4 -->
+  <mat-card class="block-card">
+    <mat-card-content>
+      <h3>Validaciones cruzadas V1-V4 (año {{ validations?.year }})</h3>
+
+      <div class="chips-row" *ngIf="validations">
+        <mat-chip-set aria-label="Estado de las validaciones">
+          <mat-chip
+            [class.chip-ok]="validations.allOk"
+            [class.chip-error]="!validations.allOk"
+          >
+            {{ validations.allOk ? 'Todas las validaciones OK' : 'Existen validaciones con diferencias' }}
+          </mat-chip>
+        </mat-chip-set>
+      </div>
+
+      <div class="validaciones">
+        <div
+          class="validacion"
+          *ngFor="let v of validations?.validaciones"
+          [class.validacion-error]="!v.ok"
+        >
+          <mat-icon
+            fontSet="material-icons-outlined"
+            [class.icon-ok]="v.ok"
+            [class.icon-error]="!v.ok"
+            [matTooltip]="v.detalle || ''"
+          >
+            {{ v.ok ? 'check_circle' : 'error' }}
+          </mat-icon>
+          <div class="validacion-texto">
+            <div>
+              <strong>{{ v.codigo }}</strong> — {{ v.descripcion }}
+              <mat-chip-set aria-label="Estado" class="chip-mini">
+                <mat-chip [class.chip-ok]="v.ok" [class.chip-error]="!v.ok">
+                  {{ v.ok ? 'Válido' : 'Revisar' }}
+                </mat-chip>
+              </mat-chip-set>
+            </div>
+            <div class="validacion-detalle">
+              Modelo 1: {{ fmt(v.modelo1) }} · Modelo 2: {{ fmt(v.modelo2) }}
+              <span *ngIf="v.detalle"> — {{ v.detalle }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </mat-card-content>
+  </mat-card>
+
+  <!-- (d) Mecanización consolidada por UEB (filas 32-33) -->
+  <mat-card class="block-card">
+    <mat-card-content>
+      <h3>Mecanización consolidada por UEB — filas 32-33 (año {{ consolidated?.year }})</h3>
+      <div *ngIf="!consolidated?.uebs?.length" class="sin-datos">
+        Sin informes de mecanización para el año.
+      </div>
+      <table class="ai-table ai-table-compact" *ngIf="consolidated?.uebs?.length">
+        <thead>
+          <tr>
+            <th class="col-left">UEB</th>
+            <th class="col-num">Actividades</th>
+            <th class="col-num">UT mec</th>
+            <th class="col-num">UT man</th>
+            <th class="col-num">Grado de mecanización %</th>
+            <th class="col-num">Valor mecanizado total (pesos)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let ueb of consolidated?.uebs">
+            <td class="col-left">{{ ueb.entityCode }}</td>
+            <td class="col-num">{{ ueb.totalActividades }}</td>
+            <td class="col-num">{{ fmt(ueb.totalUTMecanizada) }}</td>
+            <td class="col-num">{{ fmt(ueb.totalUTManual) }}</td>
+            <td class="col-num">{{ gradoUeb(ueb) }}</td>
+            <td class="col-num">{{ fmt(ueb.valorMecanizadoTotal) }}</td>
+          </tr>
+          <tr class="fila-total" *ngIf="consolidated?.total">
+            <td class="col-left"><strong>{{ consolidated?.total?.entityCode }}</strong></td>
+            <td class="col-num"><strong>{{ consolidated?.total?.totalActividades }}</strong></td>
+            <td class="col-num"><strong>{{ fmt(consolidated?.total?.totalUTMecanizada) }}</strong></td>
+            <td class="col-num"><strong>{{ fmt(consolidated?.total?.totalUTManual) }}</strong></td>
+            <td class="col-num"><strong>{{ gradoUeb(consolidated!.total) }}</strong></td>
+            <td class="col-num"><strong>{{ fmt(consolidated?.total?.valorMecanizadoTotal) }}</strong></td>
+          </tr>
+        </tbody>
+      </table>
+    </mat-card-content>
+  </mat-card>
+
+</ng-container>

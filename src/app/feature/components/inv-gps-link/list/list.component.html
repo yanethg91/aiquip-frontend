@@ -1,0 +1,106 @@
+<!-- @Autor: aiQuip — RF-INV-07 -->
+<ai-title>Vinculación GPS de equipos</ai-title>
+
+<div class="buttons-row">
+  <button class="btn-width" mat-raised-button color="primary" (click)="add()">
+    Adicionar
+  </button>
+  <button class="left-space btn-width" mat-raised-button color="primary" [disabled]="!hasDataSelected"
+    (click)="$event.stopPropagation(); deleteMany()">
+    Eliminar
+  </button>
+</div>
+<mat-card>
+  <mat-card-content>
+    <ai-mat-data-table
+      [selectAvailable]="true"
+      #tabla
+      [serviceData]="service"
+      [verticalLine]="true"
+    >
+      <ai-mat-select-footer-cell matColumnDef="select">
+        <td mat-footer-cell *matFooterCellDef></td>
+      </ai-mat-select-footer-cell>
+      <ai-mat-column-table
+        title="Equipo (Id)"
+        matColumnDef="equipmentId"
+        type="string"
+        [sort]="true"
+        minWidth="140px"
+      >
+        <td mat-cell *matCellDef="let row" class="text-left">
+          {{ row.equipmentId }}
+        </td>
+      </ai-mat-column-table>
+      <ai-mat-column-table
+        title="Número de GPS"
+        matColumnDef="gpsNumber"
+        type="string"
+        [sort]="true"
+        minWidth="120px"
+      >
+        <td mat-cell *matCellDef="let row" class="text-left">
+          {{ row.gpsNumber }}
+        </td>
+      </ai-mat-column-table>
+      <ai-mat-column-table
+        title="Desde"
+        matColumnDef="dateFrom"
+        type="string"
+        [sort]="true"
+        minWidth="110px"
+      >
+        <td mat-cell *matCellDef="let row" class="text-left">
+          {{ row.dateFrom }}
+        </td>
+      </ai-mat-column-table>
+      <ai-mat-column-table
+        title="Hasta"
+        matColumnDef="dateTo"
+        type="string"
+        minWidth="110px"
+      >
+        <td mat-cell *matCellDef="let row" class="text-left">
+          {{ row.dateTo || 'Activo' }}
+        </td>
+      </ai-mat-column-table>
+      <ai-mat-column-table
+        title="Observaciones"
+        matColumnDef="notes"
+        type="string"
+        minWidth="150px"
+      >
+        <td mat-cell *matCellDef="let row" class="text-left">
+          {{ row.notes }}
+        </td>
+      </ai-mat-column-table>
+      <ai-mat-option-table title="Opciones" matColumnDef="option">
+        <td mat-cell *matCellDef="let row" style="padding-right: 0">
+          <div style="text-align: center">
+            <div style="display: inline-flex">
+              <button *ngIf="!row.dateTo"
+                (click)="$event.stopPropagation(); close(row)"
+                mat-icon-button matTooltip="Cerrar vínculo (desvincular)" matTooltipPosition="above">
+                <mat-icon fontSet="material-icons-outlined">link_off</mat-icon>
+              </button>
+              <button (click)="$event.stopPropagation(); edit(row)"
+                mat-icon-button matTooltip="Editar" matTooltipPosition="above">
+                <mat-icon fontSet="material-icons-outlined">edit</mat-icon>
+              </button>
+            </div>
+          </div>
+        </td>
+      </ai-mat-option-table>
+
+      <ai-mat-paginator-data-table> </ai-mat-paginator-data-table>
+
+      <ai-mat-error-data-table>
+        Existen problemas al cargar los datos.
+        <br />
+        <button mat-raised-button color="warn" (click)="tabla.reloadData()">
+          Recargar
+        </button>
+      </ai-mat-error-data-table>
+    </ai-mat-data-table>
+  </mat-card-content>
+</mat-card>

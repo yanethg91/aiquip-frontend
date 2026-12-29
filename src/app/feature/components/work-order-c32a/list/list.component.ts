@@ -8,6 +8,7 @@ import { CrudDialogTypeEnum } from '@shared/enums/dialog.enum';
 import { IWorkOrderC32A } from '../interfaces/work-order-c32a.interface';
 import { WorkOrderC32AService } from '../work-order-c32a.service';
 import { AddComponent } from '../add/add.component';
+import { FheEquiposDialog } from './fhe-equipos.dialog';
 import { GlobalFormInputsMessage } from '@shared/enums/globals-form-messages.enum';
 import { catchError, throwError } from 'rxjs';
 
@@ -57,6 +58,29 @@ export class ListComponent {
       })
       .afterClosed()
       .subscribe(() => this.tabla.reloadData());
+  }
+
+  /** RF-EXP-08: FHE del mes y acumulado del año por equipo (C-34). */
+  showFhe(): void {
+    this.dialog.open(FheEquiposDialog, {
+      width: '760px',
+      data: {
+        year: new Date().getFullYear(),
+        month: new Date().getMonth() + 1,
+      },
+    });
+  }
+
+  /** RF-EXP-04: resumen legible de los tiempos por causal del registro. */
+  causalSummary(row: IWorkOrderC32A): string {
+    const list = row?.causalesTiempos ?? [];
+    return list.length ? list.map((c) => `${c.causal} ${c.horas}h`).join(' · ') : '—';
+  }
+
+  /** RF-EXP-05: resumen legible de las interrupciones por clave oficial. */
+  interrupcionSummary(row: IWorkOrderC32A): string {
+    const list = row?.interrupciones ?? [];
+    return list.length ? list.map((c) => `${c.clave} ${c.horas}h`).join(' · ') : '—';
   }
 
   deleteMany() {

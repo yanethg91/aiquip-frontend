@@ -45,6 +45,7 @@ export class AddComponent {
     serialNumber: new FormControl<string | null>(null),
     motorSerial: new FormControl<string | null>(null),
     chassisNumber: new FormControl<string | null>(null),
+    gpsNumber: new FormControl<string | null>(null),
   });
 
   globalFormInputsMessage = GlobalFormInputsMessage;
@@ -79,6 +80,10 @@ export class AddComponent {
     return this.createForm.controls['chassisNumber'];
   }
 
+  get gpsNumber() {
+    return this.createForm.controls['gpsNumber'];
+  }
+
   constructor(
     private service: InvEquipmentService,
     public dialogRef: MatDialogRef<AddComponent>,
@@ -94,6 +99,7 @@ export class AddComponent {
         serialNumber: this.data.obj.serialNumber,
         motorSerial: this.data.obj.motorSerial,
         chassisNumber: this.data.obj.chassisNumber,
+        gpsNumber: this.data.obj.gpsNumber,
       });
     }
   }

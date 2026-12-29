@@ -6,4 +6,5 @@ export interface IInvEquipmentCreate {
   serialNumber?: string;
   motorSerial?: string;
   chassisNumber?: string;
+  gpsNumber?: string;
 }

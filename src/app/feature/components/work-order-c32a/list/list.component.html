@@ -9,6 +9,10 @@
     (click)="$event.stopPropagation(); deleteMany()">
     Eliminar
   </button>
+  <!-- RF-EXP-08: FHE por equipo del C-34 -->
+  <button class="left-space btn-width" mat-raised-button color="accent" (click)="showFhe()">
+    FHE por equipo
+  </button>
 </div>
 <mat-card>
   <mat-card-content>
@@ -64,7 +68,49 @@
         <td mat-cell *matCellDef="let row" class="text-left">
           {{ row.brigade }}
         </td>
+      </ai-mat-column-table>      <ai-mat-column-table
+        title="Km del día"
+        matColumnDef="kmDia"
+        type="number"
+        minWidth="100px"
+      >
+        <td mat-cell *matCellDef="let row" class="text-left">
+          {{ row.data?.kmDia }}
+        </td>
       </ai-mat-column-table>
+      <ai-mat-column-table
+        title="Viajes"
+        matColumnDef="tripCount"
+        type="number"
+        minWidth="90px"
+      >
+        <td mat-cell *matCellDef="let row" class="text-left">
+          {{ row.data?.tripCount }}
+        </td>
+      </ai-mat-column-table>
+      <!-- RF-EXP-04: desagregación de tiempos por causal -->
+      <ai-mat-column-table
+        title="Causales (RG/MTO/TRAS/ORG/OTROS)"
+        matColumnDef="causales"
+        type="string"
+        minWidth="180px"
+      >
+        <td mat-cell *matCellDef="let row" class="text-left">
+          {{ causalSummary(row) }}
+        </td>
+      </ai-mat-column-table>
+      <!-- RF-EXP-05: interrupciones por clave oficial -->
+      <ai-mat-column-table
+        title="Interrupciones (ROT/LL/FT/FO/ESP.T/OC)"
+        matColumnDef="interrupciones"
+        type="string"
+        minWidth="180px"
+      >
+        <td mat-cell *matCellDef="let row" class="text-left">
+          {{ interrupcionSummary(row) }}
+        </td>
+      </ai-mat-column-table>
+
       <ai-mat-option-table title="Opciones" matColumnDef="option">
         <td mat-cell *matCellDef="let row" style="padding-right: 0">
           <div style="text-align: center">

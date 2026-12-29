@@ -1,0 +1,201 @@
+/* RF-BAL-04/07/08/09/10/14: tablero de indicadores del balance */
+
+.block-card {
+  margin-top: 16px;
+
+  h3 {
+    margin: 0 0 8px;
+    font-weight: 600;
+    font-size: 16px;
+  }
+
+  h4 {
+    margin: 16px 0 8px;
+    font-weight: 600;
+    font-size: 14px;
+  }
+}
+
+.stat-strip {
+  flex-wrap: wrap;
+  margin: 4px 0 12px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.04);
+  font-size: 13px;
+
+  .destacado-stat {
+    color: #2e7d32;
+    font-weight: 600;
+  }
+}
+
+.chips-row {
+  margin: 8px 0 12px;
+
+  mat-chip {
+    font-size: 12px;
+  }
+}
+
+.chip-mini {
+  display: inline-flex;
+  vertical-align: middle;
+
+  mat-chip {
+    font-size: 11px;
+    min-height: 22px;
+    padding: 2px 8px;
+  }
+}
+
+.chip-ok {
+  background: rgba(46, 125, 50, 0.12);
+  color: #2e7d32;
+}
+
+.chip-error {
+  background: rgba(198, 40, 40, 0.12);
+  color: #c62828;
+}
+
+.table-scroll {
+  width: 100%;
+  max-height: 480px;
+  overflow-y: auto;
+  overflow-x: auto;
+
+  /* Scrollbar personalizada para las tablas largas. */
+  &::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: rgba(0, 0, 0, 0.25);
+    border-radius: 4px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.06);
+  }
+}
+
+.ai-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+
+  th,
+  td {
+    border: 1px solid rgba(0, 0, 0, 0.12);
+    padding: 6px 8px;
+    white-space: nowrap;
+  }
+
+  thead th {
+    background: rgba(0, 0, 0, 0.06);
+    font-weight: 600;
+    text-align: right;
+  }
+
+  tbody td.col-num,
+  th.col-num {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .col-left {
+    text-align: left;
+  }
+
+  .col-um {
+    text-align: center;
+  }
+
+  .formula {
+    color: rgba(0, 0, 0, 0.65);
+    font-size: 12px;
+  }
+}
+
+.ai-table-compact {
+  font-size: 12px;
+
+  th,
+  td {
+    padding: 4px 6px;
+  }
+}
+
+tr.fila-destacada td {
+  background: rgba(46, 125, 50, 0.10);
+  font-weight: 600;
+}
+
+tr.fila-total td {
+  background: rgba(0, 0, 0, 0.06);
+}
+
+.tag-mb {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 0 6px;
+  border-radius: 10px;
+  background: rgba(46, 125, 50, 0.15);
+  color: #2e7d32;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.validaciones {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.validacion {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  border-radius: 8px;
+  font-size: 13px;
+
+  .icon-ok {
+    color: #2e7d32;
+  }
+
+  .icon-error {
+    color: #c62828;
+  }
+
+  .validacion-texto {
+    flex: 1;
+  }
+
+  .validacion-detalle {
+    margin-top: 2px;
+    color: rgba(0, 0, 0, 0.6);
+    font-size: 12px;
+  }
+}
+
+.validacion-error {
+  border-color: rgba(198, 40, 40, 0.4);
+  background: rgba(198, 40, 40, 0.04);
+}
+
+.error-line {
+  margin-top: 10px;
+  color: #c62828;
+  font-size: 13px;
+}
+
+.sin-datos {
+  color: rgba(0, 0, 0, 0.55);
+  font-size: 13px;
+  padding: 6px 0;
+}

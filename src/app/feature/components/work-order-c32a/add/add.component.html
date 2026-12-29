@@ -38,6 +38,109 @@
         {{globalFormInputsMessage.INPUT_REQUIERED}}
       </mat-error>
     </mat-form-field>
+    <!-- RF-EXP-12: km recorridos y transporte -->
+    <mat-form-field appearance="fill" fxFlex="100">
+      <mat-label>Km recorridos del día:</mat-label>
+      <input matInput formControlName="kmDia" type="number" min="0" [placeholder]="globalFormInputsMessage.INPUT_LAE" />
+      <mat-error *ngIf="this.createForm.controls['kmDia'].hasError('min')">
+        Los km deben ser ≥ 0
+      </mat-error>
+    </mat-form-field>
+    <mat-form-field appearance="fill" fxFlex="100">
+      <mat-label>Viajes del día (transporte):</mat-label>
+      <input matInput formControlName="tripCount" type="number" min="0" [placeholder]="globalFormInputsMessage.INPUT_LAE" />
+      <mat-error *ngIf="this.createForm.controls['tripCount'].hasError('min')">
+        Los viajes deben ser ≥ 0
+      </mat-error>
+    </mat-form-field>
+    <mat-form-field appearance="fill" fxFlex="100">
+      <mat-label>Capacidad por viaje (t):</mat-label>
+      <input matInput formControlName="capacityTons" type="number" min="0" step="0.1" [placeholder]="globalFormInputsMessage.INPUT_LAE" />
+      <mat-error *ngIf="this.createForm.controls['capacityTons'].hasError('min')">
+        La capacidad debe ser ≥ 0
+      </mat-error>
+    </mat-form-field>
+
+    <!-- RF-EXP-04: tiempos por causal (RG, MTO, TRAS, ORG, OTROS) -->
+    <div fxLayout="column" fxFlex="100" class="section-block">
+      <div fxLayout="row" fxLayoutAlign="space-between center">
+        <h3 class="section-title">Tiempos por causal (RF-EXP-04)</h3>
+        <button mat-mini-fab color="primary" type="button" (click)="addCausal()" matTooltip="Añadir causal">
+          <mat-icon>add</mat-icon>
+        </button>
+      </div>
+      <div
+        *ngFor="let row of causales.controls; let i = index"
+        fxLayout="row"
+        fxLayoutGap="8px"
+        [formGroup]="row"
+      >
+        <mat-form-field appearance="fill" fxFlex="40">
+          <mat-label>Causal</mat-label>
+          <mat-select formControlName="causal">
+            <mat-option *ngFor="let c of causalesList" [value]="c">{{ c }}</mat-option>
+          </mat-select>
+        </mat-form-field>
+        <mat-form-field appearance="fill" fxFlex="30">
+          <mat-label>Horas</mat-label>
+          <input matInput formControlName="horas" type="number" min="0" max="24" step="0.5" />
+          <mat-error *ngIf="row.controls['horas'].hasError('min') || row.controls['horas'].hasError('max')">
+            Entre 0 y 24
+          </mat-error>
+        </mat-form-field>
+        <div fxFlex="10" fxLayoutAlign="center center">
+          <button mat-icon-button type="button" (click)="removeCausal(i)" matTooltip="Quitar causal">
+            <mat-icon>delete_outline</mat-icon>
+          </button>
+        </div>
+      </div>
+      <p *ngIf="causales.controls.length === 0" class="section-hint">
+        Sin tiempos por causal registrados. Añada filas para desagregar RG, MTO, TRAS, ORG u OTROS.
+      </p>
+    </div>
+
+    <!-- RF-EXP-05: interrupciones con claves oficiales (ROT, LL, FT, FO, ESP.T, OC) -->
+    <div fxLayout="column" fxFlex="100" class="section-block">
+      <div fxLayout="row" fxLayoutAlign="space-between center">
+        <h3 class="section-title">Interrupciones del día (RF-EXP-05)</h3>
+        <button mat-mini-fab color="primary" type="button" (click)="addInterrupcion()" matTooltip="Añadir interrupción">
+          <mat-icon>add</mat-icon>
+        </button>
+      </div>
+      <div
+        *ngFor="let row of interrupciones.controls; let i = index"
+        fxLayout="row"
+        fxLayoutGap="8px"
+        [formGroup]="row"
+      >
+        <mat-form-field appearance="fill" fxFlex="30">
+          <mat-label>Clave</mat-label>
+          <mat-select formControlName="clave">
+            <mat-option *ngFor="let c of clavesList" [value]="c">{{ c }}</mat-option>
+          </mat-select>
+        </mat-form-field>
+        <mat-form-field appearance="fill" fxFlex="20">
+          <mat-label>Horas</mat-label>
+          <input matInput formControlName="horas" type="number" min="0" max="24" step="0.5" />
+          <mat-error *ngIf="row.controls['horas'].hasError('min') || row.controls['horas'].hasError('max')">
+            Entre 0 y 24
+          </mat-error>
+        </mat-form-field>
+        <mat-form-field appearance="fill" fxFlex="40">
+          <mat-label>Descripción</mat-label>
+          <input matInput formControlName="descripcion" type="text" />
+        </mat-form-field>
+        <div fxFlex="10" fxLayoutAlign="center center">
+          <button mat-icon-button type="button" (click)="removeInterrupcion(i)" matTooltip="Quitar interrupción">
+            <mat-icon>delete_outline</mat-icon>
+          </button>
+        </div>
+      </div>
+      <p *ngIf="interrupciones.controls.length === 0" class="section-hint">
+        Sin interrupciones registradas. Claves oficiales: ROT (rotura), LL (lluvia), FT (falta de taller),
+        FO (falta de operario), ESP.T (espera de taller), OC (otra causa).
+      </p>
+    </div>
   </form>
 </div>
 

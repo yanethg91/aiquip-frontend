@@ -8,6 +8,7 @@ import { CrudDialogTypeEnum } from '@shared/enums/dialog.enum';
 import { IMtp10 } from '../interfaces/mtp10.interface';
 import { Mtp10Service } from '../mtp10.service';
 import { CreateComponent } from '../create/create.component';
+import { RgContextDialog } from './rg-context.dialog';
 import { GlobalFormInputsMessage } from '@shared/enums/globals-form-messages.enum';
 import { catchError, throwError } from 'rxjs';
 
@@ -57,6 +58,14 @@ export class ListComponent {
       })
       .afterClosed()
       .subscribe(() => this.tabla.reloadData());
+  }
+
+  /** RF-MNT-13: abre el contexto RG del aviso (RG previas + acumulado + 30 dias). */
+  verRgContext(row: any): void {
+    this.dialog.open(RgContextDialog, {
+      width: '640px',
+      data: { mtp10Id: row.id },
+    });
   }
 
   deleteMany() {
