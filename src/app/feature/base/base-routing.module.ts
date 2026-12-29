@@ -679,7 +679,14 @@ const routes: Routes = [
                 (m) => m.Model1Module,
               ),
           },
-          {
+                  {
+          path: 'mechanization',
+          loadChildren: () =>
+            import('../components/balance-mechanization/balance-mechanization.module').then(
+              (m) => m.BalanceMechanizationModule,
+            ),
+        },
+{
             path: 'model2',
             loadChildren: () =>
               import('../components/model2/model2.module').then(

@@ -1,0 +1,156 @@
+<!-- @Autor: aiQuip — RF-BAL-12 -->
+<ai-title>Trabajos mecanizados y grado de mecanización</ai-title>
+
+<div class="buttons-row">
+  <button class="btn-width" mat-raised-button color="primary" (click)="add()">
+    Adicionar
+  </button>
+  <button class="left-space btn-width" mat-raised-button color="primary" [disabled]="!hasDataSelected"
+    (click)="$event.stopPropagation(); deleteMany()">
+    Eliminar
+  </button>
+</div>
+
+<!-- RF-BAL-12: consolidación anual por UEB (balance / tablero) -->
+<mat-card style="margin-bottom: 16px">
+  <mat-card-content>
+    <div fxLayout="row" fxLayoutAlign="start center" fxLayoutGap="12px">
+      <mat-form-field appearance="fill" style="width: 140px">
+        <mat-label>Año</mat-label>
+        <input matInput [(ngModel)]="year" type="text" maxlength="4" />
+      </mat-form-field>
+      <button mat-raised-button color="primary" (click)="refreshConsolidated()">
+        Consolidar
+      </button>
+    </div>
+
+    <div *ngIf="loadingConsolidated">Consolidando…</div>
+    <div *ngIf="!loadingConsolidated && !consolidated">
+      Sin informes de mecanización para el año {{ year }}
+    </div>
+
+    <table *ngIf="!loadingConsolidated && consolidated" style="width: 100%; margin-top: 12px">
+      <thead>
+        <tr>
+          <th style="text-align: left">UEB</th>
+          <th style="text-align: right">Actividades</th>
+          <th style="text-align: right">UT mec</th>
+          <th style="text-align: right">UT man</th>
+          <th style="text-align: right">UT total</th>
+          <th style="text-align: right">Grado de mecanización</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let ueb of consolidated.uebs">
+          <td>{{ ueb.entityCode }}</td>
+          <td style="text-align: right">{{ ueb.totalActividades }}</td>
+          <td style="text-align: right">{{ ueb.totalUTMecanizada }}</td>
+          <td style="text-align: right">{{ ueb.totalUTManual }}</td>
+          <td style="text-align: right">{{ ueb.totalUT }}</td>
+          <td style="text-align: right">
+            {{ ueb.gradoMecanizacionPct !== null ? (ueb.gradoMecanizacionPct | number: '1.2-2') + ' %' : '—' }}
+          </td>
+        </tr>
+        <tr>
+          <td><strong>{{ consolidated.total.entityCode }}</strong></td>
+          <td style="text-align: right"><strong>{{ consolidated.total.totalActividades }}</strong></td>
+          <td style="text-align: right"><strong>{{ consolidated.total.totalUTMecanizada }}</strong></td>
+          <td style="text-align: right"><strong>{{ consolidated.total.totalUTManual }}</strong></td>
+          <td style="text-align: right"><strong>{{ consolidated.total.totalUT }}</strong></td>
+          <td style="text-align: right">
+            <strong>{{ consolidated.total.gradoMecanizacionPct !== null ? (consolidated.total.gradoMecanizacionPct | number: '1.2-2') + ' %' : '—' }}</strong>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </mat-card-content>
+</mat-card>
+
+<mat-card>
+  <mat-card-content>
+    <ai-mat-data-table
+      [selectAvailable]="true"
+      #tabla
+      [serviceData]="service"
+      [verticalLine]="true"
+    >
+      <ai-mat-select-footer-cell matColumnDef="select">
+        <td mat-footer-cell *matFooterCellDef></td>
+      </ai-mat-select-footer-cell>
+      <ai-mat-column-table
+        title="UEB"
+        matColumnDef="entityCode"
+        type="string"
+        [sort]="true"
+        minWidth="110px"
+      >
+        <td mat-cell *matCellDef="let row" class="text-left">
+          {{ row.entityCode }}
+        </td>
+      </ai-mat-column-table>
+      <ai-mat-column-table
+        title="Año"
+        matColumnDef="year"
+        type="string"
+        [sort]="true"
+        minWidth="90px"
+      >
+        <td mat-cell *matCellDef="let row" class="text-left">
+          {{ row.year }}
+        </td>
+      </ai-mat-column-table>
+      <ai-mat-column-table
+        title="Actividades"
+        matColumnDef="activities"
+        type="number"
+        minWidth="110px"
+      >
+        <td mat-cell *matCellDef="let row" class="text-left">
+          {{ row.activities?.length }}
+        </td>
+      </ai-mat-column-table>
+      <ai-mat-column-table
+        title="UT mecánicas"
+        matColumnDef="utMec"
+        type="number"
+        minWidth="120px"
+      >
+        <td mat-cell *matCellDef="let row" class="text-left">
+          {{ row.activities ? (row.activities | utSuma: 'utMecanizada') : 0 }}
+        </td>
+      </ai-mat-column-table>
+      <ai-mat-column-table
+        title="UT manuales"
+        matColumnDef="utMan"
+        type="number"
+        minWidth="120px"
+      >
+        <td mat-cell *matCellDef="let row" class="text-left">
+          {{ row.activities ? (row.activities | utSuma: 'utManual') : 0 }}
+        </td>
+      </ai-mat-column-table>
+      <ai-mat-option-table title="Opciones" matColumnDef="option">
+        <td mat-cell *matCellDef="let row" style="padding-right: 0">
+          <div style="text-align: center">
+            <div style="display: inline-flex">
+              <button (click)="$event.stopPropagation(); edit(row)"
+                mat-icon-button matTooltip="Editar" matTooltipPosition="above">
+                <mat-icon fontSet="material-icons-outlined">edit</mat-icon>
+              </button>
+            </div>
+          </div>
+        </td>
+      </ai-mat-option-table>
+
+      <ai-mat-paginator-data-table> </ai-mat-paginator-data-table>
+
+      <ai-mat-error-data-table>
+        Existen problemas al cargar los datos.
+        <br />
+        <button mat-raised-button color="warn" (click)="tabla.reloadData()">
+          Recargar
+        </button>
+      </ai-mat-error-data-table>
+    </ai-mat-data-table>
+  </mat-card-content>
+</mat-card>

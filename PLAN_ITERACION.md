@@ -1,19 +1,19 @@
-# Definición de iteración — feat/rep-12-siec-talleres
+# Definición de iteración — feat/mnt-13-bal-12-acumulados
 
 **Tipo:** feat · **Ámbito:** frontend · **Base de integración:** `feature/oil-consumption-version-2`
-**Requisitos cubiertos:** RF-REP-12 (P1)
+**Requisitos cubiertos:** RF-MNT-13, RF-BAL-12, RF-MNT-06/10/12 (parciales)
 **Estado:** DEFINIDA — pendiente de programar (esta rama parte sin cambios funcionales)
 
 ## Objetivo
-Pantalla de estadística de talleres B/BC/C para SIE-C con exportación (espejo backend).
+UI de acumulados RG semestrales, aviso MTP-10 con RG previas y informe de trabajos mecanizados.
 
 ## Alcance técnico
-- Frontend: página `feature/components/sie-c-workshops` con cuadros por semestre,
-  filtros año/UEB y botón de exportación Excel/PDF.
+- Frontend: bloque «RG acumuladas» en aviso MTP-10; página `balance-mechanization`
+  con grado de mecanización; indicadores semestrales en MTP-6/MTP-12.
 
 ## Criterios de aceptación
-1. Cuadros SIE-C renderizados con datos del backend.
-2. Exportación funcional y ≥1 prueba UI nueva en verde.
+1. Pantallas renderizan acumulados y grado de mecanización del backend.
+2. ≥1 prueba UI nueva en verde.
 
 ## Convenciones
 - Commits (Conventional Commits, español): `feat: descripción corta en presente`.
