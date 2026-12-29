@@ -8,6 +8,7 @@ import { CrudDialogTypeEnum } from '@shared/enums/dialog.enum';
 import { IMtp6 } from '../interfaces/mtp6.interface';
 import { Mtp6Service } from '../mtp6.service';
 import { CreateComponent } from '../create/create.component';
+import { EstimadosRgDialog } from './estimados-rg.dialog';
 import { GlobalFormInputsMessage } from '@shared/enums/globals-form-messages.enum';
 import { catchError, throwError } from 'rxjs';
 
@@ -57,6 +58,11 @@ export class ListComponent {
       })
       .afterClosed()
       .subscribe(() => this.tabla.reloadData());
+  }
+
+  /** RF-MNT-18: estimados RG (fecha estimada de próxima RG y vencidas). */
+  openEstimadosRg(): void {
+    this.dialog.open(EstimadosRgDialog, { width: '920px' });
   }
 
   deleteMany() {

@@ -3,10 +3,10 @@ import { Observable } from 'rxjs/internal/Observable';
 import { map, take } from 'rxjs';
 import { GET_ALL_Mtp6, CREATE_Mtp6 } from './mtp6.queries';
 import { UPDATE_Mtp6 } from './mtp6.queries';
-import { REMOVE_Mtp6 } from './mtp6.queries';
+import { REMOVE_Mtp6, GET_RG_VENCIDAS } from './mtp6.queries';
 import { Apollo } from 'apollo-angular';
 import { SnackBarService } from '@core/components/snack-bar/snack-bar.service';
-import { IMtp6 } from './interfaces/mtp6.interface';
+import { IMtp6, IRgVencida } from './interfaces/mtp6.interface';
 import { IMtp6Create } from './interfaces/mtp6-create.interface';
 import { IMtp6Update } from './interfaces/mtp6-update.interface';
 import {
@@ -72,6 +72,19 @@ export class Mtp6Service {
         }),
       );
   }
+  /** RF-MNT-18: estimado de la próxima RG y vencidas por semestre. */
+  rgVencidas(year: string, semestre: number): Observable<IRgVencida[]> {
+    return this.apollo
+      .watchQuery<{ rgVencidas: IRgVencida[] }>({
+        query: GET_RG_VENCIDAS,
+        variables: { semestre, year },
+      })
+      .valueChanges.pipe(
+        take(1),
+        map((data) => data.data.rgVencidas ?? []),
+      );
+  }
+
   createMtp6(item: IMtp6Create): Observable<unknown> {
     return this.apollo.mutate({
       mutation: CREATE_Mtp6,

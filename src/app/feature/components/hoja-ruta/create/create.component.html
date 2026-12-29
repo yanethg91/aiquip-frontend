@@ -1,0 +1,125 @@
+<ai-title
+  mat-dialog-title
+  cdkDrag
+  cdkDragHandle
+  cdkDragRootElement=".cdk-overlay-pane"
+  class="title-dialog--drag"
+>
+  {{ labelTitle }} Hoja de Ruta
+</ai-title>
+
+<div mat-dialog-content>
+  <form class="container form-container" [formGroup]="createForm">
+    <mat-form-field appearance="fill" fxFlex="30">
+      <mat-label class="required">Año:</mat-label>
+      <input matInput formControlName="year" type="number" min="2000" max="2100" [placeholder]="globalFormInputsMessage.INPUT_LAE" />
+      <mat-error *ngIf="this.createForm.controls['year'].hasError(formValidationErrorNameEnum.REQUIRED)">
+        {{globalFormInputsMessage.INPUT_REQUIERED}}
+      </mat-error>
+      <mat-error *ngIf="this.createForm.controls['year'].hasError('pattern')">
+        Formato esperado: yyyy
+      </mat-error>
+    </mat-form-field>
+    <mat-form-field appearance="fill" fxFlex="30">
+      <mat-label class="required">Mes (1-12):</mat-label>
+      <input matInput formControlName="month" type="number" min="1" max="12" [placeholder]="globalFormInputsMessage.INPUT_LAE" />
+      <mat-error *ngIf="this.createForm.controls['month'].hasError(formValidationErrorNameEnum.REQUIRED)">
+        {{globalFormInputsMessage.INPUT_REQUIERED}}
+      </mat-error>
+      <mat-error *ngIf="this.createForm.controls['month'].hasError('pattern')">
+        Mes válido: 1-12
+      </mat-error>
+    </mat-form-field>
+    <mat-form-field appearance="fill" fxFlex="30">
+      <mat-label>Brigada:</mat-label>
+      <input matInput formControlName="brigade" type="text" [placeholder]="globalFormInputsMessage.INPUT_LAE" />
+    </mat-form-field>
+    <mat-form-field appearance="fill" fxFlex="100">
+      <mat-label>UEB (código de entidad):</mat-label>
+      <input matInput formControlName="entityCode" type="text" [placeholder]="globalFormInputsMessage.INPUT_LAE" />
+    </mat-form-field>
+
+    <h4 fxFlex="100" style="margin: 8px 0 0">Vehículo</h4>
+    <mat-form-field appearance="fill" fxFlex="25">
+      <mat-label>Número:</mat-label>
+      <input matInput formControlName="vehiculoNumero" type="text" [placeholder]="globalFormInputsMessage.INPUT_LAE" />
+    </mat-form-field>
+    <mat-form-field appearance="fill" fxFlex="25">
+      <mat-label>Tipo:</mat-label>
+      <input matInput formControlName="vehiculoTipo" type="text" [placeholder]="globalFormInputsMessage.INPUT_LAE" />
+    </mat-form-field>
+    <mat-form-field appearance="fill" fxFlex="25">
+      <mat-label>Marca:</mat-label>
+      <input matInput formControlName="vehiculoMarca" type="text" [placeholder]="globalFormInputsMessage.INPUT_LAE" />
+    </mat-form-field>
+    <mat-form-field appearance="fill" fxFlex="25">
+      <mat-label>Chapa:</mat-label>
+      <input matInput formControlName="vehiculoChapa" type="text" [placeholder]="globalFormInputsMessage.INPUT_LAE" />
+    </mat-form-field>
+    <mat-form-field appearance="fill" fxFlex="25">
+      <mat-label>Capacidad por viaje (t):</mat-label>
+      <input matInput formControlName="vehiculoCapacidad" type="number" min="0" step="0.1" [placeholder]="globalFormInputsMessage.INPUT_LAE" />
+      <mat-error *ngIf="this.createForm.controls['vehiculoCapacidad'].hasError('min')">
+        La capacidad debe ser ≥ 0
+      </mat-error>
+    </mat-form-field>
+
+    <h4 fxFlex="100" style="margin: 12px 0 4px">Filas de la jornada (viajes, producción y tiempos)</h4>
+    <div fxFlex="100" style="overflow-x:auto">
+      <table style="width:100%" class="filas-table">
+        <thead>
+          <tr>
+            <th>Descripción</th>
+            <th>Viajes</th>
+            <th>Producción (t)</th>
+            <th>Km recorridos</th>
+            <th>Dist. tiro (km)</th>
+            <th>Horas prod.</th>
+            <th>Estacionado (h)</th>
+            <th>Movimiento (h)</th>
+            <th>Limpieza (h)</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let f of filas; let i = index">
+            <td><input [(ngModel)]="f.descripcion" name="desc{{i}}" type="text" style="width:110px" /></td>
+            <td><input [(ngModel)]="f.viajes" name="viajes{{i}}" type="number" min="0" step="0.1" style="width:70px" /></td>
+            <td><input [(ngModel)]="f.produccion" name="prod{{i}}" type="number" min="0" step="0.1" style="width:80px" /></td>
+            <td><input [(ngModel)]="f.kmRecorridos" name="km{{i}}" type="number" min="0" step="0.1" style="width:80px" /></td>
+            <td><input [(ngModel)]="f.distTiro" name="tiro{{i}}" type="number" min="0" step="0.1" style="width:70px" /></td>
+            <td><input [(ngModel)]="f.hrasProd" name="hprod{{i}}" type="number" min="0" step="0.1" style="width:70px" /></td>
+            <td><input [(ngModel)]="f.tiempoEstacionado" name="est{{i}}" type="number" min="0" step="0.1" style="width:70px" /></td>
+            <td><input [(ngModel)]="f.tiempoMovimiento" name="mov{{i}}" type="number" min="0" step="0.1" style="width:70px" /></td>
+            <td><input [(ngModel)]="f.tiempoLimpieza" name="lim{{i}}" type="number" min="0" step="0.1" style="width:70px" /></td>
+            <td>
+              <button mat-icon-button type="button" (click)="removeFila(i)" matTooltip="Quitar fila">
+                <mat-icon fontSet="material-icons-outlined">delete</mat-icon>
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <button mat-raised-button type="button" (click)="addFila()">
+        <mat-icon fontSet="material-icons-outlined">add</mat-icon>
+        Adicionar fila
+      </button>
+    </div>
+  </form>
+</div>
+
+<div mat-dialog-actions align="end">
+  <button mat-raised-button type="button" class="btn-width" (click)="cancel()">
+    Cancelar
+  </button>
+  <button
+    (click)="accept()"
+    class="left-space btn-width"
+    mat-raised-button
+    type="submit"
+    color="primary"
+    [disabled]="!createForm.valid"
+  >
+    {{ labelCreate }}
+  </button>
+</div>

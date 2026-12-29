@@ -105,6 +105,10 @@ export class MenuItems {
               route: 'exp/work-order-c32a',
             },
             {
+              displayName: 'Hoja de Ruta (transporte)',
+              route: 'exp/hoja-ruta',
+            },
+            {
               displayName: 'Tipos de combustibles',
               route: 'exploitation/types_fuel',
             },
