@@ -1,0 +1,81 @@
+/* Estilos compartidos de los reportes extra (v3) */
+
+.filters-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  margin: 4px 0 8px;
+
+  label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+  }
+
+  input[type='text'],
+  input[type='number'] {
+    padding: 4px 6px;
+    border: 1px solid rgba(0, 0, 0, 0.25);
+    border-radius: 4px;
+  }
+
+  select {
+    padding: 5px;
+    border: 1px solid rgba(0, 0, 0, 0.25);
+    border-radius: 4px;
+  }
+}
+
+h3 {
+  margin: 8px 0 6px;
+  font-size: 15px;
+}
+
+h4 {
+  margin: 10px 0 4px;
+  font-size: 13px;
+  color: rgba(0, 0, 0, 0.7);
+}
+
+.summary-line {
+  margin: 4px 0 10px;
+  font-size: 13px;
+}
+
+.rep-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 10px;
+
+  th,
+  td {
+    padding: 5px 8px;
+    font-size: 12px;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.09);
+  }
+
+  th {
+    font-weight: 600;
+    background: rgba(0, 0, 0, 0.03);
+  }
+}
+
+.scroll-x {
+  overflow-x: auto;
+}
+
+.error-text {
+  color: #b00020;
+  margin: 6px 0;
+  font-size: 13px;
+}
+
+.warn-text {
+  color: #b00020;
+}
+
+.ok-text {
+  color: #2e7d32;
+}

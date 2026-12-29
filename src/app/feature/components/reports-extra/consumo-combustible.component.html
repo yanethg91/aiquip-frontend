@@ -1,0 +1,98 @@
+<!-- @Autor: aiQuip — RF-MNT-16 / RF-MNT-05 -->
+<ai-title>Consumo de combustible por marca-modelo</ai-title>
+
+<mat-card>
+  <mat-card-content>
+    <h3>Consumo mensual consolidado (RF-MNT-16)</h3>
+    <div class="filters-row">
+      <label>Año: <input [(ngModel)]="year" type="number" min="2000" max="2100" style="width:90px" /></label>
+      <label>Mes (1-12, vacío = todo el año): <input [(ngModel)]="month" type="text" style="width:60px" /></label>
+      <button mat-raised-button color="primary" (click)="consultarConsumo()" [disabled]="loading">
+        {{ loading ? 'Calculando…' : 'Consultar' }}
+      </button>
+    </div>
+
+    <div *ngIf="error" class="error-text">{{ error }}</div>
+
+    <ng-container *ngIf="consumo">
+      <p class="summary-line">
+        {{ consumo.year }}<span *ngIf="consumo.month"> · mes {{ consumo.month }}</span>
+        — {{ consumo.marcasModelos.length }} marca(s)/modelo(s) — total litros: <strong>{{ totalLitros }}</strong>
+      </p>
+
+      <h4>Consolidado por marca y modelo</h4>
+      <table class="rep-table">
+        <thead>
+          <tr>
+            <th style="text-align:left">Marca</th>
+            <th style="text-align:left">Modelo</th>
+            <th style="text-align:right">Equipos</th>
+            <th style="text-align:right">Días con registro</th>
+            <th style="text-align:right">Litros totales</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let m of consumo.marcasModelos">
+            <td>{{ m.marca }}</td>
+            <td>{{ m.modelo }}</td>
+            <td style="text-align:right">{{ m.equipos }}</td>
+            <td style="text-align:right">{{ m.dias }}</td>
+            <td style="text-align:right"><strong>{{ m.litrosTotal }}</strong></td>
+          </tr>
+          <tr *ngIf="!consumo.marcasModelos.length">
+            <td colspan="5">Sin registros de consumo para el período</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h4>Detalle por equipo</h4>
+      <div class="scroll-x">
+        <table class="rep-table">
+          <thead>
+            <tr>
+              <th style="text-align:left">Sigla</th>
+              <th style="text-align:left">Marca</th>
+              <th style="text-align:left">Modelo</th>
+              <th style="text-align:right">Litros totales</th>
+              <th style="text-align:right">Días</th>
+              <th style="text-align:right">Litros por mes (1-12)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let e of consumo.equipos">
+              <td>{{ e.sigla }}</td>
+              <td>{{ e.marca || '—' }}</td>
+              <td>{{ e.modelo || '—' }}</td>
+              <td style="text-align:right">{{ e.litrosTotal }}</td>
+              <td style="text-align:right">{{ e.dias }}</td>
+              <td style="text-align:right">{{ e.porMes.join(' · ') }}</td>
+            </tr>
+            <tr *ngIf="!consumo.equipos.length">
+              <td colspan="6">Sin equipos con consumo registrado</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </ng-container>
+  </mat-card-content>
+</mat-card>
+
+<mat-card>
+  <mat-card-content>
+    <h3>Conversión horas/km a litros (RF-MNT-05)</h3>
+    <div class="filters-row">
+      <label>Horas: <input [(ngModel)]="horas" type="number" min="0" step="0.1" style="width:90px" /></label>
+      <label>Km: <input [(ngModel)]="km" type="number" min="0" step="0.1" style="width:90px" /></label>
+      <label>Consumo por hora (l/h): <input [(ngModel)]="consumoPorHora" type="number" min="0" step="0.1" style="width:90px" /></label>
+      <label>Consumo por km (l/km): <input [(ngModel)]="consumoPorKm" type="number" min="0" step="0.1" style="width:90px" /></label>
+      <button mat-raised-button color="primary" (click)="calcularConversion()">Calcular</button>
+    </div>
+
+    <div *ngIf="conversionError" class="error-text">{{ conversionError }}</div>
+
+    <div *ngIf="conversion" class="summary-line">
+      <strong>Litros teóricos: {{ conversion.litrosTeoricos }}</strong>
+      <span *ngIf="conversion.reglaAplicada"> — regla aplicada: <em>{{ conversion.reglaAplicada }}</em></span>
+    </div>
+  </mat-card-content>
+</mat-card>

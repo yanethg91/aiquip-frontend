@@ -324,6 +324,26 @@ export class MenuItems {
               route: 'reports/sie-c-workshops',
             },
             {
+              displayName: 'Consumo por marca-modelo y conversión',
+              route: 'reports/reports-extra/consumo-combustible',
+            },
+            {
+              displayName: 'Repuestos y talleres (demanda/MTP-8/OT)',
+              route: 'reports/reports-extra/repuestos-talleres',
+            },
+            {
+              displayName: 'Explotación consolidada y alertas',
+              route: 'reports/reports-extra/explotacion-consolidada',
+            },
+            {
+              displayName: 'Consolidado jerárquico y formularios 126',
+              route: 'reports/reports-extra/consolidados-126',
+            },
+            {
+              displayName: 'Histórico de cambios de equipos',
+              route: 'reports/reports-extra/historico-cambios',
+            },
+            {
               displayName: 'Trabajos mecanizados',
               route: 'bal/mechanization',
             },

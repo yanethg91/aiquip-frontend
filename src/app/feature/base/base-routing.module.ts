@@ -355,6 +355,13 @@ const routes: Routes = [
               ),
           },
           {
+            path: 'reports-extra',
+            loadChildren: () =>
+              import('../components/reports-extra/reports-extra.module').then(
+                (m) => m.ReportsExtraModule,
+              ),
+          },
+          {
             path: 'report406',
             loadChildren: () =>
               import('../components/reports/report406/report406.module').then(
