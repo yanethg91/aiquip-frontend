@@ -882,6 +882,13 @@ const routes: Routes = [
                 (m) => m.WorkOrderC32AModule,
               ),
           },
+          {
+            path: 'hoja-ruta',
+            loadChildren: () =>
+              import('../components/hoja-ruta/hoja-ruta.module').then(
+                (m) => m.HojaRutaModule,
+              ),
+          },
         ],
       },
       {
