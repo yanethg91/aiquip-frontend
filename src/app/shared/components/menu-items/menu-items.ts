@@ -87,6 +87,10 @@ export class MenuItems {
               route: 'exploitation/ops',
             },
             {
+              displayName: 'Kilometraje diario',
+              route: 'exp/km-record',
+            },
+            {
               displayName: 'Tipos de combustibles',
               route: 'exploitation/types_fuel',
             },

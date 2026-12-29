@@ -42,6 +42,10 @@ export class AddComponent {
     year: new FormControl<string>('', { nonNullable: true }),
     month: new FormControl<string>('', { nonNullable: true }),
     brigade: new FormControl<string>('', { nonNullable: true }),
+    // RF-EXP-12: km recorridos del dia y datos de transporte (>= 0)
+    kmDia: new FormControl<number | null>(null, { validators: [Validators.min(0)] }),
+    tripCount: new FormControl<number | null>(null, { validators: [Validators.min(0)] }),
+    capacityTons: new FormControl<number | null>(null, { validators: [Validators.min(0)] }),
   });
 
   globalFormInputsMessage = GlobalFormInputsMessage;
@@ -76,6 +80,9 @@ export class AddComponent {
         year: this.data.obj.year,
         month: this.data.obj.month,
         brigade: this.data.obj.brigade,
+        kmDia: this.data.obj.data?.kmDia ?? null,
+        tripCount: this.data.obj.data?.tripCount ?? null,
+        capacityTons: this.data.obj.data?.capacityTons ?? null,
       });
     }
   }
@@ -96,8 +103,13 @@ export class AddComponent {
 
   accept(): void {
     if (this.data.createType === CrudDialogTypeEnum.CREATE) {
+      const { kmDia, tripCount, capacityTons, ...base } = this.createForm.getRawValue();
+      const hasKm = kmDia != null || tripCount != null || capacityTons != null;
       this.service.createWorkOrderC32A(
-        this.createForm.getRawValue() as IWorkOrderC32ACreate
+        {
+          ...base,
+          ...(hasKm ? { data: { kmDia: kmDia ?? undefined, tripCount: tripCount ?? undefined, capacityTons: capacityTons ?? undefined } } : {}),
+        } as IWorkOrderC32ACreate
       ).subscribe({
         next: () => {
           this.snackBarService?.openSnackBar(GlobalFormInputsMessage.CREATE_SUCCESSFUL);
@@ -108,9 +120,12 @@ export class AddComponent {
         },
       });
     } else {
+      const { kmDia, tripCount, capacityTons, ...base2 } = this.createForm.getRawValue();
+      const hasKm2 = kmDia != null || tripCount != null || capacityTons != null;
       this.service.updateWorkOrderC32A({
         id: this.data.obj.id,
-        ...this.createForm.getRawValue(),
+        ...base2,
+        ...(hasKm2 ? { data: { kmDia: kmDia ?? undefined, tripCount: tripCount ?? undefined, capacityTons: capacityTons ?? undefined } } : {}),
       } as IWorkOrderC32AUpdate).subscribe({
         next: () => {
           this.snackBarService?.openSnackBar(GlobalFormInputsMessage.UPDATE_SUCCESSFUL);

@@ -858,6 +858,13 @@ const routes: Routes = [
               ),
           },
           {
+            path: 'km-record',
+            loadChildren: () =>
+              import('../components/km-record/km-record.module').then(
+                (m) => m.KmRecordModule,
+              ),
+          },
+          {
             path: 'work-order-c32a',
             loadChildren: () =>
               import('../components/work-order-c32a/work-order-c32a.module').then(

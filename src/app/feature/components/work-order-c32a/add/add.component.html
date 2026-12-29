@@ -38,6 +38,28 @@
         {{globalFormInputsMessage.INPUT_REQUIERED}}
       </mat-error>
     </mat-form-field>
+    <!-- RF-EXP-12: km recorridos y transporte -->
+    <mat-form-field appearance="fill" fxFlex="100">
+      <mat-label>Km recorridos del día:</mat-label>
+      <input matInput formControlName="kmDia" type="number" min="0" [placeholder]="globalFormInputsMessage.INPUT_LAE" />
+      <mat-error *ngIf="this.createForm.controls['kmDia'].hasError('min')">
+        Los km deben ser ≥ 0
+      </mat-error>
+    </mat-form-field>
+    <mat-form-field appearance="fill" fxFlex="100">
+      <mat-label>Viajes del día (transporte):</mat-label>
+      <input matInput formControlName="tripCount" type="number" min="0" [placeholder]="globalFormInputsMessage.INPUT_LAE" />
+      <mat-error *ngIf="this.createForm.controls['tripCount'].hasError('min')">
+        Los viajes deben ser ≥ 0
+      </mat-error>
+    </mat-form-field>
+    <mat-form-field appearance="fill" fxFlex="100">
+      <mat-label>Capacidad por viaje (t):</mat-label>
+      <input matInput formControlName="capacityTons" type="number" min="0" step="0.1" [placeholder]="globalFormInputsMessage.INPUT_LAE" />
+      <mat-error *ngIf="this.createForm.controls['capacityTons'].hasError('min')">
+        La capacidad debe ser ≥ 0
+      </mat-error>
+    </mat-form-field>
   </form>
 </div>
 

@@ -5,4 +5,7 @@ export interface ICreateFormWorkOrderC32A {
   year: FormControl<string>;
   month: FormControl<string>;
   brigade: FormControl<string>;
+  kmDia: FormControl<number | null>;
+  tripCount: FormControl<number | null>;
+  capacityTons: FormControl<number | null>;
 }

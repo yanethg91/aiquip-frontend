@@ -1,21 +1,19 @@
-# Definición de iteración — feat/inv-07-gps-inventario
+# Definición de iteración — feat/exp-12-km-recorridos
 
 **Tipo:** feat · **Ámbito:** frontend · **Base de integración:** `feature/oil-consumption-version-2`
-**Requisitos cubiertos:** RF-INV-07 (P2)
+**Requisitos cubiertos:** RF-EXP-12
 **Estado:** DEFINIDA — pendiente de programar (esta rama parte sin cambios funcionales)
 
 ## Objetivo
-UI de número de GPS y vinculación con el equipo (espejo de la iteración backend).
+Captura de km diarios y acumulados en los formularios de explotación (espejo backend).
 
 ## Alcance técnico
-- Frontend: página `feature/components/inv-gps-link` (lista + formulario Material) y campo
-  GPS en el formulario de equipo (`inventary-equipment`).
-- Queries Apollo en `shared/querys/` siguiendo el patrón de interfaces `create-form-*.ts`.
+- Frontend: campos km en el formulario C-32A y columna en listados de explotación;
+  validaciones reactivas (≥0, acumulado de solo lectura).
 
 ## Criterios de aceptación
-1. Página operativa con CRUD de vinculación GPS contra la iteración backend.
-2. Ruta y menú registradas; guard de sesión activo.
-3. ≥1 prueba UI (Playwright) nueva en verde.
+1. km diarios capturados y acumulado visible por equipo/mes.
+2. ≥1 prueba UI nueva en verde.
 
 ## Convenciones
 - Commits (Conventional Commits, español): `feat: descripción corta en presente`.
