@@ -1,11 +1,19 @@
 import { Component, Inject } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import { FormControl, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
+import {
+  FormArray,
+  FormControl,
+  FormGroup,
+  FormsModule,
+  ReactiveFormsModule,
+  Validators,
+} from '@angular/forms';
 import { MatCardModule } from '@angular/material/card';
 import { MatButtonModule } from '@angular/material/button';
 import { MatInputModule } from '@angular/material/input';
-import { MAT_DIALOG_DATA, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
+import { MatSelectModule } from '@angular/material/select';
+import { MatTooltipModule } from '@angular/material/tooltip';
 import { MatIconModule } from '@angular/material/icon';
+import { MAT_DIALOG_DATA, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
 import { WorkOrderC32AService } from '../work-order-c32a.service';
 import { CreateDialogData } from '@shared/interfaces/create-dialog-data.interface';
 import { TitleComponent } from '@shared/components/title/title.component';
@@ -17,6 +25,14 @@ import { ICreateFormWorkOrderC32A } from '../interfaces/work-order-c32a-create-f
 import { IWorkOrderC32ACreate } from '../interfaces/work-order-c32a-create.interface';
 import { IWorkOrderC32AUpdate } from '../interfaces/work-order-c32a-update.interface';
 import { FormValidationErrorNameEnum } from '@shared/enums/form-validation-error-name.enum';
+
+/**
+ * RF-EXP-04/05: causales de tiempos no efectivos (RG, MTO, TRAS, ORG, OTROS)
+ * y claves de interrupción del registro diario (ROT, LL, FT, FO, ESP.T, OC).
+ * El backend valida las claves y normaliza "ESP.T" a ESP_T.
+ */
+const CAUSALES_TIEMPOS = ['RG', 'MTO', 'TRAS', 'ORG', 'OTROS'];
+const CLAVES_INTERRUPCION = ['ROT', 'LL', 'FT', 'FO', 'ESP.T', 'OC'];
 
 @Component({
   selector: 'ai-work-order-c32a-modal',
@@ -32,6 +48,8 @@ import { FormValidationErrorNameEnum } from '@shared/enums/form-validation-error
     MatCardModule,
     MatButtonModule,
     MatInputModule,
+    MatSelectModule,
+    MatTooltipModule,
     MatDialogModule,
     TitleComponent,
   ],
@@ -48,9 +66,16 @@ export class AddComponent {
     capacityTons: new FormControl<number | null>(null, { validators: [Validators.min(0)] }),
   });
 
+  // RF-EXP-04: filas de tiempos por causal del registro diario.
+  causales = new FormArray<FormGroup>([]);
+  // RF-EXP-05: filas de interrupciones con clave oficial.
+  interrupciones = new FormArray<FormGroup>([]);
+
+  causalesList = CAUSALES_TIEMPOS;
+  clavesList = CLAVES_INTERRUPCION;
+
   globalFormInputsMessage = GlobalFormInputsMessage;
   formValidationErrorNameEnum = FormValidationErrorNameEnum;
-
 
   get entityCode() {
     return this.createForm.controls['entityCode'];
@@ -75,7 +100,7 @@ export class AddComponent {
     @Inject(MAT_DIALOG_DATA) public data: CreateDialogData,
   ) {
     if (this.data.createType === CrudDialogTypeEnum.EDIT && this.data.obj) {
-      this.createForm.setValue({
+      this.createForm.patchValue({
         entityCode: this.data.obj.entityCode,
         year: this.data.obj.year,
         month: this.data.obj.month,
@@ -84,7 +109,49 @@ export class AddComponent {
         tripCount: this.data.obj.data?.tripCount ?? null,
         capacityTons: this.data.obj.data?.capacityTons ?? null,
       });
+      // RF-EXP-04/05: carga las filas tipadas del registro existente.
+      for (const c of this.data.obj.causalesTiempos ?? []) {
+        this.causales.push(this.causalRow(c.causal, c.horas));
+      }
+      for (const i of this.data.obj.interrupciones ?? []) {
+        this.interrupciones.push(this.interrupcionRow(i.clave, i.horas, i.descripcion ?? ''));
+      }
     }
+  }
+
+  private causalRow(causal: string = 'RG', horas: number | null = null): FormGroup {
+    return new FormGroup({
+      causal: new FormControl<string>(causal, { nonNullable: true }),
+      horas: new FormControl<number | null>(horas, {
+        validators: [Validators.min(0), Validators.max(24)],
+      }),
+    });
+  }
+
+  private interrupcionRow(clave: string = 'ROT', horas: number | null = null, descripcion = ''): FormGroup {
+    return new FormGroup({
+      clave: new FormControl<string>(clave, { nonNullable: true }),
+      horas: new FormControl<number | null>(horas, {
+        validators: [Validators.min(0), Validators.max(24)],
+      }),
+      descripcion: new FormControl<string>(descripcion, { nonNullable: true }),
+    });
+  }
+
+  addCausal(): void {
+    this.causales.push(this.causalRow());
+  }
+
+  removeCausal(index: number): void {
+    this.causales.removeAt(index);
+  }
+
+  addInterrupcion(): void {
+    this.interrupciones.push(this.interrupcionRow());
+  }
+
+  removeInterrupcion(index: number): void {
+    this.interrupciones.removeAt(index);
   }
 
   get labelTitle(): string {
@@ -101,40 +168,76 @@ export class AddComponent {
     this.dialogRef.close(false);
   }
 
+  /** Construye el payload data: km/transporte + causales + interrupciones. */
+  private buildDataPayload(): Record<string, unknown> | undefined {
+    const { kmDia, tripCount, capacityTons } = this.createForm.getRawValue();
+    const causales = this.causales.controls
+      .map((g) => ({
+        causal: String(g.get('causal')?.value ?? 'RG'),
+        horas: Number(g.get('horas')?.value ?? 0),
+      }))
+      .filter((c) => !isNaN(c.horas) && c.horas >= 0);
+    const interrupciones = this.interrupciones.controls
+      .map((g) => ({
+        clave: String(g.get('clave')?.value ?? 'ROT'),
+        horas: Number(g.get('horas')?.value ?? 0),
+        descripcion: String(g.get('descripcion')?.value ?? '').trim() || undefined,
+      }))
+      .filter((i) => !isNaN(i.horas) && i.horas >= 0);
+
+    const hayKm = kmDia != null || tripCount != null || capacityTons != null;
+    // En edición, el registro puede traer causales/interrupciones previas:
+    // se envían siempre para permitir borrarlas todas.
+    const hayCausales = causales.length > 0 || !!this.data.obj?.causalesTiempos?.length;
+    const hayInterrupciones = interrupciones.length > 0 || !!this.data.obj?.interrupciones?.length;
+    if (!hayKm && !hayCausales && !hayInterrupciones) return undefined;
+
+    const payload: Record<string, unknown> = {};
+    // Preserva el resto de claves del payload existente (compatibilidad).
+    Object.assign(payload, this.data.obj?.data ?? {});
+    if (kmDia != null) payload['kmDia'] = kmDia;
+    if (tripCount != null) payload['tripCount'] = tripCount;
+    if (capacityTons != null) payload['capacityTons'] = capacityTons;
+    if (hayCausales) payload['causalesTiempos'] = causales;
+    if (hayInterrupciones) payload['interrupciones'] = interrupciones;
+    return payload;
+  }
+
   accept(): void {
+    const dataPayload = this.buildDataPayload();
     if (this.data.createType === CrudDialogTypeEnum.CREATE) {
       const { kmDia, tripCount, capacityTons, ...base } = this.createForm.getRawValue();
-      const hasKm = kmDia != null || tripCount != null || capacityTons != null;
-      this.service.createWorkOrderC32A(
-        {
+      this.service
+        .createWorkOrderC32A({
           ...base,
-          ...(hasKm ? { data: { kmDia: kmDia ?? undefined, tripCount: tripCount ?? undefined, capacityTons: capacityTons ?? undefined } } : {}),
-        } as IWorkOrderC32ACreate
-      ).subscribe({
-        next: () => {
-          this.snackBarService?.openSnackBar(GlobalFormInputsMessage.CREATE_SUCCESSFUL);
-          this.dialogRef.close(true);
-        },
-        error: () => {
-          this.snackBarService?.openSnackBar(GlobalFormInputsMessage.CREATE_ERROR, 'error');
-        },
-      });
+          ...(dataPayload ? { data: dataPayload } : {}),
+        } as IWorkOrderC32ACreate)
+        .subscribe({
+          next: () => {
+            this.snackBarService?.openSnackBar(GlobalFormInputsMessage.CREATE_SUCCESSFUL);
+            this.dialogRef.close(true);
+          },
+          error: () => {
+            this.snackBarService?.openSnackBar(GlobalFormInputsMessage.CREATE_ERROR, 'error');
+          },
+        });
     } else {
       const { kmDia, tripCount, capacityTons, ...base2 } = this.createForm.getRawValue();
-      const hasKm2 = kmDia != null || tripCount != null || capacityTons != null;
-      this.service.updateWorkOrderC32A({
-        id: this.data.obj.id,
-        ...base2,
-        ...(hasKm2 ? { data: { kmDia: kmDia ?? undefined, tripCount: tripCount ?? undefined, capacityTons: capacityTons ?? undefined } } : {}),
-      } as IWorkOrderC32AUpdate).subscribe({
-        next: () => {
-          this.snackBarService?.openSnackBar(GlobalFormInputsMessage.UPDATE_SUCCESSFUL);
-          this.dialogRef.close(true);
-        },
-        error: () => {
-          this.snackBarService?.openSnackBar(GlobalFormInputsMessage.UPDATE_ERROR, 'error');
-        },
-      });
+      this.service
+        .updateWorkOrderC32A({
+          id: this.data.obj.id,
+          ...base2,
+          ...(dataPayload ? { data: dataPayload } : {}),
+        } as IWorkOrderC32AUpdate)
+        .subscribe({
+          next: () => {
+            this.snackBarService?.openSnackBar(GlobalFormInputsMessage.UPDATE_SUCCESSFUL);
+            this.dialogRef.close(true);
+          },
+          error: () => {
+            this.snackBarService?.openSnackBar(GlobalFormInputsMessage.UPDATE_ERROR, 'error');
+          },
+        });
     }
   }
 }

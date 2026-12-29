@@ -1,10 +1,13 @@
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { map, take } from 'rxjs';
-import { GET_ALL_WorkOrderC32A } from './work-order-c32a.queries';
-import { CREATE_CreateWorkOrderC32A } from './work-order-c32a.queries';
-import { UPDATE_UpdateWorkOrderC32A } from './work-order-c32a.queries';
-import { REMOVE_DeleteWorkOrderC32A } from './work-order-c32a.queries';
+import {
+  GET_ALL_WorkOrderC32A,
+  GET_FHE_EQUIPOS,
+  CREATE_CreateWorkOrderC32A,
+  UPDATE_UpdateWorkOrderC32A,
+  REMOVE_DeleteWorkOrderC32A,
+} from './work-order-c32a.queries';
 import { Apollo } from 'apollo-angular';
 import { SnackBarService } from '@core/components/snack-bar/snack-bar.service';
 import { IWorkOrderC32A } from './interfaces/work-order-c32a.interface';
@@ -16,6 +19,19 @@ import {
   ISearchFilter,
   ISorting,
 } from '@shared/components/data-grid/component/interface';
+
+/** RF-EXP-08: fila de FHE por equipo (mes y acumulado del año). */
+export interface IFheEquipoRow {
+  equipo: string;
+  year: string;
+  month?: string;
+  ftrMes: number;
+  fhbMes: number;
+  fheMes?: number | null;
+  ftrAcumulado: number;
+  fhbAcumulado: number;
+  fheAcumulado?: number | null;
+}
 
 @Injectable()
 export class WorkOrderC32AService {
@@ -70,6 +86,19 @@ export class WorkOrderC32AService {
         map((data) => {
           return data.data.workOrderC32ARecords;
         }),
+      );
+  }
+
+  /** RF-EXP-08: FHE del mes y acumulado del año por equipo (C-34). */
+  fheEquipos(year: string, month?: string): Observable<IFheEquipoRow[]> {
+    return this.apollo
+      .watchQuery<{ fheEquipos: IFheEquipoRow[] }>({
+        query: GET_FHE_EQUIPOS,
+        variables: { year, month },
+      })
+      .valueChanges.pipe(
+        take(1),
+        map((data) => data.data.fheEquipos ?? []),
       );
   }
 

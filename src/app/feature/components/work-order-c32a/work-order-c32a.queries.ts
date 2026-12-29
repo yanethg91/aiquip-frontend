@@ -11,7 +11,33 @@ export const GET_ALL_WorkOrderC32A = gql`
         month
         brigade
         data
+        causalesTiempos {
+          causal
+          horas
+        }
+        interrupciones {
+          clave
+          horas
+          descripcion
+        }
       }
+    }
+  }
+`;
+
+/** RF-EXP-08: FHE del mes y acumulado del año por equipo (calculado en el backend). */
+export const GET_FHE_EQUIPOS = gql`
+  query fheEquipos($year: String!, $month: String) {
+    fheEquipos(year: $year, month: $month) {
+      equipo
+      year
+      month
+      ftrMes
+      fhbMes
+      fheMes
+      ftrAcumulado
+      fhbAcumulado
+      fheAcumulado
     }
   }
 `;
