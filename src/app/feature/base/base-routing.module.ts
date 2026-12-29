@@ -677,6 +677,13 @@ const routes: Routes = [
               ),
           },
           {
+            path: 'balance-indicators',
+            loadChildren: () =>
+              import('../components/balance-indicators/balance-indicators.module').then(
+                (m) => m.BalanceIndicatorsModule,
+              ),
+          },
+          {
             path: 'model2',
             loadChildren: () =>
               import('../components/model2/model2.module').then(

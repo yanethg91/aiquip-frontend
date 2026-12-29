@@ -13,6 +13,7 @@ import { DataGridModule } from 'src/app/shared/components/data-grid/data-grid.mo
 import { TitleComponent } from '@shared/components/title/title.component';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { UtSumaPipe } from './ut-suma.pipe';
+import { ValorSumaPipe } from './valor-suma.pipe';
 
 @NgModule({
   declarations: [ListComponent],
@@ -32,6 +33,7 @@ import { UtSumaPipe } from './ut-suma.pipe';
     ReactiveFormsModule,
     MatFormFieldModule,
     UtSumaPipe,
+    ValorSumaPipe,
   ],
   exports: [ListComponent],
 })

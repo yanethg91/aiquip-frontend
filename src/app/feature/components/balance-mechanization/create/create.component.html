@@ -24,20 +24,38 @@
     <div fxFlex="100" style="margin: 8px 0 4px; font-weight: 600">
       Líneas por actividad (UT mecanizadas / manuales)
     </div>
-    <div fxFlex="100" *ngFor="let line of activities.controls; let i = index" fxLayout="row" fxLayoutGap="8px">
-      <mat-form-field appearance="fill" fxFlex="40">
+    <div
+      fxFlex="100"
+      *ngFor="let line of activities.controls; let i = index"
+      fxLayout="row"
+      fxLayoutAlign="start center"
+      fxLayoutGap="8px"
+    >
+      <mat-form-field appearance="fill" fxFlex="30">
         <mat-label class="required">Actividad:</mat-label>
         <input matInput [formControl]="line.controls.actividad" type="text" />
       </mat-form-field>
-      <mat-form-field appearance="fill" fxFlex="20">
+      <mat-form-field appearance="fill" fxFlex="15">
         <mat-label class="required">UT mec:</mat-label>
         <input matInput [formControl]="line.controls.utMecanizada" type="number" min="0" />
         <mat-error *ngIf="line.controls.utMecanizada.hasError('min')">≥ 0</mat-error>
       </mat-form-field>
-      <mat-form-field appearance="fill" fxFlex="20">
+      <mat-form-field appearance="fill" fxFlex="15">
         <mat-label class="required">UT man:</mat-label>
         <input matInput [formControl]="line.controls.utManual" type="number" min="0" />
         <mat-error *ngIf="line.controls.utManual.hasError('min')">≥ 0</mat-error>
+      </mat-form-field>
+      <mat-form-field appearance="fill" fxFlex="20">
+        <mat-label>Valor mecanizado (pesos):</mat-label>
+        <input
+          matInput
+          [formControl]="line.controls.valorMecanizado"
+          type="number"
+          min="0"
+          step="0.5"
+          matTooltip="Valor de la actividad ejecutada mecanizadamente (certificaciones de obras)"
+        />
+        <mat-error *ngIf="line.controls.valorMecanizado.hasError('min')">≥ 0</mat-error>
       </mat-form-field>
       <button mat-icon-button type="button" (click)="removeLine(i)" matTooltip="Quitar línea" [disabled]="activities.length <= 1">
         <mat-icon fontSet="material-icons-outlined">delete</mat-icon>

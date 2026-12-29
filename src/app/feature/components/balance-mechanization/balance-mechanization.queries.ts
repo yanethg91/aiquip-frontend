@@ -14,6 +14,7 @@ export const GET_ALL_BalanceMechanization = gql`
           utManual
           utTotal
           gradoMecanizacion
+          valorMecanizado
         }
         notes
       }
@@ -33,6 +34,7 @@ export const GET_MECHANIZATION_SUMMARY = gql`
       totalUT
       gradoMecanizacion
       gradoMecanizacionPct
+      valorMecanizadoTotal
     }
   }
 `;
@@ -49,6 +51,7 @@ export const GET_MECHANIZATION_CONSOLIDATED = gql`
         totalUTManual
         totalUT
         gradoMecanizacionPct
+        valorMecanizadoTotal
       }
       total {
         entityCode
@@ -57,13 +60,16 @@ export const GET_MECHANIZATION_CONSOLIDATED = gql`
         totalUTManual
         totalUT
         gradoMecanizacionPct
+        valorMecanizadoTotal
       }
     }
   }
 `;
 
 export const CREATE_CreateBalanceMechanization = gql`
-  mutation createBalanceMechanization($input: CreateBalanceMechanizationInput!) {
+  mutation createBalanceMechanization(
+    $input: CreateBalanceMechanizationInput!
+  ) {
     createBalanceMechanization(input: $input) {
       id
       entityCode
@@ -73,7 +79,9 @@ export const CREATE_CreateBalanceMechanization = gql`
 `;
 
 export const UPDATE_UpdateBalanceMechanization = gql`
-  mutation updateBalanceMechanization($input: UpdateBalanceMechanizationInput!) {
+  mutation updateBalanceMechanization(
+    $input: UpdateBalanceMechanizationInput!
+  ) {
     updateBalanceMechanization(input: $input) {
       id
       entityCode

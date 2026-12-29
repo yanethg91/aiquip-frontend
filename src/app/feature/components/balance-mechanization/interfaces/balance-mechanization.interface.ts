@@ -5,6 +5,8 @@ export interface IMechanizationLine {
   readonly utManual: number;
   readonly utTotal: number;
   readonly gradoMecanizacion?: number;
+  /** Valor de la actividad ejecutada mecanizadamente (pesos, certificaciones de obras). */
+  readonly valorMecanizado?: number | null;
 }
 
 export interface IBalanceMechanization {
@@ -24,6 +26,8 @@ export interface IMechanizationSummary {
   readonly totalUT: number;
   readonly gradoMecanizacion?: number;
   readonly gradoMecanizacionPct?: number;
+  /** Suma de valorMecanizado de las actividades (pesos). */
+  readonly valorMecanizadoTotal?: number | null;
 }
 
 export interface IMechanizationConsolidated {

@@ -1,10 +1,22 @@
 import { Component, Inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormArray, FormControl, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
+import {
+  FormArray,
+  FormControl,
+  FormGroup,
+  FormsModule,
+  ReactiveFormsModule,
+  Validators,
+} from '@angular/forms';
 import { MatCardModule } from '@angular/material/card';
 import { MatButtonModule } from '@angular/material/button';
 import { MatInputModule } from '@angular/material/input';
-import { MAT_DIALOG_DATA, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
+import { MatTooltipModule } from '@angular/material/tooltip';
+import {
+  MAT_DIALOG_DATA,
+  MatDialogModule,
+  MatDialogRef,
+} from '@angular/material/dialog';
 import { MatIconModule } from '@angular/material/icon';
 import { BalanceMechanizationService } from '../balance-mechanization.service';
 import { CreateDialogData } from '@shared/interfaces/create-dialog-data.interface';
@@ -19,6 +31,8 @@ interface MechanizationLineForm {
   actividad: FormControl<string>;
   utMecanizada: FormControl<number>;
   utManual: FormControl<number>;
+  /** RF-BAL-12: valor mecanizado (pesos); opcional y admitiendo null. */
+  valorMecanizado: FormControl<number | null>;
 }
 
 /**
@@ -39,6 +53,7 @@ interface MechanizationLineForm {
     MatCardModule,
     MatButtonModule,
     MatInputModule,
+    MatTooltipModule,
     MatDialogModule,
     TitleComponent,
   ],
@@ -48,12 +63,13 @@ export class CreateComponent {
     nonNullable: true,
     validators: [Validators.required, Validators.pattern(/^\d{4}$/)],
   });
+
   entityCode = new FormControl<string>('', { nonNullable: true });
   notes = new FormControl<string | null>(null);
 
-  activities: FormArray<FormGroup<MechanizationLineForm>> = new FormArray<FormGroup<MechanizationLineForm>>([
-    this.newLine(),
-  ]);
+  activities: FormArray<FormGroup<MechanizationLineForm>> = new FormArray<
+    FormGroup<MechanizationLineForm>
+  >([this.newLine()]);
 
   globalFormInputsMessage = GlobalFormInputsMessage;
   formValidationErrorNameEnum = FormValidationErrorNameEnum;
@@ -76,6 +92,11 @@ export class CreateComponent {
         g.controls.actividad.setValue(l.actividad ?? '');
         g.controls.utMecanizada.setValue(Number(l.utMecanizada) || 0);
         g.controls.utManual.setValue(Number(l.utManual) || 0);
+        g.controls.valorMecanizado.setValue(
+          l.valorMecanizado === null || l.valorMecanizado === undefined
+            ? null
+            : Number(l.valorMecanizado),
+        );
         this.activities.push(g);
       }
     }
@@ -94,6 +115,10 @@ export class CreateComponent {
       utManual: new FormControl<number>(0, {
         nonNullable: true,
         validators: [Validators.required, Validators.min(0)],
+      }),
+      // RF-BAL-12: valor mecanizado en pesos, opcional (nullable) y ≥ 0.
+      valorMecanizado: new FormControl<number | null>(null, {
+        validators: [Validators.min(0)],
       }),
     });
   }
@@ -121,7 +146,9 @@ export class CreateComponent {
   }
 
   get valid(): boolean {
-    return this.year.valid && this.activities.valid && this.activities.length > 0;
+    return (
+      this.year.valid && this.activities.valid && this.activities.length > 0
+    );
   }
 
   cancel(): void {
@@ -130,11 +157,29 @@ export class CreateComponent {
 
   accept(): void {
     if (!this.valid) return;
-    const activities = this.activities.controls.map((g) => ({
-      actividad: g.controls.actividad.value,
-      utMecanizada: g.controls.utMecanizada.value,
-      utManual: g.controls.utManual.value,
-    }));
+    // RF-BAL-12: el valor mecanizado solo se incluye en el payload cuando el
+    // usuario lo introdujo (no se envía null porque el campo es opcional).
+    const activities = this.activities.controls.map((g) => {
+      const line: {
+        actividad: string;
+        utMecanizada: number;
+        utManual: number;
+        valorMecanizado?: number;
+      } = {
+        actividad: g.controls.actividad.value,
+        utMecanizada: g.controls.utMecanizada.value,
+        utManual: g.controls.utManual.value,
+      };
+      const valor = g.controls.valorMecanizado.value;
+      if (
+        valor !== null &&
+        valor !== undefined &&
+        String(valor).trim() !== ''
+      ) {
+        line.valorMecanizado = valor;
+      }
+      return line;
+    });
     if (this.data.createType === CrudDialogTypeEnum.CREATE) {
       this.service
         .createBalanceMechanization({
@@ -145,11 +190,16 @@ export class CreateComponent {
         })
         .subscribe({
           next: () => {
-            this.snackBarService?.openSnackBar(GlobalFormInputsMessage.CREATE_SUCCESSFUL);
+            this.snackBarService?.openSnackBar(
+              GlobalFormInputsMessage.CREATE_SUCCESSFUL,
+            );
             this.dialogRef.close(true);
           },
           error: () => {
-            this.snackBarService?.openSnackBar(GlobalFormInputsMessage.CREATE_ERROR, 'error');
+            this.snackBarService?.openSnackBar(
+              GlobalFormInputsMessage.CREATE_ERROR,
+              'error',
+            );
           },
         });
     } else {
@@ -163,11 +213,16 @@ export class CreateComponent {
         })
         .subscribe({
           next: () => {
-            this.snackBarService?.openSnackBar(GlobalFormInputsMessage.UPDATE_SUCCESSFUL);
+            this.snackBarService?.openSnackBar(
+              GlobalFormInputsMessage.UPDATE_SUCCESSFUL,
+            );
             this.dialogRef.close(true);
           },
           error: () => {
-            this.snackBarService?.openSnackBar(GlobalFormInputsMessage.UPDATE_ERROR, 'error');
+            this.snackBarService?.openSnackBar(
+              GlobalFormInputsMessage.UPDATE_ERROR,
+              'error',
+            );
           },
         });
     }

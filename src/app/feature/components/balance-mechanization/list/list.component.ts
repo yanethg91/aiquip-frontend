@@ -5,7 +5,11 @@ import { DataGridComponent } from 'src/app/shared/components/data-grid/component
 import { DialogBasicComponent } from 'src/app/core/components/dialog-basic/dialog-basic.component';
 import { SnackBarService } from 'src/app/core/components/snack-bar/snack-bar.service';
 import { CrudDialogTypeEnum } from '@shared/enums/dialog.enum';
-import { IBalanceMechanization, IMechanizationConsolidated } from '../interfaces/balance-mechanization.interface';
+import {
+  IBalanceMechanization,
+  IMechanizationConsolidated,
+  IMechanizationSummary,
+} from '../interfaces/balance-mechanization.interface';
 import { BalanceMechanizationService } from '../balance-mechanization.service';
 import { CreateComponent } from '../create/create.component';
 import { GlobalFormInputsMessage } from '@shared/enums/globals-form-messages.enum';
@@ -30,6 +34,8 @@ export class ListComponent implements OnInit {
   year = String(new Date().getFullYear());
   consolidated: IMechanizationConsolidated | null = null;
   loadingConsolidated = false;
+  /** RF-BAL-12: resumen general del año (grado de mecanización + valor mecanizado). */
+  summary: IMechanizationSummary | null = null;
 
   constructor(
     public service: BalanceMechanizationService,
@@ -54,6 +60,12 @@ export class ListComponent implements OnInit {
         this.consolidated = null;
         this.loadingConsolidated = false;
       },
+    });
+    // Resumen general del año (grado de mecanización + valor mecanizado total);
+    // el backend responde error si el año no tiene informes: se muestra vacío.
+    this.service.summary(this.year).subscribe({
+      next: (res) => (this.summary = res),
+      error: () => (this.summary = null),
     });
   }
 
@@ -104,7 +116,10 @@ export class ListComponent implements OnInit {
             .deleteBalanceMechanization(ids as unknown as string[])
             .pipe(
               catchError((error) => {
-                this.snackBarService?.openSnackBar(GlobalFormInputsMessage.DELETE_ERROR, 'error');
+                this.snackBarService?.openSnackBar(
+                  GlobalFormInputsMessage.DELETE_ERROR,
+                  'error',
+                );
                 return throwError(error);
               }),
             )
@@ -112,7 +127,9 @@ export class ListComponent implements OnInit {
               this.tabla.reloadData();
               this.tabla.selection.clear();
               this.refreshConsolidated();
-              this.snackBarService?.openSnackBar(GlobalFormInputsMessage.DELETE_SUCCESSFUL);
+              this.snackBarService?.openSnackBar(
+                GlobalFormInputsMessage.DELETE_SUCCESSFUL,
+              );
             });
         }
       });

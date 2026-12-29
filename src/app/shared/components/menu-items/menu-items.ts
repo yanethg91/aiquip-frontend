@@ -5,6 +5,16 @@ import { INavItem } from '../sidebar/menu-list-item/nav-item';
 export class MenuItems {
   private _menuItem: INavItem[] = [
     {
+      displayName: 'Mantenimiento',
+      iconName: 'build',
+      children: [
+        {
+          displayName: 'Plan RG y avisos (MTP-10)',
+          route: 'mnt/mtp10',
+        },
+      ],
+    },
+    {
       displayName: 'Nomencladores',
       iconName: 'grid_view',
       children: [
@@ -89,6 +99,10 @@ export class MenuItems {
             {
               displayName: 'Kilometraje diario',
               route: 'exp/km-record',
+            },
+            {
+              displayName: 'Órdenes C-32A',
+              route: 'exp/work-order-c32a',
             },
             {
               displayName: 'Tipos de combustibles',
@@ -308,6 +322,10 @@ export class MenuItems {
             {
               displayName: 'Trabajos mecanizados',
               route: 'bal/mechanization',
+            },
+            {
+              displayName: 'Indicadores del balance',
+              route: 'bal/balance-indicators',
             },
           ],
         },
