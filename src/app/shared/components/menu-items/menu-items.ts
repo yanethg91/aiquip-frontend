@@ -87,6 +87,10 @@ export class MenuItems {
               route: 'exploitation/ops',
             },
             {
+              displayName: 'Kilometraje diario',
+              route: 'exp/km-record',
+            },
+            {
               displayName: 'Tipos de combustibles',
               route: 'exploitation/types_fuel',
             },
@@ -262,6 +266,10 @@ export class MenuItems {
           route: 'inv-eq',
         },
         {
+          displayName: 'Vinculación GPS de equipos',
+          route: 'inv-gps-link',
+        },
+        {
           displayName: 'Solicitudes de baja',
           route: '',
           children: [
@@ -292,6 +300,10 @@ export class MenuItems {
             {
               displayName: 'Reportes de inventario',
               route: 'reports/inv-reports',
+            },
+            {
+              displayName: 'Estadística de talleres SIE-C',
+              route: 'reports/sie-c-workshops',
             },
             {
               displayName: 'Trabajos mecanizados',
