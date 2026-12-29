@@ -1,0 +1,200 @@
+<!-- @Autor: aiQuip — RF-EXP-09/10/13/27/28 -->
+<ai-title>Explotación consolidada</ai-title>
+
+<mat-card>
+  <mat-card-content>
+    <div class="filters-row">
+      <label>Año: <input [(ngModel)]="year" type="number" min="2000" max="2100" style="width:90px" /></label>
+      <label>Mes (1-12, vacío = todo el año): <input [(ngModel)]="month" type="text" style="width:60px" /></label>
+      <label>Nivel de consolidación:
+        <select [(ngModel)]="nivel" style="padding:4px">
+          <option value="brigada">Brigada</option>
+          <option value="ueb">UEB</option>
+          <option value="osde">OSDE</option>
+        </select>
+      </label>
+      <label>Semestre (alertas, vacío = todo el año):
+        <select [(ngModel)]="semestre" style="padding:4px">
+          <option value=""></option>
+          <option value="1">1</option>
+          <option value="2">2</option>
+        </select>
+      </label>
+      <label>Brigada (C-33): <input [(ngModel)]="brigade" type="text" style="width:90px" /></label>
+      <label>Sigla (taller): <input [(ngModel)]="sigla" type="text" style="width:110px" /></label>
+      <button mat-raised-button color="primary" (click)="consultar()" [disabled]="loading">
+        {{ loading ? 'Consultando…' : 'Consultar' }}
+      </button>
+    </div>
+    <div *ngIf="error" class="error-text">{{ error }}</div>
+  </mat-card-content>
+</mat-card>
+
+<mat-card *ngIf="consolidacion">
+  <mat-card-content>
+    <h3>Consolidación de explotación por {{ consolidacion.nivel }} (RF-EXP-28)</h3>
+    <p class="summary-line">
+      {{ consolidacion.year }}<span *ngIf="consolidacion.month"> · mes {{ consolidacion.month }}</span>
+      — producción total: <strong>{{ consolidacion.totalProduccion ?? '—' }}</strong>
+      · km totales: <strong>{{ consolidacion.totalKm ?? '—' }}</strong>
+      · órdenes: <strong>{{ consolidacion.totalOrdenes }}</strong>
+    </p>
+    <div class="scroll-x">
+      <table class="rep-table">
+        <thead>
+          <tr>
+            <th style="text-align:left">{{ consolidacion.nivel }}</th>
+            <th style="text-align:right">Equipos</th>
+            <th style="text-align:right">Producción</th>
+            <th style="text-align:right">Km</th>
+            <th style="text-align:right">Órdenes</th>
+            <th style="text-align:right">Horas no efectivas</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let i of consolidacion.items">
+            <td>{{ i.clave }}</td>
+            <td style="text-align:right">{{ i.equipos ?? '—' }}</td>
+            <td style="text-align:right">{{ i.produccion ?? '—' }}</td>
+            <td style="text-align:right">{{ i.km ?? '—' }}</td>
+            <td style="text-align:right">{{ i.ordenes ?? '—' }}</td>
+            <td style="text-align:right">{{ i.horasNoEfectivas ?? '—' }}</td>
+          </tr>
+          <tr *ngIf="!consolidacion.items.length">
+            <td colspan="6">Sin datos para el período</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </mat-card-content>
+</mat-card>
+
+<mat-card *ngIf="alertas.length">
+  <mat-card-content>
+    <h3>Alertas de explotación (RF-EXP-27)</h3>
+    <p class="summary-line">{{ alertas.length }} alerta(s) — críticas: <strong class="warn-text">{{ alertasCriticas }}</strong></p>
+    <div class="scroll-x">
+      <table class="rep-table">
+        <thead>
+          <tr>
+            <th style="text-align:left">Tipo</th>
+            <th style="text-align:left">Severidad</th>
+            <th style="text-align:left">Equipo</th>
+            <th style="text-align:left">Fecha</th>
+            <th style="text-align:left">Mensaje</th>
+            <th style="text-align:left">Detalle</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let a of alertas">
+            <td>{{ a.tipo }}</td>
+            <td [class.warn-text]="a.severidad === 'critica' || a.severidad === 'crítica'">{{ a.severidad }}</td>
+            <td>{{ a.sigla || '—' }}</td>
+            <td>{{ a.fecha || '—' }}</td>
+            <td>{{ a.mensaje }}</td>
+            <td><em>{{ a.detalle || '—' }}</em></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </mat-card-content>
+</mat-card>
+
+<mat-card *ngIf="c33">
+  <mat-card-content>
+    <h3>Producción C-33 acumulada (RF-EXP-09)</h3>
+    <p class="summary-line">
+      {{ c33.informes }} informe(s) — producción total: <strong>{{ c33.produccionTotal }}</strong>
+      · horas: <strong>{{ c33.horasTotal }}</strong>
+      · combustible: <strong>{{ c33.combustibleTotal }}</strong>
+      <span *ngIf="c33.brigade"> — brigada {{ c33.brigade }}</span>
+    </p>
+    <div class="scroll-x">
+      <table class="rep-table">
+        <thead>
+          <tr>
+            <th style="text-align:left">Equipo</th>
+            <th style="text-align:left">Operación</th>
+            <th style="text-align:right">Registros</th>
+            <th style="text-align:right">Producción</th>
+            <th style="text-align:right">Horas</th>
+            <th style="text-align:right">Combustible</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let e of c33.equipos">
+            <td>{{ e.equipo || '—' }}</td>
+            <td>{{ e.operacion }}</td>
+            <td style="text-align:right">{{ e.registros }}</td>
+            <td style="text-align:right">{{ e.produccion }}</td>
+            <td style="text-align:right">{{ e.horas }}</td>
+            <td style="text-align:right">{{ e.combustible }}</td>
+          </tr>
+          <tr *ngIf="!c33.equipos.length">
+            <td colspan="6">Sin datos para el período</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </mat-card-content>
+</mat-card>
+
+<mat-card *ngIf="porObra.length">
+  <mat-card-content>
+    <h3>Producción C-32A por obra (RF-EXP-13)</h3>
+    <div class="scroll-x">
+      <table class="rep-table">
+        <thead>
+          <tr>
+            <th style="text-align:left">Obra</th>
+            <th style="text-align:right">Órdenes</th>
+            <th style="text-align:right">Producción</th>
+            <th style="text-align:right">Jornada efectiva (h)</th>
+            <th style="text-align:right">Horas no efectivas</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let o of porObra">
+            <td>{{ o.obra }}</td>
+            <td style="text-align:right">{{ o.ordenes }}</td>
+            <td style="text-align:right">{{ o.produccion ?? '—' }}</td>
+            <td style="text-align:right">{{ o.jornadaEfectiva }}</td>
+            <td style="text-align:right">{{ o.horasNoEfectivas }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </mat-card-content>
+</mat-card>
+
+<mat-card *ngIf="permanencia.length">
+  <mat-card-content>
+    <h3>Permanencia en taller (RF-EXP-10)</h3>
+    <div class="scroll-x">
+      <table class="rep-table">
+        <thead>
+          <tr>
+            <th style="text-align:left">Equipo</th>
+            <th style="text-align:left">Categoría</th>
+            <th style="text-align:left">Taller</th>
+            <th style="text-align:left">Estado</th>
+            <th style="text-align:left">Fecha entrada</th>
+            <th style="text-align:left">Fecha salida</th>
+            <th style="text-align:right">Días</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let p of permanencia">
+            <td>{{ p.equipo }}</td>
+            <td>{{ p.categoria || '—' }}</td>
+            <td>{{ p.taller || '—' }}</td>
+            <td>{{ p.estado }}</td>
+            <td>{{ p.fechaEntrada }}</td>
+            <td>{{ p.fechaSalida || '—' }}</td>
+            <td style="text-align:right">{{ p.dias ?? '—' }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </mat-card-content>
+</mat-card>

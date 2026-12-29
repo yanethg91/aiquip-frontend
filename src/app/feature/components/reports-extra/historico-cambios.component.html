@@ -1,0 +1,57 @@
+<!-- @Autor: aiQuip — RF-INV-19 -->
+<ai-title>Histórico de cambios de equipos</ai-title>
+
+<mat-card>
+  <mat-card-content>
+    <div class="filters-row">
+      <label>Equipo:
+        <mat-form-field appearance="outline" style="min-width:300px">
+          <mat-select [(ngModel)]="equipoId" name="equipo" placeholder="Seleccione…">
+            <mat-option *ngFor="let e of equipos" [value]="e.id">
+              {{ e.equipmentCode || e.equipmentBrand || e.id }}
+              <span *ngIf="e.equipmentBrand"> · {{ e.equipmentBrand }} {{ e.equipmentModel }}</span>
+            </mat-option>
+          </mat-select>
+        </mat-form-field>
+      </label>
+      <button mat-raised-button color="primary" (click)="consultar()" [disabled]="loading">
+        {{ loading ? 'Consultando…' : 'Consultar' }}
+      </button>
+    </div>
+    <div *ngIf="error" class="error-text">{{ error }}</div>
+  </mat-card-content>
+</mat-card>
+
+<mat-card *ngIf="historico">
+  <mat-card-content>
+    <h3>Cambios de situación / estado técnico (RF-INV-19)</h3>
+    <p class="summary-line">{{ historico.length }} cambio(s) registrado(s)</p>
+    <div class="scroll-x">
+      <table class="rep-table">
+        <thead>
+          <tr>
+            <th style="text-align:left">Fecha</th>
+            <th style="text-align:left">Acción</th>
+            <th style="text-align:left">Tabla</th>
+            <th style="text-align:left">Registro</th>
+            <th style="text-align:left">Usuario</th>
+            <th style="text-align:left">Cambio</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let h of historico">
+            <td>{{ h.createdAt || '—' }}</td>
+            <td>{{ h.action || '—' }}</td>
+            <td>{{ h.tableName || '—' }}</td>
+            <td>{{ h.recordId || '—' }}</td>
+            <td>{{ h.userId || '—' }}</td>
+            <td><em>{{ resumenValores(h) }}</em></td>
+          </tr>
+          <tr *ngIf="!historico.length">
+            <td colspan="6">Sin cambios registrados para el equipo</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </mat-card-content>
+</mat-card>

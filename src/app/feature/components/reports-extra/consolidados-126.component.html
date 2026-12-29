@@ -1,0 +1,135 @@
+<!-- @Autor: aiQuip — RF-INF-13 / RF-EXP-23/24 -->
+<ai-title>Consolidados y formularios 126</ai-title>
+
+<mat-card>
+  <mat-card-content>
+    <div class="filters-row">
+      <label>Año: <input [(ngModel)]="year" type="number" min="2000" max="2100" style="width:90px" /></label>
+      <label>Trimestre (126-241):
+        <select [(ngModel)]="trimestre" style="padding:4px">
+          <option value="1">1</option>
+          <option value="2">2</option>
+          <option value="3">3</option>
+          <option value="4">4</option>
+        </select>
+      </label>
+      <label>Entidades (jerárquico):
+        <mat-form-field appearance="outline" style="min-width:280px">
+          <mat-select [(ngModel)]="seleccionadas" [multiple]="true" name="personas" placeholder="Seleccione…">
+            <mat-option *ngFor="let p of personas" [value]="p.id">
+              {{ p.name || p.initials || p.id }}
+            </mat-option>
+          </mat-select>
+        </mat-form-field>
+      </label>
+      <mat-checkbox [(ngModel)]="includeChildrens" name="incluir">Incluir subordinadas</mat-checkbox>
+      <button mat-raised-button color="primary" (click)="consultar()" [disabled]="loading">
+        {{ loading ? 'Consultando…' : 'Consultar' }}
+      </button>
+    </div>
+    <div *ngIf="error" class="error-text">{{ error }}</div>
+  </mat-card-content>
+</mat-card>
+
+<mat-card *ngIf="jerarquico">
+  <mat-card-content>
+    <h3>Consolidado jerárquico de reportes (RF-INF-13)</h3>
+    <p class="summary-line">
+      {{ jerarquico.totalNodos }} nodo(s) · {{ jerarquico.totalEquipos }} equipo(s)
+      — valor de adquisición total: <strong>{{ jerarquico.totalValorAdquisicion }}</strong>
+    </p>
+    <div class="scroll-x">
+      <table class="rep-table">
+        <thead>
+          <tr>
+            <th style="text-align:left">Entidad</th>
+            <th style="text-align:right">Equipos</th>
+            <th style="text-align:right">Valor de adquisición</th>
+            <th style="text-align:center">Alcance directo</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let n of jerarquico.nodos">
+            <td>{{ n.nombre || n.legalPersonId }}</td>
+            <td style="text-align:right">{{ n.equipos }}</td>
+            <td style="text-align:right">{{ n.valorAdquisicion }}</td>
+            <td style="text-align:center">{{ n.esAlcanceDirecto ? 'Sí' : 'Por jerarquía' }}</td>
+          </tr>
+          <tr *ngIf="!jerarquico.nodos.length">
+            <td colspan="4">Sin nodos para la selección</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </mat-card-content>
+</mat-card>
+
+<mat-card *ngIf="f126241">
+  <mat-card-content>
+    <h3>Formulario 126-241 — trimestre {{ f126241.trimestre }} de {{ f126241.year }} (RF-EXP-23)</h3>
+    <p class="summary-line">{{ f126241.informes }} informe(s) consolidado(s)</p>
+    <div class="scroll-x">
+      <table class="rep-table">
+        <thead>
+          <tr>
+            <th style="text-align:left">Código</th>
+            <th style="text-align:left">Concepto</th>
+            <th style="text-align:left">UM</th>
+            <th style="text-align:right">Mes 1</th>
+            <th style="text-align:right">Mes 2</th>
+            <th style="text-align:right">Mes 3</th>
+            <th style="text-align:right">Total</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let f of f126241.filas">
+            <td>{{ f.codigo || '—' }}</td>
+            <td>{{ f.concepto || '—' }}</td>
+            <td>{{ f.um || '—' }}</td>
+            <td style="text-align:right">{{ f.mes1 ?? '—' }}</td>
+            <td style="text-align:right">{{ f.mes2 ?? '—' }}</td>
+            <td style="text-align:right">{{ f.mes3 ?? '—' }}</td>
+            <td style="text-align:right"><strong>{{ f.total }}</strong></td>
+          </tr>
+          <tr *ngIf="!f126241.filas.length">
+            <td colspan="7">Sin informes 126-241 para el trimestre</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </mat-card-content>
+</mat-card>
+
+<mat-card *ngIf="f126254">
+  <mat-card-content>
+    <h3>Formulario 126-254 — acumulada anual {{ f126254.year }} (RF-EXP-24)</h3>
+    <p class="summary-line">
+      {{ f126254.indicadores }} indicador(es) · {{ f126254.informes }} informe(s)
+    </p>
+    <div class="scroll-x">
+      <table class="rep-table">
+        <thead>
+          <tr>
+            <th style="text-align:left">Nº</th>
+            <th style="text-align:left">Indicador</th>
+            <th style="text-align:left">UM</th>
+            <th style="text-align:right">Registros</th>
+            <th style="text-align:right">Valor acumulado</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let f of f126254.filas">
+            <td>{{ f.numero || '—' }}</td>
+            <td>{{ f.indicador || '—' }}</td>
+            <td>{{ f.um || '—' }}</td>
+            <td style="text-align:right">{{ f.registros }}</td>
+            <td style="text-align:right"><strong>{{ f.valorAcumulado }}</strong></td>
+          </tr>
+          <tr *ngIf="!f126254.filas.length">
+            <td colspan="5">Sin informes 126-254 para el año</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </mat-card-content>
+</mat-card>

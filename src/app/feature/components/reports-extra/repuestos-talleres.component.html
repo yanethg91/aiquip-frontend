@@ -1,0 +1,120 @@
+<!-- @Autor: aiQuip — RF-REP-02/03/10/11 -->
+<ai-title>Repuestos y talleres</ai-title>
+
+<mat-card>
+  <mat-card-content>
+    <div class="filters-row">
+      <label>Año: <input [(ngModel)]="year" type="number" min="2000" max="2100" style="width:90px" /></label>
+      <label>Mes (1-12, vacío = todo el año): <input [(ngModel)]="month" type="text" style="width:60px" /></label>
+      <button mat-raised-button color="primary" (click)="consultar()" [disabled]="loading">
+        {{ loading ? 'Consultando…' : 'Consultar' }}
+      </button>
+    </div>
+    <div *ngIf="error" class="error-text">{{ error }}</div>
+  </mat-card-content>
+</mat-card>
+
+<mat-card *ngIf="demanda">
+  <mat-card-content>
+    <h3>Demanda de piezas del período (RF-REP-03)</h3>
+    <p class="summary-line">
+      Demanda total: <strong>{{ demanda.demandaTotal }}</strong> · atendida: <strong>{{ demanda.atendidaTotal }}</strong>
+      · piezas distintas: <strong>{{ demanda.piezasDistintas }}</strong>
+    </p>
+    <div class="scroll-x">
+      <table class="rep-table">
+        <thead>
+          <tr>
+            <th style="text-align:left">Pieza</th>
+            <th style="text-align:right">Registros</th>
+            <th style="text-align:right">Demanda total</th>
+            <th style="text-align:right">Atendida</th>
+            <th style="text-align:right">Pendiente</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let i of demanda.items">
+            <td>{{ i.pieza }}</td>
+            <td style="text-align:right">{{ i.registros }}</td>
+            <td style="text-align:right">{{ i.demandaTotal }}</td>
+            <td style="text-align:right">{{ i.atendida }}</td>
+            <td style="text-align:right" [class.warn-text]="i.pendiente > 0"><strong>{{ i.pendiente }}</strong></td>
+          </tr>
+          <tr *ngIf="!demanda.items.length">
+            <td colspan="5">Sin demanda registrada para el período</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </mat-card-content>
+</mat-card>
+
+<mat-card *ngIf="atencion">
+  <mat-card-content>
+    <h3>Atención MTP-8 (RF-REP-02)</h3>
+    <p class="summary-line">
+      {{ atencion.registros }} registro(s) · {{ atencion.piezas }} pieza(s) — solicitadas: <strong>{{ atencion.solicitadas }}</strong>
+      · atendidas: <strong>{{ atencion.atendidas }}</strong> · pendientes: <strong>{{ atencion.pendientes }}</strong>
+      · en gestión de compra: <strong>{{ atencion.enGestionCompra }}</strong> · cerradas: <strong>{{ atencion.cerradas }}</strong>
+      <span *ngIf="atencion.cumplimientoPct != null"> — cumplimiento: <strong>{{ atencion.cumplimientoPct }}%</strong></span>
+    </p>
+  </mat-card-content>
+</mat-card>
+
+<mat-card *ngIf="ot">
+  <mat-card-content>
+    <h3>Tiempos y costos de las órdenes de trabajo (RF-REP-10/11)</h3>
+    <p class="summary-line">
+      {{ ot.ordenes }} OT(s) — jornadas cumplidas: <strong>{{ ot.jornadasCumplidas }}</strong>
+      · incumplidas: <strong [class.warn-text]="ot.jornadasIncumplidas > 0">{{ ot.jornadasIncumplidas }}</strong>
+      · jornada efectiva total: <strong>{{ ot.jornadaEfectivaTotal }}</strong> h
+      · horas no efectivas: <strong>{{ ot.horasNoEfectivasTotal }}</strong> h
+    </p>
+    <p class="summary-line">
+      Costo mano de obra: <strong>{{ ot.costoManoObraTotal ?? '—' }}</strong>
+      · materiales: <strong>{{ ot.costoMaterialesTotal ?? '—' }}</strong>
+      · indirectos: <strong>{{ ot.costosIndirectosTotal ?? '—' }}</strong>
+      · <strong>costo total: {{ ot.costoTotal ?? '—' }}</strong>
+    </p>
+    <div class="scroll-x">
+      <table class="rep-table">
+        <thead>
+          <tr>
+            <th style="text-align:left">OT</th>
+            <th style="text-align:left">Brigada</th>
+            <th style="text-align:left">UEB</th>
+            <th style="text-align:left">Obra</th>
+            <th style="text-align:left">Período</th>
+            <th style="text-align:right">Jornada efectiva (h)</th>
+            <th style="text-align:right">No efectivas (h)</th>
+            <th style="text-align:right">Causales (h)</th>
+            <th style="text-align:right">Interrupciones (h)</th>
+            <th style="text-align:center">Jornada mínima</th>
+            <th style="text-align:right">Costo total</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let d of ot.detalle">
+            <td>{{ d.id || '—' }}</td>
+            <td>{{ d.brigade || '—' }}</td>
+            <td>{{ d.entityCode || '—' }}</td>
+            <td>{{ d.obra || '—' }}</td>
+            <td>{{ d.month ? (d.month + '/' + d.year) : (d.year || '—') }}</td>
+            <td style="text-align:right">{{ d.jornadaEfectiva }}</td>
+            <td style="text-align:right">{{ d.horasNoEfectivas }}</td>
+            <td style="text-align:right">{{ d.horasCausales }}</td>
+            <td style="text-align:right">{{ d.horasInterrupciones }}</td>
+            <td style="text-align:center">
+              <span *ngIf="d.cumpleJornadaMinima" class="ok-text">Cumple</span>
+              <span *ngIf="!d.cumpleJornadaMinima" class="warn-text">Incumple</span>
+            </td>
+            <td style="text-align:right">{{ d.costoTotal ?? '—' }}</td>
+          </tr>
+          <tr *ngIf="!ot.detalle.length">
+            <td colspan="11">Sin órdenes de trabajo para el período</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </mat-card-content>
+</mat-card>
