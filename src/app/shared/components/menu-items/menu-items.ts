@@ -301,6 +301,10 @@ export class MenuItems {
               displayName: 'Reportes de inventario',
               route: 'reports/inv-reports',
             },
+            {
+              displayName: 'Estadística de talleres SIE-C',
+              route: 'reports/sie-c-workshops',
+            },
           ],
         },
       ],

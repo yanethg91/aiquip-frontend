@@ -1,19 +1,19 @@
-# Definición de iteración — feat/exp-12-km-recorridos
+# Definición de iteración — feat/rep-12-siec-talleres
 
 **Tipo:** feat · **Ámbito:** frontend · **Base de integración:** `feature/oil-consumption-version-2`
-**Requisitos cubiertos:** RF-EXP-12
+**Requisitos cubiertos:** RF-REP-12 (P1)
 **Estado:** DEFINIDA — pendiente de programar (esta rama parte sin cambios funcionales)
 
 ## Objetivo
-Captura de km diarios y acumulados en los formularios de explotación (espejo backend).
+Pantalla de estadística de talleres B/BC/C para SIE-C con exportación (espejo backend).
 
 ## Alcance técnico
-- Frontend: campos km en el formulario C-32A y columna en listados de explotación;
-  validaciones reactivas (≥0, acumulado de solo lectura).
+- Frontend: página `feature/components/sie-c-workshops` con cuadros por semestre,
+  filtros año/UEB y botón de exportación Excel/PDF.
 
 ## Criterios de aceptación
-1. km diarios capturados y acumulado visible por equipo/mes.
-2. ≥1 prueba UI nueva en verde.
+1. Cuadros SIE-C renderizados con datos del backend.
+2. Exportación funcional y ≥1 prueba UI nueva en verde.
 
 ## Convenciones
 - Commits (Conventional Commits, español): `feat: descripción corta en presente`.
